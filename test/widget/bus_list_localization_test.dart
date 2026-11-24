@@ -1,4 +1,4 @@
-import 'package:com.rsmn574.app/features/bus/widgets/bus_list.dart';
+import 'package:com.rsmn574.app/features/bus/data/widgets/bus_list.dart';
 import 'package:com.rsmn574.app/l10n/app_localizations.dart';
 import 'package:com.rsmn574.app/models/bus_route.dart';
 

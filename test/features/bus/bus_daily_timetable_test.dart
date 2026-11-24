@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:com.rsmn574.app/features/bus/model/bus_daily_timetable.dart';
+import 'package:com.rsmn574.app/features/bus/data/model/bus_daily_timetable.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Object? _fixture(String name) =>

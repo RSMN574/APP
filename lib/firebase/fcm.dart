@@ -6,10 +6,21 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../database/sql/sqlite.dart';
+import '../firebase_options.dart';
 
 FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 String? FCMtoken;
+
+int _notificationId(RemoteMessage message) {
+  final seed =
+      '${message.messageId ?? ''}|${message.sentTime?.millisecondsSinceEpoch ?? 0}';
+  var hash = 0;
+  for (final unit in seed.codeUnits) {
+    hash = (hash * 31 + unit) & 0x7fffffff;
+  }
+  return hash == 0 ? 1 : hash;
+}
 
 // 初始化本地通知插件
 Future<void> initializeNotifications() async {
@@ -33,19 +44,24 @@ void setupForegroundMessageHandler() {
   _onMessageSubscription =
       FirebaseMessaging.onMessage.listen((RemoteMessage message) {
     if (message.notification != null) {
-      final notification = {
-        'title': message.notification!.title ?? '無標題',
-        'description': message.notification!.body ?? '無内容',
-        'time': DateTime.now().toString(),
-      };
-
-      // 保存到数据库
-      DatabaseHelper().insertNotification(notification);
-
-      // 只显示一次通知
-      showFlutterNotification(message);
+      unawaited(_persistAndShowNotification(message));
     }
   });
+}
+
+Future<void> _persistAndShowNotification(RemoteMessage message) async {
+  final notification = {
+    'title': message.notification?.title ?? '無標題',
+    'description': message.notification?.body ?? '無内容',
+    'time': DateTime.now().toString(),
+  };
+  try {
+    await DatabaseHelper().insertNotification(notification);
+  } catch (error, stackTrace) {
+    debugPrint('Unable to persist notification: $error');
+    debugPrint('$stackTrace');
+  }
+  await showFlutterNotification(message);
 }
 
 void disposeFirebaseMessagingListeners() {
@@ -70,9 +86,9 @@ Future<void> showFlutterNotification(RemoteMessage message) async {
       NotificationDetails(android: androidPlatformChannelSpecifics);
 
   await flutterLocalNotificationsPlugin.show(
-    0, // 通知 ID
-    message.notification?.title, // 通知标题
-    message.notification?.body, // 通知内容
+    _notificationId(message),
+    message.notification?.title,
+    message.notification?.body,
     platformChannelSpecifics,
   );
 }
@@ -115,7 +131,13 @@ Future<void> setupFirebaseMessaging() async {
   // 获取设备令牌
   FCMtoken = await messaging.getToken();
   // QA B23：FCM Token 是裝置識別碼，release/profile 不可寫入 logcat。
-  if (kDebugMode) debugPrint("FCM Token: $FCMtoken");
+  // 不把完整 Token 寫入日誌（logcat 可被其他工具讀取）。
+  if (kDebugMode) debugPrint('FCM token acquired: ${FCMtoken != null}');
+
+  final initialMessage = await messaging.getInitialMessage();
+  if (initialMessage != null) {
+    debugPrint('App opened from notification: ${initialMessage.messageId}');
+  }
 
   // 处理点击通知
   _onMessageOpenedAppSubscription?.cancel();
@@ -125,12 +147,34 @@ Future<void> setupFirebaseMessaging() async {
   });
 }
 
+/// 背景訊息該不該由 App 自行顯示本地通知。
+///
+/// 帶 `notification` 的訊息在 App 位於背景時，Android 系統會自動顯示；
+/// 若這裡再顯示一次就會出現重複通知。只有「僅含 data」且帶標題或內容的訊息
+/// 才需要自行顯示。
+@visibleForTesting
+({String title, String body})? backgroundNotificationContent(RemoteMessage message) {
+  if (message.notification != null) return null;
+  final title = message.data['title']?.toString() ?? '';
+  final body = message.data['body']?.toString() ?? '';
+  if (title.isEmpty && body.isEmpty) return null;
+  return (title: title, body: body);
+}
+
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  print('Handling a background message: ${message.messageId}');
+  // 背景 isolate 需要自行初始化 Firebase；使用與主程式相同的設定，
+  // 並避免同一 isolate 重複初始化（core/duplicate-app）。
+  if (Firebase.apps.isEmpty) {
+    try {
+      await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    } on FirebaseException catch (e) {
+      if (e.code != 'duplicate-app') rethrow;
+    }
+  }
 
-  // 初始化 Firebase (必須在後台處理程序中初始化)
-  await Firebase.initializeApp();
+  final content = backgroundNotificationContent(message);
+  if (content == null) return;
 
   // 初始化本地通知插件
   final flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
@@ -140,7 +184,6 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
       InitializationSettings(android: initializationSettingsAndroid);
   await flutterLocalNotificationsPlugin.initialize(initializationSettings);
 
-  // 發送本地通知
   const AndroidNotificationDetails androidPlatformChannelSpecifics =
       AndroidNotificationDetails(
     'high_importance_channel',
@@ -154,13 +197,9 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
       NotificationDetails(android: androidPlatformChannelSpecifics);
 
   await flutterLocalNotificationsPlugin.show(
-    0, // 通知 ID
-    message.notification?.title, // 通知标题
-    message.notification?.body, // 通知内容
+    _notificationId(message),
+    content.title,
+    content.body,
     platformChannelSpecifics,
   );
-
-  // 注意：後台通知無法直接保存到數據庫
-  // 可以考慮使用 shared_preferences 或其他輕量級存儲方式
-  // 或者在應用程序下次啟動時從 FCM 獲取未讀通知
 }

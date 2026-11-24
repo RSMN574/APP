@@ -4,8 +4,8 @@ import 'dart:io';
 
 import 'package:com.rsmn574.app/core/error/app_error_handler.dart';
 import 'package:com.rsmn574.app/core/transit/arrival_status.dart';
-import 'package:com.rsmn574.app/features/bus/services/bus_route_stops_builder.dart';
-import 'package:com.rsmn574.app/features/bus/state/bus_route_view_model.dart';
+import 'package:com.rsmn574.app/features/bus/data/services/bus_route_stops_builder.dart';
+import 'package:com.rsmn574.app/features/bus/data/state/bus_route_view_model.dart';
 import 'package:com.rsmn574.app/l10n/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

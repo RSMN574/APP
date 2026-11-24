@@ -1,5 +1,9 @@
+import '../l10n/app_localizations.dart';
+import '../core/error/error_mapper.dart';
+import '../core/error/app_error_handler.dart';
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter/material.dart';
 import 'package:mysql_client/mysql_client.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -7,7 +11,7 @@ import 'package:com.rsmn574.app/models/bus_route.dart';
 import 'package:mysql1/mysql1.dart';
 
 import '../core/utils/convert.dart';
-import '../config/app_config.dart';
+import '../core/config/app_config.dart';
 import 'mysql_connection_manager.dart';
 import 'tdx_api_client.dart';
 
@@ -147,9 +151,10 @@ Future<void> connMysql() async {
     await initConnectionPool();
     await MySqlConnectionManager.instance.connect();
   } catch (e) {
-    print("Connection error: $e");
+    // 日誌經過 sanitize；提示只顯示在地化的一般訊息（原始錯誤可能含主機名稱）。
+    debugPrint('Connection error: ${AppErrorHandler.sanitize('$e')}');
     Fluttertoast.showToast(
-      msg: "連接失敗: $e",
+      msg: ErrorMapper.message(_systemL10n(), e),
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
       timeInSecForIosWeb: 1,
@@ -233,7 +238,8 @@ Future<Map<String, dynamic>> getBusRouteWithId({
     debugPrint('GetBusRouteWithId error: $e');
     debugPrintStack(stackTrace: stack);
     // 可选：显示toast
-    return {};
+    // 失敗時拋出，讓呼叫端顯示錯誤與重試（不可回傳空值，會被當成「沒有資料」）。
+    rethrow;
   }
 }
 
@@ -344,15 +350,10 @@ Future<List<Map<String, dynamic>>> getBusStopOfRoute({
 
     return routeName;
   } catch (e) {
-    print("getBusStopOfRoute error: $e");
-    Fluttertoast.showToast(
-      msg: "獲取公車路線資料失敗，請稍後再試",
-      toastLength: Toast.LENGTH_SHORT,
-      gravity: ToastGravity.BOTTOM,
-      backgroundColor: Colors.red,
-      textColor: Colors.white,
-    );
-    return [];
+    debugPrint('getBusStopOfRoute error: ${AppErrorHandler.sanitize('$e')}');
+    // 不在資料層跳 Toast（寫死中文、與頁面錯誤畫面重複）；由 BusRouteViewModel 顯示錯誤狀態。
+    // 失敗時拋出，讓呼叫端顯示錯誤與重試（不可回傳空值，會被當成「沒有資料」）。
+    rethrow;
   }
 }
 
@@ -427,7 +428,8 @@ Future<List<Map<String, dynamic>>> fetchTrainStationFacility(
     debugPrintStack(stackTrace: stackTrace);
 
     // 返回空列表以防止程序崩溃
-    return [];
+    // 失敗時拋出，讓呼叫端顯示錯誤與重試（不可回傳空值，會被當成「沒有資料」）。
+    rethrow;
   }
 }
 
@@ -481,7 +483,8 @@ Future<List> getNearTrainStation(double latitude, double longitude,
   } catch (e) {
     print("Error fetching station facilities: $e");
 
-    return [];
+    // 失敗時拋出，讓附近頁台鐵分頁顯示錯誤與重試（不可回傳空值，會被當成「附近沒有車站」）。
+    rethrow;
   }
 }
 
@@ -789,3 +792,8 @@ class RouteValidator {
     };
   }
 }
+
+/// 資料層沒有 BuildContext：依系統語系取得字串（App 只支援中、英）。
+AppLocalizations _systemL10n() => lookupAppLocalizations(
+      Locale(PlatformDispatcher.instance.locale.languageCode == 'en' ? 'en' : 'zh'),
+    );

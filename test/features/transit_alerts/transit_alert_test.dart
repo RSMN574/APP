@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
 
-import 'package:com.rsmn574.app/features/transit_alerts/data/transit_alert_adapters.dart';
-import 'package:com.rsmn574.app/features/transit_alerts/data/transit_alert_repository.dart';
-import 'package:com.rsmn574.app/features/transit_alerts/models/transit_alert.dart';
-import 'package:com.rsmn574.app/features/transit_alerts/state/transit_alert_provider.dart';
-import 'package:com.rsmn574.app/features/transit_alerts/widgets/transit_alert_center.dart';
-import 'package:com.rsmn574.app/features/transit_alerts/data/transit_alert_service.dart';
+import 'package:com.rsmn574.app/features/transit_alerts/data/services/transit_alert_adapters.dart';
+import 'package:com.rsmn574.app/features/transit_alerts/data/repositories/transit_alert_repository.dart';
+import 'package:com.rsmn574.app/features/transit_alerts/data/model/transit_alert.dart';
+import 'package:com.rsmn574.app/features/transit_alerts/data/state/transit_alert_provider.dart';
+import 'package:com.rsmn574.app/features/transit_alerts/data/widgets/transit_alert_center.dart';
+import 'package:com.rsmn574.app/features/transit_alerts/data/services/transit_alert_service.dart';
 import 'package:com.rsmn574.app/database/tdx_api_client.dart';
 import 'package:com.rsmn574.app/l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';

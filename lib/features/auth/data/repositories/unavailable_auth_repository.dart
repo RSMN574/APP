@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
-import '../../model/auth_failure.dart';
-import '../../model/auth_user_model.dart';
+import '../model/auth_failure.dart';
+import '../model/auth_user_model.dart';
 
 import 'auth_repository.dart';
 

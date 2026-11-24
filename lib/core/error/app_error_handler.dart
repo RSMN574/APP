@@ -1,10 +1,11 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
-import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+
+import 'app_exception.dart';
 
 /// 錯誤分類：API、Repository、Provider 與 UI 共用同一套分類，
 /// 讓 Crashlytics / Analytics 能以固定維度統計。
@@ -218,6 +219,7 @@ class AppErrorHandler {
   /// 依例外型別與 HTTP 狀態分類。
   static AppErrorCategory classify(Object error) {
     if (error is _SanitizedError) return classify(error.original);
+    if (error is CodedException) return error.errorCode;
     if (error is TimeoutException) return AppErrorCategory.timeout;
     if (error is SocketException ||
         error is http.ClientException ||

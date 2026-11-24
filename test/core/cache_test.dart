@@ -1,7 +1,7 @@
 import 'package:com.rsmn574.app/core/cache/api_cache.dart';
 import 'package:com.rsmn574.app/core/cache/cached_entry.dart';
-import 'package:com.rsmn574.app/features/common/state/request_cache.dart';
-import 'package:com.rsmn574.app/features/metro/data/metro_cache.dart' as metro;
+import 'package:com.rsmn574.app/core/network/request_cache.dart';
+import 'package:com.rsmn574.app/features/metro/data/services/metro_cache.dart' as metro;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

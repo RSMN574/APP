@@ -857,7 +857,7 @@ abstract class AppLocalizations {
   /// No description provided for @text_127.
   ///
   /// In zh, this message translates to:
-  /// **'前台消息处理已启动'**
+  /// **'前景訊息處理已啟動'**
   String get text_127;
 
   /// No description provided for @text_128.
@@ -869,7 +869,7 @@ abstract class AppLocalizations {
   /// No description provided for @text_129.
   ///
   /// In zh, this message translates to:
-  /// **'无法获取当前位置'**
+  /// **'無法取得目前位置'**
   String get text_129;
 
   /// No description provided for @text_130.
@@ -4853,13 +4853,13 @@ abstract class AppLocalizations {
   /// No description provided for @text_793.
   ///
   /// In zh, this message translates to:
-  /// **'正在查询航班信息...'**
+  /// **'正在查詢航班資訊...'**
   String get text_793;
 
   /// No description provided for @text_794.
   ///
   /// In zh, this message translates to:
-  /// **'未找到相关航班信息'**
+  /// **'未找到相關航班資訊'**
   String get text_794;
 
   /// No description provided for @text_795.
@@ -5597,13 +5597,13 @@ abstract class AppLocalizations {
   /// No description provided for @text_917.
   ///
   /// In zh, this message translates to:
-  /// **'定位权限被拒绝'**
+  /// **'定位權限被拒絕'**
   String get text_917;
 
   /// No description provided for @text_918.
   ///
   /// In zh, this message translates to:
-  /// **'定位权限被永久拒绝'**
+  /// **'定位權限被永久拒絕'**
   String get text_918;
 
   /// No description provided for @text_919.
@@ -6251,7 +6251,7 @@ abstract class AppLocalizations {
   /// No description provided for @nearStopLoadError.
   ///
   /// In zh, this message translates to:
-  /// **'??: {error}'**
+  /// **'錯誤：{error}'**
   String nearStopLoadError(String error);
 
   /// No description provided for @nearStopSaved.
@@ -6269,7 +6269,7 @@ abstract class AppLocalizations {
   /// No description provided for @nearStopLabel.
   ///
   /// In zh, this message translates to:
-  /// **' {label}'**
+  /// **'{label}'**
   String nearStopLabel(String label);
 
   /// No description provided for @nearStopMinutes.
@@ -7358,6 +7358,2742 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'方向'**
   String get busHistoryDirection;
+
+  /// No description provided for @appTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'台灣通'**
+  String get appTitle;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In zh, this message translates to:
+  /// **'重試'**
+  String get commonRetry;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In zh, this message translates to:
+  /// **'關閉'**
+  String get commonClose;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get commonCancel;
+
+  /// No description provided for @commonConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'確定'**
+  String get commonConfirm;
+
+  /// No description provided for @commonRefresh.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新整理'**
+  String get commonRefresh;
+
+  /// No description provided for @commonMoreOptions.
+  ///
+  /// In zh, this message translates to:
+  /// **'更多選項'**
+  String get commonMoreOptions;
+
+  /// No description provided for @commonAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部'**
+  String get commonAll;
+
+  /// No description provided for @commonDetails.
+  ///
+  /// In zh, this message translates to:
+  /// **'詳情'**
+  String get commonDetails;
+
+  /// No description provided for @commonInfo.
+  ///
+  /// In zh, this message translates to:
+  /// **'資訊'**
+  String get commonInfo;
+
+  /// No description provided for @commonNoData.
+  ///
+  /// In zh, this message translates to:
+  /// **'無資料'**
+  String get commonNoData;
+
+  /// No description provided for @commonUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'未知'**
+  String get commonUnknown;
+
+  /// No description provided for @commonOther.
+  ///
+  /// In zh, this message translates to:
+  /// **'其他'**
+  String get commonOther;
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In zh, this message translates to:
+  /// **'載入中…'**
+  String get commonLoading;
+
+  /// No description provided for @commonLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料載入失敗，請稍後再試。'**
+  String get commonLoadFailed;
+
+  /// No description provided for @commonTryAgainLater.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前無法完成，請稍後再試。'**
+  String get commonTryAgainLater;
+
+  /// No description provided for @commonSkip.
+  ///
+  /// In zh, this message translates to:
+  /// **'略過'**
+  String get commonSkip;
+
+  /// No description provided for @commonNext.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一步'**
+  String get commonNext;
+
+  /// No description provided for @commonBack.
+  ///
+  /// In zh, this message translates to:
+  /// **'上一步'**
+  String get commonBack;
+
+  /// No description provided for @commonGetStarted.
+  ///
+  /// In zh, this message translates to:
+  /// **'開始使用'**
+  String get commonGetStarted;
+
+  /// No description provided for @commonUntitled.
+  ///
+  /// In zh, this message translates to:
+  /// **'無標題'**
+  String get commonUntitled;
+
+  /// No description provided for @commonNoContent.
+  ///
+  /// In zh, this message translates to:
+  /// **'無內容'**
+  String get commonNoContent;
+
+  /// No description provided for @commonCannotOpenLink.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法開啟連結'**
+  String get commonCannotOpenLink;
+
+  /// No description provided for @commonPageIndicator.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {current} 頁，共 {total} 頁'**
+  String commonPageIndicator(int current, int total);
+
+  /// {subject} 為已翻譯的名詞
+  ///
+  /// In zh, this message translates to:
+  /// **'暫無{subject}'**
+  String commonEmptyWithSubject(String subject);
+
+  /// No description provided for @commonErrorWithDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'錯誤：{detail}'**
+  String commonErrorWithDetail(String detail);
+
+  /// No description provided for @commonSavedToFavorites.
+  ///
+  /// In zh, this message translates to:
+  /// **'{name} 已加入收藏'**
+  String commonSavedToFavorites(String name);
+
+  /// No description provided for @commonAlreadyInFavorites.
+  ///
+  /// In zh, this message translates to:
+  /// **'{name} 已在收藏列表中'**
+  String commonAlreadyInFavorites(String name);
+
+  /// No description provided for @commonUpdatedMinutesAgo.
+  ///
+  /// In zh, this message translates to:
+  /// **'{minutes} 分鐘前更新'**
+  String commonUpdatedMinutesAgo(int minutes);
+
+  /// No description provided for @unitMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'{minutes} 分鐘'**
+  String unitMinutes(int minutes);
+
+  /// No description provided for @unitHours.
+  ///
+  /// In zh, this message translates to:
+  /// **'{hours} 小時'**
+  String unitHours(int hours);
+
+  /// No description provided for @unitHoursMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'{hours} 小時 {minutes} 分'**
+  String unitHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @unitSeconds.
+  ///
+  /// In zh, this message translates to:
+  /// **'{seconds} 秒'**
+  String unitSeconds(int seconds);
+
+  /// No description provided for @unitVehicles.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 台'**
+  String unitVehicles(int count);
+
+  /// No description provided for @unitDocks.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 位'**
+  String unitDocks(int count);
+
+  /// No description provided for @unitStations.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 個車站'**
+  String unitStations(int count);
+
+  /// No description provided for @unitNotifications.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 則通知'**
+  String unitNotifications(int count);
+
+  /// {distance} 由 TransitFormat.distance 產生，例如 500 m
+  ///
+  /// In zh, this message translates to:
+  /// **'距離目的地還有 {distance}'**
+  String distanceToDestination(String distance);
+
+  /// No description provided for @distanceLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'距離 {distance}'**
+  String distanceLabel(String distance);
+
+  /// No description provided for @walkMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'步行約 {minutes} 分鐘'**
+  String walkMinutes(int minutes);
+
+  /// No description provided for @transportRail.
+  ///
+  /// In zh, this message translates to:
+  /// **'鐵道'**
+  String get transportRail;
+
+  /// No description provided for @transportIntercityBus.
+  ///
+  /// In zh, this message translates to:
+  /// **'公路客運'**
+  String get transportIntercityBus;
+
+  /// No description provided for @transportTaxi.
+  ///
+  /// In zh, this message translates to:
+  /// **'計程車'**
+  String get transportTaxi;
+
+  /// No description provided for @settingsThemeMode.
+  ///
+  /// In zh, this message translates to:
+  /// **'主題模式'**
+  String get settingsThemeMode;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In zh, this message translates to:
+  /// **'淺色模式'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In zh, this message translates to:
+  /// **'深色模式'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In zh, this message translates to:
+  /// **'跟隨系統'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsLanguageSystem.
+  ///
+  /// In zh, this message translates to:
+  /// **'跟隨系統'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsLanguageZhTw.
+  ///
+  /// In zh, this message translates to:
+  /// **'繁體中文'**
+  String get settingsLanguageZhTw;
+
+  /// No description provided for @settingsLanguageEn.
+  ///
+  /// In zh, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEn;
+
+  /// No description provided for @settingsReplayOnboarding.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新查看導覽'**
+  String get settingsReplayOnboarding;
+
+  /// No description provided for @settingsReplayOnboardingSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'再次了解台灣通的主要功能'**
+  String get settingsReplayOnboardingSubtitle;
+
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In zh, this message translates to:
+  /// **'隱私權政策'**
+  String get settingsPrivacyPolicy;
+
+  /// No description provided for @settingsTermsOfService.
+  ///
+  /// In zh, this message translates to:
+  /// **'服務條款'**
+  String get settingsTermsOfService;
+
+  /// No description provided for @settingsAppUpdates.
+  ///
+  /// In zh, this message translates to:
+  /// **'版本更新'**
+  String get settingsAppUpdates;
+
+  /// No description provided for @settingsQaDiagnostics.
+  ///
+  /// In zh, this message translates to:
+  /// **'QA 診斷（Crashlytics / 效能）'**
+  String get settingsQaDiagnostics;
+
+  /// No description provided for @settingsClearSchedulesFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除行程失敗，請稍後再試。'**
+  String get settingsClearSchedulesFailed;
+
+  /// No description provided for @settingsVersionLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'版本 {version}（{build}）'**
+  String settingsVersionLabel(String version, String build);
+
+  /// No description provided for @onboardingEyebrow1.
+  ///
+  /// In zh, this message translates to:
+  /// **'一站掌握'**
+  String get onboardingEyebrow1;
+
+  /// No description provided for @onboardingTitle1.
+  ///
+  /// In zh, this message translates to:
+  /// **'公共運輸，\n都在台灣通'**
+  String get onboardingTitle1;
+
+  /// No description provided for @onboardingBody1.
+  ///
+  /// In zh, this message translates to:
+  /// **'公車、捷運、台鐵、高鐵與航空資訊，\n一個 App 快速找到。'**
+  String get onboardingBody1;
+
+  /// No description provided for @onboardingEyebrow2.
+  ///
+  /// In zh, this message translates to:
+  /// **'即時掌握'**
+  String get onboardingEyebrow2;
+
+  /// No description provided for @onboardingTitle2.
+  ///
+  /// In zh, this message translates to:
+  /// **'出門前，\n先看最新動態'**
+  String get onboardingTitle2;
+
+  /// No description provided for @onboardingBody2.
+  ///
+  /// In zh, this message translates to:
+  /// **'掌握公車到站、YouBike 站點與道路資訊，\n讓每一段等待更有把握。'**
+  String get onboardingBody2;
+
+  /// No description provided for @onboardingEyebrow3.
+  ///
+  /// In zh, this message translates to:
+  /// **'智慧規劃'**
+  String get onboardingEyebrow3;
+
+  /// No description provided for @onboardingTitle3.
+  ///
+  /// In zh, this message translates to:
+  /// **'轉乘更順，\n抵達更快'**
+  String get onboardingTitle3;
+
+  /// No description provided for @onboardingBody3.
+  ///
+  /// In zh, this message translates to:
+  /// **'跨運具規劃路線與轉乘建議，\n搭配 GPS 導航，安心走完最後一哩。'**
+  String get onboardingBody3;
+
+  /// No description provided for @onboardingEyebrow4.
+  ///
+  /// In zh, this message translates to:
+  /// **'專屬你的'**
+  String get onboardingEyebrow4;
+
+  /// No description provided for @onboardingTitle4.
+  ///
+  /// In zh, this message translates to:
+  /// **'常用行程，\n一點就出發'**
+  String get onboardingTitle4;
+
+  /// No description provided for @onboardingBody4.
+  ///
+  /// In zh, this message translates to:
+  /// **'收藏喜愛路線、設定個人偏好，\n重要交通通知不錯過。'**
+  String get onboardingBody4;
+
+  /// No description provided for @onboardingTagArrivals.
+  ///
+  /// In zh, this message translates to:
+  /// **'到站預估'**
+  String get onboardingTagArrivals;
+
+  /// No description provided for @onboardingTagRoadAlerts.
+  ///
+  /// In zh, this message translates to:
+  /// **'路況提醒'**
+  String get onboardingTagRoadAlerts;
+
+  /// No description provided for @onboardingTagRoutePlanning.
+  ///
+  /// In zh, this message translates to:
+  /// **'路線規劃'**
+  String get onboardingTagRoutePlanning;
+
+  /// No description provided for @onboardingTagTransfers.
+  ///
+  /// In zh, this message translates to:
+  /// **'轉乘建議'**
+  String get onboardingTagTransfers;
+
+  /// No description provided for @onboardingTagGpsNavigation.
+  ///
+  /// In zh, this message translates to:
+  /// **'GPS 導航'**
+  String get onboardingTagGpsNavigation;
+
+  /// No description provided for @onboardingTagFavoriteRoutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'收藏路線'**
+  String get onboardingTagFavoriteRoutes;
+
+  /// No description provided for @onboardingTagPreferences.
+  ///
+  /// In zh, this message translates to:
+  /// **'偏好設定'**
+  String get onboardingTagPreferences;
+
+  /// No description provided for @onboardingTagNotifications.
+  ///
+  /// In zh, this message translates to:
+  /// **'通知提醒'**
+  String get onboardingTagNotifications;
+
+  /// No description provided for @onboardingSlideSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'{eyebrow}：{title}'**
+  String onboardingSlideSemantics(String eyebrow, String title);
+
+  /// No description provided for @splashLoadingSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在載入台灣通'**
+  String get splashLoadingSemantics;
+
+  /// No description provided for @legalPrivacyHeading.
+  ///
+  /// In zh, this message translates to:
+  /// **'台灣通隱私權政策'**
+  String get legalPrivacyHeading;
+
+  /// No description provided for @legalTermsHeading.
+  ///
+  /// In zh, this message translates to:
+  /// **'台灣通服務條款'**
+  String get legalTermsHeading;
+
+  /// No description provided for @legalLastUpdated.
+  ///
+  /// In zh, this message translates to:
+  /// **'最後更新：{date}'**
+  String legalLastUpdated(String date);
+
+  /// No description provided for @legalPrivacyDataTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'我們蒐集的資料'**
+  String get legalPrivacyDataTitle;
+
+  /// No description provided for @legalPrivacyDataBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'台灣通可能處理帳號資訊、裝置與應用程式診斷資訊、定位資料、交通查詢與收藏內容。定位僅在提供附近站點、路線規劃或導航功能時使用；通知僅用於交通提醒與服務通知。'**
+  String get legalPrivacyDataBody;
+
+  /// No description provided for @legalPrivacyUseTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料用途與第三方服務'**
+  String get legalPrivacyUseTitle;
+
+  /// No description provided for @legalPrivacyUseBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料用於提供交通查詢、同步收藏、推播通知、錯誤診斷與改善服務。部分功能使用 Firebase、Google Maps、交通資料服務及天氣服務；各服務依其隱私政策處理資料。'**
+  String get legalPrivacyUseBody;
+
+  /// No description provided for @legalPrivacyRetentionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存與刪除'**
+  String get legalPrivacyRetentionTitle;
+
+  /// No description provided for @legalPrivacyRetentionBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'本機偏好與快取保存在裝置上。登入者可在個人資料頁申請刪除帳號；刪除後，與帳號相關的資料將依服務保存政策處理。你也可以在系統設定中撤銷定位、相機與通知權限。'**
+  String get legalPrivacyRetentionBody;
+
+  /// No description provided for @legalPrivacyContactTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'聯絡方式'**
+  String get legalPrivacyContactTitle;
+
+  /// No description provided for @legalPrivacyContactBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'若對資料處理有疑問，請透過應用程式內的問題回報管道聯絡服務維護者。'**
+  String get legalPrivacyContactBody;
+
+  /// No description provided for @legalTermsServiceTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'服務內容'**
+  String get legalTermsServiceTitle;
+
+  /// No description provided for @legalTermsServiceBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'台灣通提供公車、捷運、鐵路、航空、公共自行車與其他交通資訊查詢。資料來自第三方資料服務，可能因來源更新、網路或系統狀態而延遲或暫時無法使用。'**
+  String get legalTermsServiceBody;
+
+  /// No description provided for @legalTermsSafetyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'安全與責任'**
+  String get legalTermsSafetyTitle;
+
+  /// No description provided for @legalTermsSafetyBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'請在安全且合法的情況下使用本 App。即時資訊與路線建議僅供參考，實際行程請以現場標示、運輸業者公告與交通法規為準；駕駛中不得操作裝置。'**
+  String get legalTermsSafetyBody;
+
+  /// No description provided for @legalTermsAccountTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'帳號與內容'**
+  String get legalTermsAccountTitle;
+
+  /// No description provided for @legalTermsAccountBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'你應妥善保管帳號資訊，不得以違法、干擾服務或侵害他人權益的方式使用本 App。服務可能因維護、法規或資料來源變更而調整。'**
+  String get legalTermsAccountBody;
+
+  /// No description provided for @legalTermsChangesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'條款變更'**
+  String get legalTermsChangesTitle;
+
+  /// No description provided for @legalTermsChangesBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'服務條款更新時，將在 App 內提供最新版本。繼續使用服務即表示你已閱讀並同意更新後的條款。'**
+  String get legalTermsChangesBody;
+
+  /// No description provided for @updateChecking.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在檢查更新…'**
+  String get updateChecking;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'發現新版本 {version}。'**
+  String updateAvailable(String version);
+
+  /// No description provided for @updateLatest.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前已是最新版本。'**
+  String get updateLatest;
+
+  /// No description provided for @updateFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前無法檢查更新，請稍後再試。'**
+  String get updateFailed;
+
+  /// No description provided for @updateOpenFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法開啟 Release 頁面。'**
+  String get updateOpenFailed;
+
+  /// No description provided for @updateCurrentVersionUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法讀取目前版本'**
+  String get updateCurrentVersionUnknown;
+
+  /// No description provided for @updateCurrentVersion.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前版本：{version}'**
+  String updateCurrentVersion(String version);
+
+  /// No description provided for @updateCheck.
+  ///
+  /// In zh, this message translates to:
+  /// **'檢查更新'**
+  String get updateCheck;
+
+  /// No description provided for @updateReleaseNotes.
+  ///
+  /// In zh, this message translates to:
+  /// **'更新說明'**
+  String get updateReleaseNotes;
+
+  /// No description provided for @updateViewRelease.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看更新'**
+  String get updateViewRelease;
+
+  /// No description provided for @youbikeStationId.
+  ///
+  /// In zh, this message translates to:
+  /// **'站點代號 #{id}'**
+  String youbikeStationId(String id);
+
+  /// No description provided for @youbikeNavigate.
+  ///
+  /// In zh, this message translates to:
+  /// **'路線指引'**
+  String get youbikeNavigate;
+
+  /// No description provided for @youbikeAvailableBikes.
+  ///
+  /// In zh, this message translates to:
+  /// **'可借車輛'**
+  String get youbikeAvailableBikes;
+
+  /// No description provided for @youbikeAvailableDocks.
+  ///
+  /// In zh, this message translates to:
+  /// **'可還空位'**
+  String get youbikeAvailableDocks;
+
+  /// No description provided for @youbikeTotalDocks.
+  ///
+  /// In zh, this message translates to:
+  /// **'總車柱 {count} 柱'**
+  String youbikeTotalDocks(int count);
+
+  /// No description provided for @youbikeCapacityShort.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 柱'**
+  String youbikeCapacityShort(int count);
+
+  /// No description provided for @youbikeServiceNormal.
+  ///
+  /// In zh, this message translates to:
+  /// **'車況即時檢修正常'**
+  String get youbikeServiceNormal;
+
+  /// No description provided for @youbikeNearbyStations.
+  ///
+  /// In zh, this message translates to:
+  /// **'周邊其他站點'**
+  String get youbikeNearbyStations;
+
+  /// No description provided for @youbikeLiveStatus.
+  ///
+  /// In zh, this message translates to:
+  /// **'即時動態'**
+  String get youbikeLiveStatus;
+
+  /// No description provided for @youbikeLoadStationsFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法載入站點，點此重試'**
+  String get youbikeLoadStationsFailed;
+
+  /// No description provided for @youbikeMarkerCapacity.
+  ///
+  /// In zh, this message translates to:
+  /// **'車柱：{count}'**
+  String youbikeMarkerCapacity(int count);
+
+  /// No description provided for @youbikeUnitBikes.
+  ///
+  /// In zh, this message translates to:
+  /// **'台'**
+  String get youbikeUnitBikes;
+
+  /// No description provided for @youbikeUnitDocks.
+  ///
+  /// In zh, this message translates to:
+  /// **'位'**
+  String get youbikeUnitDocks;
+
+  /// No description provided for @busFareETicketNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'4. 電子票證包含悠遊卡 (EASYCARD)、一卡通 (iPASS)、愛金卡 (icash2.0)。'**
+  String get busFareETicketNote;
+
+  /// No description provided for @busPlateDetailsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'車牌詳細資訊'**
+  String get busPlateDetailsTitle;
+
+  /// No description provided for @busPickDepartureStopTowards.
+  ///
+  /// In zh, this message translates to:
+  /// **'選擇出發站（往 {destination} 方向）'**
+  String busPickDepartureStopTowards(String destination);
+
+  /// No description provided for @busStopOrderAsc.
+  ///
+  /// In zh, this message translates to:
+  /// **'站序 1→10'**
+  String get busStopOrderAsc;
+
+  /// No description provided for @busStopOrderDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'站序 10→1'**
+  String get busStopOrderDesc;
+
+  /// No description provided for @busTowards.
+  ///
+  /// In zh, this message translates to:
+  /// **'往 {destination}'**
+  String busTowards(String destination);
+
+  /// No description provided for @busStopNameLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'站牌名稱：{name}'**
+  String busStopNameLabel(String name);
+
+  /// No description provided for @busSavedItems.
+  ///
+  /// In zh, this message translates to:
+  /// **'{stop}已儲存項目'**
+  String busSavedItems(String stop);
+
+  /// No description provided for @busStopAlreadySaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'{stop}已存在於列表中，不會重複添加'**
+  String busStopAlreadySaved(String stop);
+
+  /// No description provided for @busGpsTimeMissing.
+  ///
+  /// In zh, this message translates to:
+  /// **'GPS 時間未提供，顯示原始位置'**
+  String get busGpsTimeMissing;
+
+  /// No description provided for @busPositionEstimated.
+  ///
+  /// In zh, this message translates to:
+  /// **'推估位置'**
+  String get busPositionEstimated;
+
+  /// No description provided for @busPositionGps.
+  ///
+  /// In zh, this message translates to:
+  /// **'GPS 位置'**
+  String get busPositionGps;
+
+  /// No description provided for @busLiveBusTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'即時公車'**
+  String get busLiveBusTitle;
+
+  /// No description provided for @busPlateTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'公車 {plate}'**
+  String busPlateTitle(String plate);
+
+  /// No description provided for @busLiveRouteStatus.
+  ///
+  /// In zh, this message translates to:
+  /// **'路線：{route} · {status}'**
+  String busLiveRouteStatus(String route, String status);
+
+  /// No description provided for @busEstimateMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'預估時間：{minutes} 分鐘'**
+  String busEstimateMinutes(int minutes);
+
+  /// No description provided for @busReminderStopIncomplete.
+  ///
+  /// In zh, this message translates to:
+  /// **'站牌資料不完整，無法建立提醒'**
+  String get busReminderStopIncomplete;
+
+  /// No description provided for @busReminderSet.
+  ///
+  /// In zh, this message translates to:
+  /// **'已設定到站提醒：{stop}'**
+  String busReminderSet(String stop);
+
+  /// No description provided for @busReminderFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'提醒設定失敗，請稍後再試'**
+  String get busReminderFailed;
+
+  /// No description provided for @busReminderChannelName.
+  ///
+  /// In zh, this message translates to:
+  /// **'到站提醒通知'**
+  String get busReminderChannelName;
+
+  /// No description provided for @busReminderTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'公車到站提醒'**
+  String get busReminderTitle;
+
+  /// No description provided for @busReminderBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'{route} 即將抵達 {stop}，請留意公車動態。'**
+  String busReminderBody(String route, String stop);
+
+  /// No description provided for @busReminderTestTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'到站提醒測試'**
+  String get busReminderTestTitle;
+
+  /// No description provided for @busReminderTestBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'這是一則台灣通本機通知測試。'**
+  String get busReminderTestBody;
+
+  /// No description provided for @airportTransportWenhuLine.
+  ///
+  /// In zh, this message translates to:
+  /// **'捷運文湖線'**
+  String get airportTransportWenhuLine;
+
+  /// No description provided for @airportTransportSongshanDirect.
+  ///
+  /// In zh, this message translates to:
+  /// **'松山機場站，直達市區'**
+  String get airportTransportSongshanDirect;
+
+  /// No description provided for @airportTransportBus.
+  ///
+  /// In zh, this message translates to:
+  /// **'公車'**
+  String get airportTransportBus;
+
+  /// No description provided for @airportTransportBusMultiple.
+  ///
+  /// In zh, this message translates to:
+  /// **'多線公車可達'**
+  String get airportTransportBusMultiple;
+
+  /// No description provided for @airportTransportTaxiRank.
+  ///
+  /// In zh, this message translates to:
+  /// **'排班服務'**
+  String get airportTransportTaxiRank;
+
+  /// No description provided for @airportTransportStopOutside.
+  ///
+  /// In zh, this message translates to:
+  /// **'機場外有站點'**
+  String get airportTransportStopOutside;
+
+  /// No description provided for @airportTransportBusToCity.
+  ///
+  /// In zh, this message translates to:
+  /// **'多線公車可達市區'**
+  String get airportTransportBusToCity;
+
+  /// No description provided for @airportTransportAvailableInAirport.
+  ///
+  /// In zh, this message translates to:
+  /// **'機場內提供'**
+  String get airportTransportAvailableInAirport;
+
+  /// No description provided for @airportTransportKaohsiungRedLine.
+  ///
+  /// In zh, this message translates to:
+  /// **'高雄捷運紅線'**
+  String get airportTransportKaohsiungRedLine;
+
+  /// No description provided for @airportTransportKaohsiungR4.
+  ///
+  /// In zh, this message translates to:
+  /// **'直達機場站（R4）'**
+  String get airportTransportKaohsiungR4;
+
+  /// No description provided for @airportTransportBusOrTaxi.
+  ///
+  /// In zh, this message translates to:
+  /// **'客運/計程車'**
+  String get airportTransportBusOrTaxi;
+
+  /// No description provided for @airportTransportMultipleToCity.
+  ///
+  /// In zh, this message translates to:
+  /// **'多線可達市區'**
+  String get airportTransportMultipleToCity;
+
+  /// No description provided for @airportTransportAtTerminal.
+  ///
+  /// In zh, this message translates to:
+  /// **'航站提供'**
+  String get airportTransportAtTerminal;
+
+  /// No description provided for @airportTransportToTainan.
+  ///
+  /// In zh, this message translates to:
+  /// **'可達台南市區'**
+  String get airportTransportToTainan;
+
+  /// No description provided for @airportTransportOutsideTerminal.
+  ///
+  /// In zh, this message translates to:
+  /// **'機場外可搭乘'**
+  String get airportTransportOutsideTerminal;
+
+  /// No description provided for @airportTransportToHualien.
+  ///
+  /// In zh, this message translates to:
+  /// **'可達花蓮市'**
+  String get airportTransportToHualien;
+
+  /// No description provided for @airportTransportToTaitung.
+  ///
+  /// In zh, this message translates to:
+  /// **'可達台東市'**
+  String get airportTransportToTaitung;
+
+  /// No description provided for @airportTransportServiceOutside.
+  ///
+  /// In zh, this message translates to:
+  /// **'機場外服務'**
+  String get airportTransportServiceOutside;
+
+  /// No description provided for @airportTransportToChiayi.
+  ///
+  /// In zh, this message translates to:
+  /// **'可達嘉義市區 / 火車站'**
+  String get airportTransportToChiayi;
+
+  /// No description provided for @airportTransportLocalRoutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'鄉內路線可達'**
+  String get airportTransportLocalRoutes;
+
+  /// No description provided for @airportTransportPenghu.
+  ///
+  /// In zh, this message translates to:
+  /// **'連接澎湖本島各地'**
+  String get airportTransportPenghu;
+
+  /// No description provided for @airportTransportBoardOutside.
+  ///
+  /// In zh, this message translates to:
+  /// **'機場外可搭'**
+  String get airportTransportBoardOutside;
+
+  /// No description provided for @airportFlightNumberFormatted.
+  ///
+  /// In zh, this message translates to:
+  /// **'已自動格式化：{flightNumber}'**
+  String airportFlightNumberFormatted(String flightNumber);
+
+  /// No description provided for @airportFlightNumberExample.
+  ///
+  /// In zh, this message translates to:
+  /// **'範例：CI123, BR196, JL809'**
+  String get airportFlightNumberExample;
+
+  /// No description provided for @airportStatusDeparted.
+  ///
+  /// In zh, this message translates to:
+  /// **'出發'**
+  String get airportStatusDeparted;
+
+  /// No description provided for @airportStatusArrived.
+  ///
+  /// In zh, this message translates to:
+  /// **'到達'**
+  String get airportStatusArrived;
+
+  /// No description provided for @airportStatusCancelled.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get airportStatusCancelled;
+
+  /// No description provided for @airportStatusDelayed.
+  ///
+  /// In zh, this message translates to:
+  /// **'延誤'**
+  String get airportStatusDelayed;
+
+  /// No description provided for @airportScheduledTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'預定時間：{time}'**
+  String airportScheduledTime(String time);
+
+  /// No description provided for @airportActualTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'實際時間：{time}'**
+  String airportActualTime(String time);
+
+  /// No description provided for @airportEstimatedTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'預估時間：'**
+  String get airportEstimatedTime;
+
+  /// No description provided for @airportRemark.
+  ///
+  /// In zh, this message translates to:
+  /// **'備註：{remark}'**
+  String airportRemark(String remark);
+
+  /// No description provided for @airportTerminal.
+  ///
+  /// In zh, this message translates to:
+  /// **'{airport} 第 {terminal} 航廈'**
+  String airportTerminal(String airport, String terminal);
+
+  /// No description provided for @airportEstimatedTimeValue.
+  ///
+  /// In zh, this message translates to:
+  /// **'預估時間：{time}'**
+  String airportEstimatedTimeValue(String time);
+
+  /// No description provided for @parkingUnnamed.
+  ///
+  /// In zh, this message translates to:
+  /// **'未命名停車場'**
+  String get parkingUnnamed;
+
+  /// No description provided for @parkingNoAddress.
+  ///
+  /// In zh, this message translates to:
+  /// **'無地址資訊'**
+  String get parkingNoAddress;
+
+  /// No description provided for @parkingNoDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'無營運描述'**
+  String get parkingNoDescription;
+
+  /// No description provided for @parkingNoFare.
+  ///
+  /// In zh, this message translates to:
+  /// **'無費率資訊'**
+  String get parkingNoFare;
+
+  /// No description provided for @parkingCapacityPlenty.
+  ///
+  /// In zh, this message translates to:
+  /// **'充足'**
+  String get parkingCapacityPlenty;
+
+  /// No description provided for @parkingCapacityModerate.
+  ///
+  /// In zh, this message translates to:
+  /// **'普通'**
+  String get parkingCapacityModerate;
+
+  /// No description provided for @parkingCapacityLimited.
+  ///
+  /// In zh, this message translates to:
+  /// **'緊張'**
+  String get parkingCapacityLimited;
+
+  /// No description provided for @parkingTypeSurface.
+  ///
+  /// In zh, this message translates to:
+  /// **'平面'**
+  String get parkingTypeSurface;
+
+  /// No description provided for @parkingTypeMultiStorey.
+  ///
+  /// In zh, this message translates to:
+  /// **'立體'**
+  String get parkingTypeMultiStorey;
+
+  /// No description provided for @parkingTypeUnderground.
+  ///
+  /// In zh, this message translates to:
+  /// **'地下'**
+  String get parkingTypeUnderground;
+
+  /// No description provided for @parkingTypeTower.
+  ///
+  /// In zh, this message translates to:
+  /// **'立體停車塔'**
+  String get parkingTypeTower;
+
+  /// No description provided for @parkingTypeMechanical.
+  ///
+  /// In zh, this message translates to:
+  /// **'立體機械式'**
+  String get parkingTypeMechanical;
+
+  /// No description provided for @parkingTypeMixed.
+  ///
+  /// In zh, this message translates to:
+  /// **'涵蓋2種以上'**
+  String get parkingTypeMixed;
+
+  /// No description provided for @parkingChargeHourly.
+  ///
+  /// In zh, this message translates to:
+  /// **'計時'**
+  String get parkingChargeHourly;
+
+  /// No description provided for @parkingChargePerEntry.
+  ///
+  /// In zh, this message translates to:
+  /// **'計次'**
+  String get parkingChargePerEntry;
+
+  /// No description provided for @parkingChargeMonthly.
+  ///
+  /// In zh, this message translates to:
+  /// **'月租'**
+  String get parkingChargeMonthly;
+
+  /// No description provided for @parkingChargeFree.
+  ///
+  /// In zh, this message translates to:
+  /// **'免費'**
+  String get parkingChargeFree;
+
+  /// No description provided for @parkingCoordinates.
+  ///
+  /// In zh, this message translates to:
+  /// **'緯度：{lat}，經度：{lng}'**
+  String parkingCoordinates(String lat, String lng);
+
+  /// No description provided for @railEnterValidTrainNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'請輸入有效的車次編號'**
+  String get railEnterValidTrainNo;
+
+  /// No description provided for @railPastTimeNotAllowed.
+  ///
+  /// In zh, this message translates to:
+  /// **'不能選擇過去的時間，請重新選擇。'**
+  String get railPastTimeNotAllowed;
+
+  /// No description provided for @railStationTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{station} 車站'**
+  String railStationTitle(String station);
+
+  /// No description provided for @railElevatorInfo.
+  ///
+  /// In zh, this message translates to:
+  /// **'電梯資訊：{info}'**
+  String railElevatorInfo(String info);
+
+  /// No description provided for @railQueryTrainFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'查詢車次 {trainNo} 失敗'**
+  String railQueryTrainFailed(String trainNo);
+
+  /// No description provided for @railTrainNumber.
+  ///
+  /// In zh, this message translates to:
+  /// **'車次 {trainNo}'**
+  String railTrainNumber(String trainNo);
+
+  /// No description provided for @railTransferWait.
+  ///
+  /// In zh, this message translates to:
+  /// **'轉乘 {minutes} 分'**
+  String railTransferWait(int minutes);
+
+  /// No description provided for @railTransferStation.
+  ///
+  /// In zh, this message translates to:
+  /// **'轉乘站 {station}'**
+  String railTransferStation(String station);
+
+  /// No description provided for @railLiveStale.
+  ///
+  /// In zh, this message translates to:
+  /// **'即時資料可能已過期（{minutes} 分鐘前更新）'**
+  String railLiveStale(int minutes);
+
+  /// No description provided for @railLiveUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'即時資料暫時無法取得'**
+  String get railLiveUnavailable;
+
+  /// No description provided for @railDelayMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'延誤 {minutes} 分鐘'**
+  String railDelayMinutes(int minutes);
+
+  /// No description provided for @railAddToTrips.
+  ///
+  /// In zh, this message translates to:
+  /// **'加入行程'**
+  String get railAddToTrips;
+
+  /// No description provided for @railTripTagCommute.
+  ///
+  /// In zh, this message translates to:
+  /// **'上班通勤'**
+  String get railTripTagCommute;
+
+  /// No description provided for @railTripTagTravel.
+  ///
+  /// In zh, this message translates to:
+  /// **'旅行'**
+  String get railTripTagTravel;
+
+  /// No description provided for @railTrainInfo.
+  ///
+  /// In zh, this message translates to:
+  /// **'列車資訊'**
+  String get railTrainInfo;
+
+  /// No description provided for @railCarFormation.
+  ///
+  /// In zh, this message translates to:
+  /// **'{cars} 節車廂（{formation}）'**
+  String railCarFormation(int cars, String formation);
+
+  /// No description provided for @railSeat.
+  ///
+  /// In zh, this message translates to:
+  /// **'座位：{seat}'**
+  String railSeat(String seat);
+
+  /// No description provided for @railSeatUpdatedAt.
+  ///
+  /// In zh, this message translates to:
+  /// **'座位 {time}'**
+  String railSeatUpdatedAt(String time);
+
+  /// No description provided for @railTrainSeries.
+  ///
+  /// In zh, this message translates to:
+  /// **'{series} 列車'**
+  String railTrainSeries(String series);
+
+  /// No description provided for @railSeatCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 席'**
+  String railSeatCount(int count);
+
+  /// No description provided for @railInvalidUrl.
+  ///
+  /// In zh, this message translates to:
+  /// **'無效的 URL'**
+  String get railInvalidUrl;
+
+  /// No description provided for @railThsrBrand.
+  ///
+  /// In zh, this message translates to:
+  /// **'台灣高鐵 THSR'**
+  String get railThsrBrand;
+
+  /// No description provided for @bikePredictionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'到站預測'**
+  String get bikePredictionTitle;
+
+  /// No description provided for @bikePredictionNoData.
+  ///
+  /// In zh, this message translates to:
+  /// **'查無預測資料'**
+  String get bikePredictionNoData;
+
+  /// No description provided for @bikePredictionUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'預測暫時無法取得'**
+  String get bikePredictionUnavailable;
+
+  /// No description provided for @bikePredictionTimeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'{time}（{weekday}）'**
+  String bikePredictionTimeLabel(String time, String weekday);
+
+  /// No description provided for @bikePredictionTimeLabelTomorrow.
+  ///
+  /// In zh, this message translates to:
+  /// **'{time}（明天 {weekday}）'**
+  String bikePredictionTimeLabelTomorrow(String time, String weekday);
+
+  /// No description provided for @bikePredictionRentable.
+  ///
+  /// In zh, this message translates to:
+  /// **'可借（預測）'**
+  String get bikePredictionRentable;
+
+  /// No description provided for @bikePredictionReturnable.
+  ///
+  /// In zh, this message translates to:
+  /// **'可還（預測）'**
+  String get bikePredictionReturnable;
+
+  /// No description provided for @bikePredictionGeneral.
+  ///
+  /// In zh, this message translates to:
+  /// **'一般車 {count}'**
+  String bikePredictionGeneral(int count);
+
+  /// No description provided for @bikePredictionElectric.
+  ///
+  /// In zh, this message translates to:
+  /// **'電動車 {count}'**
+  String bikePredictionElectric(int count);
+
+  /// No description provided for @bikePredictionBasis.
+  ///
+  /// In zh, this message translates to:
+  /// **'依同{weekday} ±{window} 分鐘、共 {samples} 筆歷史樣本'**
+  String bikePredictionBasis(String weekday, int window, int samples);
+
+  /// No description provided for @bikePredictionConfidence.
+  ///
+  /// In zh, this message translates to:
+  /// **'信心 {level}・{samples} 樣本'**
+  String bikePredictionConfidence(String level, int samples);
+
+  /// No description provided for @confidenceHigh.
+  ///
+  /// In zh, this message translates to:
+  /// **'高'**
+  String get confidenceHigh;
+
+  /// No description provided for @confidenceMedium.
+  ///
+  /// In zh, this message translates to:
+  /// **'中'**
+  String get confidenceMedium;
+
+  /// No description provided for @confidenceLow.
+  ///
+  /// In zh, this message translates to:
+  /// **'低'**
+  String get confidenceLow;
+
+  /// No description provided for @youbikePickStation.
+  ///
+  /// In zh, this message translates to:
+  /// **'請選擇站點'**
+  String get youbikePickStation;
+
+  /// No description provided for @youbikeNoMatch.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到符合「{query}」的站點'**
+  String youbikeNoMatch(String query);
+
+  /// No description provided for @weatherNotConfigured.
+  ///
+  /// In zh, this message translates to:
+  /// **'天氣服務尚未設定 API 金鑰（WEATHER_API_KEY）。'**
+  String get weatherNotConfigured;
+
+  /// No description provided for @weatherUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前無法取得天氣資訊，請稍後重試。'**
+  String get weatherUnavailable;
+
+  /// No description provided for @weatherLoading.
+  ///
+  /// In zh, this message translates to:
+  /// **'載入天氣資訊中…'**
+  String get weatherLoading;
+
+  /// No description provided for @earthquakeReportTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'顯著有感地震報告（規模 {magnitude}）'**
+  String earthquakeReportTitle(String magnitude);
+
+  /// No description provided for @earthquakeReportBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'發生時間：{time}\n位置：{location}\n\n{content}'**
+  String earthquakeReportBody(String time, String location, String content);
+
+  /// No description provided for @trafficGpsAccuracy.
+  ///
+  /// In zh, this message translates to:
+  /// **'精度：約 {meters} 公尺'**
+  String trafficGpsAccuracy(String meters);
+
+  /// No description provided for @trafficHeading.
+  ///
+  /// In zh, this message translates to:
+  /// **'行車方向：{direction}'**
+  String trafficHeading(String direction);
+
+  /// No description provided for @trafficLiveSpeed.
+  ///
+  /// In zh, this message translates to:
+  /// **'即時速度（km/h）'**
+  String get trafficLiveSpeed;
+
+  /// No description provided for @trafficImpact.
+  ///
+  /// In zh, this message translates to:
+  /// **'影響：{impact}'**
+  String trafficImpact(String impact);
+
+  /// No description provided for @trafficBlockedLanes.
+  ///
+  /// In zh, this message translates to:
+  /// **'阻斷車道：{lanes}'**
+  String trafficBlockedLanes(String lanes);
+
+  /// No description provided for @trafficSource.
+  ///
+  /// In zh, this message translates to:
+  /// **'來源：{source}'**
+  String trafficSource(String source);
+
+  /// No description provided for @trafficPublishedAt.
+  ///
+  /// In zh, this message translates to:
+  /// **'發布時間：{time}'**
+  String trafficPublishedAt(String time);
+
+  /// No description provided for @trafficAheadWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'⚠️ 前方 {event}'**
+  String trafficAheadWarning(String event);
+
+  /// No description provided for @notificationCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 則通知'**
+  String notificationCount(int count);
+
+  /// No description provided for @profileCheckInSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'成功在 {city} 打卡！📍'**
+  String profileCheckInSuccess(String city);
+
+  /// No description provided for @profileVersionInfo.
+  ///
+  /// In zh, this message translates to:
+  /// **'版本號：{version}\n建構號：{build}'**
+  String profileVersionInfo(String version, String build);
+
+  /// No description provided for @profileCopyToken.
+  ///
+  /// In zh, this message translates to:
+  /// **'複製 token'**
+  String get profileCopyToken;
+
+  /// No description provided for @profileInvalidToken.
+  ///
+  /// In zh, this message translates to:
+  /// **'無效的 token'**
+  String get profileInvalidToken;
+
+  /// No description provided for @speedometerCalibrated.
+  ///
+  /// In zh, this message translates to:
+  /// **'校準完成：{factor}x'**
+  String speedometerCalibrated(String factor);
+
+  /// No description provided for @speedometerDecimalPlaces.
+  ///
+  /// In zh, this message translates to:
+  /// **'{places} 位'**
+  String speedometerDecimalPlaces(int places);
+
+  /// No description provided for @speedometerSpeedLimit.
+  ///
+  /// In zh, this message translates to:
+  /// **'速度限制（{unit}）'**
+  String speedometerSpeedLimit(String unit);
+
+  /// No description provided for @speedometerHudWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'HUD 警告'**
+  String get speedometerHudWarning;
+
+  /// No description provided for @speedometerCalibrationFactor.
+  ///
+  /// In zh, this message translates to:
+  /// **'校準因子：{factor}'**
+  String speedometerCalibrationFactor(String factor);
+
+  /// No description provided for @speedometerReferenceSpeed.
+  ///
+  /// In zh, this message translates to:
+  /// **'參考速度（{unit}）'**
+  String speedometerReferenceSpeed(String unit);
+
+  /// No description provided for @speedometerCurrentSpeed.
+  ///
+  /// In zh, this message translates to:
+  /// **'當前速度：{speed}'**
+  String speedometerCurrentSpeed(String speed);
+
+  /// No description provided for @trafficPublishedUpdated.
+  ///
+  /// In zh, this message translates to:
+  /// **'發布時間：{published} 更新：{updated}'**
+  String trafficPublishedUpdated(String published, String updated);
+
+  /// No description provided for @mileageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'鐵道與航空里程'**
+  String get mileageTitle;
+
+  /// No description provided for @mileageTotal.
+  ///
+  /// In zh, this message translates to:
+  /// **'累積里程'**
+  String get mileageTotal;
+
+  /// No description provided for @mileageCloudSyncFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'雲端同步失敗，仍保留本地紀錄'**
+  String get mileageCloudSyncFailed;
+
+  /// No description provided for @mileageQrRead.
+  ///
+  /// In zh, this message translates to:
+  /// **'已讀取 QR，請補上起訖站後儲存'**
+  String get mileageQrRead;
+
+  /// No description provided for @mileageEnterStations.
+  ///
+  /// In zh, this message translates to:
+  /// **'請輸入起站與迄站'**
+  String get mileageEnterStations;
+
+  /// No description provided for @mileageSameStations.
+  ///
+  /// In zh, this message translates to:
+  /// **'起站與迄站不能相同'**
+  String get mileageSameStations;
+
+  /// No description provided for @mileageEnterTrainNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'請輸入車次'**
+  String get mileageEnterTrainNo;
+
+  /// No description provided for @mileageEnterTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'請輸入時間'**
+  String get mileageEnterTime;
+
+  /// No description provided for @mileageTimeFormatError.
+  ///
+  /// In zh, this message translates to:
+  /// **'時間格式錯誤 (yyyy/MM/dd HH:mm)'**
+  String get mileageTimeFormatError;
+
+  /// No description provided for @mileageAdded.
+  ///
+  /// In zh, this message translates to:
+  /// **'已新增 {distance}'**
+  String mileageAdded(String distance);
+
+  /// No description provided for @mileageCalcFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到站點或里程計算失敗'**
+  String get mileageCalcFailed;
+
+  /// No description provided for @mileageEnterFlight.
+  ///
+  /// In zh, this message translates to:
+  /// **'請輸入航空公司與航班編號'**
+  String get mileageEnterFlight;
+
+  /// No description provided for @mileageEnterAirports.
+  ///
+  /// In zh, this message translates to:
+  /// **'請輸入出發與抵達機場'**
+  String get mileageEnterAirports;
+
+  /// No description provided for @mileageEnterDistance.
+  ///
+  /// In zh, this message translates to:
+  /// **'請輸入有效飛行里程'**
+  String get mileageEnterDistance;
+
+  /// No description provided for @mileageSignInRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'請先登入後再儲存航空紀錄'**
+  String get mileageSignInRequired;
+
+  /// No description provided for @mileageFlightAdded.
+  ///
+  /// In zh, this message translates to:
+  /// **'已新增航空紀錄'**
+  String get mileageFlightAdded;
+
+  /// No description provided for @mileageFlightSyncFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'航空紀錄同步失敗，請稍後再試'**
+  String get mileageFlightSyncFailed;
+
+  /// No description provided for @mileageOrigin.
+  ///
+  /// In zh, this message translates to:
+  /// **'起站'**
+  String get mileageOrigin;
+
+  /// No description provided for @mileageDestination.
+  ///
+  /// In zh, this message translates to:
+  /// **'迄站'**
+  String get mileageDestination;
+
+  /// No description provided for @mileageTrainNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'車次'**
+  String get mileageTrainNo;
+
+  /// No description provided for @mileageTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'時間'**
+  String get mileageTime;
+
+  /// No description provided for @mileageScanQr.
+  ///
+  /// In zh, this message translates to:
+  /// **'掃描 QR'**
+  String get mileageScanQr;
+
+  /// No description provided for @mileageAddRecord.
+  ///
+  /// In zh, this message translates to:
+  /// **'新增紀錄'**
+  String get mileageAddRecord;
+
+  /// No description provided for @mileageAirline.
+  ///
+  /// In zh, this message translates to:
+  /// **'航空公司'**
+  String get mileageAirline;
+
+  /// No description provided for @mileageFlightNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'航班編號'**
+  String get mileageFlightNo;
+
+  /// No description provided for @mileageDepartureAirport.
+  ///
+  /// In zh, this message translates to:
+  /// **'出發機場'**
+  String get mileageDepartureAirport;
+
+  /// No description provided for @mileageArrivalAirport.
+  ///
+  /// In zh, this message translates to:
+  /// **'抵達機場'**
+  String get mileageArrivalAirport;
+
+  /// No description provided for @mileageTravelDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'搭乘日期'**
+  String get mileageTravelDate;
+
+  /// No description provided for @mileageFlightDistance.
+  ///
+  /// In zh, this message translates to:
+  /// **'飛行里程 (km)'**
+  String get mileageFlightDistance;
+
+  /// No description provided for @mileageNoteOptional.
+  ///
+  /// In zh, this message translates to:
+  /// **'備註（可選）'**
+  String get mileageNoteOptional;
+
+  /// No description provided for @mileageAddFlight.
+  ///
+  /// In zh, this message translates to:
+  /// **'新增航空紀錄'**
+  String get mileageAddFlight;
+
+  /// No description provided for @mileageNoRailRecords.
+  ///
+  /// In zh, this message translates to:
+  /// **'還沒有里程紀錄'**
+  String get mileageNoRailRecords;
+
+  /// No description provided for @mileageRailRecords.
+  ///
+  /// In zh, this message translates to:
+  /// **'搭乘紀錄'**
+  String get mileageRailRecords;
+
+  /// No description provided for @mileageNoFlightRecords.
+  ///
+  /// In zh, this message translates to:
+  /// **'還沒有航空紀錄'**
+  String get mileageNoFlightRecords;
+
+  /// No description provided for @mileageFlightRecords.
+  ///
+  /// In zh, this message translates to:
+  /// **'航班紀錄'**
+  String get mileageFlightRecords;
+
+  /// No description provided for @mileageScanTicketQr.
+  ///
+  /// In zh, this message translates to:
+  /// **'掃描車票 QR'**
+  String get mileageScanTicketQr;
+
+  /// No description provided for @metroTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'捷運'**
+  String get metroTitle;
+
+  /// No description provided for @metroTabMap.
+  ///
+  /// In zh, this message translates to:
+  /// **'路線圖'**
+  String get metroTabMap;
+
+  /// No description provided for @metroTabPlan.
+  ///
+  /// In zh, this message translates to:
+  /// **'路線規劃'**
+  String get metroTabPlan;
+
+  /// No description provided for @metroTabLines.
+  ///
+  /// In zh, this message translates to:
+  /// **'路線資訊'**
+  String get metroTabLines;
+
+  /// No description provided for @metroTabPlanEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'選擇起訖'**
+  String get metroTabPlanEmpty;
+
+  /// No description provided for @metroPickRest.
+  ///
+  /// In zh, this message translates to:
+  /// **'再選一站'**
+  String get metroPickRest;
+
+  /// No description provided for @metroRefresh.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新整理'**
+  String get metroRefresh;
+
+  /// No description provided for @metroSearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜尋站名或站碼'**
+  String get metroSearchHint;
+
+  /// No description provided for @metroClear.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除'**
+  String get metroClear;
+
+  /// No description provided for @metroAllLines.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部路線'**
+  String get metroAllLines;
+
+  /// No description provided for @metroRetry.
+  ///
+  /// In zh, this message translates to:
+  /// **'重試'**
+  String get metroRetry;
+
+  /// No description provided for @metroLoading.
+  ///
+  /// In zh, this message translates to:
+  /// **'載入中…'**
+  String get metroLoading;
+
+  /// No description provided for @metroEmptyStations.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到符合的車站'**
+  String get metroEmptyStations;
+
+  /// No description provided for @metroEmptySystem.
+  ///
+  /// In zh, this message translates to:
+  /// **'此系統目前沒有資料'**
+  String get metroEmptySystem;
+
+  /// No description provided for @metroZoomIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'放大'**
+  String get metroZoomIn;
+
+  /// No description provided for @metroZoomOut.
+  ///
+  /// In zh, this message translates to:
+  /// **'縮小'**
+  String get metroZoomOut;
+
+  /// No description provided for @metroResetView.
+  ///
+  /// In zh, this message translates to:
+  /// **'重置視角'**
+  String get metroResetView;
+
+  /// No description provided for @metroStaleBanner.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法更新，目前顯示本機快取資料'**
+  String get metroStaleBanner;
+
+  /// No description provided for @metroGeometryLoading.
+  ///
+  /// In zh, this message translates to:
+  /// **'路線圖幾何載入中…'**
+  String get metroGeometryLoading;
+
+  /// No description provided for @metroGeometryFallback.
+  ///
+  /// In zh, this message translates to:
+  /// **'路線幾何載入失敗，改以車站連線顯示'**
+  String get metroGeometryFallback;
+
+  /// No description provided for @metroStationsNoPosition.
+  ///
+  /// In zh, this message translates to:
+  /// **'此系統沒有車站座標，無法繪製路線圖'**
+  String get metroStationsNoPosition;
+
+  /// No description provided for @metroOpenPlanHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'點此查看路線規劃'**
+  String get metroOpenPlanHint;
+
+  /// No description provided for @metroSystem.
+  ///
+  /// In zh, this message translates to:
+  /// **'營運系統'**
+  String get metroSystem;
+
+  /// No description provided for @metroCoverShape.
+  ///
+  /// In zh, this message translates to:
+  /// **'有路線幾何資料（Shape）'**
+  String get metroCoverShape;
+
+  /// No description provided for @metroCoverNoShape.
+  ///
+  /// In zh, this message translates to:
+  /// **'沒有路線幾何資料'**
+  String get metroCoverNoShape;
+
+  /// No description provided for @metroCoverNoFacility.
+  ///
+  /// In zh, this message translates to:
+  /// **'此系統沒有車站設施資料'**
+  String get metroCoverNoFacility;
+
+  /// No description provided for @metroCoverNoTransfer.
+  ///
+  /// In zh, this message translates to:
+  /// **'此系統沒有轉乘或接駁資料'**
+  String get metroCoverNoTransfer;
+
+  /// No description provided for @metroAddress.
+  ///
+  /// In zh, this message translates to:
+  /// **'地址'**
+  String get metroAddress;
+
+  /// No description provided for @metroSetStart.
+  ///
+  /// In zh, this message translates to:
+  /// **'設為起點'**
+  String get metroSetStart;
+
+  /// No description provided for @metroSetEnd.
+  ///
+  /// In zh, this message translates to:
+  /// **'設為終點'**
+  String get metroSetEnd;
+
+  /// No description provided for @metroTransferStation.
+  ///
+  /// In zh, this message translates to:
+  /// **'轉乘站'**
+  String get metroTransferStation;
+
+  /// No description provided for @metroDirections.
+  ///
+  /// In zh, this message translates to:
+  /// **'行經路線與方向'**
+  String get metroDirections;
+
+  /// No description provided for @metroStartPoint.
+  ///
+  /// In zh, this message translates to:
+  /// **'起點'**
+  String get metroStartPoint;
+
+  /// No description provided for @metroEndPoint.
+  ///
+  /// In zh, this message translates to:
+  /// **'終點'**
+  String get metroEndPoint;
+
+  /// No description provided for @metroPickStart.
+  ///
+  /// In zh, this message translates to:
+  /// **'選擇起點'**
+  String get metroPickStart;
+
+  /// No description provided for @metroPickEnd.
+  ///
+  /// In zh, this message translates to:
+  /// **'選擇終點'**
+  String get metroPickEnd;
+
+  /// No description provided for @metroSwap.
+  ///
+  /// In zh, this message translates to:
+  /// **'對調起訖點'**
+  String get metroSwap;
+
+  /// No description provided for @metroPlanHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'選擇起點與終點，即可查看搭乘路線'**
+  String get metroPlanHint;
+
+  /// No description provided for @metroNoRoute.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料中找不到相連的路徑'**
+  String get metroNoRoute;
+
+  /// No description provided for @metroQuickPickInterchange.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前系統的轉乘站'**
+  String get metroQuickPickInterchange;
+
+  /// No description provided for @metroCrossSystemNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'含跨系統轉乘'**
+  String get metroCrossSystemNote;
+
+  /// No description provided for @metroDerivedNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'部分轉乘為依座標推導'**
+  String get metroDerivedNote;
+
+  /// No description provided for @metroNoFareNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料庫沒有票價與行駛時間，故不顯示'**
+  String get metroNoFareNote;
+
+  /// No description provided for @metroShowOnMap.
+  ///
+  /// In zh, this message translates to:
+  /// **'在地圖上查看'**
+  String get metroShowOnMap;
+
+  /// No description provided for @metroTransferSection.
+  ///
+  /// In zh, this message translates to:
+  /// **'轉乘'**
+  String get metroTransferSection;
+
+  /// No description provided for @metroSameSystemTransfer.
+  ///
+  /// In zh, this message translates to:
+  /// **'系統內轉乘'**
+  String get metroSameSystemTransfer;
+
+  /// No description provided for @metroCrossSystemTransfer.
+  ///
+  /// In zh, this message translates to:
+  /// **'跨系統轉乘'**
+  String get metroCrossSystemTransfer;
+
+  /// No description provided for @metroCandidateLink.
+  ///
+  /// In zh, this message translates to:
+  /// **'可能可轉乘（資料未明列）'**
+  String get metroCandidateLink;
+
+  /// No description provided for @metroDerivedLink.
+  ///
+  /// In zh, this message translates to:
+  /// **'依座標推導'**
+  String get metroDerivedLink;
+
+  /// No description provided for @metroSqlLink.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料明列'**
+  String get metroSqlLink;
+
+  /// No description provided for @metroOnSite.
+  ///
+  /// In zh, this message translates to:
+  /// **'站內轉乘'**
+  String get metroOnSite;
+
+  /// No description provided for @metroNoTransferLinks.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料中沒有此站的捷運轉乘'**
+  String get metroNoTransferLinks;
+
+  /// No description provided for @metroFacilities.
+  ///
+  /// In zh, this message translates to:
+  /// **'車站設施'**
+  String get metroFacilities;
+
+  /// No description provided for @metroNoFacilityData.
+  ///
+  /// In zh, this message translates to:
+  /// **'此站沒有設施資料'**
+  String get metroNoFacilityData;
+
+  /// No description provided for @metroNoneListed.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料中未列出'**
+  String get metroNoneListed;
+
+  /// No description provided for @metroElevators.
+  ///
+  /// In zh, this message translates to:
+  /// **'電梯'**
+  String get metroElevators;
+
+  /// No description provided for @metroInfoSpots.
+  ///
+  /// In zh, this message translates to:
+  /// **'詢問處'**
+  String get metroInfoSpots;
+
+  /// No description provided for @metroDrinkingFountains.
+  ///
+  /// In zh, this message translates to:
+  /// **'飲水機'**
+  String get metroDrinkingFountains;
+
+  /// No description provided for @metroToilets.
+  ///
+  /// In zh, this message translates to:
+  /// **'廁所'**
+  String get metroToilets;
+
+  /// No description provided for @metroStationMaps.
+  ///
+  /// In zh, this message translates to:
+  /// **'車站圖'**
+  String get metroStationMaps;
+
+  /// No description provided for @metroInteriorMaps.
+  ///
+  /// In zh, this message translates to:
+  /// **'站內圖'**
+  String get metroInteriorMaps;
+
+  /// No description provided for @metroOtherAccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'其他接駁'**
+  String get metroOtherAccess;
+
+  /// No description provided for @metroLineCountLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 條路線'**
+  String metroLineCountLabel(int n);
+
+  /// No description provided for @metroStationCountLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 站'**
+  String metroStationCountLabel(int n);
+
+  /// No description provided for @metroCoverFacility.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} / {total} 站有設施資料'**
+  String metroCoverFacility(int n, int total);
+
+  /// No description provided for @metroCoverTransfer.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 站有接駁與轉乘說明'**
+  String metroCoverTransfer(int n);
+
+  /// No description provided for @metroCoverCandidates.
+  ///
+  /// In zh, this message translates to:
+  /// **'另有 {n} 處可能的跨系統轉乘，資料未明列'**
+  String metroCoverCandidates(int n);
+
+  /// No description provided for @metroDataVersion.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料版本 {v}'**
+  String metroDataVersion(String v);
+
+  /// No description provided for @metroTowards.
+  ///
+  /// In zh, this message translates to:
+  /// **'往 {terminal}'**
+  String metroTowards(String terminal);
+
+  /// No description provided for @metroRouteSummary.
+  ///
+  /// In zh, this message translates to:
+  /// **'搭乘 {stops} 站 · 轉乘 {transfers} 次'**
+  String metroRouteSummary(int stops, int transfers);
+
+  /// No description provided for @metroRouteSummaryShort.
+  ///
+  /// In zh, this message translates to:
+  /// **'{stops} 站 · 轉 {transfers}'**
+  String metroRouteSummaryShort(int stops, int transfers);
+
+  /// No description provided for @metroLegLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'{stops} 站'**
+  String metroLegLabel(int stops);
+
+  /// No description provided for @metroIntermediateStops.
+  ///
+  /// In zh, this message translates to:
+  /// **'途經 {n} 站'**
+  String metroIntermediateStops(int n);
+
+  /// No description provided for @metroTransferAt.
+  ///
+  /// In zh, this message translates to:
+  /// **'在 {name} 站內轉乘'**
+  String metroTransferAt(String name);
+
+  /// No description provided for @metroDistanceM.
+  ///
+  /// In zh, this message translates to:
+  /// **'相距約 {m} 公尺'**
+  String metroDistanceM(int m);
+
+  /// No description provided for @metroFloor.
+  ///
+  /// In zh, this message translates to:
+  /// **'樓層 {f}'**
+  String metroFloor(String f);
+
+  /// No description provided for @metroErrorTimeout.
+  ///
+  /// In zh, this message translates to:
+  /// **'連線逾時，請稍後再試'**
+  String get metroErrorTimeout;
+
+  /// No description provided for @metroErrorNetwork.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法連線到伺服器，請檢查網路'**
+  String get metroErrorNetwork;
+
+  /// No description provided for @metroErrorServer.
+  ///
+  /// In zh, this message translates to:
+  /// **'伺服器發生問題，請稍後再試'**
+  String get metroErrorServer;
+
+  /// No description provided for @metroErrorFormat.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料格式錯誤'**
+  String get metroErrorFormat;
+
+  /// No description provided for @metroErrorUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'發生未知錯誤'**
+  String get metroErrorUnknown;
+
+  /// No description provided for @metroCoverageFacility.
+  ///
+  /// In zh, this message translates to:
+  /// **'設施資料 {facility}/{total} 站'**
+  String metroCoverageFacility(int facility, int total);
+
+  /// No description provided for @metroCoverageTransfer.
+  ///
+  /// In zh, this message translates to:
+  /// **'轉乘資料 {transfer} 站'**
+  String metroCoverageTransfer(int transfer);
+
+  /// No description provided for @metroCoverageHasMap.
+  ///
+  /// In zh, this message translates to:
+  /// **'有路線圖'**
+  String get metroCoverageHasMap;
+
+  /// No description provided for @metroCoverageNoMap.
+  ///
+  /// In zh, this message translates to:
+  /// **'無路線圖'**
+  String get metroCoverageNoMap;
+
+  /// No description provided for @metroMergedNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'同一個實體站，站碼 {codes} 已合併顯示'**
+  String metroMergedNote(String codes);
+
+  /// No description provided for @metroInterchangeLines.
+  ///
+  /// In zh, this message translates to:
+  /// **'可在本站轉乘：{lines}'**
+  String metroInterchangeLines(String lines);
+
+  /// No description provided for @metroModeRail.
+  ///
+  /// In zh, this message translates to:
+  /// **'鐵路'**
+  String get metroModeRail;
+
+  /// No description provided for @metroModeBus.
+  ///
+  /// In zh, this message translates to:
+  /// **'公車'**
+  String get metroModeBus;
+
+  /// No description provided for @metroModeBike.
+  ///
+  /// In zh, this message translates to:
+  /// **'單車'**
+  String get metroModeBike;
+
+  /// No description provided for @metroModeParking.
+  ///
+  /// In zh, this message translates to:
+  /// **'停車'**
+  String get metroModeParking;
+
+  /// No description provided for @metroModeAirport.
+  ///
+  /// In zh, this message translates to:
+  /// **'機場'**
+  String get metroModeAirport;
+
+  /// No description provided for @metroBoardTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'列車資訊'**
+  String get metroBoardTitle;
+
+  /// No description provided for @metroBoardLive.
+  ///
+  /// In zh, this message translates to:
+  /// **'即時到站'**
+  String get metroBoardLive;
+
+  /// No description provided for @metroBoardScheduled.
+  ///
+  /// In zh, this message translates to:
+  /// **'預定時刻（非即時資料）'**
+  String get metroBoardScheduled;
+
+  /// No description provided for @metroBoardLiveNotProvided.
+  ///
+  /// In zh, this message translates to:
+  /// **'此系統未提供即時到站資料'**
+  String get metroBoardLiveNotProvided;
+
+  /// No description provided for @metroBoardNoLiveNow.
+  ///
+  /// In zh, this message translates to:
+  /// **'暫無即時資料'**
+  String get metroBoardNoLiveNow;
+
+  /// No description provided for @metroBoardNoData.
+  ///
+  /// In zh, this message translates to:
+  /// **'暫無列車資訊'**
+  String get metroBoardNoData;
+
+  /// No description provided for @metroBoardLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法載入列車資訊'**
+  String get metroBoardLoadFailed;
+
+  /// LiveBoard UpdateTime（HH:mm）
+  ///
+  /// In zh, this message translates to:
+  /// **'即時資訊更新於 {time}'**
+  String metroBoardLiveUpdatedAt(String time);
+
+  /// No description provided for @metroBoardFetchedAt.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料取得於 {time}'**
+  String metroBoardFetchedAt(String time);
+
+  /// No description provided for @metroBoardMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'{minutes} 分鐘'**
+  String metroBoardMinutes(int minutes);
+
+  /// No description provided for @metroBoardArriving.
+  ///
+  /// In zh, this message translates to:
+  /// **'即將進站'**
+  String get metroBoardArriving;
+
+  /// No description provided for @metroBoardTowards.
+  ///
+  /// In zh, this message translates to:
+  /// **'往 {destination}'**
+  String metroBoardTowards(String destination);
+
+  /// No description provided for @metroBoardDepartsAt.
+  ///
+  /// In zh, this message translates to:
+  /// **'{time} 發車'**
+  String metroBoardDepartsAt(String time);
+
+  /// No description provided for @metroStatusNotYetDeparted.
+  ///
+  /// In zh, this message translates to:
+  /// **'尚未發車'**
+  String get metroStatusNotYetDeparted;
+
+  /// No description provided for @metroStatusNotStopping.
+  ///
+  /// In zh, this message translates to:
+  /// **'交管不停靠'**
+  String get metroStatusNotStopping;
+
+  /// No description provided for @metroStatusLastTrainPassed.
+  ///
+  /// In zh, this message translates to:
+  /// **'末班車已過'**
+  String get metroStatusLastTrainPassed;
+
+  /// No description provided for @metroStatusNotOperatingToday.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日未營運'**
+  String get metroStatusNotOperatingToday;
+
+  /// No description provided for @metroStatusNormal.
+  ///
+  /// In zh, this message translates to:
+  /// **'正常營運'**
+  String get metroStatusNormal;
+
+  /// No description provided for @metroBoardFirstLast.
+  ///
+  /// In zh, this message translates to:
+  /// **'首末班車'**
+  String get metroBoardFirstLast;
+
+  /// No description provided for @metroBoardHeadway.
+  ///
+  /// In zh, this message translates to:
+  /// **'預估等候 {min}–{max} 分鐘（依預定班距）'**
+  String metroBoardHeadway(int min, int max);
+
+  /// No description provided for @metroBoardExits.
+  ///
+  /// In zh, this message translates to:
+  /// **'出入口'**
+  String get metroBoardExits;
+
+  /// No description provided for @metroExitElevator.
+  ///
+  /// In zh, this message translates to:
+  /// **'電梯'**
+  String get metroExitElevator;
+
+  /// No description provided for @metroExitEscalator.
+  ///
+  /// In zh, this message translates to:
+  /// **'電扶梯'**
+  String get metroExitEscalator;
+
+  /// No description provided for @metroExitStairs.
+  ///
+  /// In zh, this message translates to:
+  /// **'樓梯'**
+  String get metroExitStairs;
+
+  /// No description provided for @metroStationCoordinates.
+  ///
+  /// In zh, this message translates to:
+  /// **'座標 {lat}, {lng}'**
+  String metroStationCoordinates(String lat, String lng);
+
+  /// No description provided for @metroDistanceFromYou.
+  ///
+  /// In zh, this message translates to:
+  /// **'距離你 {distance}'**
+  String metroDistanceFromYou(String distance);
+
+  /// No description provided for @metroTabNearby.
+  ///
+  /// In zh, this message translates to:
+  /// **'附近'**
+  String get metroTabNearby;
+
+  /// No description provided for @metroNearbyNearest.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近的捷運站'**
+  String get metroNearbyNearest;
+
+  /// No description provided for @metroNearbyOthers.
+  ///
+  /// In zh, this message translates to:
+  /// **'附近其他車站'**
+  String get metroNearbyOthers;
+
+  /// No description provided for @metroNearbyRelocate.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新定位'**
+  String get metroNearbyRelocate;
+
+  /// No description provided for @metroNearbyNone.
+  ///
+  /// In zh, this message translates to:
+  /// **'20 公里內沒有捷運站'**
+  String get metroNearbyNone;
+
+  /// No description provided for @metroNearbyPrompt.
+  ///
+  /// In zh, this message translates to:
+  /// **'允許定位以找出最近的捷運站'**
+  String get metroNearbyPrompt;
+
+  /// No description provided for @distanceMeters.
+  ///
+  /// In zh, this message translates to:
+  /// **'{value} 公尺'**
+  String distanceMeters(String value);
+
+  /// No description provided for @distanceKilometers.
+  ///
+  /// In zh, this message translates to:
+  /// **'{value} 公里'**
+  String distanceKilometers(String value);
+
+  /// No description provided for @locationLocating.
+  ///
+  /// In zh, this message translates to:
+  /// **'定位中…'**
+  String get locationLocating;
+
+  /// No description provided for @locationUpdated.
+  ///
+  /// In zh, this message translates to:
+  /// **'已更新目前位置'**
+  String get locationUpdated;
+
+  /// No description provided for @locationTimeout.
+  ///
+  /// In zh, this message translates to:
+  /// **'定位逾時，請稍後再試'**
+  String get locationTimeout;
+
+  /// No description provided for @locationLowAccuracy.
+  ///
+  /// In zh, this message translates to:
+  /// **'定位精度不足（約 {meters} 公尺）'**
+  String locationLowAccuracy(String meters);
+
+  /// No description provided for @locationUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前無法取得位置'**
+  String get locationUnavailable;
+
+  /// No description provided for @locationOpenSettings.
+  ///
+  /// In zh, this message translates to:
+  /// **'開啟設定'**
+  String get locationOpenSettings;
+
+  /// No description provided for @locationPermissionRationale.
+  ///
+  /// In zh, this message translates to:
+  /// **'台灣通需要你的位置來顯示附近車站與判斷所在城市。'**
+  String get locationPermissionRationale;
+
+  /// No description provided for @mapLocateMe.
+  ///
+  /// In zh, this message translates to:
+  /// **'定位到目前位置'**
+  String get mapLocateMe;
+
+  /// No description provided for @cityAutoSwitched.
+  ///
+  /// In zh, this message translates to:
+  /// **'已依目前位置切換到{city}'**
+  String cityAutoSwitched(String city);
+
+  /// No description provided for @settingsCityAutoDetect.
+  ///
+  /// In zh, this message translates to:
+  /// **'依位置自動切換城市'**
+  String get settingsCityAutoDetect;
+
+  /// No description provided for @settingsCityAutoDetectHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'到另一個縣市時自動更新；手動選擇的城市在本次使用期間優先'**
+  String get settingsCityAutoDetectHint;
+
+  /// No description provided for @startupLoadFailedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法讀取啟動設定'**
+  String get startupLoadFailedTitle;
+
+  /// No description provided for @startupLoadFailedBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'請確認儲存空間或網路已恢復後重試。'**
+  String get startupLoadFailedBody;
+
+  /// No description provided for @metroNoLiveInfo.
+  ///
+  /// In zh, this message translates to:
+  /// **'暫無即時資訊'**
+  String get metroNoLiveInfo;
+
+  /// No description provided for @metroLiveTag.
+  ///
+  /// In zh, this message translates to:
+  /// **'即時'**
+  String get metroLiveTag;
+
+  /// No description provided for @metroScheduledTag.
+  ///
+  /// In zh, this message translates to:
+  /// **'預定'**
+  String get metroScheduledTag;
+
+  /// No description provided for @metroCatalogLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法載入捷運車站資料'**
+  String get metroCatalogLoadFailed;
+
+  /// 附近捷運卡片：方向與等候時間，例如「往南港展覽館　3 分鐘」
+  ///
+  /// In zh, this message translates to:
+  /// **'{destination}　{wait}'**
+  String nearbyMetroNextTrain(String destination, String wait);
+
+  /// 捷運班距上下限相同時的預估等候時間
+  ///
+  /// In zh, this message translates to:
+  /// **'預估等候 {minutes} 分鐘（依預定班距）'**
+  String metroBoardHeadwayExact(int minutes);
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法連線，請檢查網路後重試。'**
+  String get errorNetwork;
+
+  /// No description provided for @errorTimeout.
+  ///
+  /// In zh, this message translates to:
+  /// **'連線逾時，請稍後再試。'**
+  String get errorTimeout;
+
+  /// No description provided for @errorAuth.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料服務驗證失敗，請稍後再試。'**
+  String get errorAuth;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In zh, this message translates to:
+  /// **'伺服器暫時無法回應，請稍後再試。'**
+  String get errorServer;
+
+  /// No description provided for @errorNotFound.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到相關資料。'**
+  String get errorNotFound;
+
+  /// No description provided for @errorRateLimited.
+  ///
+  /// In zh, this message translates to:
+  /// **'查詢太頻繁，請稍候再試。'**
+  String get errorRateLimited;
+
+  /// No description provided for @errorParse.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料格式異常，請稍後再試。'**
+  String get errorParse;
+
+  /// No description provided for @errorCancelled.
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消。'**
+  String get errorCancelled;
+
+  /// No description provided for @errorUnsupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'此功能目前不支援這個地區或資料。'**
+  String get errorUnsupported;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'發生問題，請稍後再試。'**
+  String get errorUnknown;
+
+  /// No description provided for @trafficFreewayLiveEvents.
+  ///
+  /// In zh, this message translates to:
+  /// **'國道即時事件'**
+  String get trafficFreewayLiveEvents;
+
+  /// 查看全部項目，附總數
+  ///
+  /// In zh, this message translates to:
+  /// **'查看全部（{count}）'**
+  String commonViewAllCount(int count);
+
+  /// No description provided for @commonOpenLinkFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法開啟連結，請稍後再試。'**
+  String get commonOpenLinkFailed;
 }
 
 class _AppLocalizationsDelegate

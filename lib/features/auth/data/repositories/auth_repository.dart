@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import '../../model/auth_user_model.dart';
+import '../model/auth_user_model.dart';
 
 
 abstract interface class AuthRepository {

@@ -1,3 +1,4 @@
+import '../core/error/app_exception.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -9,8 +10,11 @@ typedef TdxTokenLoader = Future<String?> Function();
 typedef TdxTokenRefresher = Future<String?> Function();
 typedef TdxClientFactory = http.Client Function();
 
-class TdxRequestCancelledException implements Exception {
+class TdxRequestCancelledException implements CodedException {
   const TdxRequestCancelledException();
+
+  @override
+  ErrorCode get errorCode => ErrorCode.cancelled;
 
   @override
   String toString() => 'TDX request was cancelled';

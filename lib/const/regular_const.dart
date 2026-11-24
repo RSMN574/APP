@@ -4,13 +4,24 @@ import 'app_colors.dart';
 import 'arrival_status_colors.dart';
 import 'app_design_tokens.dart';
 
+// 舊版全域色：不隨主題切換，已無頁面使用。保留以免外部分支編譯失敗，
+// 新程式請改用 Theme.of(context).colorScheme / context.appColors /
+// TransitBrandColors。
+@Deprecated('Use Theme.of(context).colorScheme.primary')
 const Color primary = Color.fromRGBO(0, 125, 254, 1);
+@Deprecated('Use Theme.of(context).colorScheme.secondary')
 const Color secondary = Color.fromRGBO(38, 38, 38, 1);
+@Deprecated('Use Theme.of(context).colorScheme.primary')
 const Color blue = Color.fromRGBO(36, 137, 243, 1);
+@Deprecated('Use Theme.of(context).colorScheme.primary')
 const Color busBlue = Color.fromRGBO(2, 101, 143, 1);
+@Deprecated('Use TransitBrandColors.brandGradient')
 const Color startColor = Color.fromARGB(255, 13, 193, 255);
+@Deprecated('Use TransitBrandColors.brandGradient')
 const Color endColor = Color.fromARGB(255, 27, 141, 255);
+@Deprecated('Use Theme.of(context).colorScheme.surface')
 const Color bgColor = Color.fromRGBO(245, 245, 245, 1);
+@Deprecated('Use context.appColors.cardBackground')
 const Color bgColorWhite = Colors.white;
 
 class AppThemes {

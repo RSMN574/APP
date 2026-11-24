@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 
-import '../../model/auth_failure.dart';
-import '../../model/auth_user_model.dart';
-import '../datasources/firebase_auth_data_source.dart';
-import '../datasources/user_cloud_data_source.dart';
+import '../model/auth_failure.dart';
+import '../model/auth_user_model.dart';
+import '../services/firebase_auth_data_source.dart';
+import '../services/user_cloud_data_source.dart';
 
 import 'auth_repository.dart';
 

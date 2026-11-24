@@ -390,13 +390,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get text_126 => '發生錯誤';
 
   @override
-  String get text_127 => '前台消息处理已启动';
+  String get text_127 => '前景訊息處理已啟動';
 
   @override
   String get text_128 => '無内容';
 
   @override
-  String get text_129 => '无法获取当前位置';
+  String get text_129 => '無法取得目前位置';
 
   @override
   String get text_130 => '請選擇站點';
@@ -2388,10 +2388,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get text_792 => '最後更新';
 
   @override
-  String get text_793 => '正在查询航班信息...';
+  String get text_793 => '正在查詢航班資訊...';
 
   @override
-  String get text_794 => '未找到相关航班信息';
+  String get text_794 => '未找到相關航班資訊';
 
   @override
   String get text_795 => '重試查詢';
@@ -2760,10 +2760,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get text_916 => '定位服務未啟用';
 
   @override
-  String get text_917 => '定位权限被拒绝';
+  String get text_917 => '定位權限被拒絕';
 
   @override
-  String get text_918 => '定位权限被永久拒绝';
+  String get text_918 => '定位權限被永久拒絕';
 
   @override
   String get text_919 => '無法取得城市';
@@ -3091,7 +3091,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String nearStopLoadError(String error) {
-    return '??: $error';
+    return '錯誤：$error';
   }
 
   @override
@@ -3106,7 +3106,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String nearStopLabel(String label) {
-    return ' $label';
+    return '$label';
   }
 
   @override
@@ -3708,4 +3708,1612 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get busHistoryDirection => '方向';
+
+  @override
+  String get appTitle => '台灣通';
+
+  @override
+  String get commonRetry => '重試';
+
+  @override
+  String get commonClose => '關閉';
+
+  @override
+  String get commonCancel => '取消';
+
+  @override
+  String get commonConfirm => '確定';
+
+  @override
+  String get commonRefresh => '重新整理';
+
+  @override
+  String get commonMoreOptions => '更多選項';
+
+  @override
+  String get commonAll => '全部';
+
+  @override
+  String get commonDetails => '詳情';
+
+  @override
+  String get commonInfo => '資訊';
+
+  @override
+  String get commonNoData => '無資料';
+
+  @override
+  String get commonUnknown => '未知';
+
+  @override
+  String get commonOther => '其他';
+
+  @override
+  String get commonLoading => '載入中…';
+
+  @override
+  String get commonLoadFailed => '資料載入失敗，請稍後再試。';
+
+  @override
+  String get commonTryAgainLater => '目前無法完成，請稍後再試。';
+
+  @override
+  String get commonSkip => '略過';
+
+  @override
+  String get commonNext => '下一步';
+
+  @override
+  String get commonBack => '上一步';
+
+  @override
+  String get commonGetStarted => '開始使用';
+
+  @override
+  String get commonUntitled => '無標題';
+
+  @override
+  String get commonNoContent => '無內容';
+
+  @override
+  String get commonCannotOpenLink => '無法開啟連結';
+
+  @override
+  String commonPageIndicator(int current, int total) {
+    return '第 $current 頁，共 $total 頁';
+  }
+
+  @override
+  String commonEmptyWithSubject(String subject) {
+    return '暫無$subject';
+  }
+
+  @override
+  String commonErrorWithDetail(String detail) {
+    return '錯誤：$detail';
+  }
+
+  @override
+  String commonSavedToFavorites(String name) {
+    return '$name 已加入收藏';
+  }
+
+  @override
+  String commonAlreadyInFavorites(String name) {
+    return '$name 已在收藏列表中';
+  }
+
+  @override
+  String commonUpdatedMinutesAgo(int minutes) {
+    return '$minutes 分鐘前更新';
+  }
+
+  @override
+  String unitMinutes(int minutes) {
+    return '$minutes 分鐘';
+  }
+
+  @override
+  String unitHours(int hours) {
+    return '$hours 小時';
+  }
+
+  @override
+  String unitHoursMinutes(int hours, int minutes) {
+    return '$hours 小時 $minutes 分';
+  }
+
+  @override
+  String unitSeconds(int seconds) {
+    return '$seconds 秒';
+  }
+
+  @override
+  String unitVehicles(int count) {
+    return '$count 台';
+  }
+
+  @override
+  String unitDocks(int count) {
+    return '$count 位';
+  }
+
+  @override
+  String unitStations(int count) {
+    return '$count 個車站';
+  }
+
+  @override
+  String unitNotifications(int count) {
+    return '$count 則通知';
+  }
+
+  @override
+  String distanceToDestination(String distance) {
+    return '距離目的地還有 $distance';
+  }
+
+  @override
+  String distanceLabel(String distance) {
+    return '距離 $distance';
+  }
+
+  @override
+  String walkMinutes(int minutes) {
+    return '步行約 $minutes 分鐘';
+  }
+
+  @override
+  String get transportRail => '鐵道';
+
+  @override
+  String get transportIntercityBus => '公路客運';
+
+  @override
+  String get transportTaxi => '計程車';
+
+  @override
+  String get settingsThemeMode => '主題模式';
+
+  @override
+  String get settingsThemeLight => '淺色模式';
+
+  @override
+  String get settingsThemeDark => '深色模式';
+
+  @override
+  String get settingsThemeSystem => '跟隨系統';
+
+  @override
+  String get settingsLanguageSystem => '跟隨系統';
+
+  @override
+  String get settingsLanguageZhTw => '繁體中文';
+
+  @override
+  String get settingsLanguageEn => 'English';
+
+  @override
+  String get settingsReplayOnboarding => '重新查看導覽';
+
+  @override
+  String get settingsReplayOnboardingSubtitle => '再次了解台灣通的主要功能';
+
+  @override
+  String get settingsPrivacyPolicy => '隱私權政策';
+
+  @override
+  String get settingsTermsOfService => '服務條款';
+
+  @override
+  String get settingsAppUpdates => '版本更新';
+
+  @override
+  String get settingsQaDiagnostics => 'QA 診斷（Crashlytics / 效能）';
+
+  @override
+  String get settingsClearSchedulesFailed => '清除行程失敗，請稍後再試。';
+
+  @override
+  String settingsVersionLabel(String version, String build) {
+    return '版本 $version（$build）';
+  }
+
+  @override
+  String get onboardingEyebrow1 => '一站掌握';
+
+  @override
+  String get onboardingTitle1 => '公共運輸，\n都在台灣通';
+
+  @override
+  String get onboardingBody1 => '公車、捷運、台鐵、高鐵與航空資訊，\n一個 App 快速找到。';
+
+  @override
+  String get onboardingEyebrow2 => '即時掌握';
+
+  @override
+  String get onboardingTitle2 => '出門前，\n先看最新動態';
+
+  @override
+  String get onboardingBody2 => '掌握公車到站、YouBike 站點與道路資訊，\n讓每一段等待更有把握。';
+
+  @override
+  String get onboardingEyebrow3 => '智慧規劃';
+
+  @override
+  String get onboardingTitle3 => '轉乘更順，\n抵達更快';
+
+  @override
+  String get onboardingBody3 => '跨運具規劃路線與轉乘建議，\n搭配 GPS 導航，安心走完最後一哩。';
+
+  @override
+  String get onboardingEyebrow4 => '專屬你的';
+
+  @override
+  String get onboardingTitle4 => '常用行程，\n一點就出發';
+
+  @override
+  String get onboardingBody4 => '收藏喜愛路線、設定個人偏好，\n重要交通通知不錯過。';
+
+  @override
+  String get onboardingTagArrivals => '到站預估';
+
+  @override
+  String get onboardingTagRoadAlerts => '路況提醒';
+
+  @override
+  String get onboardingTagRoutePlanning => '路線規劃';
+
+  @override
+  String get onboardingTagTransfers => '轉乘建議';
+
+  @override
+  String get onboardingTagGpsNavigation => 'GPS 導航';
+
+  @override
+  String get onboardingTagFavoriteRoutes => '收藏路線';
+
+  @override
+  String get onboardingTagPreferences => '偏好設定';
+
+  @override
+  String get onboardingTagNotifications => '通知提醒';
+
+  @override
+  String onboardingSlideSemantics(String eyebrow, String title) {
+    return '$eyebrow：$title';
+  }
+
+  @override
+  String get splashLoadingSemantics => '正在載入台灣通';
+
+  @override
+  String get legalPrivacyHeading => '台灣通隱私權政策';
+
+  @override
+  String get legalTermsHeading => '台灣通服務條款';
+
+  @override
+  String legalLastUpdated(String date) {
+    return '最後更新：$date';
+  }
+
+  @override
+  String get legalPrivacyDataTitle => '我們蒐集的資料';
+
+  @override
+  String get legalPrivacyDataBody =>
+      '台灣通可能處理帳號資訊、裝置與應用程式診斷資訊、定位資料、交通查詢與收藏內容。定位僅在提供附近站點、路線規劃或導航功能時使用；通知僅用於交通提醒與服務通知。';
+
+  @override
+  String get legalPrivacyUseTitle => '資料用途與第三方服務';
+
+  @override
+  String get legalPrivacyUseBody =>
+      '資料用於提供交通查詢、同步收藏、推播通知、錯誤診斷與改善服務。部分功能使用 Firebase、Google Maps、交通資料服務及天氣服務；各服務依其隱私政策處理資料。';
+
+  @override
+  String get legalPrivacyRetentionTitle => '保存與刪除';
+
+  @override
+  String get legalPrivacyRetentionBody =>
+      '本機偏好與快取保存在裝置上。登入者可在個人資料頁申請刪除帳號；刪除後，與帳號相關的資料將依服務保存政策處理。你也可以在系統設定中撤銷定位、相機與通知權限。';
+
+  @override
+  String get legalPrivacyContactTitle => '聯絡方式';
+
+  @override
+  String get legalPrivacyContactBody => '若對資料處理有疑問，請透過應用程式內的問題回報管道聯絡服務維護者。';
+
+  @override
+  String get legalTermsServiceTitle => '服務內容';
+
+  @override
+  String get legalTermsServiceBody =>
+      '台灣通提供公車、捷運、鐵路、航空、公共自行車與其他交通資訊查詢。資料來自第三方資料服務，可能因來源更新、網路或系統狀態而延遲或暫時無法使用。';
+
+  @override
+  String get legalTermsSafetyTitle => '安全與責任';
+
+  @override
+  String get legalTermsSafetyBody =>
+      '請在安全且合法的情況下使用本 App。即時資訊與路線建議僅供參考，實際行程請以現場標示、運輸業者公告與交通法規為準；駕駛中不得操作裝置。';
+
+  @override
+  String get legalTermsAccountTitle => '帳號與內容';
+
+  @override
+  String get legalTermsAccountBody =>
+      '你應妥善保管帳號資訊，不得以違法、干擾服務或侵害他人權益的方式使用本 App。服務可能因維護、法規或資料來源變更而調整。';
+
+  @override
+  String get legalTermsChangesTitle => '條款變更';
+
+  @override
+  String get legalTermsChangesBody =>
+      '服務條款更新時，將在 App 內提供最新版本。繼續使用服務即表示你已閱讀並同意更新後的條款。';
+
+  @override
+  String get updateChecking => '正在檢查更新…';
+
+  @override
+  String updateAvailable(String version) {
+    return '發現新版本 $version。';
+  }
+
+  @override
+  String get updateLatest => '目前已是最新版本。';
+
+  @override
+  String get updateFailed => '目前無法檢查更新，請稍後再試。';
+
+  @override
+  String get updateOpenFailed => '無法開啟 Release 頁面。';
+
+  @override
+  String get updateCurrentVersionUnknown => '無法讀取目前版本';
+
+  @override
+  String updateCurrentVersion(String version) {
+    return '目前版本：$version';
+  }
+
+  @override
+  String get updateCheck => '檢查更新';
+
+  @override
+  String get updateReleaseNotes => '更新說明';
+
+  @override
+  String get updateViewRelease => '查看更新';
+
+  @override
+  String youbikeStationId(String id) {
+    return '站點代號 #$id';
+  }
+
+  @override
+  String get youbikeNavigate => '路線指引';
+
+  @override
+  String get youbikeAvailableBikes => '可借車輛';
+
+  @override
+  String get youbikeAvailableDocks => '可還空位';
+
+  @override
+  String youbikeTotalDocks(int count) {
+    return '總車柱 $count 柱';
+  }
+
+  @override
+  String youbikeCapacityShort(int count) {
+    return '$count 柱';
+  }
+
+  @override
+  String get youbikeServiceNormal => '車況即時檢修正常';
+
+  @override
+  String get youbikeNearbyStations => '周邊其他站點';
+
+  @override
+  String get youbikeLiveStatus => '即時動態';
+
+  @override
+  String get youbikeLoadStationsFailed => '無法載入站點，點此重試';
+
+  @override
+  String youbikeMarkerCapacity(int count) {
+    return '車柱：$count';
+  }
+
+  @override
+  String get youbikeUnitBikes => '台';
+
+  @override
+  String get youbikeUnitDocks => '位';
+
+  @override
+  String get busFareETicketNote =>
+      '4. 電子票證包含悠遊卡 (EASYCARD)、一卡通 (iPASS)、愛金卡 (icash2.0)。';
+
+  @override
+  String get busPlateDetailsTitle => '車牌詳細資訊';
+
+  @override
+  String busPickDepartureStopTowards(String destination) {
+    return '選擇出發站（往 $destination 方向）';
+  }
+
+  @override
+  String get busStopOrderAsc => '站序 1→10';
+
+  @override
+  String get busStopOrderDesc => '站序 10→1';
+
+  @override
+  String busTowards(String destination) {
+    return '往 $destination';
+  }
+
+  @override
+  String busStopNameLabel(String name) {
+    return '站牌名稱：$name';
+  }
+
+  @override
+  String busSavedItems(String stop) {
+    return '$stop已儲存項目';
+  }
+
+  @override
+  String busStopAlreadySaved(String stop) {
+    return '$stop已存在於列表中，不會重複添加';
+  }
+
+  @override
+  String get busGpsTimeMissing => 'GPS 時間未提供，顯示原始位置';
+
+  @override
+  String get busPositionEstimated => '推估位置';
+
+  @override
+  String get busPositionGps => 'GPS 位置';
+
+  @override
+  String get busLiveBusTitle => '即時公車';
+
+  @override
+  String busPlateTitle(String plate) {
+    return '公車 $plate';
+  }
+
+  @override
+  String busLiveRouteStatus(String route, String status) {
+    return '路線：$route · $status';
+  }
+
+  @override
+  String busEstimateMinutes(int minutes) {
+    return '預估時間：$minutes 分鐘';
+  }
+
+  @override
+  String get busReminderStopIncomplete => '站牌資料不完整，無法建立提醒';
+
+  @override
+  String busReminderSet(String stop) {
+    return '已設定到站提醒：$stop';
+  }
+
+  @override
+  String get busReminderFailed => '提醒設定失敗，請稍後再試';
+
+  @override
+  String get busReminderChannelName => '到站提醒通知';
+
+  @override
+  String get busReminderTitle => '公車到站提醒';
+
+  @override
+  String busReminderBody(String route, String stop) {
+    return '$route 即將抵達 $stop，請留意公車動態。';
+  }
+
+  @override
+  String get busReminderTestTitle => '到站提醒測試';
+
+  @override
+  String get busReminderTestBody => '這是一則台灣通本機通知測試。';
+
+  @override
+  String get airportTransportWenhuLine => '捷運文湖線';
+
+  @override
+  String get airportTransportSongshanDirect => '松山機場站，直達市區';
+
+  @override
+  String get airportTransportBus => '公車';
+
+  @override
+  String get airportTransportBusMultiple => '多線公車可達';
+
+  @override
+  String get airportTransportTaxiRank => '排班服務';
+
+  @override
+  String get airportTransportStopOutside => '機場外有站點';
+
+  @override
+  String get airportTransportBusToCity => '多線公車可達市區';
+
+  @override
+  String get airportTransportAvailableInAirport => '機場內提供';
+
+  @override
+  String get airportTransportKaohsiungRedLine => '高雄捷運紅線';
+
+  @override
+  String get airportTransportKaohsiungR4 => '直達機場站（R4）';
+
+  @override
+  String get airportTransportBusOrTaxi => '客運/計程車';
+
+  @override
+  String get airportTransportMultipleToCity => '多線可達市區';
+
+  @override
+  String get airportTransportAtTerminal => '航站提供';
+
+  @override
+  String get airportTransportToTainan => '可達台南市區';
+
+  @override
+  String get airportTransportOutsideTerminal => '機場外可搭乘';
+
+  @override
+  String get airportTransportToHualien => '可達花蓮市';
+
+  @override
+  String get airportTransportToTaitung => '可達台東市';
+
+  @override
+  String get airportTransportServiceOutside => '機場外服務';
+
+  @override
+  String get airportTransportToChiayi => '可達嘉義市區 / 火車站';
+
+  @override
+  String get airportTransportLocalRoutes => '鄉內路線可達';
+
+  @override
+  String get airportTransportPenghu => '連接澎湖本島各地';
+
+  @override
+  String get airportTransportBoardOutside => '機場外可搭';
+
+  @override
+  String airportFlightNumberFormatted(String flightNumber) {
+    return '已自動格式化：$flightNumber';
+  }
+
+  @override
+  String get airportFlightNumberExample => '範例：CI123, BR196, JL809';
+
+  @override
+  String get airportStatusDeparted => '出發';
+
+  @override
+  String get airportStatusArrived => '到達';
+
+  @override
+  String get airportStatusCancelled => '取消';
+
+  @override
+  String get airportStatusDelayed => '延誤';
+
+  @override
+  String airportScheduledTime(String time) {
+    return '預定時間：$time';
+  }
+
+  @override
+  String airportActualTime(String time) {
+    return '實際時間：$time';
+  }
+
+  @override
+  String get airportEstimatedTime => '預估時間：';
+
+  @override
+  String airportRemark(String remark) {
+    return '備註：$remark';
+  }
+
+  @override
+  String airportTerminal(String airport, String terminal) {
+    return '$airport 第 $terminal 航廈';
+  }
+
+  @override
+  String airportEstimatedTimeValue(String time) {
+    return '預估時間：$time';
+  }
+
+  @override
+  String get parkingUnnamed => '未命名停車場';
+
+  @override
+  String get parkingNoAddress => '無地址資訊';
+
+  @override
+  String get parkingNoDescription => '無營運描述';
+
+  @override
+  String get parkingNoFare => '無費率資訊';
+
+  @override
+  String get parkingCapacityPlenty => '充足';
+
+  @override
+  String get parkingCapacityModerate => '普通';
+
+  @override
+  String get parkingCapacityLimited => '緊張';
+
+  @override
+  String get parkingTypeSurface => '平面';
+
+  @override
+  String get parkingTypeMultiStorey => '立體';
+
+  @override
+  String get parkingTypeUnderground => '地下';
+
+  @override
+  String get parkingTypeTower => '立體停車塔';
+
+  @override
+  String get parkingTypeMechanical => '立體機械式';
+
+  @override
+  String get parkingTypeMixed => '涵蓋2種以上';
+
+  @override
+  String get parkingChargeHourly => '計時';
+
+  @override
+  String get parkingChargePerEntry => '計次';
+
+  @override
+  String get parkingChargeMonthly => '月租';
+
+  @override
+  String get parkingChargeFree => '免費';
+
+  @override
+  String parkingCoordinates(String lat, String lng) {
+    return '緯度：$lat，經度：$lng';
+  }
+
+  @override
+  String get railEnterValidTrainNo => '請輸入有效的車次編號';
+
+  @override
+  String get railPastTimeNotAllowed => '不能選擇過去的時間，請重新選擇。';
+
+  @override
+  String railStationTitle(String station) {
+    return '$station 車站';
+  }
+
+  @override
+  String railElevatorInfo(String info) {
+    return '電梯資訊：$info';
+  }
+
+  @override
+  String railQueryTrainFailed(String trainNo) {
+    return '查詢車次 $trainNo 失敗';
+  }
+
+  @override
+  String railTrainNumber(String trainNo) {
+    return '車次 $trainNo';
+  }
+
+  @override
+  String railTransferWait(int minutes) {
+    return '轉乘 $minutes 分';
+  }
+
+  @override
+  String railTransferStation(String station) {
+    return '轉乘站 $station';
+  }
+
+  @override
+  String railLiveStale(int minutes) {
+    return '即時資料可能已過期（$minutes 分鐘前更新）';
+  }
+
+  @override
+  String get railLiveUnavailable => '即時資料暫時無法取得';
+
+  @override
+  String railDelayMinutes(int minutes) {
+    return '延誤 $minutes 分鐘';
+  }
+
+  @override
+  String get railAddToTrips => '加入行程';
+
+  @override
+  String get railTripTagCommute => '上班通勤';
+
+  @override
+  String get railTripTagTravel => '旅行';
+
+  @override
+  String get railTrainInfo => '列車資訊';
+
+  @override
+  String railCarFormation(int cars, String formation) {
+    return '$cars 節車廂（$formation）';
+  }
+
+  @override
+  String railSeat(String seat) {
+    return '座位：$seat';
+  }
+
+  @override
+  String railSeatUpdatedAt(String time) {
+    return '座位 $time';
+  }
+
+  @override
+  String railTrainSeries(String series) {
+    return '$series 列車';
+  }
+
+  @override
+  String railSeatCount(int count) {
+    return '$count 席';
+  }
+
+  @override
+  String get railInvalidUrl => '無效的 URL';
+
+  @override
+  String get railThsrBrand => '台灣高鐵 THSR';
+
+  @override
+  String get bikePredictionTitle => '到站預測';
+
+  @override
+  String get bikePredictionNoData => '查無預測資料';
+
+  @override
+  String get bikePredictionUnavailable => '預測暫時無法取得';
+
+  @override
+  String bikePredictionTimeLabel(String time, String weekday) {
+    return '$time（$weekday）';
+  }
+
+  @override
+  String bikePredictionTimeLabelTomorrow(String time, String weekday) {
+    return '$time（明天 $weekday）';
+  }
+
+  @override
+  String get bikePredictionRentable => '可借（預測）';
+
+  @override
+  String get bikePredictionReturnable => '可還（預測）';
+
+  @override
+  String bikePredictionGeneral(int count) {
+    return '一般車 $count';
+  }
+
+  @override
+  String bikePredictionElectric(int count) {
+    return '電動車 $count';
+  }
+
+  @override
+  String bikePredictionBasis(String weekday, int window, int samples) {
+    return '依同$weekday ±$window 分鐘、共 $samples 筆歷史樣本';
+  }
+
+  @override
+  String bikePredictionConfidence(String level, int samples) {
+    return '信心 $level・$samples 樣本';
+  }
+
+  @override
+  String get confidenceHigh => '高';
+
+  @override
+  String get confidenceMedium => '中';
+
+  @override
+  String get confidenceLow => '低';
+
+  @override
+  String get youbikePickStation => '請選擇站點';
+
+  @override
+  String youbikeNoMatch(String query) {
+    return '找不到符合「$query」的站點';
+  }
+
+  @override
+  String get weatherNotConfigured => '天氣服務尚未設定 API 金鑰（WEATHER_API_KEY）。';
+
+  @override
+  String get weatherUnavailable => '目前無法取得天氣資訊，請稍後重試。';
+
+  @override
+  String get weatherLoading => '載入天氣資訊中…';
+
+  @override
+  String earthquakeReportTitle(String magnitude) {
+    return '顯著有感地震報告（規模 $magnitude）';
+  }
+
+  @override
+  String earthquakeReportBody(String time, String location, String content) {
+    return '發生時間：$time\n位置：$location\n\n$content';
+  }
+
+  @override
+  String trafficGpsAccuracy(String meters) {
+    return '精度：約 $meters 公尺';
+  }
+
+  @override
+  String trafficHeading(String direction) {
+    return '行車方向：$direction';
+  }
+
+  @override
+  String get trafficLiveSpeed => '即時速度（km/h）';
+
+  @override
+  String trafficImpact(String impact) {
+    return '影響：$impact';
+  }
+
+  @override
+  String trafficBlockedLanes(String lanes) {
+    return '阻斷車道：$lanes';
+  }
+
+  @override
+  String trafficSource(String source) {
+    return '來源：$source';
+  }
+
+  @override
+  String trafficPublishedAt(String time) {
+    return '發布時間：$time';
+  }
+
+  @override
+  String trafficAheadWarning(String event) {
+    return '⚠️ 前方 $event';
+  }
+
+  @override
+  String notificationCount(int count) {
+    return '$count 則通知';
+  }
+
+  @override
+  String profileCheckInSuccess(String city) {
+    return '成功在 $city 打卡！📍';
+  }
+
+  @override
+  String profileVersionInfo(String version, String build) {
+    return '版本號：$version\n建構號：$build';
+  }
+
+  @override
+  String get profileCopyToken => '複製 token';
+
+  @override
+  String get profileInvalidToken => '無效的 token';
+
+  @override
+  String speedometerCalibrated(String factor) {
+    return '校準完成：${factor}x';
+  }
+
+  @override
+  String speedometerDecimalPlaces(int places) {
+    return '$places 位';
+  }
+
+  @override
+  String speedometerSpeedLimit(String unit) {
+    return '速度限制（$unit）';
+  }
+
+  @override
+  String get speedometerHudWarning => 'HUD 警告';
+
+  @override
+  String speedometerCalibrationFactor(String factor) {
+    return '校準因子：$factor';
+  }
+
+  @override
+  String speedometerReferenceSpeed(String unit) {
+    return '參考速度（$unit）';
+  }
+
+  @override
+  String speedometerCurrentSpeed(String speed) {
+    return '當前速度：$speed';
+  }
+
+  @override
+  String trafficPublishedUpdated(String published, String updated) {
+    return '發布時間：$published 更新：$updated';
+  }
+
+  @override
+  String get mileageTitle => '鐵道與航空里程';
+
+  @override
+  String get mileageTotal => '累積里程';
+
+  @override
+  String get mileageCloudSyncFailed => '雲端同步失敗，仍保留本地紀錄';
+
+  @override
+  String get mileageQrRead => '已讀取 QR，請補上起訖站後儲存';
+
+  @override
+  String get mileageEnterStations => '請輸入起站與迄站';
+
+  @override
+  String get mileageSameStations => '起站與迄站不能相同';
+
+  @override
+  String get mileageEnterTrainNo => '請輸入車次';
+
+  @override
+  String get mileageEnterTime => '請輸入時間';
+
+  @override
+  String get mileageTimeFormatError => '時間格式錯誤 (yyyy/MM/dd HH:mm)';
+
+  @override
+  String mileageAdded(String distance) {
+    return '已新增 $distance';
+  }
+
+  @override
+  String get mileageCalcFailed => '找不到站點或里程計算失敗';
+
+  @override
+  String get mileageEnterFlight => '請輸入航空公司與航班編號';
+
+  @override
+  String get mileageEnterAirports => '請輸入出發與抵達機場';
+
+  @override
+  String get mileageEnterDistance => '請輸入有效飛行里程';
+
+  @override
+  String get mileageSignInRequired => '請先登入後再儲存航空紀錄';
+
+  @override
+  String get mileageFlightAdded => '已新增航空紀錄';
+
+  @override
+  String get mileageFlightSyncFailed => '航空紀錄同步失敗，請稍後再試';
+
+  @override
+  String get mileageOrigin => '起站';
+
+  @override
+  String get mileageDestination => '迄站';
+
+  @override
+  String get mileageTrainNo => '車次';
+
+  @override
+  String get mileageTime => '時間';
+
+  @override
+  String get mileageScanQr => '掃描 QR';
+
+  @override
+  String get mileageAddRecord => '新增紀錄';
+
+  @override
+  String get mileageAirline => '航空公司';
+
+  @override
+  String get mileageFlightNo => '航班編號';
+
+  @override
+  String get mileageDepartureAirport => '出發機場';
+
+  @override
+  String get mileageArrivalAirport => '抵達機場';
+
+  @override
+  String get mileageTravelDate => '搭乘日期';
+
+  @override
+  String get mileageFlightDistance => '飛行里程 (km)';
+
+  @override
+  String get mileageNoteOptional => '備註（可選）';
+
+  @override
+  String get mileageAddFlight => '新增航空紀錄';
+
+  @override
+  String get mileageNoRailRecords => '還沒有里程紀錄';
+
+  @override
+  String get mileageRailRecords => '搭乘紀錄';
+
+  @override
+  String get mileageNoFlightRecords => '還沒有航空紀錄';
+
+  @override
+  String get mileageFlightRecords => '航班紀錄';
+
+  @override
+  String get mileageScanTicketQr => '掃描車票 QR';
+
+  @override
+  String get metroTitle => '捷運';
+
+  @override
+  String get metroTabMap => '路線圖';
+
+  @override
+  String get metroTabPlan => '路線規劃';
+
+  @override
+  String get metroTabLines => '路線資訊';
+
+  @override
+  String get metroTabPlanEmpty => '選擇起訖';
+
+  @override
+  String get metroPickRest => '再選一站';
+
+  @override
+  String get metroRefresh => '重新整理';
+
+  @override
+  String get metroSearchHint => '搜尋站名或站碼';
+
+  @override
+  String get metroClear => '清除';
+
+  @override
+  String get metroAllLines => '全部路線';
+
+  @override
+  String get metroRetry => '重試';
+
+  @override
+  String get metroLoading => '載入中…';
+
+  @override
+  String get metroEmptyStations => '找不到符合的車站';
+
+  @override
+  String get metroEmptySystem => '此系統目前沒有資料';
+
+  @override
+  String get metroZoomIn => '放大';
+
+  @override
+  String get metroZoomOut => '縮小';
+
+  @override
+  String get metroResetView => '重置視角';
+
+  @override
+  String get metroStaleBanner => '無法更新，目前顯示本機快取資料';
+
+  @override
+  String get metroGeometryLoading => '路線圖幾何載入中…';
+
+  @override
+  String get metroGeometryFallback => '路線幾何載入失敗，改以車站連線顯示';
+
+  @override
+  String get metroStationsNoPosition => '此系統沒有車站座標，無法繪製路線圖';
+
+  @override
+  String get metroOpenPlanHint => '點此查看路線規劃';
+
+  @override
+  String get metroSystem => '營運系統';
+
+  @override
+  String get metroCoverShape => '有路線幾何資料（Shape）';
+
+  @override
+  String get metroCoverNoShape => '沒有路線幾何資料';
+
+  @override
+  String get metroCoverNoFacility => '此系統沒有車站設施資料';
+
+  @override
+  String get metroCoverNoTransfer => '此系統沒有轉乘或接駁資料';
+
+  @override
+  String get metroAddress => '地址';
+
+  @override
+  String get metroSetStart => '設為起點';
+
+  @override
+  String get metroSetEnd => '設為終點';
+
+  @override
+  String get metroTransferStation => '轉乘站';
+
+  @override
+  String get metroDirections => '行經路線與方向';
+
+  @override
+  String get metroStartPoint => '起點';
+
+  @override
+  String get metroEndPoint => '終點';
+
+  @override
+  String get metroPickStart => '選擇起點';
+
+  @override
+  String get metroPickEnd => '選擇終點';
+
+  @override
+  String get metroSwap => '對調起訖點';
+
+  @override
+  String get metroPlanHint => '選擇起點與終點，即可查看搭乘路線';
+
+  @override
+  String get metroNoRoute => '資料中找不到相連的路徑';
+
+  @override
+  String get metroQuickPickInterchange => '目前系統的轉乘站';
+
+  @override
+  String get metroCrossSystemNote => '含跨系統轉乘';
+
+  @override
+  String get metroDerivedNote => '部分轉乘為依座標推導';
+
+  @override
+  String get metroNoFareNote => '資料庫沒有票價與行駛時間，故不顯示';
+
+  @override
+  String get metroShowOnMap => '在地圖上查看';
+
+  @override
+  String get metroTransferSection => '轉乘';
+
+  @override
+  String get metroSameSystemTransfer => '系統內轉乘';
+
+  @override
+  String get metroCrossSystemTransfer => '跨系統轉乘';
+
+  @override
+  String get metroCandidateLink => '可能可轉乘（資料未明列）';
+
+  @override
+  String get metroDerivedLink => '依座標推導';
+
+  @override
+  String get metroSqlLink => '資料明列';
+
+  @override
+  String get metroOnSite => '站內轉乘';
+
+  @override
+  String get metroNoTransferLinks => '資料中沒有此站的捷運轉乘';
+
+  @override
+  String get metroFacilities => '車站設施';
+
+  @override
+  String get metroNoFacilityData => '此站沒有設施資料';
+
+  @override
+  String get metroNoneListed => '資料中未列出';
+
+  @override
+  String get metroElevators => '電梯';
+
+  @override
+  String get metroInfoSpots => '詢問處';
+
+  @override
+  String get metroDrinkingFountains => '飲水機';
+
+  @override
+  String get metroToilets => '廁所';
+
+  @override
+  String get metroStationMaps => '車站圖';
+
+  @override
+  String get metroInteriorMaps => '站內圖';
+
+  @override
+  String get metroOtherAccess => '其他接駁';
+
+  @override
+  String metroLineCountLabel(int n) {
+    return '$n 條路線';
+  }
+
+  @override
+  String metroStationCountLabel(int n) {
+    return '$n 站';
+  }
+
+  @override
+  String metroCoverFacility(int n, int total) {
+    return '$n / $total 站有設施資料';
+  }
+
+  @override
+  String metroCoverTransfer(int n) {
+    return '$n 站有接駁與轉乘說明';
+  }
+
+  @override
+  String metroCoverCandidates(int n) {
+    return '另有 $n 處可能的跨系統轉乘，資料未明列';
+  }
+
+  @override
+  String metroDataVersion(String v) {
+    return '資料版本 $v';
+  }
+
+  @override
+  String metroTowards(String terminal) {
+    return '往 $terminal';
+  }
+
+  @override
+  String metroRouteSummary(int stops, int transfers) {
+    return '搭乘 $stops 站 · 轉乘 $transfers 次';
+  }
+
+  @override
+  String metroRouteSummaryShort(int stops, int transfers) {
+    return '$stops 站 · 轉 $transfers';
+  }
+
+  @override
+  String metroLegLabel(int stops) {
+    return '$stops 站';
+  }
+
+  @override
+  String metroIntermediateStops(int n) {
+    return '途經 $n 站';
+  }
+
+  @override
+  String metroTransferAt(String name) {
+    return '在 $name 站內轉乘';
+  }
+
+  @override
+  String metroDistanceM(int m) {
+    return '相距約 $m 公尺';
+  }
+
+  @override
+  String metroFloor(String f) {
+    return '樓層 $f';
+  }
+
+  @override
+  String get metroErrorTimeout => '連線逾時，請稍後再試';
+
+  @override
+  String get metroErrorNetwork => '無法連線到伺服器，請檢查網路';
+
+  @override
+  String get metroErrorServer => '伺服器發生問題，請稍後再試';
+
+  @override
+  String get metroErrorFormat => '資料格式錯誤';
+
+  @override
+  String get metroErrorUnknown => '發生未知錯誤';
+
+  @override
+  String metroCoverageFacility(int facility, int total) {
+    return '設施資料 $facility/$total 站';
+  }
+
+  @override
+  String metroCoverageTransfer(int transfer) {
+    return '轉乘資料 $transfer 站';
+  }
+
+  @override
+  String get metroCoverageHasMap => '有路線圖';
+
+  @override
+  String get metroCoverageNoMap => '無路線圖';
+
+  @override
+  String metroMergedNote(String codes) {
+    return '同一個實體站，站碼 $codes 已合併顯示';
+  }
+
+  @override
+  String metroInterchangeLines(String lines) {
+    return '可在本站轉乘：$lines';
+  }
+
+  @override
+  String get metroModeRail => '鐵路';
+
+  @override
+  String get metroModeBus => '公車';
+
+  @override
+  String get metroModeBike => '單車';
+
+  @override
+  String get metroModeParking => '停車';
+
+  @override
+  String get metroModeAirport => '機場';
+
+  @override
+  String get metroBoardTitle => '列車資訊';
+
+  @override
+  String get metroBoardLive => '即時到站';
+
+  @override
+  String get metroBoardScheduled => '預定時刻（非即時資料）';
+
+  @override
+  String get metroBoardLiveNotProvided => '此系統未提供即時到站資料';
+
+  @override
+  String get metroBoardNoLiveNow => '暫無即時資料';
+
+  @override
+  String get metroBoardNoData => '暫無列車資訊';
+
+  @override
+  String get metroBoardLoadFailed => '無法載入列車資訊';
+
+  @override
+  String metroBoardLiveUpdatedAt(String time) {
+    return '即時資訊更新於 $time';
+  }
+
+  @override
+  String metroBoardFetchedAt(String time) {
+    return '資料取得於 $time';
+  }
+
+  @override
+  String metroBoardMinutes(int minutes) {
+    return '$minutes 分鐘';
+  }
+
+  @override
+  String get metroBoardArriving => '即將進站';
+
+  @override
+  String metroBoardTowards(String destination) {
+    return '往 $destination';
+  }
+
+  @override
+  String metroBoardDepartsAt(String time) {
+    return '$time 發車';
+  }
+
+  @override
+  String get metroStatusNotYetDeparted => '尚未發車';
+
+  @override
+  String get metroStatusNotStopping => '交管不停靠';
+
+  @override
+  String get metroStatusLastTrainPassed => '末班車已過';
+
+  @override
+  String get metroStatusNotOperatingToday => '今日未營運';
+
+  @override
+  String get metroStatusNormal => '正常營運';
+
+  @override
+  String get metroBoardFirstLast => '首末班車';
+
+  @override
+  String metroBoardHeadway(int min, int max) {
+    return '預估等候 $min–$max 分鐘（依預定班距）';
+  }
+
+  @override
+  String get metroBoardExits => '出入口';
+
+  @override
+  String get metroExitElevator => '電梯';
+
+  @override
+  String get metroExitEscalator => '電扶梯';
+
+  @override
+  String get metroExitStairs => '樓梯';
+
+  @override
+  String metroStationCoordinates(String lat, String lng) {
+    return '座標 $lat, $lng';
+  }
+
+  @override
+  String metroDistanceFromYou(String distance) {
+    return '距離你 $distance';
+  }
+
+  @override
+  String get metroTabNearby => '附近';
+
+  @override
+  String get metroNearbyNearest => '最近的捷運站';
+
+  @override
+  String get metroNearbyOthers => '附近其他車站';
+
+  @override
+  String get metroNearbyRelocate => '重新定位';
+
+  @override
+  String get metroNearbyNone => '20 公里內沒有捷運站';
+
+  @override
+  String get metroNearbyPrompt => '允許定位以找出最近的捷運站';
+
+  @override
+  String distanceMeters(String value) {
+    return '$value 公尺';
+  }
+
+  @override
+  String distanceKilometers(String value) {
+    return '$value 公里';
+  }
+
+  @override
+  String get locationLocating => '定位中…';
+
+  @override
+  String get locationUpdated => '已更新目前位置';
+
+  @override
+  String get locationTimeout => '定位逾時，請稍後再試';
+
+  @override
+  String locationLowAccuracy(String meters) {
+    return '定位精度不足（約 $meters 公尺）';
+  }
+
+  @override
+  String get locationUnavailable => '目前無法取得位置';
+
+  @override
+  String get locationOpenSettings => '開啟設定';
+
+  @override
+  String get locationPermissionRationale => '台灣通需要你的位置來顯示附近車站與判斷所在城市。';
+
+  @override
+  String get mapLocateMe => '定位到目前位置';
+
+  @override
+  String cityAutoSwitched(String city) {
+    return '已依目前位置切換到$city';
+  }
+
+  @override
+  String get settingsCityAutoDetect => '依位置自動切換城市';
+
+  @override
+  String get settingsCityAutoDetectHint => '到另一個縣市時自動更新；手動選擇的城市在本次使用期間優先';
+
+  @override
+  String get startupLoadFailedTitle => '無法讀取啟動設定';
+
+  @override
+  String get startupLoadFailedBody => '請確認儲存空間或網路已恢復後重試。';
+
+  @override
+  String get metroNoLiveInfo => '暫無即時資訊';
+
+  @override
+  String get metroLiveTag => '即時';
+
+  @override
+  String get metroScheduledTag => '預定';
+
+  @override
+  String get metroCatalogLoadFailed => '無法載入捷運車站資料';
+
+  @override
+  String nearbyMetroNextTrain(String destination, String wait) {
+    return '$destination　$wait';
+  }
+
+  @override
+  String metroBoardHeadwayExact(int minutes) {
+    return '預估等候 $minutes 分鐘（依預定班距）';
+  }
+
+  @override
+  String get errorNetwork => '無法連線，請檢查網路後重試。';
+
+  @override
+  String get errorTimeout => '連線逾時，請稍後再試。';
+
+  @override
+  String get errorAuth => '資料服務驗證失敗，請稍後再試。';
+
+  @override
+  String get errorServer => '伺服器暫時無法回應，請稍後再試。';
+
+  @override
+  String get errorNotFound => '找不到相關資料。';
+
+  @override
+  String get errorRateLimited => '查詢太頻繁，請稍候再試。';
+
+  @override
+  String get errorParse => '資料格式異常，請稍後再試。';
+
+  @override
+  String get errorCancelled => '已取消。';
+
+  @override
+  String get errorUnsupported => '此功能目前不支援這個地區或資料。';
+
+  @override
+  String get errorUnknown => '發生問題，請稍後再試。';
+
+  @override
+  String get trafficFreewayLiveEvents => '國道即時事件';
+
+  @override
+  String commonViewAllCount(int count) {
+    return '查看全部（$count）';
+  }
+
+  @override
+  String get commonOpenLinkFailed => '無法開啟連結，請稍後再試。';
 }

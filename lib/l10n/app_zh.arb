@@ -126,9 +126,9 @@
   "text_124": "時間超出範圍，僅載入時刻表",
   "text_125": "使用快取資料",
   "text_126": "發生錯誤",
-  "text_127": "前台消息处理已启动",
+  "text_127": "前景訊息處理已啟動",
   "text_128": "無内容",
-  "text_129": "无法获取当前位置",
+  "text_129": "無法取得目前位置",
   "text_130": "請選擇站點",
   "text_131": "資料載入失敗",
   "text_132": "暫無可用資料",
@@ -792,8 +792,8 @@
   "text_790": "行李轉盤",
   "text_791": "報到櫃台",
   "text_792": "最後更新",
-  "text_793": "正在查询航班信息...",
-  "text_794": "未找到相关航班信息",
+  "text_793": "正在查詢航班資訊...",
+  "text_794": "未找到相關航班資訊",
   "text_795": "重試查詢",
   "text_796": "到站提醒",
   "text_797": "到站提醒通知",
@@ -916,8 +916,8 @@
   "text_914": "請嘗試其他搜尋關鍵字",
   "text_915": "返回",
   "text_916": "定位服務未啟用",
-  "text_917": "定位权限被拒绝",
-  "text_918": "定位权限被永久拒绝",
+  "text_917": "定位權限被拒絕",
+  "text_918": "定位權限被永久拒絕",
   "text_919": "無法取得城市",
   "text_920": "選擇高鐵車站",
   "text_921": "請選擇您要查詢的高鐵車站",
@@ -1025,7 +1025,7 @@
   "authSignOut": "登出",
   "authEmailVerified": "Email 已驗證",
   "authEmailNotVerified": "Email 尚未驗證",
-  "nearStopLoadError": "??: {error}",
+  "nearStopLoadError": "錯誤：{error}",
   "@nearStopLoadError": {
     "placeholders": {
       "error": {
@@ -1049,7 +1049,7 @@
       }
     }
   },
-  "nearStopLabel": " {label}",
+  "nearStopLabel": "{label}",
   "@nearStopLabel": {
     "placeholders": {
       "label": {
@@ -1124,7 +1124,6 @@
   "profileDeleteConfirm": "永久刪除",
   "profileCancel": "取消",
   "profileDeleted": "帳號已刪除",
-
   "airport_name_TPE": "桃園國際機場",
   "airport_name_TSA": "台北松山機場",
   "airport_name_RMQ": "台中清泉崗機場",
@@ -1139,7 +1138,6 @@
   "airport_name_LZN": "南竿機場",
   "airport_name_KYD": "蘭嶼機場",
   "airport_name_GNI": "綠島機場",
-
   "airport_transport_airport_mrt": "機場捷運",
   "airport_transport_direct_taipei": "直達台北車站，約35分鐘",
   "airport_transport_intercity_bus": "客運巴士",
@@ -1148,7 +1146,6 @@
   "airport_transport_taxi_24h": "24小時排班服務",
   "airport_transport_car_rental": "租車服務",
   "airport_transport_major_rental": "各大租車公司進駐",
-
   "airport_service_duty_free": "免稅商店",
   "airport_service_lounge": "貴賓室",
   "airport_service_dining": "餐飲服務",
@@ -1160,7 +1157,6 @@
   "airport_service_convenience_store": "便利商店",
   "airport_service_observation_deck": "觀景台",
   "airport_service_nursing_room": "哺乳室",
-
   "airport_emergency_airport_police": "機場警察",
   "airport_emergency_medical_center": "醫療中心",
   "airport_emergency_lost_and_found": "遺失物協尋",
@@ -1169,180 +1165,1642 @@
   "airport_emergency_police_station": "警察局",
   "airport_emergency_service_center": "服務中心",
   "airport_emergency_medical_station": "醫療站",
-
+  "airport_for_emergencies_call": "緊急情況請撥打：119",
+  "airport_info_desk": "機場服務台：{phone}",
+  "@airport_info_desk": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "airport_overview_title": "{name}概況",
   "@airport_overview_title": {
     "placeholders": {
       "name": {
         "type": "String"
       }
     }
-  }, "@airport_overview_content": {
+  },
+  "airport_overview_content": "• IATA代碼：{iataCode}\n• 總面積：{area}公頃\n• 航廈數：{terminals}座\n• 年旅客量：約{passengers}人次\n• 24小時服務電話：{phone}",
+  "@airport_overview_content": {
     "placeholders": {
-      "iataCode": { "type": "String" },
-      "area": { "type": "String" },
-      "terminals": { "type": "int" },
-      "passengers": { "type": "String" },
-      "phone": { "type": "String" }
+      "iataCode": {
+        "type": "String"
+      },
+      "area": {
+        "type": "String"
+      },
+      "terminals": {
+        "type": "int"
+      },
+      "passengers": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
     }
   },
-  "airport_for_emergencies_call": "緊急情況請撥打：119",
-  "@airport_emergency_info": {
-  "placeholders": { "phone": { "type": "String" } }
-},
-  "airport_info_desk": "機場服務台：{phone}",
-  "@airport_info_desk": {
-    "placeholders": { "phone": { "type": "String" } }
-  },  "airport_overview_title": "{name}概況",
-  "airport_overview_content": "• IATA代碼：{iataCode}\n• 總面積：{area}公頃\n• 航廈數：{terminals}座\n• 年旅客量：約{passengers}人次\n• 24小時服務電話：{phone}",
   "airport_emergency_info": "緊急情況請撥打：119\n機場服務台：{phone}",
+  "@airport_emergency_info": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
   "airport_load_failed": "載入機場資料失敗",
   "airport_retry": "重試",
   "airport_no_data": "無機場資料",
   "authVerificationSent": "帳號建立成功，驗證信已寄出，請前往電子信箱完成驗證。",
   "authVerificationSendFailed": "帳號已建立，但驗證信寄送失敗。請稍後重新寄送驗證信。",
-
-    "profileEmailVerified": "電子郵件已驗證",
-    "profileEmailNotVerified": "電子郵件尚未驗證",
-    "profileSendVerification": "重新寄送驗證信",
-    "profileRefreshVerification": "重新檢查驗證狀態",
-    "profileVerificationSent": "驗證信已送出，請檢查電子郵件",
-    "profileVerificationSendFailed": "驗證信寄送失敗，請稍後再試",
-    "profileVerificationRefreshFailed": "無法更新驗證狀態，請稍後再試",
-
-    "evConnectorCount": "{count} 個接口",
-    "@evConnectorCount": {
-      "description": "EV 充電接口數量",
-      "placeholders": {
-        "count": { "type": "int" }
+  "profileEmailVerified": "電子郵件已驗證",
+  "profileEmailNotVerified": "電子郵件尚未驗證",
+  "profileSendVerification": "重新寄送驗證信",
+  "profileRefreshVerification": "重新檢查驗證狀態",
+  "profileVerificationSent": "驗證信已送出，請檢查電子郵件",
+  "profileVerificationSendFailed": "驗證信寄送失敗，請稍後再試",
+  "profileVerificationRefreshFailed": "無法更新驗證狀態，請稍後再試",
+  "evConnectorCount": "{count} 個接口",
+  "@evConnectorCount": {
+    "description": "EV 充電接口數量",
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
-    },
-    "evChargingPointId": "充電點 ID: {id}",
-    "@evChargingPointId": {
-      "description": "EV 充電點 ID",
-      "placeholders": {
-        "id": { "type": "String" }
+    }
+  },
+  "evChargingPointId": "充電點 ID: {id}",
+  "@evChargingPointId": {
+    "description": "EV 充電點 ID",
+    "placeholders": {
+      "id": {
+        "type": "String"
       }
-    },"traMainStation": "TRA MAIN STATION",
+    }
+  },
+  "traMainStation": "TRA MAIN STATION",
   "departureBoard": "現場發車看板",
   "liveSync": "即時同步",
   "northboundTrains": "北上列車 ({count})",
   "@northboundTrains": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "southboundTrains": "南下列車 ({count})",
   "@southboundTrains": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "noNorthboundTrains": "目前無北上列車",
   "noSouthboundTrains": "目前無南下列車",
   "invalidTrainNo": "車次號碼無效：{trainNo}",
   "@invalidTrainNo": {
-    "placeholders": { "trainNo": { "type": "String" } }
+    "placeholders": {
+      "trainNo": {
+        "type": "String"
+      }
+    }
   },
   "toStation": "往 {station}",
   "@toStation": {
-    "placeholders": { "station": { "type": "String" } }
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
   },
   "onTime": "準點 ON TIME",
   "delayMinutes": "延遲 {minutes} 分",
   "@delayMinutes": {
-    "placeholders": { "minutes": { "type": "int" } }
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
-
-    "transitAlertCenterTitle": "交通公告中心",
-    "transitAlertRefreshTooltip": "重新整理公告",
-    "transitAlertViewAll": "查看全部",
-    "transitAlertNoNew": "目前無新公告",
-    "transitAlertCount": "{count} 則最新公告",
-    "@transitAlertCount": {
-      "placeholders": { "count": { "type": "int" } }
-    },
-    "transitAlertCountSuffix": "{count} 則",
-    "@transitAlertCountSuffix": {
-      "placeholders": { "count": { "type": "int" } }
-    },
-    "transitAlertLoading": "載入公告中...",
-    "transitAlertEmptyTitle": "暫無公告",
-    "transitAlertEmptyMessage": "目前尚無可顯示的交通公告；公告來源尚未串接",
-    "transitAlertPartialSourceError": "部分公告來源暫時無法取得，將保留可用資料",
-    "transitAlertLastUpdated": "資料更新 {time}",
-    "@transitAlertLastUpdated": {
-      "placeholders": { "time": { "type": "String" } }
-    },
-    "transitAlertAllTitle": "全部交通公告",
-    "transitAlertDetailImpact": "影響範圍",
-    "transitAlertDetailLocation": "地點",
-    "transitAlertDetailSource": "來源",
-    "transitAlertDetailPublishedAt": "發布時間",
-    "transitAlertDetailUpdatedAt": "最後更新",
-    "transitAlertViewOriginal": "查看原始公告",
-    "transitAlertClose": "關閉",
-    "transitAlertOpenLinkFailed": "無法開啟原始公告連結",
-    "transitAlertUnknown": "未知",
-    "transitAlertNotProvided": "未提供",
-    "transitAlertFilterAll": "全部",
-
-    "transportBus": "公車",
-    "transportMetro": "捷運",
-    "transportTra": "台鐵",
-    "transportThsr": "高鐵",
-    "transportAviation": "航空",
-    "transportYoubike": "YouBike",
-    "transportOther": "其他",
-
-    "alertTypeServiceDisruption": "營運異常",
-    "alertTypeRouteDetour": "路線改道",
-    "alertTypeSuspension": "停駛或停運",
-    "alertTypeDelay": "延誤",
-    "alertTypeScheduleChange": "班次異動",
-    "alertTypeStationNotice": "車站公告",
-    "alertTypeFacilityNotice": "設施異常",
-    "alertTypeWeatherImpact": "天候影響",
-    "alertTypeGeneralNotice": "一般公告",
-
-    "alertSeverityInfo": "資訊",
-    "alertSeverityMinor": "輕微",
-    "alertSeverityModerate": "中度",
-    "alertSeverityMajor": "重大",
-    "alertSeverityCritical": "緊急",
-    "alertSeverityUnknown": "未知",
+  "transitAlertCenterTitle": "交通公告中心",
+  "transitAlertRefreshTooltip": "重新整理公告",
+  "transitAlertViewAll": "查看全部",
+  "transitAlertNoNew": "目前無新公告",
+  "transitAlertCount": "{count} 則最新公告",
+  "@transitAlertCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transitAlertCountSuffix": "{count} 則",
+  "@transitAlertCountSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transitAlertLoading": "載入公告中...",
+  "transitAlertEmptyTitle": "暫無公告",
+  "transitAlertEmptyMessage": "目前尚無可顯示的交通公告；公告來源尚未串接",
+  "transitAlertPartialSourceError": "部分公告來源暫時無法取得，將保留可用資料",
+  "transitAlertLastUpdated": "資料更新 {time}",
+  "@transitAlertLastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "transitAlertAllTitle": "全部交通公告",
+  "transitAlertDetailImpact": "影響範圍",
+  "transitAlertDetailLocation": "地點",
+  "transitAlertDetailSource": "來源",
+  "transitAlertDetailPublishedAt": "發布時間",
+  "transitAlertDetailUpdatedAt": "最後更新",
+  "transitAlertViewOriginal": "查看原始公告",
+  "transitAlertClose": "關閉",
+  "transitAlertOpenLinkFailed": "無法開啟原始公告連結",
+  "transitAlertUnknown": "未知",
+  "transitAlertNotProvided": "未提供",
+  "transitAlertFilterAll": "全部",
+  "transportBus": "公車",
+  "transportMetro": "捷運",
+  "transportTra": "台鐵",
+  "transportThsr": "高鐵",
+  "transportAviation": "航空",
+  "transportYoubike": "YouBike",
+  "transportOther": "其他",
+  "alertTypeServiceDisruption": "營運異常",
+  "alertTypeRouteDetour": "路線改道",
+  "alertTypeSuspension": "停駛或停運",
+  "alertTypeDelay": "延誤",
+  "alertTypeScheduleChange": "班次異動",
+  "alertTypeStationNotice": "車站公告",
+  "alertTypeFacilityNotice": "設施異常",
+  "alertTypeWeatherImpact": "天候影響",
+  "alertTypeGeneralNotice": "一般公告",
+  "alertSeverityInfo": "資訊",
+  "alertSeverityMinor": "輕微",
+  "alertSeverityModerate": "中度",
+  "alertSeverityMajor": "重大",
+  "alertSeverityCritical": "緊急",
+  "alertSeverityUnknown": "未知",
   "busScheduleMenuTitle": "班表",
   "busScheduleMenuSubtitle": "今日各站預定班次",
   "busScheduleTitle": "{route} 班表",
-  "@busScheduleTitle": {"placeholders": {"route": {"type": "String"}}},
+  "@busScheduleTitle": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
   "busScheduleRefresh": "重新整理班表",
   "busScheduleLoading": "正在載入班表…",
   "busScheduleNotice": "此為業者提供的每日預定班表，並非即時預估到站時間。",
   "busScheduleEstimatedNotice": "各站時間為依發車時刻推算的估算值，實際到站請以即時資訊為準。",
   "busScheduleServiceDate": "適用日期 {date}",
-  "@busScheduleServiceDate": {"placeholders": {"date": {"type": "String"}}},
+  "@busScheduleServiceDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "busScheduleUpdated": "資料更新 {time}",
-  "@busScheduleUpdated": {"placeholders": {"time": {"type": "String"}}},
+  "@busScheduleUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "busScheduleOutdated": "班表適用日期為 {date}，不是今天，僅供參考。",
-  "@busScheduleOutdated": {"placeholders": {"date": {"type": "String"}}},
+  "@busScheduleOutdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "busScheduleStale": "目前無法連線，顯示上次取得的班表（{time}）。",
-  "@busScheduleStale": {"placeholders": {"time": {"type": "String"}}},
+  "@busScheduleStale": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "busScheduleDirectionLabel": "方向",
   "busScheduleTowards": "往 {destination}",
-  "@busScheduleTowards": {"placeholders": {"destination": {"type": "String"}}},
+  "@busScheduleTowards": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
   "busScheduleStopLabel": "站牌",
   "busScheduleNext": "下一班 {time}",
-  "@busScheduleNext": {"placeholders": {"time": {"type": "String"}}},
+  "@busScheduleNext": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "busScheduleNoMore": "今日已無班次",
   "busScheduleTrips": "共 {count} 班",
-  "@busScheduleTrips": {"placeholders": {"count": {"type": "int"}}},
+  "@busScheduleTrips": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "busScheduleFirstLast": "首班 {first}・末班 {last}",
-  "@busScheduleFirstLast": {"placeholders": {"first": {"type": "String"}, "last": {"type": "String"}}},
+  "@busScheduleFirstLast": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
   "busScheduleNextDay": "隔日",
   "busScheduleLowFloor": "低地板",
   "busScheduleEmpty": "此路線目前沒有提供每日班表。",
   "busScheduleError": "無法載入班表，請檢查網路後重試。",
   "busScheduleUnsupportedTitle": "此縣市尚未提供班表",
   "busScheduleUnsupported": "TDX 目前只提供臺中市、桃園市、高雄市的市區公車每日班表，{city} 尚未支援。",
-  "@busScheduleUnsupported": {"placeholders": {"city": {"type": "String"}}},
+  "@busScheduleUnsupported": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
   "busHistoryPlate": "公車號碼",
   "busHistoryRoute": "路線",
   "busHistoryStop": "站點",
   "busHistoryTime": "時間",
-  "busHistoryDirection": "方向"
+  "busHistoryDirection": "方向",
+  "appTitle": "台灣通",
+  "commonRetry": "重試",
+  "commonClose": "關閉",
+  "commonCancel": "取消",
+  "commonConfirm": "確定",
+  "commonRefresh": "重新整理",
+  "commonMoreOptions": "更多選項",
+  "commonAll": "全部",
+  "commonDetails": "詳情",
+  "commonInfo": "資訊",
+  "commonNoData": "無資料",
+  "commonUnknown": "未知",
+  "commonOther": "其他",
+  "commonLoading": "載入中…",
+  "commonLoadFailed": "資料載入失敗，請稍後再試。",
+  "commonTryAgainLater": "目前無法完成，請稍後再試。",
+  "commonSkip": "略過",
+  "commonNext": "下一步",
+  "commonBack": "上一步",
+  "commonGetStarted": "開始使用",
+  "commonUntitled": "無標題",
+  "commonNoContent": "無內容",
+  "commonCannotOpenLink": "無法開啟連結",
+  "commonPageIndicator": "第 {current} 頁，共 {total} 頁",
+  "@commonPageIndicator": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "commonEmptyWithSubject": "暫無{subject}",
+  "@commonEmptyWithSubject": {
+    "description": "{subject} 為已翻譯的名詞",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "commonErrorWithDetail": "錯誤：{detail}",
+  "@commonErrorWithDetail": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "commonSavedToFavorites": "{name} 已加入收藏",
+  "@commonSavedToFavorites": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonAlreadyInFavorites": "{name} 已在收藏列表中",
+  "@commonAlreadyInFavorites": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonUpdatedMinutesAgo": "{minutes} 分鐘前更新",
+  "@commonUpdatedMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "unitMinutes": "{minutes} 分鐘",
+  "@unitMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "unitHours": "{hours} 小時",
+  "@unitHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "unitHoursMinutes": "{hours} 小時 {minutes} 分",
+  "@unitHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "unitSeconds": "{seconds} 秒",
+  "@unitSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "unitVehicles": "{count} 台",
+  "@unitVehicles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitDocks": "{count} 位",
+  "@unitDocks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitStations": "{count} 個車站",
+  "@unitStations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitNotifications": "{count} 則通知",
+  "@unitNotifications": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceToDestination": "距離目的地還有 {distance}",
+  "@distanceToDestination": {
+    "description": "{distance} 由 TransitFormat.distance 產生，例如 500 m",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceLabel": "距離 {distance}",
+  "@distanceLabel": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "walkMinutes": "步行約 {minutes} 分鐘",
+  "@walkMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "transportRail": "鐵道",
+  "transportIntercityBus": "公路客運",
+  "transportTaxi": "計程車",
+  "settingsThemeMode": "主題模式",
+  "settingsThemeLight": "淺色模式",
+  "settingsThemeDark": "深色模式",
+  "settingsThemeSystem": "跟隨系統",
+  "settingsLanguageSystem": "跟隨系統",
+  "settingsLanguageZhTw": "繁體中文",
+  "settingsLanguageEn": "English",
+  "settingsReplayOnboarding": "重新查看導覽",
+  "settingsReplayOnboardingSubtitle": "再次了解台灣通的主要功能",
+  "settingsPrivacyPolicy": "隱私權政策",
+  "settingsTermsOfService": "服務條款",
+  "settingsAppUpdates": "版本更新",
+  "settingsQaDiagnostics": "QA 診斷（Crashlytics / 效能）",
+  "settingsClearSchedulesFailed": "清除行程失敗，請稍後再試。",
+  "settingsVersionLabel": "版本 {version}（{build}）",
+  "@settingsVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingEyebrow1": "一站掌握",
+  "onboardingTitle1": "公共運輸，\n都在台灣通",
+  "onboardingBody1": "公車、捷運、台鐵、高鐵與航空資訊，\n一個 App 快速找到。",
+  "onboardingEyebrow2": "即時掌握",
+  "onboardingTitle2": "出門前，\n先看最新動態",
+  "onboardingBody2": "掌握公車到站、YouBike 站點與道路資訊，\n讓每一段等待更有把握。",
+  "onboardingEyebrow3": "智慧規劃",
+  "onboardingTitle3": "轉乘更順，\n抵達更快",
+  "onboardingBody3": "跨運具規劃路線與轉乘建議，\n搭配 GPS 導航，安心走完最後一哩。",
+  "onboardingEyebrow4": "專屬你的",
+  "onboardingTitle4": "常用行程，\n一點就出發",
+  "onboardingBody4": "收藏喜愛路線、設定個人偏好，\n重要交通通知不錯過。",
+  "onboardingTagArrivals": "到站預估",
+  "onboardingTagRoadAlerts": "路況提醒",
+  "onboardingTagRoutePlanning": "路線規劃",
+  "onboardingTagTransfers": "轉乘建議",
+  "onboardingTagGpsNavigation": "GPS 導航",
+  "onboardingTagFavoriteRoutes": "收藏路線",
+  "onboardingTagPreferences": "偏好設定",
+  "onboardingTagNotifications": "通知提醒",
+  "onboardingSlideSemantics": "{eyebrow}：{title}",
+  "@onboardingSlideSemantics": {
+    "placeholders": {
+      "eyebrow": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "splashLoadingSemantics": "正在載入台灣通",
+  "legalPrivacyHeading": "台灣通隱私權政策",
+  "legalTermsHeading": "台灣通服務條款",
+  "legalLastUpdated": "最後更新：{date}",
+  "@legalLastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "legalPrivacyDataTitle": "我們蒐集的資料",
+  "legalPrivacyDataBody": "台灣通可能處理帳號資訊、裝置與應用程式診斷資訊、定位資料、交通查詢與收藏內容。定位僅在提供附近站點、路線規劃或導航功能時使用；通知僅用於交通提醒與服務通知。",
+  "legalPrivacyUseTitle": "資料用途與第三方服務",
+  "legalPrivacyUseBody": "資料用於提供交通查詢、同步收藏、推播通知、錯誤診斷與改善服務。部分功能使用 Firebase、Google Maps、交通資料服務及天氣服務；各服務依其隱私政策處理資料。",
+  "legalPrivacyRetentionTitle": "保存與刪除",
+  "legalPrivacyRetentionBody": "本機偏好與快取保存在裝置上。登入者可在個人資料頁申請刪除帳號；刪除後，與帳號相關的資料將依服務保存政策處理。你也可以在系統設定中撤銷定位、相機與通知權限。",
+  "legalPrivacyContactTitle": "聯絡方式",
+  "legalPrivacyContactBody": "若對資料處理有疑問，請透過應用程式內的問題回報管道聯絡服務維護者。",
+  "legalTermsServiceTitle": "服務內容",
+  "legalTermsServiceBody": "台灣通提供公車、捷運、鐵路、航空、公共自行車與其他交通資訊查詢。資料來自第三方資料服務，可能因來源更新、網路或系統狀態而延遲或暫時無法使用。",
+  "legalTermsSafetyTitle": "安全與責任",
+  "legalTermsSafetyBody": "請在安全且合法的情況下使用本 App。即時資訊與路線建議僅供參考，實際行程請以現場標示、運輸業者公告與交通法規為準；駕駛中不得操作裝置。",
+  "legalTermsAccountTitle": "帳號與內容",
+  "legalTermsAccountBody": "你應妥善保管帳號資訊，不得以違法、干擾服務或侵害他人權益的方式使用本 App。服務可能因維護、法規或資料來源變更而調整。",
+  "legalTermsChangesTitle": "條款變更",
+  "legalTermsChangesBody": "服務條款更新時，將在 App 內提供最新版本。繼續使用服務即表示你已閱讀並同意更新後的條款。",
+  "updateChecking": "正在檢查更新…",
+  "updateAvailable": "發現新版本 {version}。",
+  "@updateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateLatest": "目前已是最新版本。",
+  "updateFailed": "目前無法檢查更新，請稍後再試。",
+  "updateOpenFailed": "無法開啟 Release 頁面。",
+  "updateCurrentVersionUnknown": "無法讀取目前版本",
+  "updateCurrentVersion": "目前版本：{version}",
+  "@updateCurrentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateCheck": "檢查更新",
+  "updateReleaseNotes": "更新說明",
+  "updateViewRelease": "查看更新",
+  "youbikeStationId": "站點代號 #{id}",
+  "@youbikeStationId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "youbikeNavigate": "路線指引",
+  "youbikeAvailableBikes": "可借車輛",
+  "youbikeAvailableDocks": "可還空位",
+  "youbikeTotalDocks": "總車柱 {count} 柱",
+  "@youbikeTotalDocks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youbikeCapacityShort": "{count} 柱",
+  "@youbikeCapacityShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youbikeServiceNormal": "車況即時檢修正常",
+  "youbikeNearbyStations": "周邊其他站點",
+  "youbikeLiveStatus": "即時動態",
+  "youbikeLoadStationsFailed": "無法載入站點，點此重試",
+  "youbikeMarkerCapacity": "車柱：{count}",
+  "@youbikeMarkerCapacity": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youbikeUnitBikes": "台",
+  "youbikeUnitDocks": "位",
+  "busFareETicketNote": "4. 電子票證包含悠遊卡 (EASYCARD)、一卡通 (iPASS)、愛金卡 (icash2.0)。",
+  "busPlateDetailsTitle": "車牌詳細資訊",
+  "busPickDepartureStopTowards": "選擇出發站（往 {destination} 方向）",
+  "@busPickDepartureStopTowards": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "busStopOrderAsc": "站序 1→10",
+  "busStopOrderDesc": "站序 10→1",
+  "busTowards": "往 {destination}",
+  "@busTowards": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "busStopNameLabel": "站牌名稱：{name}",
+  "@busStopNameLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "busSavedItems": "{stop}已儲存項目",
+  "@busSavedItems": {
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "busStopAlreadySaved": "{stop}已存在於列表中，不會重複添加",
+  "@busStopAlreadySaved": {
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "busGpsTimeMissing": "GPS 時間未提供，顯示原始位置",
+  "busPositionEstimated": "推估位置",
+  "busPositionGps": "GPS 位置",
+  "busLiveBusTitle": "即時公車",
+  "busPlateTitle": "公車 {plate}",
+  "@busPlateTitle": {
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "busLiveRouteStatus": "路線：{route} · {status}",
+  "@busLiveRouteStatus": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "busEstimateMinutes": "預估時間：{minutes} 分鐘",
+  "@busEstimateMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "busReminderStopIncomplete": "站牌資料不完整，無法建立提醒",
+  "busReminderSet": "已設定到站提醒：{stop}",
+  "@busReminderSet": {
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "busReminderFailed": "提醒設定失敗，請稍後再試",
+  "busReminderChannelName": "到站提醒通知",
+  "busReminderTitle": "公車到站提醒",
+  "busReminderBody": "{route} 即將抵達 {stop}，請留意公車動態。",
+  "@busReminderBody": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      },
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "busReminderTestTitle": "到站提醒測試",
+  "busReminderTestBody": "這是一則台灣通本機通知測試。",
+  "airportTransportWenhuLine": "捷運文湖線",
+  "airportTransportSongshanDirect": "松山機場站，直達市區",
+  "airportTransportBus": "公車",
+  "airportTransportBusMultiple": "多線公車可達",
+  "airportTransportTaxiRank": "排班服務",
+  "airportTransportStopOutside": "機場外有站點",
+  "airportTransportBusToCity": "多線公車可達市區",
+  "airportTransportAvailableInAirport": "機場內提供",
+  "airportTransportKaohsiungRedLine": "高雄捷運紅線",
+  "airportTransportKaohsiungR4": "直達機場站（R4）",
+  "airportTransportBusOrTaxi": "客運/計程車",
+  "airportTransportMultipleToCity": "多線可達市區",
+  "airportTransportAtTerminal": "航站提供",
+  "airportTransportToTainan": "可達台南市區",
+  "airportTransportOutsideTerminal": "機場外可搭乘",
+  "airportTransportToHualien": "可達花蓮市",
+  "airportTransportToTaitung": "可達台東市",
+  "airportTransportServiceOutside": "機場外服務",
+  "airportTransportToChiayi": "可達嘉義市區 / 火車站",
+  "airportTransportLocalRoutes": "鄉內路線可達",
+  "airportTransportPenghu": "連接澎湖本島各地",
+  "airportTransportBoardOutside": "機場外可搭",
+  "airportFlightNumberFormatted": "已自動格式化：{flightNumber}",
+  "@airportFlightNumberFormatted": {
+    "placeholders": {
+      "flightNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "airportFlightNumberExample": "範例：CI123, BR196, JL809",
+  "airportStatusDeparted": "出發",
+  "airportStatusArrived": "到達",
+  "airportStatusCancelled": "取消",
+  "airportStatusDelayed": "延誤",
+  "airportScheduledTime": "預定時間：{time}",
+  "@airportScheduledTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "airportActualTime": "實際時間：{time}",
+  "@airportActualTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "airportEstimatedTime": "預估時間：",
+  "airportRemark": "備註：{remark}",
+  "@airportRemark": {
+    "placeholders": {
+      "remark": {
+        "type": "String"
+      }
+    }
+  },
+  "airportTerminal": "{airport} 第 {terminal} 航廈",
+  "@airportTerminal": {
+    "placeholders": {
+      "airport": {
+        "type": "String"
+      },
+      "terminal": {
+        "type": "String"
+      }
+    }
+  },
+  "airportEstimatedTimeValue": "預估時間：{time}",
+  "@airportEstimatedTimeValue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parkingUnnamed": "未命名停車場",
+  "parkingNoAddress": "無地址資訊",
+  "parkingNoDescription": "無營運描述",
+  "parkingNoFare": "無費率資訊",
+  "parkingCapacityPlenty": "充足",
+  "parkingCapacityModerate": "普通",
+  "parkingCapacityLimited": "緊張",
+  "parkingTypeSurface": "平面",
+  "parkingTypeMultiStorey": "立體",
+  "parkingTypeUnderground": "地下",
+  "parkingTypeTower": "立體停車塔",
+  "parkingTypeMechanical": "立體機械式",
+  "parkingTypeMixed": "涵蓋2種以上",
+  "parkingChargeHourly": "計時",
+  "parkingChargePerEntry": "計次",
+  "parkingChargeMonthly": "月租",
+  "parkingChargeFree": "免費",
+  "parkingCoordinates": "緯度：{lat}，經度：{lng}",
+  "@parkingCoordinates": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "railEnterValidTrainNo": "請輸入有效的車次編號",
+  "railPastTimeNotAllowed": "不能選擇過去的時間，請重新選擇。",
+  "railStationTitle": "{station} 車站",
+  "@railStationTitle": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "railElevatorInfo": "電梯資訊：{info}",
+  "@railElevatorInfo": {
+    "placeholders": {
+      "info": {
+        "type": "String"
+      }
+    }
+  },
+  "railQueryTrainFailed": "查詢車次 {trainNo} 失敗",
+  "@railQueryTrainFailed": {
+    "placeholders": {
+      "trainNo": {
+        "type": "String"
+      }
+    }
+  },
+  "railTrainNumber": "車次 {trainNo}",
+  "@railTrainNumber": {
+    "placeholders": {
+      "trainNo": {
+        "type": "String"
+      }
+    }
+  },
+  "railTransferWait": "轉乘 {minutes} 分",
+  "@railTransferWait": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "railTransferStation": "轉乘站 {station}",
+  "@railTransferStation": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "railLiveStale": "即時資料可能已過期（{minutes} 分鐘前更新）",
+  "@railLiveStale": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "railLiveUnavailable": "即時資料暫時無法取得",
+  "railDelayMinutes": "延誤 {minutes} 分鐘",
+  "@railDelayMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "railAddToTrips": "加入行程",
+  "railTripTagCommute": "上班通勤",
+  "railTripTagTravel": "旅行",
+  "railTrainInfo": "列車資訊",
+  "railCarFormation": "{cars} 節車廂（{formation}）",
+  "@railCarFormation": {
+    "placeholders": {
+      "cars": {
+        "type": "int"
+      },
+      "formation": {
+        "type": "String"
+      }
+    }
+  },
+  "railSeat": "座位：{seat}",
+  "@railSeat": {
+    "placeholders": {
+      "seat": {
+        "type": "String"
+      }
+    }
+  },
+  "railSeatUpdatedAt": "座位 {time}",
+  "@railSeatUpdatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "railTrainSeries": "{series} 列車",
+  "@railTrainSeries": {
+    "placeholders": {
+      "series": {
+        "type": "String"
+      }
+    }
+  },
+  "railSeatCount": "{count} 席",
+  "@railSeatCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "railInvalidUrl": "無效的 URL",
+  "railThsrBrand": "台灣高鐵 THSR",
+  "bikePredictionTitle": "到站預測",
+  "bikePredictionNoData": "查無預測資料",
+  "bikePredictionUnavailable": "預測暫時無法取得",
+  "bikePredictionTimeLabel": "{time}（{weekday}）",
+  "@bikePredictionTimeLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "bikePredictionTimeLabelTomorrow": "{time}（明天 {weekday}）",
+  "@bikePredictionTimeLabelTomorrow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "bikePredictionRentable": "可借（預測）",
+  "bikePredictionReturnable": "可還（預測）",
+  "bikePredictionGeneral": "一般車 {count}",
+  "@bikePredictionGeneral": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bikePredictionElectric": "電動車 {count}",
+  "@bikePredictionElectric": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bikePredictionBasis": "依同{weekday} ±{window} 分鐘、共 {samples} 筆歷史樣本",
+  "@bikePredictionBasis": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "window": {
+        "type": "int"
+      },
+      "samples": {
+        "type": "int"
+      }
+    }
+  },
+  "bikePredictionConfidence": "信心 {level}・{samples} 樣本",
+  "@bikePredictionConfidence": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "samples": {
+        "type": "int"
+      }
+    }
+  },
+  "confidenceHigh": "高",
+  "confidenceMedium": "中",
+  "confidenceLow": "低",
+  "youbikePickStation": "請選擇站點",
+  "youbikeNoMatch": "找不到符合「{query}」的站點",
+  "@youbikeNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherNotConfigured": "天氣服務尚未設定 API 金鑰（WEATHER_API_KEY）。",
+  "weatherUnavailable": "目前無法取得天氣資訊，請稍後重試。",
+  "weatherLoading": "載入天氣資訊中…",
+  "earthquakeReportTitle": "顯著有感地震報告（規模 {magnitude}）",
+  "@earthquakeReportTitle": {
+    "placeholders": {
+      "magnitude": {
+        "type": "String"
+      }
+    }
+  },
+  "earthquakeReportBody": "發生時間：{time}\n位置：{location}\n\n{content}",
+  "@earthquakeReportBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      },
+      "content": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficGpsAccuracy": "精度：約 {meters} 公尺",
+  "@trafficGpsAccuracy": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficHeading": "行車方向：{direction}",
+  "@trafficHeading": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficLiveSpeed": "即時速度（km/h）",
+  "trafficImpact": "影響：{impact}",
+  "@trafficImpact": {
+    "placeholders": {
+      "impact": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficBlockedLanes": "阻斷車道：{lanes}",
+  "@trafficBlockedLanes": {
+    "placeholders": {
+      "lanes": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficSource": "來源：{source}",
+  "@trafficSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficPublishedAt": "發布時間：{time}",
+  "@trafficPublishedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficAheadWarning": "⚠️ 前方 {event}",
+  "@trafficAheadWarning": {
+    "placeholders": {
+      "event": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationCount": "{count} 則通知",
+  "@notificationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileCheckInSuccess": "成功在 {city} 打卡！📍",
+  "@profileCheckInSuccess": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "profileVersionInfo": "版本號：{version}\n建構號：{build}",
+  "@profileVersionInfo": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCopyToken": "複製 token",
+  "profileInvalidToken": "無效的 token",
+  "speedometerCalibrated": "校準完成：{factor}x",
+  "@speedometerCalibrated": {
+    "placeholders": {
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
+  "speedometerDecimalPlaces": "{places} 位",
+  "@speedometerDecimalPlaces": {
+    "placeholders": {
+      "places": {
+        "type": "int"
+      }
+    }
+  },
+  "speedometerSpeedLimit": "速度限制（{unit}）",
+  "@speedometerSpeedLimit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "speedometerHudWarning": "HUD 警告",
+  "speedometerCalibrationFactor": "校準因子：{factor}",
+  "@speedometerCalibrationFactor": {
+    "placeholders": {
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
+  "speedometerReferenceSpeed": "參考速度（{unit}）",
+  "@speedometerReferenceSpeed": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "speedometerCurrentSpeed": "當前速度：{speed}",
+  "@speedometerCurrentSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficPublishedUpdated": "發布時間：{published} 更新：{updated}",
+  "@trafficPublishedUpdated": {
+    "placeholders": {
+      "published": {
+        "type": "String"
+      },
+      "updated": {
+        "type": "String"
+      }
+    }
+  },
+  "mileageTitle": "鐵道與航空里程",
+  "mileageTotal": "累積里程",
+  "mileageCloudSyncFailed": "雲端同步失敗，仍保留本地紀錄",
+  "mileageQrRead": "已讀取 QR，請補上起訖站後儲存",
+  "mileageEnterStations": "請輸入起站與迄站",
+  "mileageSameStations": "起站與迄站不能相同",
+  "mileageEnterTrainNo": "請輸入車次",
+  "mileageEnterTime": "請輸入時間",
+  "mileageTimeFormatError": "時間格式錯誤 (yyyy/MM/dd HH:mm)",
+  "mileageAdded": "已新增 {distance}",
+  "@mileageAdded": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "mileageCalcFailed": "找不到站點或里程計算失敗",
+  "mileageEnterFlight": "請輸入航空公司與航班編號",
+  "mileageEnterAirports": "請輸入出發與抵達機場",
+  "mileageEnterDistance": "請輸入有效飛行里程",
+  "mileageSignInRequired": "請先登入後再儲存航空紀錄",
+  "mileageFlightAdded": "已新增航空紀錄",
+  "mileageFlightSyncFailed": "航空紀錄同步失敗，請稍後再試",
+  "mileageOrigin": "起站",
+  "mileageDestination": "迄站",
+  "mileageTrainNo": "車次",
+  "mileageTime": "時間",
+  "mileageScanQr": "掃描 QR",
+  "mileageAddRecord": "新增紀錄",
+  "mileageAirline": "航空公司",
+  "mileageFlightNo": "航班編號",
+  "mileageDepartureAirport": "出發機場",
+  "mileageArrivalAirport": "抵達機場",
+  "mileageTravelDate": "搭乘日期",
+  "mileageFlightDistance": "飛行里程 (km)",
+  "mileageNoteOptional": "備註（可選）",
+  "mileageAddFlight": "新增航空紀錄",
+  "mileageNoRailRecords": "還沒有里程紀錄",
+  "mileageRailRecords": "搭乘紀錄",
+  "mileageNoFlightRecords": "還沒有航空紀錄",
+  "mileageFlightRecords": "航班紀錄",
+  "mileageScanTicketQr": "掃描車票 QR",
+  "metroTitle": "捷運",
+  "metroTabMap": "路線圖",
+  "metroTabPlan": "路線規劃",
+  "metroTabLines": "路線資訊",
+  "metroTabPlanEmpty": "選擇起訖",
+  "metroPickRest": "再選一站",
+  "metroRefresh": "重新整理",
+  "metroSearchHint": "搜尋站名或站碼",
+  "metroClear": "清除",
+  "metroAllLines": "全部路線",
+  "metroRetry": "重試",
+  "metroLoading": "載入中…",
+  "metroEmptyStations": "找不到符合的車站",
+  "metroEmptySystem": "此系統目前沒有資料",
+  "metroZoomIn": "放大",
+  "metroZoomOut": "縮小",
+  "metroResetView": "重置視角",
+  "metroStaleBanner": "無法更新，目前顯示本機快取資料",
+  "metroGeometryLoading": "路線圖幾何載入中…",
+  "metroGeometryFallback": "路線幾何載入失敗，改以車站連線顯示",
+  "metroStationsNoPosition": "此系統沒有車站座標，無法繪製路線圖",
+  "metroOpenPlanHint": "點此查看路線規劃",
+  "metroSystem": "營運系統",
+  "metroCoverShape": "有路線幾何資料（Shape）",
+  "metroCoverNoShape": "沒有路線幾何資料",
+  "metroCoverNoFacility": "此系統沒有車站設施資料",
+  "metroCoverNoTransfer": "此系統沒有轉乘或接駁資料",
+  "metroAddress": "地址",
+  "metroSetStart": "設為起點",
+  "metroSetEnd": "設為終點",
+  "metroTransferStation": "轉乘站",
+  "metroDirections": "行經路線與方向",
+  "metroStartPoint": "起點",
+  "metroEndPoint": "終點",
+  "metroPickStart": "選擇起點",
+  "metroPickEnd": "選擇終點",
+  "metroSwap": "對調起訖點",
+  "metroPlanHint": "選擇起點與終點，即可查看搭乘路線",
+  "metroNoRoute": "資料中找不到相連的路徑",
+  "metroQuickPickInterchange": "目前系統的轉乘站",
+  "metroCrossSystemNote": "含跨系統轉乘",
+  "metroDerivedNote": "部分轉乘為依座標推導",
+  "metroNoFareNote": "資料庫沒有票價與行駛時間，故不顯示",
+  "metroShowOnMap": "在地圖上查看",
+  "metroTransferSection": "轉乘",
+  "metroSameSystemTransfer": "系統內轉乘",
+  "metroCrossSystemTransfer": "跨系統轉乘",
+  "metroCandidateLink": "可能可轉乘（資料未明列）",
+  "metroDerivedLink": "依座標推導",
+  "metroSqlLink": "資料明列",
+  "metroOnSite": "站內轉乘",
+  "metroNoTransferLinks": "資料中沒有此站的捷運轉乘",
+  "metroFacilities": "車站設施",
+  "metroNoFacilityData": "此站沒有設施資料",
+  "metroNoneListed": "資料中未列出",
+  "metroElevators": "電梯",
+  "metroInfoSpots": "詢問處",
+  "metroDrinkingFountains": "飲水機",
+  "metroToilets": "廁所",
+  "metroStationMaps": "車站圖",
+  "metroInteriorMaps": "站內圖",
+  "metroOtherAccess": "其他接駁",
+  "metroLineCountLabel": "{n} 條路線",
+  "@metroLineCountLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metroStationCountLabel": "{n} 站",
+  "@metroStationCountLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metroCoverFacility": "{n} / {total} 站有設施資料",
+  "@metroCoverFacility": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "metroCoverTransfer": "{n} 站有接駁與轉乘說明",
+  "@metroCoverTransfer": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metroCoverCandidates": "另有 {n} 處可能的跨系統轉乘，資料未明列",
+  "@metroCoverCandidates": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metroDataVersion": "資料版本 {v}",
+  "@metroDataVersion": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "metroTowards": "往 {terminal}",
+  "@metroTowards": {
+    "placeholders": {
+      "terminal": {
+        "type": "String"
+      }
+    }
+  },
+  "metroRouteSummary": "搭乘 {stops} 站 · 轉乘 {transfers} 次",
+  "@metroRouteSummary": {
+    "placeholders": {
+      "stops": {
+        "type": "int"
+      },
+      "transfers": {
+        "type": "int"
+      }
+    }
+  },
+  "metroRouteSummaryShort": "{stops} 站 · 轉 {transfers}",
+  "@metroRouteSummaryShort": {
+    "placeholders": {
+      "stops": {
+        "type": "int"
+      },
+      "transfers": {
+        "type": "int"
+      }
+    }
+  },
+  "metroLegLabel": "{stops} 站",
+  "@metroLegLabel": {
+    "placeholders": {
+      "stops": {
+        "type": "int"
+      }
+    }
+  },
+  "metroIntermediateStops": "途經 {n} 站",
+  "@metroIntermediateStops": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metroTransferAt": "在 {name} 站內轉乘",
+  "@metroTransferAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "metroDistanceM": "相距約 {m} 公尺",
+  "@metroDistanceM": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "metroFloor": "樓層 {f}",
+  "@metroFloor": {
+    "placeholders": {
+      "f": {
+        "type": "String"
+      }
+    }
+  },
+  "metroErrorTimeout": "連線逾時，請稍後再試",
+  "metroErrorNetwork": "無法連線到伺服器，請檢查網路",
+  "metroErrorServer": "伺服器發生問題，請稍後再試",
+  "metroErrorFormat": "資料格式錯誤",
+  "metroErrorUnknown": "發生未知錯誤",
+  "metroCoverageFacility": "設施資料 {facility}/{total} 站",
+  "@metroCoverageFacility": {
+    "placeholders": {
+      "facility": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "metroCoverageTransfer": "轉乘資料 {transfer} 站",
+  "@metroCoverageTransfer": {
+    "placeholders": {
+      "transfer": {
+        "type": "int"
+      }
+    }
+  },
+  "metroCoverageHasMap": "有路線圖",
+  "metroCoverageNoMap": "無路線圖",
+  "metroMergedNote": "同一個實體站，站碼 {codes} 已合併顯示",
+  "@metroMergedNote": {
+    "placeholders": {
+      "codes": {
+        "type": "String"
+      }
+    }
+  },
+  "metroInterchangeLines": "可在本站轉乘：{lines}",
+  "@metroInterchangeLines": {
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "metroModeRail": "鐵路",
+  "metroModeBus": "公車",
+  "metroModeBike": "單車",
+  "metroModeParking": "停車",
+  "metroModeAirport": "機場",
+  "metroBoardTitle": "列車資訊",
+  "metroBoardLive": "即時到站",
+  "metroBoardScheduled": "預定時刻（非即時資料）",
+  "metroBoardLiveNotProvided": "此系統未提供即時到站資料",
+  "metroBoardNoLiveNow": "暫無即時資料",
+  "metroBoardNoData": "暫無列車資訊",
+  "metroBoardLoadFailed": "無法載入列車資訊",
+  "metroBoardLiveUpdatedAt": "即時資訊更新於 {time}",
+  "@metroBoardLiveUpdatedAt": {
+    "description": "LiveBoard UpdateTime（HH:mm）",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "metroBoardFetchedAt": "資料取得於 {time}",
+  "@metroBoardFetchedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "metroBoardMinutes": "{minutes} 分鐘",
+  "@metroBoardMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "metroBoardArriving": "即將進站",
+  "metroBoardTowards": "往 {destination}",
+  "@metroBoardTowards": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "metroBoardDepartsAt": "{time} 發車",
+  "@metroBoardDepartsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "metroStatusNotYetDeparted": "尚未發車",
+  "metroStatusNotStopping": "交管不停靠",
+  "metroStatusLastTrainPassed": "末班車已過",
+  "metroStatusNotOperatingToday": "今日未營運",
+  "metroStatusNormal": "正常營運",
+  "metroBoardFirstLast": "首末班車",
+  "metroBoardHeadway": "預估等候 {min}–{max} 分鐘（依預定班距）",
+  "@metroBoardHeadway": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "metroBoardExits": "出入口",
+  "metroExitElevator": "電梯",
+  "metroExitEscalator": "電扶梯",
+  "metroExitStairs": "樓梯",
+  "metroStationCoordinates": "座標 {lat}, {lng}",
+  "@metroStationCoordinates": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "metroDistanceFromYou": "距離你 {distance}",
+  "@metroDistanceFromYou": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "metroTabNearby": "附近",
+  "metroNearbyNearest": "最近的捷運站",
+  "metroNearbyOthers": "附近其他車站",
+  "metroNearbyRelocate": "重新定位",
+  "metroNearbyNone": "20 公里內沒有捷運站",
+  "metroNearbyPrompt": "允許定位以找出最近的捷運站",
+  "distanceMeters": "{value} 公尺",
+  "@distanceMeters": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceKilometers": "{value} 公里",
+  "@distanceKilometers": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "locationLocating": "定位中…",
+  "locationUpdated": "已更新目前位置",
+  "locationTimeout": "定位逾時，請稍後再試",
+  "locationLowAccuracy": "定位精度不足（約 {meters} 公尺）",
+  "@locationLowAccuracy": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "locationUnavailable": "目前無法取得位置",
+  "locationOpenSettings": "開啟設定",
+  "locationPermissionRationale": "台灣通需要你的位置來顯示附近車站與判斷所在城市。",
+  "mapLocateMe": "定位到目前位置",
+  "cityAutoSwitched": "已依目前位置切換到{city}",
+  "@cityAutoSwitched": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCityAutoDetect": "依位置自動切換城市",
+  "settingsCityAutoDetectHint": "到另一個縣市時自動更新；手動選擇的城市在本次使用期間優先",
+  "startupLoadFailedTitle": "無法讀取啟動設定",
+  "startupLoadFailedBody": "請確認儲存空間或網路已恢復後重試。",
+  "metroNoLiveInfo": "暫無即時資訊",
+  "metroLiveTag": "即時",
+  "metroScheduledTag": "預定",
+  "metroCatalogLoadFailed": "無法載入捷運車站資料",
+  "nearbyMetroNextTrain": "{destination}　{wait}",
+  "@nearbyMetroNextTrain": {
+    "description": "附近捷運卡片：方向與等候時間，例如「往南港展覽館　3 分鐘」",
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      },
+      "wait": {
+        "type": "String"
+      }
+    }
+  },
+  "metroBoardHeadwayExact": "預估等候 {minutes} 分鐘（依預定班距）",
+  "@metroBoardHeadwayExact": {
+    "description": "捷運班距上下限相同時的預估等候時間",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "errorNetwork": "無法連線，請檢查網路後重試。",
+  "errorTimeout": "連線逾時，請稍後再試。",
+  "errorAuth": "資料服務驗證失敗，請稍後再試。",
+  "errorServer": "伺服器暫時無法回應，請稍後再試。",
+  "errorNotFound": "找不到相關資料。",
+  "errorRateLimited": "查詢太頻繁，請稍候再試。",
+  "errorParse": "資料格式異常，請稍後再試。",
+  "errorCancelled": "已取消。",
+  "errorUnsupported": "此功能目前不支援這個地區或資料。",
+  "errorUnknown": "發生問題，請稍後再試。",
+  "trafficFreewayLiveEvents": "國道即時事件",
+  "commonViewAllCount": "查看全部（{count}）",
+  "@commonViewAllCount": {
+    "description": "查看全部項目，附總數",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonOpenLinkFailed": "無法開啟連結，請稍後再試。"
 }

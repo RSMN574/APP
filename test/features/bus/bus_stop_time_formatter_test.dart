@@ -1,4 +1,4 @@
-import 'package:com.rsmn574.app/features/bus/services/bus_stop_time_formatter.dart';
+import 'package:com.rsmn574.app/features/bus/data/services/bus_stop_time_formatter.dart';
 import 'package:com.rsmn574.app/l10n/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

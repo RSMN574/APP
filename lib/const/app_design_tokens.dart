@@ -6,6 +6,7 @@ class AppSpacing {
   static const double sm = 8.0;
   static const double md = 12.0;
   static const double lg = 16.0;
+
   /// 首頁卡片群組間距
   static const double xl20 = 20.0;
   static const double xl = 24.0;
@@ -66,6 +67,28 @@ class AppSizes {
   static const double borderWidth = 1.0;
   static const double borderWidthSelected = 1.5;
 }
+
+/// 陰影高度。Material 3 以色調區分層級，深色主題一律 0（陰影在黑底上看不見，
+/// 改用 Surface Container 層級色）。
+class AppElevation {
+  static const double none = 0.0;
+
+  /// 卡片（淺色）
+  static const double card = 1.0;
+
+  /// 浮動按鈕、選單
+  static const double raised = 3.0;
+
+  /// Dialog / BottomSheet（淺色）
+  static const double overlay = 6.0;
+
+  /// 依主題回傳實際高度：深色主題固定 0。
+  static double of(BuildContext context, double light) =>
+      Theme.of(context).brightness == Brightness.dark ? none : light;
+}
+
+/// 與需求文件命名一致的別名：`AppDurations.fast` 等同 `AppMotion.fast`。
+typedef AppDurations = AppMotion;
 
 /// 動畫時間與曲線。使用前需檢查 `MediaQuery.disableAnimations`。
 class AppMotion {

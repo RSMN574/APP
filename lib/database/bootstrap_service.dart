@@ -5,7 +5,7 @@ import 'package:com.rsmn574.app/database/sql/app_database.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-import '../config/app_config.dart';
+import '../core/config/app_config.dart';
 import 'package:com.rsmn574.app/models/bus_route.dart';
 import 'meta_db.dart';
 

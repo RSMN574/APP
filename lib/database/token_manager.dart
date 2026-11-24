@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-import '../config/app_config.dart';
+import '../core/config/app_config.dart';
 
 class TokenManager {
   static final TokenManager _instance = TokenManager._internal();

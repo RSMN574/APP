@@ -1,6 +1,7 @@
 
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 
 /// 台灣通 Firebase Analytics 統計服務。
 ///
@@ -13,10 +14,7 @@ class AppAnalytics {
 
   /// 記錄交通功能開啟。
   static Future<void> logFeatureOpened(String feature) {
-    return _log(() => _analytics.logEvent(
-      name: 'transport_feature_opened',
-      parameters: {'feature': feature},
-    ));
+    return _event(AnalyticsEvents.transportFeatureOpened, {'feature': feature});
   }
 
   /// 記錄交通查詢結果。
@@ -25,15 +23,11 @@ class AppAnalytics {
     required bool success,
     String? errorType,
   }) {
-    return _log(() => _analytics.logEvent(
-      name: 'transport_query_result',
-      parameters: {
-        'feature': feature,
-        'success': success ? 1 : 0,
-        if (!success && errorType != null)
-          'error_type': errorType,
-      },
-    ));
+    return _event(AnalyticsEvents.transportQueryResult, {
+      'feature': feature,
+      'success': success ? 1 : 0,
+      if (!success && errorType != null) 'error_type': errorType,
+    });
   }
 
   /// 記錄公車到站提醒操作。
@@ -41,20 +35,14 @@ class AppAnalytics {
   static Future<void> logReminderAction({
     required String action,
   }) {
-    return _log(() => _analytics.logEvent(
-      name: 'bus_reminder_action',
-      parameters: {'action': action},
-    ));
+    return _event(AnalyticsEvents.busReminderAction, {'action': action});
   }
 
   /// 記錄路線規劃功能使用。
   static Future<void> logRoutePlanningUsed({
     required String transportType,
   }) {
-    return _log(() => _analytics.logEvent(
-      name: 'route_planning_used',
-      parameters: {'transport_type': transportType},
-    ));
+    return _event(AnalyticsEvents.routePlanningUsed, {'transport_type': transportType});
   }
 
   /// 記錄收藏操作。
@@ -62,13 +50,10 @@ class AppAnalytics {
     required String feature,
     required bool added,
   }) {
-    return _log(() => _analytics.logEvent(
-      name: 'favorite_action',
-      parameters: {
-        'feature': feature,
-        'action': added ? 'add' : 'remove',
-      },
-    ));
+    return _event(AnalyticsEvents.favoriteAction, {
+      'feature': feature,
+      'action': added ? 'add' : 'remove',
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -130,16 +115,36 @@ class AppAnalytics {
           {'feature': feature, 'category': category});
 
   static Future<void> _event(String name, Map<String, Object> parameters) {
+    assert(AnalyticsEvents.all.contains(name), 'Analytics 事件需先登記於 AnalyticsEvents：$name');
     return _log(() => _analytics.logEvent(
           name: name,
-          parameters: {
-            for (final entry in parameters.entries)
-              entry.key: entry.value is String
-                  ? _clip(entry.value as String)
-                  : entry.value,
-          },
+          parameters: sanitizeParameters(parameters),
         ));
   }
+
+  /// 不可送出的參數名稱（個人資料、精確位置、憑證、完整網址）。
+  static const blockedParameterKeys = {
+    'lat', 'lng', 'lon', 'latitude', 'longitude', 'location', 'coordinates',
+    'email', 'phone', 'name', 'user_name', 'display_name', 'address',
+    'uid', 'user_id', 'token', 'fcm_token', 'id_token', 'url', 'query',
+  };
+
+  static final _coordinateLike = RegExp(r'-?\d{1,3}\.\d{4,}');
+  static final _emailLike = RegExp(r'[^\s@]+@[^\s@]+\.[^\s@]+');
+  static final _urlLike = RegExp(r'https?://', caseSensitive: false);
+
+  /// 送出前的最後防線：移除敏感參數、看起來像座標／Email／網址的字串，並截斷長度。
+  @visibleForTesting
+  static Map<String, Object> sanitizeParameters(Map<String, Object> parameters) => {
+        for (final entry in parameters.entries)
+          if (!blockedParameterKeys.contains(entry.key.toLowerCase()) &&
+              !(entry.value is double) &&
+              !(entry.value is String && _looksSensitive(entry.value as String)))
+            entry.key: entry.value is String ? _clip(entry.value as String) : entry.value,
+      };
+
+  static bool _looksSensitive(String v) =>
+      _coordinateLike.hasMatch(v) || _emailLike.hasMatch(v) || _urlLike.hasMatch(v);
 
   /// Firebase 限制參數值最長 100 字元。
   static String _clip(String value) =>
@@ -172,6 +177,11 @@ class AppAnalytics {
 class AnalyticsEvents {
   AnalyticsEvents._();
 
+  static const transportFeatureOpened = 'transport_feature_opened';
+  static const transportQueryResult = 'transport_query_result';
+  static const busReminderAction = 'bus_reminder_action';
+  static const routePlanningUsed = 'route_planning_used';
+  static const favoriteAction = 'favorite_action';
   static const cityChanged = 'city_changed';
   static const busRouteSearch = 'bus_route_search';
   static const busStopView = 'bus_stop_view';
@@ -183,6 +193,11 @@ class AnalyticsEvents {
   static const appFeatureError = 'app_feature_error';
 
   static const all = [
+    transportFeatureOpened,
+    transportQueryResult,
+    busReminderAction,
+    routePlanningUsed,
+    favoriteAction,
     cityChanged,
     busRouteSearch,
     busStopView,

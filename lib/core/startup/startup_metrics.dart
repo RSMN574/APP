@@ -21,6 +21,10 @@ class StartupMetrics {
   static final Map<String, int> _marks = {};
   static final Map<String, int> _durations = {};
   static AppTraceHandle? _trace;
+  static final Completer<void> _homeInteractive = Completer<void>();
+
+  /// 首頁可互動（含啟動時的城市偵測）完成時結束；用來把非必要工作排在它之後。
+  static Future<void> get homeInteractive => _homeInteractive.future;
 
   static Map<String, int> get marks => Map.unmodifiable(_marks);
   static Map<String, int> get durations => Map.unmodifiable(_durations);
@@ -44,6 +48,7 @@ class StartupMetrics {
   static void markHomeInteractive() {
     if (_marks.containsKey('home_interactive')) return;
     _mark('home_interactive');
+    if (!_homeInteractive.isCompleted) _homeInteractive.complete();
     final trace = _trace;
     _trace = null;
     if (trace != null) {

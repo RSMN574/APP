@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:com.rsmn574.app/const/app_colors.dart';
 import 'package:com.rsmn574.app/const/regular_const.dart';
 import 'package:com.rsmn574.app/l10n/app_localizations.dart';
-import 'package:com.rsmn574.app/widget/app_state_views.dart';
+import 'package:com.rsmn574.app/core/widgets/app_loading.dart';
 
 void main() {
   group('AppThemes design baseline', () {
@@ -70,7 +70,7 @@ void main() {
       var retried = 0;
       await pump(
         tester,
-        AppErrorView(message: '載入失敗', onRetry: () => retried++),
+        AppLoadingError(message: '載入失敗', onRetry: () => retried++),
       );
       expect(find.text('載入失敗'), findsOneWidget);
       await tester.tap(find.text('重試'));
@@ -81,7 +81,7 @@ void main() {
         (tester) async {
       await pump(
         tester,
-        const AppEmptyView(title: '暫無公告', message: '目前沒有資料'),
+        const AppEmptyState(title: '暫無公告', message: '目前沒有資料'),
         mode: ThemeMode.dark,
         textScale: 2,
       );

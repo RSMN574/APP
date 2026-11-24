@@ -9,10 +9,10 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get text_1 => 'Favorite Routes';
+  String get text_1 => 'Saved routes';
 
   @override
-  String get text_2 => 'Favorite bus stops';
+  String get text_2 => 'Saved stops';
 
   @override
   String get text_3 => 'Planning';
@@ -96,7 +96,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_28 => 'Select a city';
 
   @override
-  String get text_29 => 'Bus stop';
+  String get text_29 => 'Stops';
 
   @override
   String get text_30 => 'Search for bus routes or bus stops...';
@@ -105,10 +105,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_31 => 'Hurry up and add some of your favorites!';
 
   @override
-  String get text_32 => 'Function under development.';
+  String get text_32 => 'Coming soon';
 
   @override
-  String get text_33 => 'No results found.';
+  String get text_33 => 'No results found';
 
   @override
   String get text_34 => 'Are you sure you want to cancel favoriting?';
@@ -138,7 +138,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_42 => 'Edit itinerary';
 
   @override
-  String get text_43 => 'Remove the itinerary.';
+  String get text_43 => 'Remove trip';
 
   @override
   String get text_44 => 'Close';
@@ -192,7 +192,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_60 => 'Please enter your seat number.';
 
   @override
-  String get text_61 => 'Update failed.';
+  String get text_61 => 'Update failed';
 
   @override
   String get text_62 => 'Update successful!';
@@ -207,7 +207,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_65 => 'Regional trains';
 
   @override
-  String get text_66 => 'Fast interval speed.';
+  String get text_66 => 'Local Express';
 
   @override
   String get text_67 => 'Depart';
@@ -219,7 +219,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_69 => 'Fill in the seat information.';
 
   @override
-  String get text_70 => 'Commuting to work';
+  String get text_70 => 'Commute';
 
   @override
   String get text_71 => 'Travel';
@@ -403,10 +403,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_129 => 'Unable to obtain current location';
 
   @override
-  String get text_130 => 'Please select a site.';
+  String get text_130 => 'Select a station';
 
   @override
-  String get text_131 => 'Data loading failed.';
+  String get text_131 => 'Couldn\'t load data';
 
   @override
   String get text_132 => 'No available data currently.';
@@ -418,7 +418,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_134 => 'Available for rent';
 
   @override
-  String get text_135 => 'Can be returned.';
+  String get text_135 => 'Docks available';
 
   @override
   String get text_136 => 'Vehicle Type';
@@ -430,13 +430,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_138 => 'Electric-assisted vehicles';
 
   @override
-  String get text_139 => 'Search for site names or addresses';
+  String get text_139 => 'Search station name or address';
 
   @override
   String get text_140 => 'Available for borrowing';
 
   @override
-  String get text_141 => 'Failed to load the site';
+  String get text_141 => 'Couldn\'t load stations';
 
   @override
   String get text_142 => 'Recent searches';
@@ -634,7 +634,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_204 => 'Checking high-speed train schedules...';
 
   @override
-  String get text_205 => 'Loading failed.';
+  String get text_205 => 'Couldn\'t load';
 
   @override
   String get text_206 => 'Please check your network connection and try again.';
@@ -664,7 +664,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_214 => 'There’s a seat available.';
 
   @override
-  String get text_215 => 'No seats available.';
+  String get text_215 => 'No seats';
 
   @override
   String get text_216 => 'Business Class Seats';
@@ -679,19 +679,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_219 => 'Application startup';
 
   @override
-  String get text_220 => 'Taiwan Link';
+  String get text_220 => 'Taiwan Pass';
 
   @override
-  String get text_221 => 'Select a region.';
+  String get text_221 => 'Select a region';
 
   @override
-  String get text_222 => 'Home Page';
+  String get text_222 => 'Home';
 
   @override
-  String get text_223 => 'Itinerary';
+  String get text_223 => 'Trips';
 
   @override
-  String get text_224 => 'Mine.';
+  String get text_224 => 'Me';
 
   @override
   String get text_225 => 'Taichung City Testing';
@@ -706,7 +706,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_228 => 'MRT Information';
 
   @override
-  String get text_229 => 'Select the county/city.';
+  String get text_229 => 'Select a city or county';
 
   @override
   String get text_230 => 'View MRT routes and information.';
@@ -909,7 +909,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_295 => '\\nTop 10 stations results:';
 
   @override
-  String get text_296 => 'Unable to reach.';
+  String get text_296 => 'Unreachable';
 
   @override
   String get text_297 => 'Departure Time / Frequency';
@@ -928,7 +928,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'There are no available schedules for this city at the moment.';
 
   @override
-  String get text_302 => 'In operation.';
+  String get text_302 => 'In service';
 
   @override
   String get text_303 => 'Not in operation';
@@ -970,7 +970,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_315 => 'Now';
 
   @override
-  String get text_316 => 'approaching';
+  String get text_316 => 'Arriving';
 
   @override
   String get text_317 => 'The shift is over.';
@@ -1040,25 +1040,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_338 => 'Failed to load route';
 
   @override
-  String get text_339 => 'No data available.';
+  String get text_339 => 'No data';
 
   @override
-  String get text_340 => 'Station passed.';
+  String get text_340 => 'Departed';
 
   @override
-  String get text_341 => 'Favorite added successfully.';
+  String get text_341 => 'Added to favorites';
 
   @override
-  String get text_342 => 'Added to favorites.';
+  String get text_342 => 'Already in favorites';
 
   @override
-  String get text_343 => 'Collection failed.';
+  String get text_343 => 'Couldn\'t add to favorites';
 
   @override
   String get text_344 => 'View detailed information';
 
   @override
-  String get text_345 => 'Save this route.';
+  String get text_345 => 'Save this route';
 
   @override
   String get text_346 => 'View route map';
@@ -1073,7 +1073,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_349 => 'Automatic updates have been stopped.';
 
   @override
-  String get text_350 => 'Recently,';
+  String get text_350 => 'Nearest';
 
   @override
   String get text_351 => 'Bus stop options';
@@ -1110,13 +1110,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'There is no estimated time for the bus service at this moment.';
 
   @override
-  String get text_362 => 'Invalid time format.';
+  String get text_362 => 'Invalid time format';
 
   @override
   String get text_363 => 'Bus history information';
 
   @override
-  String get text_364 => 'Search for site names';
+  String get text_364 => 'Search station name';
 
   @override
   String get text_365 => 'No matching data found.';
@@ -1149,13 +1149,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_374 => 'Charging rate';
 
   @override
-  String get text_375 => 'For more details, please see the App.';
+  String get text_375 => 'See the app for details';
 
   @override
   String get text_376 => 'Parking rates';
 
   @override
-  String get text_377 => 'Subject to the actual situation on site.';
+  String get text_377 => 'Subject to on-site conditions';
 
   @override
   String get text_378 => 'Contact';
@@ -1188,7 +1188,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_387 => 'Full';
 
   @override
-  String get text_388 => 'Under maintenance.';
+  String get text_388 => 'Under maintenance';
 
   @override
   String get text_389 => 'Tesla';
@@ -1200,8 +1200,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_391 => 'No available charging ports available.';
 
   @override
-  String get text_392 =>
-      'This site does not provide charging services at the moment.';
+  String get text_392 => 'This station doesn\'t offer charging right now.';
 
   @override
   String get text_393 => 'High-speed train schedule';
@@ -1213,7 +1212,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_395 => 'This itinerary already exists.';
 
   @override
-  String get text_396 => 'Trip added successfully.';
+  String get text_396 => 'Trip added';
 
   @override
   String get text_397 => 'Failed to add the itinerary.';
@@ -1258,7 +1257,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_410 => 'Terminal';
 
   @override
-  String get text_411 => 'Normal docking.';
+  String get text_411 => 'Regular stop';
 
   @override
   String get text_412 => 'Beigao Time';
@@ -1267,7 +1266,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_413 => 'Number of seats';
 
   @override
-  String get text_414 => 'Failed to retrieve site information';
+  String get text_414 => 'Couldn\'t load station information';
 
   @override
   String get text_415 => 'Bus stop';
@@ -1316,7 +1315,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_429 => 'Unknown departure location';
 
   @override
-  String get text_430 => 'No data available.';
+  String get text_430 => 'No data';
 
   @override
   String get text_431 => 'City_Station Name';
@@ -1329,7 +1328,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_433 => 'No content';
 
   @override
-  String get text_434 => 'User refuses notifications.';
+  String get text_434 => 'Notifications declined';
 
   @override
   String get text_435 => 'Notification Center';
@@ -1558,7 +1557,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_507 => 'Fees';
 
   @override
-  String get text_508 => 'No information available.';
+  String get text_508 => 'No information';
 
   @override
   String get text_509 => 'The map cannot be opened.';
@@ -1627,7 +1626,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_530 => 'Remaining parking spaces';
 
   @override
-  String get text_531 => 'Yes.';
+  String get text_531 => 'Yes';
 
   @override
   String get text_532 => 'No';
@@ -1642,7 +1641,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_535 => 'Navigate';
 
   @override
-  String get text_536 => 'Plane';
+  String get text_536 => 'Surface lot';
 
   @override
   String get text_537 => '3D';
@@ -1793,7 +1792,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_585 => 'Train';
 
   @override
-  String get text_586 => 'High-speed rail';
+  String get text_586 => 'HSR';
 
   @override
   String get text_587 => 'Metro';
@@ -1802,10 +1801,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_588 => 'Bus';
 
   @override
-  String get text_589 => 'Plane';
+  String get text_589 => 'Flights';
 
   @override
-  String get text_590 => 'Passenger Transport';
+  String get text_590 => 'Intercity bus';
 
   @override
   String get text_591 => 'Municipal Government Station';
@@ -1838,19 +1837,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_600 => 'Loading route data...';
 
   @override
-  String get text_601 => 'Select a route.';
+  String get text_601 => 'Select a route';
 
   @override
   String get text_602 => 'Please select a route.';
 
   @override
-  String get text_603 => 'Confirm the itinerary.';
+  String get text_603 => 'Confirm trip';
 
   @override
   String get text_604 => 'Itinerary Planning';
 
   @override
-  String get text_605 => 'Please select.';
+  String get text_605 => 'Select';
 
   @override
   String get text_606 => 'Select the destination station.';
@@ -1862,7 +1861,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_608 => 'Search for routes';
 
   @override
-  String get text_609 => 'Select a category.';
+  String get text_609 => 'Select a category';
 
   @override
   String get text_610 => 'Add route \$route to the following categories:';
@@ -1883,7 +1882,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_615 => 'Add to commuting to work';
 
   @override
-  String get text_616 => 'Select a site.';
+  String get text_616 => 'Select a stop';
 
   @override
   String get text_617 => 'Enter the station name to search...';
@@ -1892,13 +1891,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_618 => 'No relevant sites found.';
 
   @override
-  String get text_619 => 'Confirm selection.';
+  String get text_619 => 'Confirm';
 
   @override
   String get text_620 => 'Search';
 
   @override
-  String get text_621 => 'Not yet obtained.';
+  String get text_621 => 'Not available yet';
 
   @override
   String get text_622 => 'Enzan Interchange';
@@ -2034,7 +2033,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_664 => 'Cross-day travel';
 
   @override
-  String get text_665 => 'On-time operation.';
+  String get text_665 => 'Running on time';
 
   @override
   String get text_666 => 'Real-time information';
@@ -2069,7 +2068,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_675 => 'Parent-Child Carriage';
 
   @override
-  String get text_676 => 'Testers for the BETA version';
+  String get text_676 => 'Beta testers';
 
   @override
   String get text_677 => 'Historical Itinerary';
@@ -2375,10 +2374,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_776 => 'Searching for flights...';
 
   @override
-  String get text_777 => 'Search failed.';
+  String get text_777 => 'Search failed';
 
   @override
-  String get text_778 => 'No flights found.';
+  String get text_778 => 'No flights found';
 
   @override
   String get text_779 => 'Please check whether the flight number is correct.';
@@ -2411,7 +2410,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_788 => 'Delayed';
 
   @override
-  String get text_789 => 'On time.';
+  String get text_789 => 'On time';
 
   @override
   String get text_790 => 'Baggage carousel';
@@ -2429,7 +2428,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_794 => 'No relevant flight information found.';
 
   @override
-  String get text_795 => 'Retry the query.';
+  String get text_795 => 'Search again';
 
   @override
   String get text_796 => 'Station arrival reminder';
@@ -2530,7 +2529,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_827 => 'Line information';
 
   @override
-  String get text_828 => 'No data available.';
+  String get text_828 => 'No data';
 
   @override
   String get text_829 => 'Unknown range';
@@ -2618,7 +2617,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'After selecting the station, you can set the search time. The default is the most recent departure time.';
 
   @override
-  String get text_856 => 'Home Page';
+  String get text_856 => 'Home';
 
   @override
   String get text_857 => 'First-class station';
@@ -2676,7 +2675,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_874 => 'Loading train information...';
 
   @override
-  String get text_875 => 'Loading failed.';
+  String get text_875 => 'Couldn\'t load';
 
   @override
   String get text_876 => 'No train information available at this time.';
@@ -2694,7 +2693,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_880 => 'Fast';
 
   @override
-  String get text_881 => 'On time.';
+  String get text_881 => 'On time';
 
   @override
   String get text_882 => 'Juguang';
@@ -2715,7 +2714,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_887 => 'Train number';
 
   @override
-  String get text_888 => 'Train is departing.';
+  String get text_888 => 'Departs';
 
   @override
   String get text_889 => 'Vehicle Model';
@@ -2803,7 +2802,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_916 => 'Location service is not enabled.';
 
   @override
-  String get text_917 => 'Location access denied.';
+  String get text_917 => 'Location permission denied';
 
   @override
   String get text_918 => 'Location access has been permanently denied.';
@@ -2828,7 +2827,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get text_924 => 'Hsinchu';
 
   @override
-  String get text_925 => 'Select a station.';
+  String get text_925 => 'Select a station';
 
   @override
   String get text_926 => 'Type';
@@ -3792,4 +3791,1798 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get busHistoryDirection => 'Direction';
+
+  @override
+  String get appTitle => 'Taiwan Pass';
+
+  @override
+  String get commonRetry => 'Retry';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonConfirm => 'OK';
+
+  @override
+  String get commonRefresh => 'Refresh';
+
+  @override
+  String get commonMoreOptions => 'More options';
+
+  @override
+  String get commonAll => 'All';
+
+  @override
+  String get commonDetails => 'Details';
+
+  @override
+  String get commonInfo => 'Info';
+
+  @override
+  String get commonNoData => 'No data';
+
+  @override
+  String get commonUnknown => 'Unknown';
+
+  @override
+  String get commonOther => 'Other';
+
+  @override
+  String get commonLoading => 'Loading…';
+
+  @override
+  String get commonLoadFailed => 'Couldn\'t load data. Please try again later.';
+
+  @override
+  String get commonTryAgainLater =>
+      'Something went wrong. Please try again later.';
+
+  @override
+  String get commonSkip => 'Skip';
+
+  @override
+  String get commonNext => 'Next';
+
+  @override
+  String get commonBack => 'Back';
+
+  @override
+  String get commonGetStarted => 'Get started';
+
+  @override
+  String get commonUntitled => 'Untitled';
+
+  @override
+  String get commonNoContent => 'No content';
+
+  @override
+  String get commonCannotOpenLink => 'Couldn\'t open the link';
+
+  @override
+  String commonPageIndicator(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String commonEmptyWithSubject(String subject) {
+    return 'Nothing in $subject yet';
+  }
+
+  @override
+  String commonErrorWithDetail(String detail) {
+    return 'Error: $detail';
+  }
+
+  @override
+  String commonSavedToFavorites(String name) {
+    return '$name added to favorites';
+  }
+
+  @override
+  String commonAlreadyInFavorites(String name) {
+    return '$name is already in your favorites';
+  }
+
+  @override
+  String commonUpdatedMinutesAgo(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Updated $minutes min ago',
+      one: 'Updated 1 min ago',
+      zero: 'Updated just now',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes min',
+      one: '1 min',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hr',
+      one: '1 hr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitHoursMinutes(int hours, int minutes) {
+    return '$hours hr $minutes min';
+  }
+
+  @override
+  String unitSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String unitVehicles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bikes',
+      one: '1 bike',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitDocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count docks',
+      one: '1 dock',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitStations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stations',
+      one: '1 station',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitNotifications(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notifications',
+      one: '1 notification',
+      zero: 'No notifications',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String distanceToDestination(String distance) {
+    return '$distance to destination';
+  }
+
+  @override
+  String distanceLabel(String distance) {
+    return '$distance away';
+  }
+
+  @override
+  String walkMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'About $minutes min walk',
+      one: 'About 1 min walk',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get transportRail => 'Rail';
+
+  @override
+  String get transportIntercityBus => 'Intercity bus';
+
+  @override
+  String get transportTaxi => 'Taxi';
+
+  @override
+  String get settingsThemeMode => 'Theme';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsThemeSystem => 'System default';
+
+  @override
+  String get settingsLanguageSystem => 'System default';
+
+  @override
+  String get settingsLanguageZhTw => '繁體中文';
+
+  @override
+  String get settingsLanguageEn => 'English';
+
+  @override
+  String get settingsReplayOnboarding => 'Replay the tour';
+
+  @override
+  String get settingsReplayOnboardingSubtitle =>
+      'See Taiwan Pass\'s key features again';
+
+  @override
+  String get settingsPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get settingsTermsOfService => 'Terms of service';
+
+  @override
+  String get settingsAppUpdates => 'App updates';
+
+  @override
+  String get settingsQaDiagnostics =>
+      'QA diagnostics (Crashlytics / performance)';
+
+  @override
+  String get settingsClearSchedulesFailed =>
+      'Couldn\'t clear schedules. Please try again.';
+
+  @override
+  String settingsVersionLabel(String version, String build) {
+    return 'Version $version ($build)';
+  }
+
+  @override
+  String get onboardingEyebrow1 => 'ALL IN ONE';
+
+  @override
+  String get onboardingTitle1 => 'All your transit,\nin one app';
+
+  @override
+  String get onboardingBody1 =>
+      'Bus, metro, TRA, HSR and flight info,\nall in one place.';
+
+  @override
+  String get onboardingEyebrow2 => 'REAL TIME';
+
+  @override
+  String get onboardingTitle2 => 'Check live updates\nbefore you go';
+
+  @override
+  String get onboardingBody2 =>
+      'Bus arrivals, YouBike docks and road info,\nso you know what to expect.';
+
+  @override
+  String get onboardingEyebrow3 => 'SMART PLANNING';
+
+  @override
+  String get onboardingTitle3 => 'Smoother transfers,\nfaster trips';
+
+  @override
+  String get onboardingBody3 =>
+      'Multimodal routes and transfer tips,\nwith GPS guidance for the last mile.';
+
+  @override
+  String get onboardingEyebrow4 => 'MADE FOR YOU';
+
+  @override
+  String get onboardingTitle4 => 'Your usual trips,\none tap away';
+
+  @override
+  String get onboardingBody4 =>
+      'Save favorite routes, set preferences,\nand never miss an important alert.';
+
+  @override
+  String get onboardingTagArrivals => 'Arrival times';
+
+  @override
+  String get onboardingTagRoadAlerts => 'Road alerts';
+
+  @override
+  String get onboardingTagRoutePlanning => 'Route planning';
+
+  @override
+  String get onboardingTagTransfers => 'Transfer tips';
+
+  @override
+  String get onboardingTagGpsNavigation => 'GPS navigation';
+
+  @override
+  String get onboardingTagFavoriteRoutes => 'Saved routes';
+
+  @override
+  String get onboardingTagPreferences => 'Preferences';
+
+  @override
+  String get onboardingTagNotifications => 'Notifications';
+
+  @override
+  String onboardingSlideSemantics(String eyebrow, String title) {
+    return '$eyebrow: $title';
+  }
+
+  @override
+  String get splashLoadingSemantics => 'Loading Taiwan Pass';
+
+  @override
+  String get legalPrivacyHeading => 'Taiwan Pass Privacy Policy';
+
+  @override
+  String get legalTermsHeading => 'Taiwan Pass Terms of Service';
+
+  @override
+  String legalLastUpdated(String date) {
+    return 'Last updated: $date';
+  }
+
+  @override
+  String get legalPrivacyDataTitle => 'Data we collect';
+
+  @override
+  String get legalPrivacyDataBody =>
+      'Taiwan Pass may process account details, device and app diagnostics, location, transit searches and saved items. Location is used only for nearby stops, route planning and navigation. Notifications are used only for transit reminders and service notices.';
+
+  @override
+  String get legalPrivacyUseTitle =>
+      'How data is used and third-party services';
+
+  @override
+  String get legalPrivacyUseBody =>
+      'Data is used to provide transit information, sync favorites, send notifications, diagnose errors and improve the service. Some features rely on Firebase, Google Maps, transit data and weather services, each of which handles data under its own privacy policy.';
+
+  @override
+  String get legalPrivacyRetentionTitle => 'Retention and deletion';
+
+  @override
+  String get legalPrivacyRetentionBody =>
+      'Preferences and cache are stored on your device. Signed-in users can delete their account from the profile page; account data is then handled under our retention policy. You can revoke location, camera and notification permissions in system settings at any time.';
+
+  @override
+  String get legalPrivacyContactTitle => 'Contact';
+
+  @override
+  String get legalPrivacyContactBody =>
+      'If you have questions about your data, contact the maintainers through the in-app feedback channel.';
+
+  @override
+  String get legalTermsServiceTitle => 'The service';
+
+  @override
+  String get legalTermsServiceBody =>
+      'Taiwan Pass provides bus, metro, rail, flight, bike-share and other transit information. Data comes from third-party services and may be delayed or temporarily unavailable due to source updates, network or system conditions.';
+
+  @override
+  String get legalTermsSafetyTitle => 'Safety and responsibility';
+
+  @override
+  String get legalTermsSafetyBody =>
+      'Use the app safely and lawfully. Live information and route suggestions are for reference only; always follow on-site signs, operator notices and traffic laws. Do not use your device while driving.';
+
+  @override
+  String get legalTermsAccountTitle => 'Accounts and content';
+
+  @override
+  String get legalTermsAccountBody =>
+      'Keep your account details safe, and do not use the app unlawfully, to disrupt the service or to infringe on others\' rights. The service may change due to maintenance, regulations or data source changes.';
+
+  @override
+  String get legalTermsChangesTitle => 'Changes to these terms';
+
+  @override
+  String get legalTermsChangesBody =>
+      'When these terms change, the latest version will be available in the app. Continuing to use the service means you have read and agree to the updated terms.';
+
+  @override
+  String get updateChecking => 'Checking for updates…';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Version $version is available.';
+  }
+
+  @override
+  String get updateLatest => 'You\'re on the latest version.';
+
+  @override
+  String get updateFailed =>
+      'Couldn\'t check for updates. Please try again later.';
+
+  @override
+  String get updateOpenFailed => 'Couldn\'t open the release page.';
+
+  @override
+  String get updateCurrentVersionUnknown => 'Installed version unavailable';
+
+  @override
+  String updateCurrentVersion(String version) {
+    return 'Current version: $version';
+  }
+
+  @override
+  String get updateCheck => 'Check for updates';
+
+  @override
+  String get updateReleaseNotes => 'Release notes';
+
+  @override
+  String get updateViewRelease => 'View release';
+
+  @override
+  String youbikeStationId(String id) {
+    return 'Station #$id';
+  }
+
+  @override
+  String get youbikeNavigate => 'Directions';
+
+  @override
+  String get youbikeAvailableBikes => 'Bikes available';
+
+  @override
+  String get youbikeAvailableDocks => 'Open docks';
+
+  @override
+  String youbikeTotalDocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count docks in total',
+      one: '1 dock in total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youbikeCapacityShort(int count) {
+    return '$count docks';
+  }
+
+  @override
+  String get youbikeServiceNormal => 'Station operating normally';
+
+  @override
+  String get youbikeNearbyStations => 'Other stations nearby';
+
+  @override
+  String get youbikeLiveStatus => 'Live';
+
+  @override
+  String get youbikeLoadStationsFailed =>
+      'Couldn\'t load stations. Tap to retry.';
+
+  @override
+  String youbikeMarkerCapacity(int count) {
+    return 'Docks: $count';
+  }
+
+  @override
+  String get youbikeUnitBikes => 'bikes';
+
+  @override
+  String get youbikeUnitDocks => 'docks';
+
+  @override
+  String get busFareETicketNote =>
+      '4. Accepted e-tickets include EasyCard, iPASS and icash 2.0.';
+
+  @override
+  String get busPlateDetailsTitle => 'Bus plate details';
+
+  @override
+  String busPickDepartureStopTowards(String destination) {
+    return 'Choose departure stop (towards $destination)';
+  }
+
+  @override
+  String get busStopOrderAsc => 'Stop order 1→10';
+
+  @override
+  String get busStopOrderDesc => 'Stop order 10→1';
+
+  @override
+  String busTowards(String destination) {
+    return 'To $destination';
+  }
+
+  @override
+  String busStopNameLabel(String name) {
+    return 'Stop: $name';
+  }
+
+  @override
+  String busSavedItems(String stop) {
+    return 'Saved items for $stop';
+  }
+
+  @override
+  String busStopAlreadySaved(String stop) {
+    return '$stop is already saved';
+  }
+
+  @override
+  String get busGpsTimeMissing => 'GPS time unavailable. Showing raw position.';
+
+  @override
+  String get busPositionEstimated => 'Estimated position';
+
+  @override
+  String get busPositionGps => 'GPS position';
+
+  @override
+  String get busLiveBusTitle => 'Live bus';
+
+  @override
+  String busPlateTitle(String plate) {
+    return 'Bus $plate';
+  }
+
+  @override
+  String busLiveRouteStatus(String route, String status) {
+    return 'Route: $route · $status';
+  }
+
+  @override
+  String busEstimateMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'ETA: $minutes min',
+      one: 'ETA: 1 min',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get busReminderStopIncomplete =>
+      'Stop data is incomplete, so a reminder can\'t be set.';
+
+  @override
+  String busReminderSet(String stop) {
+    return 'Arrival reminder set: $stop';
+  }
+
+  @override
+  String get busReminderFailed =>
+      'Couldn\'t set the reminder. Please try again later.';
+
+  @override
+  String get busReminderChannelName => 'Arrival reminders';
+
+  @override
+  String get busReminderTitle => 'Bus arrival reminder';
+
+  @override
+  String busReminderBody(String route, String stop) {
+    return '$route is arriving at $stop soon.';
+  }
+
+  @override
+  String get busReminderTestTitle => 'Arrival reminder test';
+
+  @override
+  String get busReminderTestBody => 'This is a Taiwan Pass test notification.';
+
+  @override
+  String get airportTransportWenhuLine => 'Taipei Metro Wenhu Line';
+
+  @override
+  String get airportTransportSongshanDirect =>
+      'Songshan Airport Station, straight to the city';
+
+  @override
+  String get airportTransportBus => 'City bus';
+
+  @override
+  String get airportTransportBusMultiple => 'Served by several bus routes';
+
+  @override
+  String get airportTransportTaxiRank => 'Taxi rank';
+
+  @override
+  String get airportTransportStopOutside => 'Stop outside the terminal';
+
+  @override
+  String get airportTransportBusToCity => 'Several bus routes to the city';
+
+  @override
+  String get airportTransportAvailableInAirport => 'Available in the terminal';
+
+  @override
+  String get airportTransportKaohsiungRedLine => 'Kaohsiung Metro Red Line';
+
+  @override
+  String get airportTransportKaohsiungR4 =>
+      'Kaohsiung International Airport Station (R4)';
+
+  @override
+  String get airportTransportBusOrTaxi => 'Bus / taxi';
+
+  @override
+  String get airportTransportMultipleToCity => 'Several routes to the city';
+
+  @override
+  String get airportTransportAtTerminal => 'Available at the terminal';
+
+  @override
+  String get airportTransportToTainan => 'To downtown Tainan';
+
+  @override
+  String get airportTransportOutsideTerminal => 'Board outside the terminal';
+
+  @override
+  String get airportTransportToHualien => 'To Hualien City';
+
+  @override
+  String get airportTransportToTaitung => 'To Taitung City';
+
+  @override
+  String get airportTransportServiceOutside => 'Service outside the terminal';
+
+  @override
+  String get airportTransportToChiayi => 'To downtown Chiayi / railway station';
+
+  @override
+  String get airportTransportLocalRoutes => 'Local township routes';
+
+  @override
+  String get airportTransportPenghu => 'Connects across Penghu\'s main island';
+
+  @override
+  String get airportTransportBoardOutside => 'Board outside the terminal';
+
+  @override
+  String airportFlightNumberFormatted(String flightNumber) {
+    return 'Formatted as $flightNumber';
+  }
+
+  @override
+  String get airportFlightNumberExample => 'e.g. CI123, BR196, JL809';
+
+  @override
+  String get airportStatusDeparted => 'Departed';
+
+  @override
+  String get airportStatusArrived => 'Arrived';
+
+  @override
+  String get airportStatusCancelled => 'Cancelled';
+
+  @override
+  String get airportStatusDelayed => 'Delayed';
+
+  @override
+  String airportScheduledTime(String time) {
+    return 'Scheduled: $time';
+  }
+
+  @override
+  String airportActualTime(String time) {
+    return 'Actual: $time';
+  }
+
+  @override
+  String get airportEstimatedTime => 'Estimated: ';
+
+  @override
+  String airportRemark(String remark) {
+    return 'Note: $remark';
+  }
+
+  @override
+  String airportTerminal(String airport, String terminal) {
+    return '$airport Terminal $terminal';
+  }
+
+  @override
+  String airportEstimatedTimeValue(String time) {
+    return 'Estimated: $time';
+  }
+
+  @override
+  String get parkingUnnamed => 'Unnamed parking lot';
+
+  @override
+  String get parkingNoAddress => 'No address available';
+
+  @override
+  String get parkingNoDescription => 'No operating details';
+
+  @override
+  String get parkingNoFare => 'No fare information';
+
+  @override
+  String get parkingCapacityPlenty => 'Plenty';
+
+  @override
+  String get parkingCapacityModerate => 'Moderate';
+
+  @override
+  String get parkingCapacityLimited => 'Limited';
+
+  @override
+  String get parkingTypeSurface => 'Surface lot';
+
+  @override
+  String get parkingTypeMultiStorey => 'Multi-storey';
+
+  @override
+  String get parkingTypeUnderground => 'Underground';
+
+  @override
+  String get parkingTypeTower => 'Parking tower';
+
+  @override
+  String get parkingTypeMechanical => 'Mechanical';
+
+  @override
+  String get parkingTypeMixed => 'Mixed types';
+
+  @override
+  String get parkingChargeHourly => 'Hourly';
+
+  @override
+  String get parkingChargePerEntry => 'Per entry';
+
+  @override
+  String get parkingChargeMonthly => 'Monthly';
+
+  @override
+  String get parkingChargeFree => 'Free';
+
+  @override
+  String parkingCoordinates(String lat, String lng) {
+    return 'Lat $lat, Lng $lng';
+  }
+
+  @override
+  String get railEnterValidTrainNo => 'Enter a valid train number.';
+
+  @override
+  String get railPastTimeNotAllowed =>
+      'You can\'t pick a time in the past. Please choose again.';
+
+  @override
+  String railStationTitle(String station) {
+    return '$station Station';
+  }
+
+  @override
+  String railElevatorInfo(String info) {
+    return 'Elevators: $info';
+  }
+
+  @override
+  String railQueryTrainFailed(String trainNo) {
+    return 'Couldn\'t look up train $trainNo';
+  }
+
+  @override
+  String railTrainNumber(String trainNo) {
+    return 'Train $trainNo';
+  }
+
+  @override
+  String railTransferWait(int minutes) {
+    return '$minutes min transfer';
+  }
+
+  @override
+  String railTransferStation(String station) {
+    return 'Change at $station';
+  }
+
+  @override
+  String railLiveStale(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Live data may be out of date (updated $minutes min ago)',
+      one: 'Live data may be out of date (updated 1 min ago)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get railLiveUnavailable => 'Live data is temporarily unavailable';
+
+  @override
+  String railDelayMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes min late',
+      one: '1 min late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get railAddToTrips => 'Add to trips';
+
+  @override
+  String get railTripTagCommute => 'Commute';
+
+  @override
+  String get railTripTagTravel => 'Travel';
+
+  @override
+  String get railTrainInfo => 'Train info';
+
+  @override
+  String railCarFormation(int cars, String formation) {
+    return '$cars cars ($formation)';
+  }
+
+  @override
+  String railSeat(String seat) {
+    return 'Seat: $seat';
+  }
+
+  @override
+  String railSeatUpdatedAt(String time) {
+    return 'Seats $time';
+  }
+
+  @override
+  String railTrainSeries(String series) {
+    return '$series trainset';
+  }
+
+  @override
+  String railSeatCount(int count) {
+    return '$count seats';
+  }
+
+  @override
+  String get railInvalidUrl => 'Invalid URL';
+
+  @override
+  String get railThsrBrand => 'Taiwan High Speed Rail';
+
+  @override
+  String get bikePredictionTitle => 'Availability forecast';
+
+  @override
+  String get bikePredictionNoData => 'No forecast available';
+
+  @override
+  String get bikePredictionUnavailable => 'Forecast temporarily unavailable';
+
+  @override
+  String bikePredictionTimeLabel(String time, String weekday) {
+    return '$time ($weekday)';
+  }
+
+  @override
+  String bikePredictionTimeLabelTomorrow(String time, String weekday) {
+    return '$time (tomorrow, $weekday)';
+  }
+
+  @override
+  String get bikePredictionRentable => 'Bikes (forecast)';
+
+  @override
+  String get bikePredictionReturnable => 'Docks (forecast)';
+
+  @override
+  String bikePredictionGeneral(int count) {
+    return 'Standard $count';
+  }
+
+  @override
+  String bikePredictionElectric(int count) {
+    return 'E-bike $count';
+  }
+
+  @override
+  String bikePredictionBasis(String weekday, int window, int samples) {
+    return 'Based on $samples past samples from ${weekday}s, ±$window min';
+  }
+
+  @override
+  String bikePredictionConfidence(String level, int samples) {
+    return '$level confidence · $samples samples';
+  }
+
+  @override
+  String get confidenceHigh => 'High';
+
+  @override
+  String get confidenceMedium => 'Medium';
+
+  @override
+  String get confidenceLow => 'Low';
+
+  @override
+  String get youbikePickStation => 'Select a station';
+
+  @override
+  String youbikeNoMatch(String query) {
+    return 'No stations match \"$query\"';
+  }
+
+  @override
+  String get weatherNotConfigured =>
+      'Weather service isn\'t configured (WEATHER_API_KEY).';
+
+  @override
+  String get weatherUnavailable =>
+      'Weather is unavailable right now. Please try again later.';
+
+  @override
+  String get weatherLoading => 'Loading weather…';
+
+  @override
+  String earthquakeReportTitle(String magnitude) {
+    return 'Significant earthquake report (M$magnitude)';
+  }
+
+  @override
+  String earthquakeReportBody(String time, String location, String content) {
+    return 'Time: $time\nLocation: $location\n\n$content';
+  }
+
+  @override
+  String trafficGpsAccuracy(String meters) {
+    return 'Accuracy: about $meters m';
+  }
+
+  @override
+  String trafficHeading(String direction) {
+    return 'Heading: $direction';
+  }
+
+  @override
+  String get trafficLiveSpeed => 'Live speed (km/h)';
+
+  @override
+  String trafficImpact(String impact) {
+    return 'Impact: $impact';
+  }
+
+  @override
+  String trafficBlockedLanes(String lanes) {
+    return 'Lanes blocked: $lanes';
+  }
+
+  @override
+  String trafficSource(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String trafficPublishedAt(String time) {
+    return 'Published: $time';
+  }
+
+  @override
+  String trafficAheadWarning(String event) {
+    return '⚠️ Ahead: $event';
+  }
+
+  @override
+  String notificationCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notifications',
+      one: '1 notification',
+      zero: 'No notifications',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String profileCheckInSuccess(String city) {
+    return 'Checked in at $city! 📍';
+  }
+
+  @override
+  String profileVersionInfo(String version, String build) {
+    return 'Version: $version\nBuild: $build';
+  }
+
+  @override
+  String get profileCopyToken => 'Copy token';
+
+  @override
+  String get profileInvalidToken => 'Invalid token';
+
+  @override
+  String speedometerCalibrated(String factor) {
+    return 'Calibrated: ${factor}x';
+  }
+
+  @override
+  String speedometerDecimalPlaces(int places) {
+    String _temp0 = intl.Intl.pluralLogic(
+      places,
+      locale: localeName,
+      other: '$places decimals',
+      one: '1 decimal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String speedometerSpeedLimit(String unit) {
+    return 'Speed limit ($unit)';
+  }
+
+  @override
+  String get speedometerHudWarning => 'HUD warning';
+
+  @override
+  String speedometerCalibrationFactor(String factor) {
+    return 'Calibration factor: $factor';
+  }
+
+  @override
+  String speedometerReferenceSpeed(String unit) {
+    return 'Reference speed ($unit)';
+  }
+
+  @override
+  String speedometerCurrentSpeed(String speed) {
+    return 'Current speed: $speed';
+  }
+
+  @override
+  String trafficPublishedUpdated(String published, String updated) {
+    return 'Published: $published · Updated: $updated';
+  }
+
+  @override
+  String get mileageTitle => 'Rail & flight mileage';
+
+  @override
+  String get mileageTotal => 'Total distance';
+
+  @override
+  String get mileageCloudSyncFailed =>
+      'Cloud sync failed. Your records are still saved on this device.';
+
+  @override
+  String get mileageQrRead =>
+      'QR code read. Add the origin and destination, then save.';
+
+  @override
+  String get mileageEnterStations =>
+      'Enter the origin and destination stations.';
+
+  @override
+  String get mileageSameStations => 'Origin and destination must be different.';
+
+  @override
+  String get mileageEnterTrainNo => 'Enter the train number.';
+
+  @override
+  String get mileageEnterTime => 'Enter the time.';
+
+  @override
+  String get mileageTimeFormatError =>
+      'Invalid time format (yyyy/MM/dd HH:mm).';
+
+  @override
+  String mileageAdded(String distance) {
+    return 'Added $distance';
+  }
+
+  @override
+  String get mileageCalcFailed =>
+      'Station not found, or distance couldn\'t be calculated.';
+
+  @override
+  String get mileageEnterFlight => 'Enter the airline and flight number.';
+
+  @override
+  String get mileageEnterAirports =>
+      'Enter the departure and arrival airports.';
+
+  @override
+  String get mileageEnterDistance => 'Enter a valid flight distance.';
+
+  @override
+  String get mileageSignInRequired => 'Sign in to save flight records.';
+
+  @override
+  String get mileageFlightAdded => 'Flight record added.';
+
+  @override
+  String get mileageFlightSyncFailed =>
+      'Couldn\'t sync the flight record. Please try again later.';
+
+  @override
+  String get mileageOrigin => 'From';
+
+  @override
+  String get mileageDestination => 'To';
+
+  @override
+  String get mileageTrainNo => 'Train no.';
+
+  @override
+  String get mileageTime => 'Time';
+
+  @override
+  String get mileageScanQr => 'Scan QR';
+
+  @override
+  String get mileageAddRecord => 'Add record';
+
+  @override
+  String get mileageAirline => 'Airline';
+
+  @override
+  String get mileageFlightNo => 'Flight no.';
+
+  @override
+  String get mileageDepartureAirport => 'From airport';
+
+  @override
+  String get mileageArrivalAirport => 'To airport';
+
+  @override
+  String get mileageTravelDate => 'Travel date';
+
+  @override
+  String get mileageFlightDistance => 'Flight distance (km)';
+
+  @override
+  String get mileageNoteOptional => 'Note (optional)';
+
+  @override
+  String get mileageAddFlight => 'Add flight record';
+
+  @override
+  String get mileageNoRailRecords => 'No rail trips yet';
+
+  @override
+  String get mileageRailRecords => 'Rail trips';
+
+  @override
+  String get mileageNoFlightRecords => 'No flights yet';
+
+  @override
+  String get mileageFlightRecords => 'Flights';
+
+  @override
+  String get mileageScanTicketQr => 'Scan ticket QR';
+
+  @override
+  String get metroTitle => 'Metro';
+
+  @override
+  String get metroTabMap => 'Map';
+
+  @override
+  String get metroTabPlan => 'Plan';
+
+  @override
+  String get metroTabLines => 'Lines';
+
+  @override
+  String get metroTabPlanEmpty => 'Pick stops';
+
+  @override
+  String get metroPickRest => 'Pick one more';
+
+  @override
+  String get metroRefresh => 'Refresh';
+
+  @override
+  String get metroSearchHint => 'Search name or code';
+
+  @override
+  String get metroClear => 'Clear';
+
+  @override
+  String get metroAllLines => 'All lines';
+
+  @override
+  String get metroRetry => 'Retry';
+
+  @override
+  String get metroLoading => 'Loading…';
+
+  @override
+  String get metroEmptyStations => 'No matching stations';
+
+  @override
+  String get metroEmptySystem => 'No data for this system';
+
+  @override
+  String get metroZoomIn => 'Zoom in';
+
+  @override
+  String get metroZoomOut => 'Zoom out';
+
+  @override
+  String get metroResetView => 'Reset view';
+
+  @override
+  String get metroStaleBanner => 'Could not refresh. Showing cached data.';
+
+  @override
+  String get metroGeometryLoading => 'Loading line geometry…';
+
+  @override
+  String get metroGeometryFallback =>
+      'Line geometry unavailable. Showing station-to-station links.';
+
+  @override
+  String get metroStationsNoPosition =>
+      'No station coordinates, cannot draw the map';
+
+  @override
+  String get metroOpenPlanHint => 'Tap to open the planner';
+
+  @override
+  String get metroSystem => 'Operator';
+
+  @override
+  String get metroCoverShape => 'Line geometry available';
+
+  @override
+  String get metroCoverNoShape => 'No line geometry';
+
+  @override
+  String get metroCoverNoFacility => 'No facility data for this operator';
+
+  @override
+  String get metroCoverNoTransfer =>
+      'No transfer or connection data for this operator';
+
+  @override
+  String get metroAddress => 'Address';
+
+  @override
+  String get metroSetStart => 'Set as start';
+
+  @override
+  String get metroSetEnd => 'Set as end';
+
+  @override
+  String get metroTransferStation => 'Interchange';
+
+  @override
+  String get metroDirections => 'Lines and directions';
+
+  @override
+  String get metroStartPoint => 'From';
+
+  @override
+  String get metroEndPoint => 'To';
+
+  @override
+  String get metroPickStart => 'Select start';
+
+  @override
+  String get metroPickEnd => 'Select end';
+
+  @override
+  String get metroSwap => 'Swap start and end';
+
+  @override
+  String get metroPlanHint => 'Pick a start and an end to see the route';
+
+  @override
+  String get metroNoRoute => 'No connecting path found in the data';
+
+  @override
+  String get metroQuickPickInterchange =>
+      'Interchange stations in this operator';
+
+  @override
+  String get metroCrossSystemNote => 'Includes a cross-operator transfer';
+
+  @override
+  String get metroDerivedNote => 'Some transfers are derived from coordinates';
+
+  @override
+  String get metroNoFareNote =>
+      'Fare and travel time are not in the database, so they are not shown';
+
+  @override
+  String get metroShowOnMap => 'Show on map';
+
+  @override
+  String get metroTransferSection => 'Transfers';
+
+  @override
+  String get metroSameSystemTransfer => 'Same-operator transfer';
+
+  @override
+  String get metroCrossSystemTransfer => 'Cross-operator transfer';
+
+  @override
+  String get metroCandidateLink => 'Possible transfer (not listed in data)';
+
+  @override
+  String get metroDerivedLink => 'Derived from coordinates';
+
+  @override
+  String get metroSqlLink => 'Listed in data';
+
+  @override
+  String get metroOnSite => 'On-site';
+
+  @override
+  String get metroNoTransferLinks =>
+      'No metro transfers listed for this station';
+
+  @override
+  String get metroFacilities => 'Facilities';
+
+  @override
+  String get metroNoFacilityData => 'No facility data for this station';
+
+  @override
+  String get metroNoneListed => 'None listed';
+
+  @override
+  String get metroElevators => 'Elevators';
+
+  @override
+  String get metroInfoSpots => 'Information';
+
+  @override
+  String get metroDrinkingFountains => 'Drinking fountains';
+
+  @override
+  String get metroToilets => 'Restrooms';
+
+  @override
+  String get metroStationMaps => 'Station maps';
+
+  @override
+  String get metroInteriorMaps => 'Interior maps';
+
+  @override
+  String get metroOtherAccess => 'Other connections';
+
+  @override
+  String metroLineCountLabel(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lines',
+      one: '1 line',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String metroStationCountLabel(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stations',
+      one: '1 station',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String metroCoverFacility(int n, int total) {
+    return '$n of $total stations have facility data';
+  }
+
+  @override
+  String metroCoverTransfer(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stations have connection info',
+      one: '1 station has connection info',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String metroCoverCandidates(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n possible cross-operator transfers not listed in the data',
+      one: '1 possible cross-operator transfer not listed in the data',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String metroDataVersion(String v) {
+    return 'Data version $v';
+  }
+
+  @override
+  String metroTowards(String terminal) {
+    return 'To $terminal';
+  }
+
+  @override
+  String metroRouteSummary(int stops, int transfers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      stops,
+      locale: localeName,
+      other: '$stops stops',
+      one: '1 stop',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      transfers,
+      locale: localeName,
+      other: '$transfers transfers',
+      one: '1 transfer',
+      zero: 'no transfers',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String metroRouteSummaryShort(int stops, int transfers) {
+    return '$stops stops · $transfers xfer';
+  }
+
+  @override
+  String metroLegLabel(int stops) {
+    String _temp0 = intl.Intl.pluralLogic(
+      stops,
+      locale: localeName,
+      other: '$stops stops',
+      one: '1 stop',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String metroIntermediateStops(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stops in between',
+      one: '1 stop in between',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String metroTransferAt(String name) {
+    return 'Change at $name';
+  }
+
+  @override
+  String metroDistanceM(int m) {
+    return 'about $m m apart';
+  }
+
+  @override
+  String metroFloor(String f) {
+    return 'Floor $f';
+  }
+
+  @override
+  String get metroErrorTimeout => 'Connection timed out. Please try again.';
+
+  @override
+  String get metroErrorNetwork =>
+      'Can\'t reach the server. Check your connection.';
+
+  @override
+  String get metroErrorServer => 'Server error. Please try again later.';
+
+  @override
+  String get metroErrorFormat => 'Unexpected data format.';
+
+  @override
+  String get metroErrorUnknown => 'Something went wrong.';
+
+  @override
+  String metroCoverageFacility(int facility, int total) {
+    return 'Facilities $facility/$total';
+  }
+
+  @override
+  String metroCoverageTransfer(int transfer) {
+    return 'Transfer info $transfer';
+  }
+
+  @override
+  String get metroCoverageHasMap => 'Line map';
+
+  @override
+  String get metroCoverageNoMap => 'No line map';
+
+  @override
+  String metroMergedNote(String codes) {
+    return 'One physical station. Codes $codes are merged.';
+  }
+
+  @override
+  String metroInterchangeLines(String lines) {
+    return 'Change here between: $lines';
+  }
+
+  @override
+  String get metroModeRail => 'Rail';
+
+  @override
+  String get metroModeBus => 'Bus';
+
+  @override
+  String get metroModeBike => 'Bike';
+
+  @override
+  String get metroModeParking => 'Parking';
+
+  @override
+  String get metroModeAirport => 'Airport';
+
+  @override
+  String get metroBoardTitle => 'Train information';
+
+  @override
+  String get metroBoardLive => 'Live arrivals';
+
+  @override
+  String get metroBoardScheduled => 'Scheduled times (not live)';
+
+  @override
+  String get metroBoardLiveNotProvided =>
+      'Live arrivals aren\'t provided for this system';
+
+  @override
+  String get metroBoardNoLiveNow => 'No live data right now';
+
+  @override
+  String get metroBoardNoData => 'No train information available';
+
+  @override
+  String get metroBoardLoadFailed => 'Couldn\'t load train information';
+
+  @override
+  String metroBoardLiveUpdatedAt(String time) {
+    return 'Live data updated at $time';
+  }
+
+  @override
+  String metroBoardFetchedAt(String time) {
+    return 'Fetched at $time';
+  }
+
+  @override
+  String metroBoardMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes min',
+      one: '1 min',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get metroBoardArriving => 'Arriving';
+
+  @override
+  String metroBoardTowards(String destination) {
+    return 'To $destination';
+  }
+
+  @override
+  String metroBoardDepartsAt(String time) {
+    return 'Departs $time';
+  }
+
+  @override
+  String get metroStatusNotYetDeparted => 'Not yet departed';
+
+  @override
+  String get metroStatusNotStopping => 'Not stopping';
+
+  @override
+  String get metroStatusLastTrainPassed => 'Last train has left';
+
+  @override
+  String get metroStatusNotOperatingToday => 'No service today';
+
+  @override
+  String get metroStatusNormal => 'Operating normally';
+
+  @override
+  String get metroBoardFirstLast => 'First and last trains';
+
+  @override
+  String metroBoardHeadway(int min, int max) {
+    return 'Expected wait $min–$max min (scheduled headway)';
+  }
+
+  @override
+  String get metroBoardExits => 'Exits';
+
+  @override
+  String get metroExitElevator => 'Elevator';
+
+  @override
+  String get metroExitEscalator => 'Escalator';
+
+  @override
+  String get metroExitStairs => 'Stairs';
+
+  @override
+  String metroStationCoordinates(String lat, String lng) {
+    return 'Coordinates $lat, $lng';
+  }
+
+  @override
+  String metroDistanceFromYou(String distance) {
+    return '$distance from you';
+  }
+
+  @override
+  String get metroTabNearby => 'Nearby';
+
+  @override
+  String get metroNearbyNearest => 'Nearest metro station';
+
+  @override
+  String get metroNearbyOthers => 'Other stations nearby';
+
+  @override
+  String get metroNearbyRelocate => 'Locate again';
+
+  @override
+  String get metroNearbyNone => 'No metro stations within 20 km';
+
+  @override
+  String get metroNearbyPrompt =>
+      'Allow location access to find the nearest station';
+
+  @override
+  String distanceMeters(String value) {
+    return '$value m';
+  }
+
+  @override
+  String distanceKilometers(String value) {
+    return '$value km';
+  }
+
+  @override
+  String get locationLocating => 'Locating…';
+
+  @override
+  String get locationUpdated => 'Location updated';
+
+  @override
+  String get locationTimeout => 'Locating timed out. Please try again.';
+
+  @override
+  String locationLowAccuracy(String meters) {
+    return 'Low location accuracy (about $meters m)';
+  }
+
+  @override
+  String get locationUnavailable => 'Your location isn\'t available right now';
+
+  @override
+  String get locationOpenSettings => 'Open settings';
+
+  @override
+  String get locationPermissionRationale =>
+      'Taiwan Pass uses your location to show nearby stations and detect your city.';
+
+  @override
+  String get mapLocateMe => 'Show my location';
+
+  @override
+  String cityAutoSwitched(String city) {
+    return 'Switched to $city based on your location';
+  }
+
+  @override
+  String get settingsCityAutoDetect => 'Switch city automatically by location';
+
+  @override
+  String get settingsCityAutoDetectHint =>
+      'Updates when you\'re in another city. A city you pick manually stays for this session.';
+
+  @override
+  String get startupLoadFailedTitle => 'Couldn\'t read startup settings';
+
+  @override
+  String get startupLoadFailedBody =>
+      'Check your storage or network, then try again.';
+
+  @override
+  String get metroNoLiveInfo => 'No live information';
+
+  @override
+  String get metroLiveTag => 'Live';
+
+  @override
+  String get metroScheduledTag => 'Scheduled';
+
+  @override
+  String get metroCatalogLoadFailed => 'Couldn\'t load metro stations';
+
+  @override
+  String nearbyMetroNextTrain(String destination, String wait) {
+    return '$destination · $wait';
+  }
+
+  @override
+  String metroBoardHeadwayExact(int minutes) {
+    return 'Expected wait $minutes min (scheduled headway)';
+  }
+
+  @override
+  String get errorNetwork => 'No connection. Check your network and try again.';
+
+  @override
+  String get errorTimeout => 'The request timed out. Please try again.';
+
+  @override
+  String get errorAuth =>
+      'The data service couldn\'t verify this request. Please try again later.';
+
+  @override
+  String get errorServer =>
+      'The server isn\'t responding right now. Please try again later.';
+
+  @override
+  String get errorNotFound => 'No matching data was found.';
+
+  @override
+  String get errorRateLimited =>
+      'Too many requests. Please wait a moment and try again.';
+
+  @override
+  String get errorParse =>
+      'The data couldn\'t be read. Please try again later.';
+
+  @override
+  String get errorCancelled => 'Cancelled.';
+
+  @override
+  String get errorUnsupported =>
+      'This isn\'t supported for this area or data yet.';
+
+  @override
+  String get errorUnknown => 'Something went wrong. Please try again later.';
+
+  @override
+  String get trafficFreewayLiveEvents => 'Freeway live events';
+
+  @override
+  String commonViewAllCount(int count) {
+    return 'View all ($count)';
+  }
+
+  @override
+  String get commonOpenLinkFailed =>
+      'Couldn\'t open the link. Please try again later.';
 }

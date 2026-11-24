@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:mysql_client/mysql_client.dart';
 import 'package:synchronized/synchronized.dart';
 
-import '../config/app_config.dart';
+import '../core/config/app_config.dart';
 
 /// 判斷是否為應重連的連線失效錯誤（非 SQL 語法或資料錯誤）。
 bool isTransientMysqlConnectionError(Object error) {

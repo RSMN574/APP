@@ -1,8 +1,8 @@
 import 'package:com.rsmn574.app/const/arrival_status_colors.dart';
 import 'package:com.rsmn574.app/const/regular_const.dart';
 import 'package:com.rsmn574.app/core/transit/arrival_status.dart';
-import 'package:com.rsmn574.app/widget/app_components.dart';
-import 'package:com.rsmn574.app/widget/arrival_chip.dart';
+import 'package:com.rsmn574.app/core/widgets/app_components.dart';
+import 'package:com.rsmn574.app/core/widgets/arrival_chip.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

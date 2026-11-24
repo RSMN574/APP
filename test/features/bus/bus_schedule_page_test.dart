@@ -4,11 +4,11 @@ import 'dart:io';
 
 import 'package:com.rsmn574.app/const/regular_const.dart';
 import 'package:com.rsmn574.app/core/cache/api_cache.dart';
-import 'package:com.rsmn574.app/features/bus/data/bus_schedule_remote_data_source.dart';
-import 'package:com.rsmn574.app/features/bus/data/bus_schedule_repository.dart';
-import 'package:com.rsmn574.app/features/bus/model/bus_daily_timetable.dart';
-import 'package:com.rsmn574.app/features/bus/pages/bus_schedule_page.dart';
-import 'package:com.rsmn574.app/features/bus/state/bus_schedule_provider.dart';
+import 'package:com.rsmn574.app/features/bus/data/services/bus_schedule_remote_data_source.dart';
+import 'package:com.rsmn574.app/features/bus/data/repositories/bus_schedule_repository.dart';
+import 'package:com.rsmn574.app/features/bus/data/model/bus_daily_timetable.dart';
+import 'package:com.rsmn574.app/features/bus/data/pages/bus_schedule_page.dart';
+import 'package:com.rsmn574.app/features/bus/data/state/bus_schedule_provider.dart';
 import 'package:com.rsmn574.app/l10n/app_localizations.dart';
 import 'package:com.rsmn574.app/database/tdx_api_client.dart';
 import 'package:flutter/material.dart';

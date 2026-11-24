@@ -54,8 +54,24 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color info;
   final Color infoContainer;
 
+  /// 任意色塊上的前景色（黑或白，取對比較高者）。
+  /// 用於 warning / success 等沒有 `onXxx` 配對色的色塊，避免寫死 Colors.white：
+  /// 深色主題的 warning #FFB74D 上放白字只有 1.8:1。
+  static Color onColor(Color background) {
+    const light = Colors.white;
+    const dark = Color(0xFF1C1C1E);
+    final bg = background.computeLuminance();
+    double ratio(Color fg) {
+      final l = fg.computeLuminance();
+      return l > bg ? (l + 0.05) / (bg + 0.05) : (bg + 0.05) / (l + 0.05);
+    }
+
+    return ratio(light) >= ratio(dark) ? light : dark;
+  }
+
   /// 小字用主色（< 18sp 也達 4.5:1）
   final Color primaryText;
+
   /// 警告文字色（warning 本身只用於圖示/色塊）
   final Color warningText;
 

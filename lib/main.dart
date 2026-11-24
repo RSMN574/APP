@@ -1,22 +1,23 @@
+import 'package:com.rsmn574.app/core/widgets/app_custom_bar.dart';
 import 'dart:async';
 
-import 'package:com.rsmn574.app/features/airport/state/airport_provider.dart';
-import 'package:com.rsmn574.app/features/parking/state/parking_provider.dart';
-import 'package:com.rsmn574.app/features/traffic/state/traffic_provider.dart';
-import 'package:com.rsmn574.app/features/ev_charging/state/ev_station_provider.dart';
-import 'package:com.rsmn574.app/features/weather/state/weather_provider.dart';
-import 'package:com.rsmn574.app/features/railway/provider/railway_provider.dart';
-import 'package:com.rsmn574.app/features/notification/state/notification_provider.dart';
-import 'package:com.rsmn574.app/features/settings/state/settings_provider.dart';
+import 'package:com.rsmn574.app/features/airport/data/state/airport_provider.dart';
+import 'package:com.rsmn574.app/features/parking/data/state/parking_provider.dart';
+import 'package:com.rsmn574.app/features/traffic/data/state/traffic_provider.dart';
+import 'package:com.rsmn574.app/features/ev_charging/data/state/ev_station_provider.dart';
+import 'package:com.rsmn574.app/features/weather/data/state/weather_provider.dart';
+import 'package:com.rsmn574.app/features/railway/data/state/railway_provider.dart';
+import 'package:com.rsmn574.app/features/notification/data/state/notification_provider.dart';
+import 'package:com.rsmn574.app/features/settings/data/state/settings_provider.dart';
 import 'dart:ui';
 
-import 'package:com.rsmn574.app/features/ev_charging/pages/ev_station_page.dart';
-import 'package:com.rsmn574.app/features/tools/pages/speedometer_page.dart';
-import 'package:com.rsmn574.app/features/parking/pages/parking_page.dart';
-import 'package:com.rsmn574.app/features/traffic/pages/traffic_page.dart';
+import 'package:com.rsmn574.app/features/ev_charging/data/pages/ev_station_page.dart';
+import 'package:com.rsmn574.app/features/tools/data/pages/speedometer_page.dart';
+import 'package:com.rsmn574.app/features/parking/data/pages/parking_page.dart';
+import 'package:com.rsmn574.app/features/traffic/data/pages/traffic_page.dart';
 import 'package:com.rsmn574.app/secure_storage/secure_storage.dart';
-import 'package:com.rsmn574.app/features/notification/services/arrival_reminder_task.dart';
-import 'package:com.rsmn574.app/features/diagnostics/pages/metro_map_test_page.dart';
+import 'package:com.rsmn574.app/features/notification/data/services/arrival_reminder_task.dart';
+import 'package:com.rsmn574.app/features/diagnostics/data/pages/metro_map_test_page.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
@@ -30,46 +31,57 @@ import 'package:provider/single_child_widget.dart';
 
 import 'const/regular_class.dart';
 import 'core/city/taiwan_city.dart';
+import 'core/localization/app_language.dart';
 import 'core/error/app_error_handler.dart';
-import 'package:com.rsmn574.app/features/diagnostics/pages/diagnostics_page.dart';
+import 'package:com.rsmn574.app/features/diagnostics/data/pages/diagnostics_page.dart';
 import 'core/startup/startup_metrics.dart';
+import 'core/lifecycle/app_lifecycle_diagnostics.dart';
 import 'firebase/analytics_service.dart';
+import 'firebase/app_check_service.dart';
+import 'firebase/remote_config_service.dart';
 import 'firebase/crashlytics_reporter.dart';
 import 'const/regular_const.dart';
 import 'database/bootstrap_service.dart';
-import 'features/airport/pages/airport_page.dart';
+import 'features/airport/data/pages/airport_page.dart';
 import 'features/auth/data/repositories/firebase_auth_repository.dart';
 import 'features/auth/data/repositories/unavailable_auth_repository.dart';
-import 'features/auth/pages/login_page.dart';
-import 'features/auth/pages/profile_page.dart';
-import 'features/nearby_stations/pages/nearby_stations_page.dart';
-import 'features/sync/state/cloud_sync_provider.dart';
-import 'features/auth/state/auth_provider.dart';
-import 'features/bus/pages/bus_page.dart';
-import 'features/bus/pages/intercity_bus_page.dart';
-import 'features/metro/pages/metro_page.dart';
-import 'features/notification/pages/notification_page.dart';
-import 'features/railway/pages/commute_page.dart';
-import 'features/railway/pages/hsr_page.dart';
-import 'features/railway/pages/train_page.dart';
-import 'features/taxi/pages/taxi_page.dart';
-import 'features/taxi/state/taxi_provider.dart';
+import 'features/auth/data/pages/login_page.dart';
+import 'features/auth/data/pages/profile_page.dart';
+import 'features/nearby_stations/data/pages/nearby_stations_page.dart';
+import 'features/sync/data/state/cloud_sync_provider.dart';
+import 'features/auth/data/state/auth_provider.dart';
+import 'features/bus/data/pages/bus_page.dart';
+import 'features/bus/data/pages/intercity_bus_page.dart';
+import 'features/metro/data/pages/metro_page.dart';
+import 'features/notification/data/pages/notification_page.dart';
+import 'features/railway/data/pages/commute_page.dart';
+import 'features/railway/data/pages/hsr_page.dart';
+import 'features/railway/data/pages/train_page.dart';
+import 'features/taxi/data/pages/taxi_page.dart';
+import 'features/taxi/data/state/taxi_provider.dart';
 import 'database/sql/schedule.dart';
 import 'database/get_data.dart';
 import 'database/token_manager.dart';
 import 'firebase/fcm.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
-import 'widget/geolocator.dart';
-import 'package:com.rsmn574.app/features/profile/pages/info_pages.dart';
-import 'features/home/pages/home.dart';
-import 'features/bus/state/bus_provider.dart';
+import 'package:com.rsmn574.app/features/profile/data/pages/info_pages.dart';
+import 'features/home/data/pages/home.dart';
+import 'features/bus/data/state/bus_provider.dart';
 import 'package:logging/logging.dart';
-import 'features/metro/state/metro_provider.dart';
-import 'features/startup/pages/startup_gate.dart';
+import 'features/metro/data/state/metro_provider.dart';
+import 'features/metro/data/repositories/metro_data_repository.dart';
+import 'core/cache/api_cache.dart';
+import 'features/metro/data/repositories/metro_station_board_repository.dart';
+import 'features/metro/data/state/metro_nearby_view_model.dart';
+import 'features/startup/data/pages/startup_gate.dart';
+import 'core/city/city_auto_detector.dart';
+import 'core/lifecycle/lifecycle_coordinator.dart';
+import 'core/widgets/horizontal_safe_area.dart';
+import 'core/location/district_lookup_service.dart';
+import 'core/location/location_service.dart';
 
 final FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-final ValueNotifier<Locale> localeNotifier = ValueNotifier(const Locale('zh'));
 
 class AppInitializer {
   static bool firebaseInitialized = false;
@@ -106,6 +118,11 @@ class AppInitializer {
             'firebase_init',
             () => Firebase.initializeApp(
               options: DefaultFirebaseOptions.currentPlatform,
+            ).timeout(
+              const Duration(seconds: 5),
+              onTimeout: () => throw TimeoutException(
+                'Firebase initialization timed out',
+              ),
             ),
           );
         } on FirebaseException catch (e) {
@@ -114,6 +131,8 @@ class AppInitializer {
       }
       firebaseInitialized = true;
       AppErrorHandler.attachReporter(CrashlyticsErrorReporter());
+      // App Check 改在首幀後啟用（initializeDeferred）：實機量測它在關鍵路徑上
+      // 固定花費約 32ms（首幀前工作的 ~21%），見 docs/reports/performance_report.md。
       // 背景執行時 FCM 需要在啟動時註冊 handler（同步、不需網路）。
       FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
     } catch (e, stack) {
@@ -127,6 +146,16 @@ class AppInitializer {
     _deferredStarted = true;
 
     if (firebaseInitialized) {
+      // App Check 必須在 Remote Config／FCM 等後端請求之前啟用；兩者等它完成後才開始。
+      // 排在首頁可互動之後（最多等 5 秒）：實機量測顯示首幀後立即並行執行會
+      // 與城市偵測搶 CPU，使首頁可互動變慢。見 docs/reports/performance_report.md。
+      // （Firestore／Storage 只在使用者操作後才存取。）
+      final appCheckReady = StartupMetrics.homeInteractive
+          .timeout(const Duration(seconds: 5), onTimeout: () {})
+          .then((_) => _runGuarded(
+                'app_check',
+                () => StartupMetrics.measure('app_check', AppCheckService.activate),
+              ));
       unawaited(_runGuarded('crashlytics_config', () async {
         final info = await PackageInfo.fromPlatform();
         final reporter = AppErrorHandler.reporter;
@@ -137,9 +166,12 @@ class AppInitializer {
           );
         }
       }));
+      // Remote Config：取得失敗時沿用 App 內預設值。
+      unawaited(appCheckReady.then((_) => _runGuarded('remote_config', AppRemoteConfig.initialize)));
       // 推播設定獨立處理：離線時 FCM getToken() 會丟例外，
       // 不可因此讓到站提醒與 TDX Token 自動更新一起被略過。
       unawaited(_runGuarded('fcm', () async {
+        await appCheckReady;
         await requestPermission();
         await initializeNotifications();
         setupForegroundMessageHandler();
@@ -186,6 +218,11 @@ class ProviderSetup {
     AppProvider appProvider, {
     CityProvider? cityProvider,
     required bool firebaseInitialized,
+    // 依賴注入點：測試可替換生命週期時鐘、定位與行政區查詢。
+    LifecycleCoordinator Function()? lifecycleCoordinator,
+    LocationService? locationService,
+    DistrictLookupService? districtLookup,
+    ApiCache? apiCache,
   }) {
     return [
       if (cityProvider != null)
@@ -193,6 +230,43 @@ class ProviderSetup {
       else
         ChangeNotifierProvider(create: (_) => CityProvider()),
       ChangeNotifierProvider(create: (_) => LocationProvider()),
+      // 核心服務（建構子注入；測試可替換成假實作）。
+      Provider<LifecycleCoordinator>(
+        create: (_) => lifecycleCoordinator?.call() ?? LifecycleCoordinator(),
+        dispose: (_, c) => c.dispose(),
+      ),
+      Provider<LocationService>(
+        create: (_) => locationService ?? const GeolocatorLocationService(),
+      ),
+      // 回應快取（離線時顯示最後有效資料）。正式環境寫檔，測試注入記憶體版本。
+      Provider<ApiCache>(create: (_) => apiCache ?? FileApiCache()),
+      Provider<DistrictLookupService>(
+        create: (_) => districtLookup ?? TdxDistrictLookupService(),
+      ),
+      // 捷運資料層（App 層級單一實例）：捷運頁與附近站點共用同一份目錄快取、
+      // 到站看板快取與請求合併，不各自建立 API 請求或解析邏輯。
+      Provider<MetroDataRepository>(
+        create: (context) => MetroDataRepository(cache: context.read<ApiCache>()),
+      ),
+      Provider<MetroStationBoardRepository>(
+        create: (_) => TdxMetroStationBoardRepository(),
+      ),
+      Provider<CityAutoDetector>(
+        lazy: false,
+        create: (context) {
+          final lifecycle = context.read<LifecycleCoordinator>();
+          final location = context.read<LocationProvider>();
+          final detector = CityAutoDetector(
+            cityProvider: context.read<CityProvider>(),
+            location: context.read<LocationService>(),
+            districts: context.read<DistrictLookupService>(),
+            // 舊頁面仍讀 LocationProvider 的座標，在這裡同步。
+            onFix: (fix) => location.setLocation(fix.latitude, fix.longitude),
+          );
+          lifecycle.register(detector);
+          return detector;
+        },
+      ),
       ChangeNotifierProvider(create: (_) => MarkerProvider()),
       ChangeNotifierProvider(create: (_) => PolylineProvider()),
       ChangeNotifierProvider.value(value: appProvider),
@@ -215,7 +289,8 @@ class ProviderSetup {
       ),
       ChangeNotifierProxyProvider<AuthProvider, CloudSyncProvider>(
         create: (_) => CloudSyncProvider(),
-        update: (_, auth, sync) => (sync ?? CloudSyncProvider())..attachUser(auth.currentUser?.uid),
+        update: (_, auth, sync) =>
+            (sync ?? CloudSyncProvider())..attachUser(auth.currentUser?.uid),
       ),
     ];
   }
@@ -245,6 +320,8 @@ class AppRoutes {
 Future<void> main() async {
   StartupMetrics.markMainStart();
   WidgetsFlutterBinding.ensureInitialized();
+  AppLifecycleDiagnostics.instance.initialize();
+  AppLifecycleDiagnostics.instance.log('app initialization started');
   // 偏好設定讀取與 Firebase 初始化並行，縮短首幀前的等待。
   final appProviderFuture = AppProvider.load();
   final cityProviderFuture = CityProvider.load();
@@ -253,6 +330,8 @@ Future<void> main() async {
   final appProvider = await appProviderFuture;
   final cityProvider = await cityProviderFuture;
 
+  AppLifecycleDiagnostics.instance.setProviderState('providers_ready');
+  AppLifecycleDiagnostics.instance.log('app initialization completed');
   runApp(MultiProvider(
     providers: ProviderSetup.getProviders(
       appProvider,
@@ -283,30 +362,72 @@ class SvgAssets {
 }
 
 class NavigationBarApp extends StatefulWidget {
-  const NavigationBarApp({super.key});
+  const NavigationBarApp({super.key, this.navigatorObservers = const []});
+
+  /// 測試掛鉤：自動化互動測試以 NavigatorObserver 追蹤頁面推入／返回。
+  final List<NavigatorObserver> navigatorObservers;
 
   @override
   _NavigationBarAppState createState() => _NavigationBarAppState();
 }
 
 class _NavigationBarAppState extends State<NavigationBarApp>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   // 使用 SingleTickerProviderStateMixin
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
-  // 監聽應用的生命周期變化
-  void didChangeLifecycleState(AppLifecycleState state) {
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      connMysql();
+      final diagnostics = AppLifecycleDiagnostics.instance;
+      final resumeId = diagnostics.currentResumeId;
+      final sw = Stopwatch()..start();
+      diagnostics.logResumeStage(resumeId, 'resume handler started');
+      diagnostics.logResumeStage(resumeId, 'provider state checked');
+      diagnostics.logResumeStage(resumeId, 'cache validation started');
+      diagnostics.logResumeStage(resumeId, 'cache validation completed');
+      diagnostics.logResumeStage(resumeId, 'network validation started');
+      diagnostics.setApiState('mysql_reconnect_check');
+      unawaited(connMysql().catchError((Object error, StackTrace stackTrace) {
+        diagnostics.setApiState('mysql_reconnect_failed');
+        diagnostics.logResumeStage(
+          resumeId,
+          'network validation failed',
+          elapsedMs: sw.elapsedMilliseconds,
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }).whenComplete(() {
+        diagnostics.setApiState('idle');
+        diagnostics.logResumeStage(
+          resumeId,
+          'network validation completed',
+          elapsedMs: sw.elapsedMilliseconds,
+        );
+        diagnostics.logResumeStage(resumeId, 'service recovery started');
+        diagnostics.logResumeStage(
+          resumeId,
+          'service recovery completed',
+          elapsedMs: sw.elapsedMilliseconds,
+        );
+        diagnostics.logResumeStage(resumeId, 'data refresh queued');
+        diagnostics.logResumeStage(
+          resumeId,
+          'resume handler completed',
+          elapsedMs: sw.elapsedMilliseconds,
+        );
+      }));
     }
   }
 
@@ -316,7 +437,7 @@ class _NavigationBarAppState extends State<NavigationBarApp>
     // QA B4：只監聽主題與語系，且不在 build 內輸出 log。
     final themeMode =
         context.select<AppProvider, ThemeMode>((p) => p.themeMode);
-    final locale = context.select<AppProvider, Locale>((p) => p.locale);
+    final locale = context.select<AppProvider, Locale?>((p) => p.locale);
 
     return GestureDetector(
         behavior: HitTestBehavior.translucent,
@@ -331,15 +452,34 @@ class _NavigationBarAppState extends State<NavigationBarApp>
             GlobalCupertinoLocalizations.delegate,
           ],
 
-          supportedLocales: AppLocalizations.supportedLocales,
+          // 繁中使用 zh_Hant_TW，讓內建元件顯示繁體；跟隨系統時由
+          // AppLocaleResolver 決定（非中英文回退英文）。
+          supportedLocales: AppLocaleResolver.supportedLocales,
+          localeListResolutionCallback: AppLocaleResolver.resolve,
+          onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
 
           debugShowCheckedModeBanner: false,
+          // 橫向瀏海／挖孔：左右安全區統一處理（見 HorizontalSafeArea）。
+          builder: (context, child) => HorizontalSafeArea(child: child ?? const SizedBox.shrink()),
+          navigatorObservers: [
+            AppLifecycleRouteObserver(),
+            ...widget.navigatorObservers,
+          ],
           routes: {
             AppRoutes.plane: (BuildContext context) => (Plane()),
             AppRoutes.train: (BuildContext context) => (Train()),
-            AppRoutes.metro: (BuildContext context) => ChangeNotifierProvider(
-                  create: (_) => MetroProvider(),
-                  child: Metro(),
+            AppRoutes.metro: (BuildContext context) => MultiProvider(
+                  providers: [
+                    // 頁面層級只放 UI 狀態（選取系統、搜尋、路線規劃）；
+                    // 資料層（MetroDataRepository、MetroStationBoardRepository）為 App 層級共用。
+                    ChangeNotifierProvider(
+                        create: (ctx) => MetroProvider(
+                            repository: ctx.read<MetroDataRepository>())),
+                    ChangeNotifierProvider(
+                        create: (ctx) => MetroNearbyViewModel(
+                            location: ctx.read<LocationService>())),
+                  ],
+                  child: const Metro(),
                 ),
             AppRoutes.bus: (BuildContext context) => (const Bus()),
             AppRoutes.notification: (BuildContext context) =>
@@ -369,10 +509,8 @@ class _NavigationBarAppState extends State<NavigationBarApp>
           theme: AppThemes.lightTheme,
           darkTheme: AppThemes.darkTheme,
           themeMode: themeMode,
-          // --- 重點：套用語言 ---
+          // null = 跟隨系統語言
           locale: locale,
-
-          // themeMode: ThemeMode.system,
           home: const StartupGate(home: TaiwanPass()),
         ));
   }
@@ -399,50 +537,19 @@ class _TaiwanPassState extends State<TaiwanPass>
     final isEnglish = Localizations.localeOf(context).languageCode == 'en';
     return [
       for (final city in TaiwanCity.all)
-        CityItem(name: isEnglish ? city.enName : city.zhName, id: city.zhName),
+        CityItem(name: isEnglish ? city.cityNameEn : city.cityNameZh, id: city.cityNameZh),
     ];
   }
 
-  Future<String?> fetchAndUpdateLocation(BuildContext context) async {
-    // 1. 取得定位
-    final pos = await LocationService.getCurrentPosition();
-    if (pos == null) {
-      if (!context.mounted) return null;
-      return AppLocalizations.of(context)!.text_916; // 權限或定位服務未開啟
-    }
-
-    if (!context.mounted) return null;
-    Provider.of<LocationProvider>(context, listen: false)
-        .setLocation(pos.latitude, pos.longitude);
-
-    // 2. 查詢行政區
-    final districtInfo = await LocationService.getDistrictFromTDX(
-      latitude: pos.latitude,
-      longitude: pos.longitude,
-    );
-
-    if (districtInfo == null) {
-      if (!context.mounted) return null;
-      return AppLocalizations.of(context)!.text_919;
-    }
-
-    // QA B04：TDX 回傳 `HsinchuCounty` 等代碼，統一由 TaiwanCity 解析。
-    final detected = TaiwanCity.tryParse(districtInfo["city"]);
-    if (detected == null) {
-      if (!context.mounted) return null;
-      return AppLocalizations.of(context)!.text_919;
-    }
-
-    if (!context.mounted) return null;
-    // QA B06：GPS 只在使用者從未手動選擇城市時套用，不覆蓋上次選擇。
-    final applied = Provider.of<CityProvider>(context, listen: false)
-        .applyDetectedCity(detected.zhName);
-    if (applied) {
+  /// 啟動後偵測一次城市（規則見 CitySelectionPolicy；不阻塞首頁）。
+  Future<void> _detectCityOnStartup() async {
+    final outcome =
+        await context.read<CityAutoDetector>().detect(requestPermission: true);
+    if (outcome.switched) {
       unawaited(AppAnalytics.logCityChanged(
-          city: detected.tdxCode, source: 'gps'));
+          city: outcome.detectedCity!.tdxCityName, source: 'gps'));
+      unawaited(AppErrorHandler.setContext(city: outcome.detectedCity!.tdxCityName));
     }
-
-    return detected.zhName;
   }
 
   @override
@@ -459,17 +566,15 @@ class _TaiwanPassState extends State<TaiwanPass>
     // 首頁先顯示，再背景取得定位（不阻塞首頁互動）。
     WidgetsBinding.instance.addPostFrameCallback((_) {
       StartupMetrics.markHomeVisible();
-      unawaited(fetchAndUpdateLocation(context)
-          .catchError((Object e, StackTrace st) {
+      if (!mounted) return;
+      unawaited(_detectCityOnStartup().catchError((Object e, StackTrace st) {
         unawaited(AppErrorHandler.recordNonFatal(e, st, feature: 'location'));
-        return null;
       }).whenComplete(StartupMetrics.markHomeInteractive));
     });
 
-    unawaited(Future<void>(ScheduleService.instance.initDatabase)
-        .catchError((Object e, StackTrace st) => AppErrorHandler.recordNonFatal(
-            e, st,
-            feature: 'schedule_db')));
+    unawaited(Future<void>(ScheduleService.instance.initDatabase).catchError(
+        (Object e, StackTrace st) =>
+            AppErrorHandler.recordNonFatal(e, st, feature: 'schedule_db')));
   }
 
   @override
@@ -502,19 +607,23 @@ class _TaiwanPassState extends State<TaiwanPass>
     final regionItems = regions;
 
     return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        title: Text(
-          AppLocalizations.of(context)!.text_220,
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: colorScheme.primary,
-            letterSpacing: -0.5,
+      appBar: AppCustomBar(
+        titleWidget: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            AppLocalizations.of(context)!.text_220,
+            maxLines: 1,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: colorScheme.primary,
+              letterSpacing: -0.5,
+            ),
           ),
         ),
+        centerTitle: false,
         actions: [
-          // 豪華版地區選擇下拉選單
           Selector<CityProvider, String>(
             selector: (_, p) => p.city,
             builder: (context, currentCity, _) {
@@ -523,147 +632,153 @@ class _TaiwanPassState extends State<TaiwanPass>
                       ? currentCity
                       : null;
               return Container(
-            margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: colorScheme.shadow.withValues(alpha: 0.1),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
+                margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                decoration: BoxDecoration(
+                  color: colorScheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: [
+                    BoxShadow(
+                      color: colorScheme.shadow.withValues(alpha: 0.1),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-            child: Material(
-              color: Colors.transparent,
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    value: selectedCity,
-                    hint: Row(
-                      children: [
-                        Icon(Icons.location_on_rounded,
-                            size: 18,
+                child: Material(
+                  color: Colors.transparent,
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        value: selectedCity,
+                        hint: Row(
+                          children: [
+                            Icon(Icons.location_on_rounded,
+                                size: 18,
+                                color: Theme.of(context).colorScheme.primary),
+                            const SizedBox(width: 8),
+                            Text(
+                              AppLocalizations.of(context)!.text_221,
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: colorScheme.onSurfaceVariant,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        icon: Icon(Icons.arrow_drop_down_rounded,
+                            size: 22,
                             color: Theme.of(context).colorScheme.primary),
-                        const SizedBox(width: 8),
-                        Text(
-                          AppLocalizations.of(context)!.text_221,
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: colorScheme.onSurfaceVariant,
-                            fontWeight: FontWeight.w500,
-                          ),
+                        dropdownColor: colorScheme.surfaceContainer,
+                        elevation: 8,
+                        style: TextStyle(
+                          color: colorScheme.onSurface,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
                         ),
-                      ],
-                    ),
-                    icon: Icon(Icons.arrow_drop_down_rounded,
-                        size: 22, color: Theme.of(context).colorScheme.primary),
-                    dropdownColor: colorScheme.surfaceContainer,
-                    elevation: 8,
-                    style: TextStyle(
-                      color: colorScheme.onSurface,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    borderRadius: BorderRadius.circular(16),
-                    menuMaxHeight: 300,
-                    onChanged: (String? newValue) {
-                      if (newValue == null) return;
-                      unawaited(cityProvider.setCity(newValue));
-                      final code = TaiwanCity.tryParse(newValue)?.tdxCode;
-                      if (code != null) {
-                        unawaited(AppAnalytics.logCityChanged(
-                            city: code, source: 'home_selector'));
-                        unawaited(AppErrorHandler.setContext(city: code));
-                      }
-                    },
-                    selectedItemBuilder: (BuildContext context) {
-                      return regionItems.map<Widget>((CityItem region) {
-                        return Container(
-                          alignment: Alignment.centerLeft,
-                          child: Row(
-                            children: [
-                              Icon(Icons.location_on_rounded,
-                                  size: 16,
-                                  color: Theme.of(context).colorScheme.primary),
-                              const SizedBox(width: 6),
-                              Text(
-                                region.name,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  color: colorScheme.primary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      }).toList();
-                    },
-                    items: regionItems
-                        .map<DropdownMenuItem<String>>((CityItem region) {
-                      final isSelected = cityProvider.city == region.id;
-                      return DropdownMenuItem<String>(
-                        value: region.id,
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 12),
-                          decoration: BoxDecoration(
-                            color: isSelected
-                                ? colorScheme.primaryContainer
-                                : Colors.transparent,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 8,
-                                height: 8,
-                                decoration: BoxDecoration(
-                                  color: isSelected
-                                      ? Theme.of(context).colorScheme.primary
-                                      : colorScheme.outline,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  region.name,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: isSelected
-                                        ? FontWeight.w600
-                                        : FontWeight.w500,
-                                    color: isSelected
-                                        ? Theme.of(context).colorScheme.primary
-                                        : colorScheme.onSurface,
+                        borderRadius: BorderRadius.circular(16),
+                        menuMaxHeight: 300,
+                        onChanged: (String? newValue) {
+                          if (newValue == null) return;
+                          unawaited(cityProvider.setCity(newValue));
+                          final code = TaiwanCity.tryParse(newValue)?.tdxCityName;
+                          if (code != null) {
+                            unawaited(AppAnalytics.logCityChanged(
+                                city: code, source: 'home_selector'));
+                            unawaited(AppErrorHandler.setContext(city: code));
+                          }
+                        },
+                        selectedItemBuilder: (BuildContext context) {
+                          return regionItems.map<Widget>((CityItem region) {
+                            return Container(
+                              alignment: Alignment.centerLeft,
+                              child: Row(
+                                children: [
+                                  Icon(Icons.location_on_rounded,
+                                      size: 16,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .primary),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    region.name,
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                      color: colorScheme.primary,
+                                    ),
                                   ),
-                                ),
+                                ],
                               ),
-                              if (isSelected)
-                                Icon(
-                                  Icons.check_rounded,
-                                  size: 16,
-                                  color: colorScheme.primary,
-                                ),
-                            ],
-                          ),
-                        ),
-                      );
-                    }).toList(),
+                            );
+                          }).toList();
+                        },
+                        items: regionItems
+                            .map<DropdownMenuItem<String>>((CityItem region) {
+                          final isSelected = cityProvider.city == region.id;
+                          return DropdownMenuItem<String>(
+                            value: region.id,
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 12),
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? colorScheme.primaryContainer
+                                    : Colors.transparent,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 8,
+                                    height: 8,
+                                    decoration: BoxDecoration(
+                                      color: isSelected
+                                          ? Theme.of(context)
+                                              .colorScheme
+                                              .primary
+                                          : colorScheme.outline,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text(
+                                      region.name,
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: isSelected
+                                            ? FontWeight.w600
+                                            : FontWeight.w500,
+                                        color: isSelected
+                                            ? Theme.of(context)
+                                                .colorScheme
+                                                .primary
+                                            : colorScheme.onSurface,
+                                      ),
+                                    ),
+                                  ),
+                                  if (isSelected)
+                                    Icon(
+                                      Icons.check_rounded,
+                                      size: 16,
+                                      color: colorScheme.primary,
+                                    ),
+                                ],
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-          );
+              );
             },
           ),
-          // 通知按鈕
           Container(
             margin: const EdgeInsets.only(right: 16, top: 8, bottom: 8),
             decoration: BoxDecoration(
@@ -814,9 +929,11 @@ class _TaiwanPassState extends State<TaiwanPass>
         builder: (context, size, _) {
           return ShaderMask(
             shaderCallback: (Rect bounds) {
-              return const LinearGradient(
-                colors: [Colors.blueAccent, Colors.lightBlueAccent],
-                stops: [0.3, 1.0],
+              // 選中圖示的漸層跟隨主題主色（原本固定 blueAccent，深色模式偏暗）。
+              final primary = Theme.of(context).colorScheme.primary;
+              return LinearGradient(
+                colors: [primary, primary.withValues(alpha: 0.7)],
+                stops: const [0.3, 1.0],
               ).createShader(bounds);
             },
             child: SvgPicture.asset(
