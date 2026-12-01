@@ -574,31 +574,40 @@ class _BusStopInfoState extends State<BusStopInfo>
                       status: status,
                       label: stop["time"] ?? l10n.text_321,
                     ),
+                    // 窄螢幕／大字級：路線名稱與「往 …」各自省略，不溢出。
                     title: Row(
                       children: [
-                        Text(
-                          _localizedBusText(
-                            stop["RouteName"],
-                            isEnglish: _isEnglishLocale(context),
-                          ).isNotEmpty
-                              ? _localizedBusText(
-                                  stop["RouteName"],
-                                  isEnglish: _isEnglishLocale(context),
-                                )
-                              : l10n.text_322,
-                          style: TextStyle(
-                            fontSize: 17,
-                            color: status.isInactive
-                                ? colorScheme.onSurfaceVariant
-                                : colorScheme.onSurface,
+                        Flexible(
+                          child: Text(
+                            _localizedBusText(
+                              stop["RouteName"],
+                              isEnglish: _isEnglishLocale(context),
+                            ).isNotEmpty
+                                ? _localizedBusText(
+                                    stop["RouteName"],
+                                    isEnglish: _isEnglishLocale(context),
+                                  )
+                                : l10n.text_322,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 17,
+                              color: status.isInactive
+                                  ? colorScheme.onSurfaceVariant
+                                  : colorScheme.onSurface,
+                            ),
                           ),
                         ),
                         const SizedBox(width: AppSpacing.sm),
-                        Text(
-                          l10n.busTowards('${stop["to"] ?? l10n.text_323}'),
-                          style: TextStyle(
-                            fontSize: AppTypography.bodyMedium,
-                            color: colorScheme.onSurfaceVariant,
+                        Flexible(
+                          child: Text(
+                            l10n.busTowards('${stop["to"] ?? l10n.text_323}'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: AppTypography.bodyMedium,
+                              color: colorScheme.onSurfaceVariant,
+                            ),
                           ),
                         ),
                       ],
@@ -1192,53 +1201,57 @@ class _BusStopInfoState extends State<BusStopInfo>
               width: isSelected ? 1.5 : 1,
             ),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min, // 關鍵：避免撐開
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // 縮小 Icon 容器高度：32 → 24
-              Container(
-                width: 24,
-                height: 24,
-                decoration: BoxDecoration(
-                  color: colorScheme.primary.withOpacity(0.08),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Icon(
-                  icon,
-                  size: 16,
-                  color: colorScheme.primary,
-                ),
-              ),
-              const SizedBox(height: 2),
-              // 標籤文字
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  height: 1.0,
-                  color:
-                      isSelected ? colorScheme.primary : colorScheme.onSurface,
-                ),
-              ),
-              // 站牌 ID（縮小字體）
-              SizedBox(
-                width: 60,
-                child: Text(
-                  stationId,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w500,
-                    color: colorScheme.onSurfaceVariant,
-                    height: 1.0,
+          // 高度固定 64（對齊 TabBar）；大字級時整體縮小，不溢出。
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisSize: MainAxisSize.min, // 關鍵：避免撐開
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // 縮小 Icon 容器高度：32 → 24
+                Container(
+                  width: 24,
+                  height: 24,
+                  decoration: BoxDecoration(
+                    color: colorScheme.primary.withOpacity(0.08),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Icon(
+                    icon,
+                    size: 16,
+                    color: colorScheme.primary,
                   ),
                 ),
-              ),
-            ],
+                const SizedBox(height: 2),
+                // 標籤文字
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    height: 1.0,
+                    color:
+                        isSelected ? colorScheme.primary : colorScheme.onSurface,
+                  ),
+                ),
+                // 站牌 ID（縮小字體）
+                SizedBox(
+                  width: 60,
+                  child: Text(
+                    stationId,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w500,
+                      color: colorScheme.onSurfaceVariant,
+                      height: 1.0,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

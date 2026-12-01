@@ -2802,5 +2802,94 @@
       }
     }
   },
-  "commonOpenLinkFailed": "無法開啟連結，請稍後再試。"
+  "commonOpenLinkFailed": "無法開啟連結，請稍後再試。",
+  "codePushReadyMessage": "已下載新的更新，重新啟動 App 即可套用",
+  "codePushRestartNow": "重新啟動",
+  "codePushRestartFailed": "無法自動重新啟動，請手動關閉 App 後再開啟",
+  "codePushPatchNumber": "熱更新修補：#{patch}",
+  "@codePushPatchNumber": {
+    "description": "設定頁顯示目前的 Shorebird 修補編號",
+    "placeholders": {
+      "patch": {
+        "type": "int"
+      }
+    }
+  },
+  "codePushDownloading": "正在下載熱更新…",
+  "nearbyFastestTab": "最快",
+  "nearbyFastestTitle": "最快能搭上",
+  "nearbyFastestModeBus": "公車",
+  "nearbyFastestModeMetro": "捷運",
+  "nearbyFastestModeTra": "臺鐵",
+  "nearbyFastestModeThsr": "高鐵",
+  "nearbyFastestDue": "進站中",
+  "nearbyFastestMinutes": "{minutes} 分",
+  "@nearbyFastestMinutes": {
+    "description": "距離車子到站還有幾分鐘",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyFastestLeaveNow": "現在出發",
+  "nearbyFastestLeaveWithin": "{minutes} 分鐘內出發",
+  "@nearbyFastestLeaveWithin": {
+    "description": "最晚幾分鐘內要出門才搭得上",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyFastestWalk": "步行約 {minutes} 分",
+  "@nearbyFastestWalk": {
+    "description": "走到車站的估計時間",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyFastestToward": "往 {destination}",
+  "@nearbyFastestToward": {
+    "description": "班車的終點站",
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyFastestLive": "即時",
+  "nearbyFastestScheduled": "時刻表",
+  "nearbyFastestDelay": "誤點 {minutes} 分",
+  "@nearbyFastestDelay": {
+    "description": "臺鐵誤點分鐘數",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyFastestEmpty": "步行 1.5 公里內，90 分鐘內沒有能搭上的班次",
+  "nearbyFastestPartial": "部分資料暫時無法取得：{modes}",
+  "@nearbyFastestPartial": {
+    "description": "列出取得失敗的交通工具",
+    "placeholders": {
+      "modes": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyFastestNoLocation": "需要定位才能找出最快能搭上的車",
+  "nearbyFastestUpdated": "更新於 {time}",
+  "@nearbyFastestUpdated": {
+    "description": "資料更新時間（HH:mm）",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyFastestHint": "已扣除步行時間；只列出走過去還來得及的班次"
 }

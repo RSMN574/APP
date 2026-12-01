@@ -1,6 +1,11 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
+
+import '../../../../core/error/app_error_handler.dart';
+
 import '../../../../database/get_data.dart';
+import '../../../bus/data/services/bus_route_service.dart';
 import '../../../bus/data/services/get_bus_time.dart';
 import '../../../bus/data/services/get_station_info.dart';
 import 'package:com.rsmn574.app/models/bus_route.dart';
@@ -59,38 +64,17 @@ class NearbyStationService {
     final cache = <String, Map<String, dynamic>>{};
     if (names.isEmpty) return cache;
 
+    // 路線補全資料：批次查詢失敗時維持原本行為（沒有補全資訊，站牌到站仍可顯示）。
     try {
-      final nameList = names.map((n) => "'${_escapeSql(n)}'").join(',');
-      final query = """
-SELECT *
-FROM Bus.bus_route
-WHERE City = '${(city)}'
-  AND JSON_UNQUOTE(JSON_EXTRACT(RouteName, '\$.Zh_tw')) IN ($nameList)
-""";
-
-      final results = await mysqlSelect(query);
+      final results = await const BusRouteService()
+          .fetchRoutesByNames(names: names, city: city);
       for (final result in results) {
         final name = _routeNameZh(result['RouteName']);
-        if (name != null && name.isNotEmpty) {
-          cache[name] = Map<String, dynamic>.from(result as Map);
-        }
+        if (name != null && name.isNotEmpty) cache[name] = result;
       }
-    } catch (_) {
-      // 批次查詢失敗時，逐一路線查詢。
-//       for (final name in names) {
-//         try {
-//           final escaped = _escapeSql(name);
-//           final query = """
-// SELECT * FROM Bus.Bus_Taichung_Route
-// WHERE RouteName LIKE '%"Zh_tw": "$escaped"%'
-// OR JSON_UNQUOTE(JSON_EXTRACT(RouteName, '\$.Zh_tw')) = '$escaped'
-// """;
-//           final results = await mysqlSelect(query);
-//           if (results.isNotEmpty) {
-//             cache[name] = Map<String, dynamic>.from(results.first as Map);
-//           }
-//         } catch (_) {}
-//       }
+    } catch (e) {
+      debugPrint('NearbyStationService.fetchRoutesByNames failed: '
+          '${AppErrorHandler.sanitize('$e')}');
     }
     return cache;
   }
@@ -118,7 +102,4 @@ WHERE City = '${(city)}'
     }
     return null;
   }
-
-  static String _escapeSql(String input) =>
-      input.replaceAll(r'\', r'\\').replaceAll("'", r"\'");
 }

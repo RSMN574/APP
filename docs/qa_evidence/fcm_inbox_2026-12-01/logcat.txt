@@ -1,0 +1,296 @@
+--------- beginning of main
+--------- beginning of system
+12-01 18:38:05.563 I/flutter (11040): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 18:38:05.641 I/flutter (11040): The Dart VM service is listening on http://127.0.0.1:37407/iGLoyAm06AM=/
+12-01 18:38:06.119 I/flutter (11040): [LIFECYCLE] service initialized timestamp=2026-12-01T18:38:06.110574 event=0 lifecycle=resumed splash=false route=/ provider=unknown api=idle gps=unknown state=AppLifecycleState.resumed
+12-01 18:38:06.119 I/flutter (11040): [LIFECYCLE] app initialization started timestamp=2026-12-01T18:38:06.119626 event=0 lifecycle=resumed splash=false route=/ provider=unknown api=idle gps=unknown
+12-01 18:38:06.138 I/flutter (11040): INFO: 2026-12-01 18:38:06.136384: app start
+12-01 18:38:06.337 I/flutter (11040): [startup] firebase_init took 196ms
+12-01 18:38:06.353 I/flutter (11040): [LIFECYCLE] app initialization completed timestamp=2026-12-01T18:38:06.353010 event=0 lifecycle=resumed splash=false route=/ provider=providers_ready api=idle gps=unknown
+12-01 18:38:07.017 I/flutter (11040): [LIFECYCLE] route changed timestamp=2026-12-01T18:38:07.017433 event=0 lifecycle=resumed splash=false route=/ provider=providers_ready api=idle gps=unknown route=/
+12-01 18:38:07.087 I/flutter (11040): [LIFECYCLE] startup load started timestamp=2026-12-01T18:38:07.087051 event=0 lifecycle=resumed splash=false route=/ provider=startup_loading api=idle gps=unknown
+12-01 18:38:07.089 I/flutter (11040): [LIFECYCLE] splash waiting timestamp=2026-12-01T18:38:07.088918 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown
+12-01 18:38:07.425 I/flutter (11040): [startup] first_frame=1406ms
+12-01 18:38:07.445 I/flutter (11040): [bootstrap] 開始 city=all
+12-01 18:38:07.559 I/flutter (11040): [bootstrap] etag=W/"MjAyNi0xMS0zMFQxNzozNjo0OS4yMzBaYWxs"
+12-01 18:38:07.561 I/flutter (11040): [bootstrap] url=https://rsmn574.com/bootstrap?city=all
+12-01 18:38:07.650 I/flutter (11040): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 18:38:08.077 I/flutter (11040): [ArrivalReminder] AlarmManager initialized: true
+12-01 18:38:08.137 I/FLTFireBGExecutor(11040): Creating background FlutterEngine instance, with args: []
+12-01 18:38:08.165 I/flutter (11040): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 18:38:08.582 I/flutter (11040): [LIFECYCLE] startup onboarding resolved timestamp=2026-12-01T18:38:08.582775 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown showOnboarding=false
+12-01 18:38:08.583 I/flutter (11040): [LIFECYCLE] startup load completed timestamp=2026-12-01T18:38:08.583027 event=0 lifecycle=resumed splash=true route=/ provider=startup_ready api=idle gps=unknown
+12-01 18:38:08.586 I/flutter (11040): [LIFECYCLE] splash hidden timestamp=2026-12-01T18:38:08.585909 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown
+12-01 18:38:09.013 I/flutter (11040): WeatherAlertCard: city=臺中市 formatted=臺中市 locale=zh_Hant_TW
+12-01 18:38:09.246 I/flutter (11040): [startup] home_visible=3228ms
+12-01 18:38:09.710 I/FLTFireMsgService(11040): FlutterFirebaseMessagingBackgroundService started!
+12-01 18:38:10.331 I/flutter (11040): [ArrivalReminder] Notification permission: true
+12-01 18:38:10.379 I/flutter (11040): WeatherAlertCard: forecastNull=false warningsNull=false earthquakesNull=false
+12-01 18:38:11.157 I/flutter (11040): [bootstrap] status=200
+12-01 18:38:11.287 I/flutter (11040): [bootstrap] raw=2817
+12-01 18:38:11.389 I/flutter (11040): [bootstrap] parsed=2817
+12-01 18:38:11.391 I/flutter (11040): [replace] city=all in=2817
+12-01 18:38:12.211 I/flutter (11040): [replace] after insert db_count=2817
+12-01 18:38:12.228 I/flutter (11040): [bootstrap] replaceCity done
+12-01 18:38:12.240 I/flutter (11040): [bootstrap] etag saved=W/"MjAyNi0xMi0wMVQxMDozODowOS43ODNaYWxs"
+12-01 18:38:12.240 I/flutter (11040): [bootstrap] dbVersion=1
+12-01 18:38:12.240 I/flutter (11040): [startup] bootstrap took 4796ms
+12-01 18:38:12.449 I/flutter (11040): [startup] app_check took 16ms
+12-01 18:38:12.470 I/flutter (11040): User granted permission
+12-01 18:38:12.475 I/flutter (11040): 前台消息处理已启动
+12-01 18:38:12.491 I/flutter (11040): FCM token acquired: true
+12-01 18:38:12.528 I/flutter (11040): [startup] home_interactive=6510ms
+12-01 18:47:06.891 I/flutter (11040): [LIFECYCLE] route changed timestamp=2026-12-01T18:47:06.891459 event=0 lifecycle=resumed splash=false route=MaterialPageRoute<dynamic> provider=startup_ready api=idle gps=success route=MaterialPageRoute<dynamic>
+12-01 18:47:11.226 I/flutter (11040): [LIFECYCLE] route changed timestamp=2026-12-01T18:47:11.226405 event=0 lifecycle=resumed splash=false route=MaterialPageRoute<void> provider=startup_ready api=idle gps=success route=MaterialPageRoute<void>
+12-01 18:47:14.686 I/flutter (11040): [LIFECYCLE] route changed timestamp=2026-12-01T18:47:14.686258 event=0 lifecycle=resumed splash=false route=MaterialPageRoute<dynamic> provider=startup_ready api=idle gps=success route=MaterialPageRoute<dynamic>
+12-01 18:47:20.998 I/flutter (11040): [LIFECYCLE] route changed timestamp=2026-12-01T18:47:20.997805 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success route=/
+12-01 18:47:24.200 I/flutter (11040): [LIFECYCLE] route changed timestamp=2026-12-01T18:47:24.200155 event=0 lifecycle=resumed splash=false route=RawDialogRoute<Object?> provider=startup_ready api=idle gps=success route=RawDialogRoute<Object?>
+12-01 18:47:24.971 I/flutter (11040): [LIFECYCLE] route changed timestamp=2026-12-01T18:47:24.971475 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success route=/
+12-01 18:47:25.714 I/flutter (11040): [LIFECYCLE] route changed timestamp=2026-12-01T18:47:25.714564 event=0 lifecycle=resumed splash=false route=RawDialogRoute<Object?> provider=startup_ready api=idle gps=success route=RawDialogRoute<Object?>
+12-01 18:47:26.372 I/flutter (11040): [LIFECYCLE] route changed timestamp=2026-12-01T18:47:26.372713 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success route=/
+12-01 18:49:21.730 I/flutter (12471): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 18:49:21.821 I/flutter (12471): The Dart VM service is listening on http://127.0.0.1:43111/LHuwBdogDYs=/
+12-01 18:49:25.946 I/flutter (12471): [LIFECYCLE] service initialized timestamp=2026-12-01T18:49:25.938507 event=0 lifecycle=resumed splash=false route=/ provider=unknown api=idle gps=unknown state=AppLifecycleState.resumed
+12-01 18:49:25.947 I/flutter (12471): [LIFECYCLE] app initialization started timestamp=2026-12-01T18:49:25.947444 event=0 lifecycle=resumed splash=false route=/ provider=unknown api=idle gps=unknown
+12-01 18:49:25.967 I/flutter (12471): INFO: 2026-12-01 18:49:25.965463: app start
+12-01 18:49:26.068 I/flutter (12471): [startup] firebase_init took 98ms
+12-01 18:49:26.078 I/flutter (12471): [LIFECYCLE] app initialization completed timestamp=2026-12-01T18:49:26.078465 event=0 lifecycle=resumed splash=false route=/ provider=providers_ready api=idle gps=unknown
+12-01 18:49:26.706 I/flutter (12471): [LIFECYCLE] route changed timestamp=2026-12-01T18:49:26.706553 event=0 lifecycle=resumed splash=false route=/ provider=providers_ready api=idle gps=unknown route=/
+12-01 18:49:26.778 I/flutter (12471): [LIFECYCLE] startup load started timestamp=2026-12-01T18:49:26.778084 event=0 lifecycle=resumed splash=false route=/ provider=startup_loading api=idle gps=unknown
+12-01 18:49:26.780 I/flutter (12471): [LIFECYCLE] splash waiting timestamp=2026-12-01T18:49:26.780023 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown
+12-01 18:49:27.114 I/flutter (12471): [startup] first_frame=1269ms
+12-01 18:49:27.134 I/flutter (12471): [bootstrap] 開始 city=all
+12-01 18:49:27.228 I/flutter (12471): [bootstrap] etag=W/"MjAyNi0xMi0wMVQxMDozODowOS43ODNaYWxs"
+12-01 18:49:27.231 I/flutter (12471): [bootstrap] url=https://rsmn574.com/bootstrap?city=all
+12-01 18:49:27.351 I/flutter (12471): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 18:49:27.692 I/flutter (12471): [ArrivalReminder] AlarmManager initialized: true
+12-01 18:49:27.741 I/FLTFireBGExecutor(12471): Creating background FlutterEngine instance, with args: [--start-paused, --enable-dart-profiling]
+12-01 18:49:27.766 I/flutter (12471): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 18:49:28.097 I/flutter (12471): [LIFECYCLE] startup onboarding resolved timestamp=2026-12-01T18:49:28.097443 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown showOnboarding=false
+12-01 18:49:28.097 I/flutter (12471): [LIFECYCLE] startup load completed timestamp=2026-12-01T18:49:28.097824 event=0 lifecycle=resumed splash=true route=/ provider=startup_ready api=idle gps=unknown
+12-01 18:49:28.101 I/flutter (12471): [LIFECYCLE] splash hidden timestamp=2026-12-01T18:49:28.100909 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown
+12-01 18:49:28.527 I/flutter (12471): WeatherAlertCard: city=臺中市 formatted=臺中市 locale=zh_Hant_TW
+12-01 18:49:28.753 I/flutter (12471): [startup] home_visible=2909ms
+12-01 18:49:29.623 I/flutter (12471): [ArrivalReminder] Notification permission: true
+12-01 18:49:30.556 I/flutter (12471): WeatherAlertCard: forecastNull=false warningsNull=false earthquakesNull=false
+12-01 18:49:31.198 I/flutter (12471): [bootstrap] status=200
+12-01 18:49:31.338 I/flutter (12471): [bootstrap] raw=2817
+12-01 18:49:31.459 I/flutter (12471): [bootstrap] parsed=2817
+12-01 18:49:31.461 I/flutter (12471): [replace] city=all in=2817
+12-01 18:49:31.498 I/flutter (12471): [startup] home_interactive=5654ms
+12-01 18:49:31.743 I/flutter (12471): [startup] app_check took 237ms
+12-01 18:49:31.767 I/flutter (12471): User granted permission
+12-01 18:49:31.772 I/flutter (12471): 前台消息处理已启动
+12-01 18:49:31.786 I/flutter (12471): FCM token acquired: true
+12-01 18:49:32.141 I/flutter (12471): [replace] after insert db_count=2817
+12-01 18:49:32.154 I/flutter (12471): [bootstrap] replaceCity done
+12-01 18:49:32.160 I/flutter (12471): [bootstrap] etag saved=W/"MjAyNi0xMi0wMVQxMDo0OToyOS4yOTRaYWxs"
+12-01 18:49:32.160 I/flutter (12471): [bootstrap] dbVersion=1
+12-01 18:49:32.160 I/flutter (12471): [startup] bootstrap took 5027ms
+12-01 18:50:54.507 I/flutter (12471): [LIFECYCLE] route changed timestamp=2026-12-01T18:50:54.506954 event=0 lifecycle=resumed splash=false route=RawDialogRoute<Object?> provider=startup_ready api=idle gps=success route=RawDialogRoute<Object?>
+12-01 18:50:55.135 I/flutter (12471): [LIFECYCLE] route changed timestamp=2026-12-01T18:50:55.135687 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success route=/
+12-01 18:51:55.900 I/flutter (12471): [LIFECYCLE] route changed timestamp=2026-12-01T18:51:55.900317 event=0 lifecycle=resumed splash=false route=RawDialogRoute<Object?> provider=startup_ready api=idle gps=success route=RawDialogRoute<Object?>
+12-01 18:51:57.315 I/flutter (12471): [LIFECYCLE] route changed timestamp=2026-12-01T18:51:57.315422 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success route=/
+12-01 18:52:19.347 I/flutter (12471): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T18:52:19.347229 event=1 lifecycle=inactive splash=false route=/ provider=startup_ready api=idle gps=success event=1 state=AppLifecycleState.inactive
+12-01 18:52:20.710 I/flutter (12471): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T18:52:20.710089 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success event=2 state=AppLifecycleState.resumed
+12-01 18:52:20.710 I/flutter (12471): [LIFECYCLE] resumed received timestamp=2026-12-01T18:52:20.710784 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success resumeId=1 event=2
+12-01 18:52:20.711 I/flutter (12471): [LIFECYCLE] resume stage timestamp=2026-12-01T18:52:20.711705 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success resumeId=1 event=2 stage=resume handler started
+12-01 18:52:20.712 I/flutter (12471): [LIFECYCLE] resume stage timestamp=2026-12-01T18:52:20.712271 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success resumeId=1 event=2 stage=provider state checked
+12-01 18:52:20.712 I/flutter (12471): [LIFECYCLE] resume stage timestamp=2026-12-01T18:52:20.712815 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success resumeId=1 event=2 stage=cache validation started
+12-01 18:52:20.713 I/flutter (12471): [LIFECYCLE] resume stage timestamp=2026-12-01T18:52:20.713081 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success resumeId=1 event=2 stage=cache validation completed
+12-01 18:52:20.713 I/flutter (12471): [LIFECYCLE] resume stage timestamp=2026-12-01T18:52:20.713344 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success resumeId=1 event=2 stage=data refresh queued
+12-01 18:52:20.713 I/flutter (12471): [LIFECYCLE] resume stage timestamp=2026-12-01T18:52:20.713620 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success resumeId=1 event=2 elapsedMs=2 stage=resume handler completed
+12-01 18:52:22.343 I/flutter (12471): [LIFECYCLE] route changed timestamp=2026-12-01T18:52:22.342353 event=2 lifecycle=resumed splash=false route=RawDialogRoute<Object?> provider=startup_ready api=idle gps=success route=RawDialogRoute<Object?>
+12-01 18:52:23.351 I/flutter (12471): [LIFECYCLE] route changed timestamp=2026-12-01T18:52:23.351597 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success route=/
+12-01 18:52:54.654 I/flutter (12471): [LIFECYCLE] route changed timestamp=2026-12-01T18:52:54.653872 event=2 lifecycle=resumed splash=false route=RawDialogRoute<Object?> provider=startup_ready api=idle gps=success route=RawDialogRoute<Object?>
+12-01 18:52:56.647 I/flutter (12471): [LIFECYCLE] route changed timestamp=2026-12-01T18:52:56.647463 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success route=/
+--------- beginning of main
+--------- beginning of system
+12-01 19:13:11.940 D/FLTFireMsgReceiver(14979): broadcast received for message
+12-01 19:13:26.581 I/flutter (14979): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:13:26.580602 event=1 lifecycle=inactive splash=false route=/ provider=startup_gate_created api=idle gps=unknown event=1 state=AppLifecycleState.inactive
+12-01 19:13:27.539 I/flutter (14979): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:13:27.539215 event=2 lifecycle=resumed splash=false route=/ provider=startup_gate_created api=idle gps=unknown event=2 state=AppLifecycleState.resumed
+12-01 19:13:27.540 I/flutter (14979): [LIFECYCLE] resumed received timestamp=2026-12-01T19:13:27.540015 event=2 lifecycle=resumed splash=false route=/ provider=startup_gate_created api=idle gps=unknown resumeId=1 event=2
+12-01 19:13:27.541 I/flutter (14979): [LIFECYCLE] resume stage timestamp=2026-12-01T19:13:27.541086 event=2 lifecycle=resumed splash=false route=/ provider=startup_gate_created api=idle gps=unknown resumeId=1 event=2 stage=resume handler started
+12-01 19:13:27.541 I/flutter (14979): [LIFECYCLE] resume stage timestamp=2026-12-01T19:13:27.541543 event=2 lifecycle=resumed splash=false route=/ provider=startup_gate_created api=idle gps=unknown resumeId=1 event=2 stage=provider state checked
+12-01 19:13:27.541 I/flutter (14979): [LIFECYCLE] resume stage timestamp=2026-12-01T19:13:27.541783 event=2 lifecycle=resumed splash=false route=/ provider=startup_gate_created api=idle gps=unknown resumeId=1 event=2 stage=cache validation started
+12-01 19:13:27.542 I/flutter (14979): [LIFECYCLE] resume stage timestamp=2026-12-01T19:13:27.541998 event=2 lifecycle=resumed splash=false route=/ provider=startup_gate_created api=idle gps=unknown resumeId=1 event=2 stage=cache validation completed
+12-01 19:13:27.542 I/flutter (14979): [LIFECYCLE] resume stage timestamp=2026-12-01T19:13:27.542198 event=2 lifecycle=resumed splash=false route=/ provider=startup_gate_created api=idle gps=unknown resumeId=1 event=2 stage=data refresh queued
+12-01 19:13:27.542 I/flutter (14979): [LIFECYCLE] resume stage timestamp=2026-12-01T19:13:27.542440 event=2 lifecycle=resumed splash=false route=/ provider=startup_gate_created api=idle gps=unknown resumeId=1 event=2 elapsedMs=1 stage=resume handler completed
+12-01 19:13:28.036 I/flutter (14979): [LIFECYCLE] route changed timestamp=2026-12-01T19:13:28.036174 event=2 lifecycle=resumed splash=false route=notification provider=startup_gate_created api=idle gps=unknown route=notification
+12-01 19:13:34.647 I/flutter (14979): [LIFECYCLE] route changed timestamp=2026-12-01T19:13:34.647651 event=2 lifecycle=resumed splash=false route=/ provider=startup_gate_created api=idle gps=unknown route=/
+12-01 19:14:47.200 I/flutter (14979): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:14:47.200198 event=3 lifecycle=inactive splash=false route=/ provider=startup_gate_created api=idle gps=unknown event=3 state=AppLifecycleState.inactive
+12-01 19:14:47.783 I/flutter (14979): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:14:47.783376 event=4 lifecycle=hidden splash=false route=/ provider=startup_gate_created api=idle gps=unknown event=4 state=AppLifecycleState.hidden
+12-01 19:14:47.785 I/flutter (14979): [LIFECYCLE] coordinator background timestamp=2026-12-01T19:14:47.785140 event=4 lifecycle=hidden splash=false route=/ provider=startup_gate_created api=idle gps=unknown state=AppLifecycleState.hidden participants=2
+12-01 19:14:47.787 I/flutter (14979): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:14:47.787488 event=5 lifecycle=paused splash=false route=/ provider=startup_gate_created api=idle gps=unknown event=5 state=AppLifecycleState.paused
+12-01 19:14:55.668 D/FLTFireMsgReceiver(14979): broadcast received for message
+12-01 19:14:55.688 E/FLTFireBGExecutor(14979): Background isolate already started.
+12-01 19:14:55.697 I/FLTFireMsgService(14979): Service has not yet started, messages will be queued.
+12-01 19:15:59.454 I/flutter (15976): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 19:15:59.549 I/flutter (15976): The Dart VM service is listening on http://127.0.0.1:40053/gNmfrzee3K4=/
+12-01 19:16:00.122 I/flutter (15976): [LIFECYCLE] service initialized timestamp=2026-12-01T19:16:00.112373 event=0 lifecycle=resumed splash=false route=/ provider=unknown api=idle gps=unknown state=AppLifecycleState.resumed
+12-01 19:16:00.123 I/flutter (15976): [LIFECYCLE] app initialization started timestamp=2026-12-01T19:16:00.123121 event=0 lifecycle=resumed splash=false route=/ provider=unknown api=idle gps=unknown
+12-01 19:16:00.147 I/flutter (15976): INFO: 2026-12-01 19:16:00.144668: app start
+12-01 19:16:00.326 I/flutter (15976): [startup] firebase_init took 175ms
+12-01 19:16:00.337 I/flutter (15976): [LIFECYCLE] app initialization completed timestamp=2026-12-01T19:16:00.337730 event=0 lifecycle=resumed splash=false route=/ provider=providers_ready api=idle gps=unknown
+12-01 19:16:01.142 I/flutter (15976): [LIFECYCLE] route changed timestamp=2026-12-01T19:16:01.142521 event=0 lifecycle=resumed splash=false route=/ provider=providers_ready api=idle gps=unknown route=/
+12-01 19:16:01.234 I/flutter (15976): [LIFECYCLE] startup load started timestamp=2026-12-01T19:16:01.234599 event=0 lifecycle=resumed splash=false route=/ provider=startup_loading api=idle gps=unknown
+12-01 19:16:01.237 I/flutter (15976): [LIFECYCLE] splash waiting timestamp=2026-12-01T19:16:01.237186 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown
+12-01 19:16:01.655 I/flutter (15976): [startup] first_frame=1650ms
+12-01 19:16:01.681 I/flutter (15976): [bootstrap] 開始 city=all
+12-01 19:16:01.790 I/flutter (15976): [bootstrap] etag=W/"MjAyNi0xMi0wMVQxMToxMDowNy41MjJaYWxs"
+12-01 19:16:01.794 I/flutter (15976): [bootstrap] url=https://rsmn574.com/bootstrap?city=all
+12-01 19:16:01.940 I/flutter (15976): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 19:16:02.489 I/flutter (15976): [LIFECYCLE] startup onboarding resolved timestamp=2026-12-01T19:16:02.489238 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown showOnboarding=false
+12-01 19:16:02.489 I/flutter (15976): [LIFECYCLE] startup load completed timestamp=2026-12-01T19:16:02.489629 event=0 lifecycle=resumed splash=true route=/ provider=startup_ready api=idle gps=unknown
+12-01 19:16:02.490 I/flutter (15976): [ArrivalReminder] AlarmManager initialized: true
+12-01 19:16:02.497 I/flutter (15976): [LIFECYCLE] splash hidden timestamp=2026-12-01T19:16:02.497275 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown
+12-01 19:16:03.046 I/flutter (15976): WeatherAlertCard: city=臺中市 formatted=臺中市 locale=zh_Hant_TW
+12-01 19:16:03.337 I/flutter (15976): [startup] home_visible=3331ms
+12-01 19:16:04.335 I/FLTFireBGExecutor(15976): Creating background FlutterEngine instance, with args: []
+12-01 19:16:04.359 I/flutter (15976): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 19:16:04.942 I/flutter (15976): [ArrivalReminder] Notification permission: true
+12-01 19:16:04.996 I/flutter (15976): WeatherAlertCard: forecastNull=false warningsNull=false earthquakesNull=false
+12-01 19:16:05.347 I/FLTFireMsgService(15976): FlutterFirebaseMessagingBackgroundService started!
+12-01 19:16:05.676 I/flutter (15976): [bootstrap] status=200
+12-01 19:16:05.827 I/flutter (15976): [bootstrap] raw=2817
+12-01 19:16:05.940 I/flutter (15976): [bootstrap] parsed=2817
+12-01 19:16:05.941 I/flutter (15976): [replace] city=all in=2817
+12-01 19:16:06.684 I/flutter (15976): [startup] home_interactive=6678ms
+12-01 19:16:06.731 I/flutter (15976): [startup] app_check took 65ms
+12-01 19:16:06.772 I/flutter (15976): User granted permission
+12-01 19:16:06.783 I/flutter (15976): 前台消息处理已启动
+12-01 19:16:06.804 I/flutter (15976): [replace] after insert db_count=2817
+12-01 19:16:06.819 I/flutter (15976): FCM token acquired: true
+12-01 19:16:06.822 I/flutter (15976): [bootstrap] replaceCity done
+12-01 19:16:06.830 I/flutter (15976): [bootstrap] etag saved=W/"MjAyNi0xMi0wMVQxMToxNjowNC4xNDdaYWxs"
+12-01 19:16:06.830 I/flutter (15976): [bootstrap] dbVersion=1
+12-01 19:16:06.830 I/flutter (15976): [startup] bootstrap took 5151ms
+12-01 19:17:02.428 I/flutter (15976): [LIFECYCLE] route changed timestamp=2026-12-01T19:17:02.428779 event=0 lifecycle=resumed splash=false route=notification provider=startup_ready api=idle gps=unknown route=notification
+12-01 19:17:04.206 I/flutter (15976): [LIFECYCLE] route changed timestamp=2026-12-01T19:17:04.206355 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown route=/
+12-01 19:17:09.174 I/flutter (15976): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:17:09.174528 event=1 lifecycle=inactive splash=false route=/ provider=startup_ready api=idle gps=unknown event=1 state=AppLifecycleState.inactive
+12-01 19:17:10.643 I/flutter (15976): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:17:10.643603 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown event=2 state=AppLifecycleState.resumed
+12-01 19:17:10.644 I/flutter (15976): [LIFECYCLE] resumed received timestamp=2026-12-01T19:17:10.644107 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2
+12-01 19:17:10.645 I/flutter (15976): [LIFECYCLE] resume stage timestamp=2026-12-01T19:17:10.644931 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=resume handler started
+12-01 19:17:10.645 I/flutter (15976): [LIFECYCLE] resume stage timestamp=2026-12-01T19:17:10.645113 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=provider state checked
+12-01 19:17:10.645 I/flutter (15976): [LIFECYCLE] resume stage timestamp=2026-12-01T19:17:10.645189 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=cache validation started
+12-01 19:17:10.645 I/flutter (15976): [LIFECYCLE] resume stage timestamp=2026-12-01T19:17:10.645266 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=cache validation completed
+12-01 19:17:10.645 I/flutter (15976): [LIFECYCLE] resume stage timestamp=2026-12-01T19:17:10.645332 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=data refresh queued
+12-01 19:17:10.645 I/flutter (15976): [LIFECYCLE] resume stage timestamp=2026-12-01T19:17:10.645413 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 elapsedMs=0 stage=resume handler completed
+12-01 19:17:26.439 I/flutter (15976): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:17:26.438219 event=3 lifecycle=inactive splash=false route=/ provider=startup_ready api=idle gps=unknown event=3 state=AppLifecycleState.inactive
+12-01 19:17:27.017 I/flutter (15976): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:17:27.017603 event=4 lifecycle=hidden splash=false route=/ provider=startup_ready api=idle gps=unknown event=4 state=AppLifecycleState.hidden
+12-01 19:17:27.018 I/flutter (15976): [LIFECYCLE] coordinator background timestamp=2026-12-01T19:17:27.018547 event=4 lifecycle=hidden splash=false route=/ provider=startup_ready api=idle gps=unknown state=AppLifecycleState.hidden participants=2
+12-01 19:17:27.021 I/flutter (15976): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:17:27.020943 event=5 lifecycle=paused splash=false route=/ provider=startup_ready api=idle gps=unknown event=5 state=AppLifecycleState.paused
+12-01 19:17:29.579 D/FLTFireMsgReceiver(15976): broadcast received for message
+12-01 19:18:20.458 I/flutter (15976): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:18:20.457280 event=6 lifecycle=hidden splash=false route=/ provider=startup_ready api=idle gps=unknown event=6 state=AppLifecycleState.hidden
+12-01 19:18:20.459 I/flutter (15976): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:18:20.459825 event=7 lifecycle=inactive splash=false route=/ provider=startup_ready api=idle gps=unknown event=7 state=AppLifecycleState.inactive
+12-01 19:18:20.470 I/flutter (15976): A message was opened: 測試-背景2
+12-01 19:18:20.738 I/flutter (15976): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:18:20.735348 event=8 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown event=8 state=AppLifecycleState.resumed
+12-01 19:18:20.738 I/flutter (15976): [LIFECYCLE] resumed received timestamp=2026-12-01T19:18:20.738362 event=8 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=2 event=8
+12-01 19:18:20.738 I/flutter (15976): [LIFECYCLE] coordinator foreground timestamp=2026-12-01T19:18:20.738670 event=8 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown away=53s participants=2
+12-01 19:18:20.740 I/flutter (15976): [LIFECYCLE] resume stage timestamp=2026-12-01T19:18:20.740123 event=8 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=2 event=8 stage=resume handler started
+12-01 19:18:20.740 I/flutter (15976): [LIFECYCLE] resume stage timestamp=2026-12-01T19:18:20.740292 event=8 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=2 event=8 stage=provider state checked
+12-01 19:18:20.740 I/flutter (15976): [LIFECYCLE] resume stage timestamp=2026-12-01T19:18:20.740353 event=8 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=2 event=8 stage=cache validation started
+12-01 19:18:20.740 I/flutter (15976): [LIFECYCLE] resume stage timestamp=2026-12-01T19:18:20.740414 event=8 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=2 event=8 stage=cache validation completed
+12-01 19:18:20.740 I/flutter (15976): [LIFECYCLE] resume stage timestamp=2026-12-01T19:18:20.740523 event=8 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=2 event=8 stage=data refresh queued
+12-01 19:18:20.740 I/flutter (15976): [LIFECYCLE] resume stage timestamp=2026-12-01T19:18:20.740576 event=8 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=2 event=8 elapsedMs=0 stage=resume handler completed
+12-01 19:18:21.585 I/flutter (15976): [LIFECYCLE] route changed timestamp=2026-12-01T19:18:21.584716 event=8 lifecycle=resumed splash=false route=notification provider=startup_ready api=idle gps=unknown route=notification
+12-01 19:18:26.792 I/flutter (15976): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:18:26.792247 event=9 lifecycle=inactive splash=false route=notification provider=startup_ready api=idle gps=unknown event=9 state=AppLifecycleState.inactive
+12-01 19:18:27.488 I/flutter (15976): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:18:27.487631 event=10 lifecycle=hidden splash=false route=notification provider=startup_ready api=idle gps=unknown event=10 state=AppLifecycleState.hidden
+12-01 19:18:27.489 I/flutter (15976): [LIFECYCLE] coordinator background timestamp=2026-12-01T19:18:27.488728 event=10 lifecycle=hidden splash=false route=notification provider=startup_ready api=idle gps=unknown state=AppLifecycleState.hidden participants=3
+12-01 19:18:27.489 I/flutter (15976): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:18:27.489611 event=11 lifecycle=paused splash=false route=notification provider=startup_ready api=idle gps=unknown event=11 state=AppLifecycleState.paused
+12-01 19:19:26.617 I/flutter (16963): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 19:19:26.694 I/flutter (16963): The Dart VM service is listening on http://127.0.0.1:42775/7Qgs4naQ7T4=/
+12-01 19:19:27.276 I/flutter (16963): [LIFECYCLE] service initialized timestamp=2026-12-01T19:19:27.265771 event=0 lifecycle=resumed splash=false route=/ provider=unknown api=idle gps=unknown state=AppLifecycleState.resumed
+12-01 19:19:27.277 I/flutter (16963): [LIFECYCLE] app initialization started timestamp=2026-12-01T19:19:27.276911 event=0 lifecycle=resumed splash=false route=/ provider=unknown api=idle gps=unknown
+12-01 19:19:27.301 I/flutter (16963): INFO: 2026-12-01 19:19:27.298615: app start
+12-01 19:19:27.475 I/flutter (16963): [startup] firebase_init took 170ms
+12-01 19:19:27.486 I/flutter (16963): [LIFECYCLE] app initialization completed timestamp=2026-12-01T19:19:27.485842 event=0 lifecycle=resumed splash=false route=/ provider=providers_ready api=idle gps=unknown
+12-01 19:19:28.255 I/flutter (16963): [LIFECYCLE] route changed timestamp=2026-12-01T19:19:28.255084 event=0 lifecycle=resumed splash=false route=/ provider=providers_ready api=idle gps=unknown route=/
+12-01 19:19:28.346 I/flutter (16963): [LIFECYCLE] startup load started timestamp=2026-12-01T19:19:28.346420 event=0 lifecycle=resumed splash=false route=/ provider=startup_loading api=idle gps=unknown
+12-01 19:19:28.349 I/flutter (16963): [LIFECYCLE] splash waiting timestamp=2026-12-01T19:19:28.349007 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown
+12-01 19:19:28.763 I/flutter (16963): [startup] first_frame=1602ms
+12-01 19:19:28.787 I/flutter (16963): [bootstrap] 開始 city=all
+12-01 19:19:28.917 I/flutter (16963): [bootstrap] etag=W/"MjAyNi0xMi0wMVQxMToxNjowNC4xNDdaYWxs"
+12-01 19:19:28.920 I/flutter (16963): [bootstrap] url=https://rsmn574.com/bootstrap?city=all
+12-01 19:19:29.070 I/flutter (16963): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 19:19:29.609 I/flutter (16963): [LIFECYCLE] startup onboarding resolved timestamp=2026-12-01T19:19:29.609372 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown showOnboarding=false
+12-01 19:19:29.609 I/flutter (16963): [LIFECYCLE] startup load completed timestamp=2026-12-01T19:19:29.609817 event=0 lifecycle=resumed splash=true route=/ provider=startup_ready api=idle gps=unknown
+12-01 19:19:29.610 I/flutter (16963): [ArrivalReminder] AlarmManager initialized: true
+12-01 19:19:29.618 I/flutter (16963): [LIFECYCLE] splash hidden timestamp=2026-12-01T19:19:29.617872 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown
+12-01 19:19:30.157 I/flutter (16963): WeatherAlertCard: city=臺中市 formatted=臺中市 locale=zh_Hant_TW
+12-01 19:19:30.441 I/flutter (16963): [startup] home_visible=3280ms
+12-01 19:19:30.918 I/FLTFireBGExecutor(16963): Creating background FlutterEngine instance, with args: []
+12-01 19:19:30.940 I/flutter (16963): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 19:19:31.488 I/flutter (16963): [bootstrap] status=304
+12-01 19:19:31.488 I/flutter (16963): [bootstrap] 304 跳過
+12-01 19:19:31.488 I/flutter (16963): [startup] bootstrap took 2703ms
+12-01 19:19:31.892 I/FLTFireMsgService(16963): FlutterFirebaseMessagingBackgroundService started!
+12-01 19:19:31.928 I/flutter (16963): [ArrivalReminder] Notification permission: true
+12-01 19:19:32.053 I/flutter (16963): WeatherAlertCard: forecastNull=false warningsNull=false earthquakesNull=false
+12-01 19:19:32.543 I/flutter (16963): [LIFECYCLE] route changed timestamp=2026-12-01T19:19:32.543799 event=0 lifecycle=resumed splash=false route=notification provider=startup_ready api=idle gps=unknown route=notification
+12-01 19:19:33.626 I/flutter (16963): [LIFECYCLE] route changed timestamp=2026-12-01T19:19:33.626745 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown route=/
+12-01 19:19:33.716 I/flutter (16963): [startup] home_interactive=6555ms
+12-01 19:19:33.764 I/flutter (16963): [startup] app_check took 39ms
+12-01 19:19:33.786 I/flutter (16963): User granted permission
+12-01 19:19:33.792 I/flutter (16963): 前台消息处理已启动
+12-01 19:19:33.837 I/flutter (16963): FCM token acquired: true
+12-01 19:19:34.289 I/flutter (16963): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:19:34.289228 event=1 lifecycle=inactive splash=false route=/ provider=startup_ready api=idle gps=unknown event=1 state=AppLifecycleState.inactive
+12-01 19:19:34.916 I/flutter (16963): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:19:34.916730 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown event=2 state=AppLifecycleState.resumed
+12-01 19:19:34.917 I/flutter (16963): [LIFECYCLE] resumed received timestamp=2026-12-01T19:19:34.917334 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2
+12-01 19:19:34.918 I/flutter (16963): [LIFECYCLE] resume stage timestamp=2026-12-01T19:19:34.918349 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=resume handler started
+12-01 19:19:34.918 I/flutter (16963): [LIFECYCLE] resume stage timestamp=2026-12-01T19:19:34.918592 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=provider state checked
+12-01 19:19:34.918 I/flutter (16963): [LIFECYCLE] resume stage timestamp=2026-12-01T19:19:34.918883 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=cache validation started
+12-01 19:19:34.919 I/flutter (16963): [LIFECYCLE] resume stage timestamp=2026-12-01T19:19:34.918988 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=cache validation completed
+12-01 19:19:34.919 I/flutter (16963): [LIFECYCLE] resume stage timestamp=2026-12-01T19:19:34.919100 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=data refresh queued
+12-01 19:19:34.919 I/flutter (16963): [LIFECYCLE] resume stage timestamp=2026-12-01T19:19:34.919239 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 elapsedMs=1 stage=resume handler completed
+12-01 19:19:36.574 I/flutter (16963): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:19:36.574045 event=3 lifecycle=inactive splash=false route=/ provider=startup_ready api=idle gps=unknown event=3 state=AppLifecycleState.inactive
+12-01 19:19:36.962 I/flutter (16963): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:19:36.962488 event=4 lifecycle=hidden splash=false route=/ provider=startup_ready api=idle gps=unknown event=4 state=AppLifecycleState.hidden
+12-01 19:19:36.965 I/flutter (16963): [LIFECYCLE] coordinator background timestamp=2026-12-01T19:19:36.964306 event=4 lifecycle=hidden splash=false route=/ provider=startup_ready api=idle gps=unknown state=AppLifecycleState.hidden participants=2
+12-01 19:19:36.968 I/flutter (16963): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:19:36.968043 event=5 lifecycle=paused splash=false route=/ provider=startup_ready api=idle gps=unknown event=5 state=AppLifecycleState.paused
+12-01 19:20:02.020 I/flutter (17412): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 19:20:02.119 I/flutter (17412): The Dart VM service is listening on http://127.0.0.1:38813/ezhyG9oPaOo=/
+12-01 19:20:02.712 I/flutter (17412): [LIFECYCLE] service initialized timestamp=2026-12-01T19:20:02.701314 event=0 lifecycle=resumed splash=false route=/ provider=unknown api=idle gps=unknown state=AppLifecycleState.resumed
+12-01 19:20:02.712 I/flutter (17412): [LIFECYCLE] app initialization started timestamp=2026-12-01T19:20:02.712795 event=0 lifecycle=resumed splash=false route=/ provider=unknown api=idle gps=unknown
+12-01 19:20:02.738 I/flutter (17412): INFO: 2026-12-01 19:20:02.734877: app start
+12-01 19:20:02.917 I/flutter (17412): [startup] firebase_init took 175ms
+12-01 19:20:02.929 I/flutter (17412): [LIFECYCLE] app initialization completed timestamp=2026-12-01T19:20:02.929190 event=0 lifecycle=resumed splash=false route=/ provider=providers_ready api=idle gps=unknown
+12-01 19:20:03.726 I/flutter (17412): [LIFECYCLE] route changed timestamp=2026-12-01T19:20:03.726347 event=0 lifecycle=resumed splash=false route=/ provider=providers_ready api=idle gps=unknown route=/
+12-01 19:20:03.818 I/flutter (17412): [LIFECYCLE] startup load started timestamp=2026-12-01T19:20:03.818643 event=0 lifecycle=resumed splash=false route=/ provider=startup_loading api=idle gps=unknown
+12-01 19:20:03.821 I/flutter (17412): [LIFECYCLE] splash waiting timestamp=2026-12-01T19:20:03.821008 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown
+12-01 19:20:04.245 I/flutter (17412): [startup] first_frame=1651ms
+12-01 19:20:04.268 I/flutter (17412): [bootstrap] 開始 city=all
+12-01 19:20:04.407 I/flutter (17412): [bootstrap] etag=W/"MjAyNi0xMi0wMVQxMToxNjowNC4xNDdaYWxs"
+12-01 19:20:04.410 I/flutter (17412): [bootstrap] url=https://rsmn574.com/bootstrap?city=all
+12-01 19:20:04.528 I/flutter (17412): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 19:20:05.069 I/flutter (17412): [LIFECYCLE] startup onboarding resolved timestamp=2026-12-01T19:20:05.068792 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown showOnboarding=false
+12-01 19:20:05.069 I/flutter (17412): [LIFECYCLE] startup load completed timestamp=2026-12-01T19:20:05.069192 event=0 lifecycle=resumed splash=true route=/ provider=startup_ready api=idle gps=unknown
+12-01 19:20:05.069 I/flutter (17412): [ArrivalReminder] AlarmManager initialized: true
+12-01 19:20:05.076 I/flutter (17412): [LIFECYCLE] splash hidden timestamp=2026-12-01T19:20:05.076339 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown
+12-01 19:20:05.621 I/flutter (17412): WeatherAlertCard: city=臺中市 formatted=臺中市 locale=zh_Hant_TW
+12-01 19:20:05.899 I/flutter (17412): [startup] home_visible=3305ms
+12-01 19:20:06.878 I/flutter (17412): [bootstrap] status=304
+12-01 19:20:06.878 I/flutter (17412): [bootstrap] 304 跳過
+12-01 19:20:06.878 I/flutter (17412): [startup] bootstrap took 2611ms
+12-01 19:20:06.912 I/FLTFireBGExecutor(17412): Creating background FlutterEngine instance, with args: []
+12-01 19:20:06.945 I/flutter (17412): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+12-01 19:20:07.532 I/flutter (17412): WeatherAlertCard: forecastNull=false warningsNull=false earthquakesNull=false
+12-01 19:20:07.599 I/flutter (17412): [ArrivalReminder] Notification permission: true
+12-01 19:20:07.737 I/FLTFireMsgService(17412): FlutterFirebaseMessagingBackgroundService started!
+12-01 19:20:08.943 I/flutter (17412): [startup] home_interactive=6350ms
+12-01 19:20:08.971 I/flutter (17412): [startup] app_check took 18ms
+12-01 19:20:08.992 I/flutter (17412): User granted permission
+12-01 19:20:08.997 I/flutter (17412): 前台消息处理已启动
+12-01 19:20:09.012 I/flutter (17412): FCM token acquired: true
+12-01 19:20:10.182 D/FLTFireMsgReceiver(17412): broadcast received for message
+12-01 19:20:13.265 I/flutter (17412): [LIFECYCLE] route changed timestamp=2026-12-01T19:20:13.265732 event=0 lifecycle=resumed splash=false route=notification provider=startup_ready api=idle gps=unknown route=notification
+12-01 19:20:15.249 I/flutter (17412): [LIFECYCLE] route changed timestamp=2026-12-01T19:20:15.249620 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown route=/
+12-01 19:20:16.386 I/flutter (17412): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:20:16.385650 event=1 lifecycle=inactive splash=false route=/ provider=startup_ready api=idle gps=unknown event=1 state=AppLifecycleState.inactive
+12-01 19:20:17.201 I/flutter (17412): [LIFECYCLE] lifecycle state changed timestamp=2026-12-01T19:20:17.201321 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown event=2 state=AppLifecycleState.resumed
+12-01 19:20:17.202 I/flutter (17412): [LIFECYCLE] resumed received timestamp=2026-12-01T19:20:17.201992 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2
+12-01 19:20:17.203 I/flutter (17412): [LIFECYCLE] resume stage timestamp=2026-12-01T19:20:17.202958 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=resume handler started
+12-01 19:20:17.203 I/flutter (17412): [LIFECYCLE] resume stage timestamp=2026-12-01T19:20:17.203184 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=provider state checked
+12-01 19:20:17.203 I/flutter (17412): [LIFECYCLE] resume stage timestamp=2026-12-01T19:20:17.203289 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=cache validation started
+12-01 19:20:17.203 I/flutter (17412): [LIFECYCLE] resume stage timestamp=2026-12-01T19:20:17.203387 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=cache validation completed
+12-01 19:20:17.203 I/flutter (17412): [LIFECYCLE] resume stage timestamp=2026-12-01T19:20:17.203478 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 stage=data refresh queued
+12-01 19:20:17.203 I/flutter (17412): [LIFECYCLE] resume stage timestamp=2026-12-01T19:20:17.203582 event=2 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown resumeId=1 event=2 elapsedMs=1 stage=resume handler completed
+12-01 19:20:40.267 D/FLTFireMsgReceiver(17412): broadcast received for message

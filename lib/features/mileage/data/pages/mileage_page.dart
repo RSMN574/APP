@@ -13,7 +13,8 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:com.rsmn574.app/database/get_data.dart';
+import 'package:com.rsmn574.app/core/network/backend_client.dart';
+import 'package:com.rsmn574.app/core/error/app_error_handler.dart';
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
 import 'package:com.rsmn574.app/core/localization/transit_formatters.dart';
 import 'package:com.rsmn574.app/const/app_colors.dart';
@@ -370,11 +371,9 @@ class _MileagePageState extends State<MileagePage> {
     String destination,
     RailOperator operator,
   ) async {
-    final stationTable = operator == RailOperator.hsr
-        ? 'HSR.HSR_Station'
-        : 'Train.Train_Station';
-    final originStation = await _findStation(stationTable, origin);
-    final destinationStation = await _findStation(stationTable, destination);
+    final operatorCode = operator == RailOperator.hsr ? 'hsr' : 'tra';
+    final originStation = await _findStation(operatorCode, origin);
+    final destinationStation = await _findStation(operatorCode, destination);
 
     if (originStation == null || destinationStation == null) {
       throw StateError('Station not found');
@@ -427,39 +426,34 @@ class _MileagePageState extends State<MileagePage> {
     );
   }
 
+  /// 臺鐵營業里程（`GET /api/rail/tra/mileage`）。
+  ///
+  /// 後端目前沒有里程資料，一律回 404 → null，呼叫端改用直線距離。
+  /// 其他錯誤同樣退回直線距離（里程只是輔助資訊，不阻擋新增紀錄）。
   Future<double?> _getTraBusinessMileage(
       String originId, String destinationId) async {
     try {
-      final rows = await mysqlSelect(
-          "SELECT fkSta, staMil FROM Train.Train_Mileage WHERE fkSta IN ('$originId', '$destinationId')");
-      if (rows != null && rows.length >= 2) {
-        double? oMil, dMil;
-        for (var row in rows) {
-          if (row['fkSta'] == originId) {
-            oMil = double.tryParse(row['staMil'].toString());
-          }
-          if (row['fkSta'] == destinationId) {
-            dMil = double.tryParse(row['staMil'].toString());
-          }
-        }
-        if (oMil != null && dMil != null) return (dMil - oMil).abs();
-      }
-    } catch (_) {}
-    return null;
+      final body = await BackendClient.instance.getJsonOrNull(
+        'api/rail/tra/mileage',
+        query: {'from': originId, 'to': destinationId},
+      );
+      final km = body is Map ? body['distanceKm'] : null;
+      return km is num ? km.toDouble() : null;
+    } on Exception catch (e) {
+      debugPrint('TRA mileage unavailable: ${AppErrorHandler.sanitize('$e')}');
+      return null;
+    }
   }
 
+  /// 以站碼或站名（中／英）找一站（`GET /api/rail/stations/find`）；查無資料回傳 null。
   Future<Map<String, dynamic>?> _findStation(
-      String table, String keyword) async {
-    final escaped = keyword.replaceAll("'", "''");
-    final rows = await mysqlSelect(
-      "SELECT StationID, StationName, StationPosition FROM $table "
-      "WHERE StationID = '$escaped' "
-      "OR JSON_UNQUOTE(JSON_EXTRACT(StationName, '\$.Zh_tw')) LIKE '%$escaped%' "
-      "OR JSON_UNQUOTE(JSON_EXTRACT(StationName, '\$.En')) LIKE '%$escaped%' "
-      "LIMIT 1;",
+      String operatorCode, String keyword) async {
+    final q = keyword.trim();
+    if (q.isEmpty) return null;
+    return BackendClient.instance.getRowOrNull(
+      'api/rail/stations/find',
+      query: {'operator': operatorCode, 'q': q.length > 50 ? q.substring(0, 50) : q},
     );
-    if (rows == null || rows.isEmpty) return null;
-    return Map<String, dynamic>.from(rows.first);
   }
 
   _StationPosition _readPosition(dynamic value) {

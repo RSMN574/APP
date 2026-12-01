@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣通 Design System</title>
+<!--
+  由 lib/design_system/ 擷取：foundations（AppColors、AppTone、ArrivalStatusColors、
+  TransitBrandColors、AppSpacing/AppRadius/AppSizes/AppShadows/AppMotion/AppTypography、
+  SurfaceDecoration）與 components。數值與 Dart 原始碼一一對應，修改請兩邊同步。
+-->
+<style>
+/* ── Tokens：AppColors.light / ArrivalStatusColors.light ───────────── */
+:root, [data-theme="light"] {
+  --bg: #F8FAFD;
+  --card: #FFFFFF; --muted: #EEF3FB;
+  --text: #1C1C1E; --text-2: #5F6368; --hint: #6B7075;
+  --border: #DADCE0; --divider: #E8EAED;
+  --shadow: rgba(0,0,0,.10); --scrim: rgba(0,0,0,.40);
+  --success: #2E7D32; --success-c: #E8F5E9;
+  --warning: #ED6C02; --warning-c: #FFF4E5; --warning-t: #A84A00;
+  --danger: #D32F2F; --danger-c: #FDECEA; --danger-t: #B3261E;
+  --info: #1A73E8; --info-c: #E8F0FE; --primary-t: #1765CC;
+  --primary: #1A73E8; --on-primary: #FFFFFF;
+
+  --arr-arriving-bg: #D32F2F; --arr-arriving-fg: #FFFFFF;
+  --arr-approach-bg: #FDECEA; --arr-approach-fg: #C62828;
+  --arr-min-bg: #E8F0FE; --arr-min-fg: #1765CC;
+  --arr-idle-bg: #EEF3FB; --arr-idle-fg: #5F6368; --arr-ended-fg: #6B7075;
+  --arr-abn-bg: #FFF4E5; --arr-abn-fg: #A84A00;
+  --arr-sched-border: #DADCE0; --arr-highlight: #1765CC;
+}
+/* ── AppColors.dark / ArrivalStatusColors.dark ─────────────────────── */
+[data-theme="dark"] {
+  --bg: #000000;
+  --card: #1C1C1E; --muted: #2C2C2E;
+  --text: #F2F2F7; --text-2: #AEAEB2; --hint: #8E8E93;
+  --border: #3A3A3C; --divider: #38383A;
+  --shadow: rgba(0,0,0,.40); --scrim: rgba(0,0,0,.60);
+  --success: #81C784; --success-c: #1B3A24;
+  --warning: #FFB74D; --warning-c: #3D2E14; --warning-t: #FFB74D;
+  --danger: #EF9A9A; --danger-c: #3F1D1D; --danger-t: #EF9A9A;
+  --info: #64B5F6; --info-c: #14283F; --primary-t: #90CAF9;
+  --primary: #90CAF9; --on-primary: #0B2540;
+
+  --arr-arriving-bg: #EF9A9A; --arr-arriving-fg: #3F1D1D;
+  --arr-approach-bg: #3F1D1D; --arr-approach-fg: #EF9A9A;
+  --arr-min-bg: #14283F; --arr-min-fg: #90CAF9;
+  --arr-idle-bg: #2C2C2E; --arr-idle-fg: #AEAEB2; --arr-ended-fg: #8E8E93;
+  --arr-abn-bg: #3D2E14; --arr-abn-fg: #FFB74D;
+  --arr-sched-border: #3A3A3C; --arr-highlight: #90CAF9;
+}
+:root {
+  /* AppSpacing */
+  --s-xxs: 2px; --s-xs: 4px; --s-sm: 8px; --s-md: 12px; --s-lg: 16px;
+  --s-xl20: 20px; --s-xl: 24px; --s-xxl: 32px;
+  /* AppRadius */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-full: 999px;
+  /* AppMotion */
+  --m-fast: 150ms; --m-normal: 250ms; --m-slow: 400ms;
+  --m-curve: cubic-bezier(.215,.61,.355,1); /* easeOutCubic */
+  /* TransitBrandColors（不隨主題） */
+  --brand-blue: #1677FF; --brand-teal: #00B8A9; --brand-spark: #FFC857;
+  --thsr: #DC5321; --tra: #003D74; --youbike: #FFB300;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --m-fast: 0ms; --m-normal: 0ms; --m-slow: 0ms; }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 14px/1.5 system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  transition: background var(--m-normal) var(--m-curve), color var(--m-normal) var(--m-curve);
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--s-lg) 64px; }
+
+/* 頁首（仿 AppCustomBar） */
+header.bar {
+  position: sticky; top: 0; z-index: 5; background: var(--bg);
+  border-bottom: 1px solid var(--divider);
+}
+header.bar .inner { max-width: 1120px; margin: 0 auto; height: 56px; display: flex; align-items: center; gap: var(--s-md); padding: 0 var(--s-lg); }
+.logo { width: 32px; height: 32px; border-radius: var(--r-sm); background: linear-gradient(135deg, var(--brand-blue), var(--brand-teal)); position: relative; flex: none; }
+.logo::after { content:""; position:absolute; right:5px; top:5px; width:6px; height:6px; border-radius:50%; background: var(--brand-spark); }
+.bar h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.35px; color: var(--primary); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+nav.toc { display: flex; gap: var(--s-xs); flex-wrap: wrap; }
+nav.toc a { color: var(--text-2); text-decoration: none; font-size: 13px; padding: 6px 10px; border-radius: var(--r-full); }
+nav.toc a:hover { background: var(--muted); color: var(--text); }
+.icon-btn { width: 40px; height: 40px; border: 0; border-radius: var(--r-xl); background: var(--muted); color: var(--primary); cursor: pointer; font-size: 18px; flex: none; }
+
+/* 區塊 */
+section { padding-top: var(--s-xxl); }
+h2 { font-size: 24px; font-weight: 700; line-height: 1.25; margin: 0 0 var(--s-xs); }
+h3 { font-size: 16px; font-weight: 600; line-height: 1.3; margin: var(--s-xl) 0 var(--s-sm); }
+p.lead { color: var(--text-2); margin: 0 0 var(--s-lg); max-width: 72ch; }
+code, .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12px; }
+code { background: var(--muted); padding: 1px 6px; border-radius: 6px; color: var(--text-2); }
+
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl);
+  box-shadow: 0 2px 8px var(--shadow); padding: var(--s-lg);
+}
+[data-theme="dark"] .card { box-shadow: none; }
+.grid { display: grid; gap: var(--s-md); }
+.g2 { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.row { display: flex; flex-wrap: wrap; gap: var(--s-sm); align-items: center; }
+.cap { font-size: 12px; line-height: 1.35; color: var(--text-2); }
+
+/* 色票 */
+.swatch { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); background: var(--card); }
+.swatch .chip { height: 64px; display: flex; align-items: flex-end; padding: var(--s-sm); font-weight: 600; font-size: 12px; }
+.swatch .meta { padding: var(--s-sm) var(--s-md); }
+.swatch .meta b { display: block; font-size: 13px; font-weight: 600; }
+
+/* 字級 */
+.type-row { display: grid; grid-template-columns: 160px 1fr; gap: var(--s-lg); align-items: baseline; padding: var(--s-md) 0; border-bottom: 1px solid var(--divider); }
+.type-row:last-child { border-bottom: 0; }
+
+/* 間距與圓角 */
+.space-row { display: flex; align-items: center; gap: var(--s-md); padding: 6px 0; }
+.space-row .bar { height: 12px; background: var(--info); border-radius: 3px; }
+.space-row .lbl { width: 120px; }
+.radius-box { height: 72px; background: var(--muted); border: 1.5px solid var(--info); display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--primary-t); }
+
+/* ── Components ─────────────────────────────────────────────────────── */
+/* AppTone */
+.tone-neutral { --c: var(--muted); --f: var(--text-2); --a: var(--hint); }
+.tone-info    { --c: var(--info-c); --f: var(--primary-t); --a: var(--info); }
+.tone-success { --c: var(--success-c); --f: var(--success); --a: var(--success); }
+.tone-warning { --c: var(--warning-c); --f: var(--warning-t); --a: var(--warning); }
+.tone-danger  { --c: var(--danger-c); --f: var(--danger-t); --a: var(--danger); }
+
+/* AppBadge */
+.badge { display: inline-flex; align-items: center; gap: var(--s-xs); padding: var(--s-xs) 10px; border-radius: var(--r-full);
+  background: var(--c); color: var(--f); border: 1px solid color-mix(in srgb, var(--f) 25%, transparent); font-size: 12px; font-weight: 600; line-height: 1.2; }
+.badge svg { width: 14px; height: 14px; }
+/* AppRouteBadge */
+.route { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-xxs); min-width: 44px; padding: var(--s-xs) var(--s-sm);
+  border-radius: var(--r-sm); color: #fff; font-weight: 700; font-size: 14px; }
+.route.dense { min-width: 32px; padding: var(--s-xxs) 6px; font-size: 12px; }
+
+/* AppBanner */
+.banner { display: flex; gap: var(--s-sm); padding: var(--s-md) var(--s-xs) var(--s-md) var(--s-md); border-radius: var(--r-md);
+  background: var(--c); color: var(--f); border: 1px solid color-mix(in srgb, var(--a) 35%, transparent); }
+.banner svg.lead-i { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+.banner .body { flex: 1; }
+.banner .t { font-weight: 600; margin-bottom: 2px; }
+.banner .m { color: var(--text); }
+.banner .act { background: none; border: 0; color: var(--f); font-weight: 600; min-height: 48px; padding: 0 var(--s-md); cursor: pointer; font: inherit; font-weight: 600; }
+.banner .x { width: 40px; height: 40px; border: 0; background: none; color: var(--f); cursor: pointer; font-size: 16px; border-radius: var(--r-full); }
+
+/* ArrivalChip */
+.arrival { display: inline-flex; align-items: center; gap: var(--s-xs); padding: 6px var(--s-md); border-radius: var(--r-full);
+  font-size: 17px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.arrival svg { width: 18px; height: 18px; }
+.a-arriving { background: var(--arr-arriving-bg); color: var(--arr-arriving-fg); }
+.a-approach { background: var(--arr-approach-bg); color: var(--arr-approach-fg); }
+.a-min { background: var(--arr-min-bg); color: var(--arr-min-fg); }
+.a-idle { background: var(--arr-idle-bg); color: var(--arr-idle-fg); }
+.a-ended { background: var(--arr-idle-bg); color: var(--arr-ended-fg); }
+.a-abn { background: var(--arr-abn-bg); color: var(--arr-abn-fg); }
+.a-sched { background: transparent; color: var(--arr-idle-fg); box-shadow: inset 0 0 0 1px var(--arr-sched-border); }
+
+/* AppMetricTile */
+.metric { background: var(--c); border-radius: var(--r-lg); padding: var(--s-md); }
+.metric .lbl { display: flex; align-items: center; gap: var(--s-xs); color: var(--f); font-size: 12px; font-weight: 600; }
+.metric .lbl svg { width: 18px; height: 18px; }
+.metric .v { margin-top: var(--s-xs); font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.metric .v small { font-size: 12px; font-weight: 500; color: var(--text-2); margin-left: 2px; }
+
+/* AppCapacityBar */
+.cap-bar .head { display: flex; align-items: center; gap: var(--s-xs); font-size: 12px; }
+.cap-bar .head svg { width: 14px; height: 14px; color: var(--f); }
+.cap-bar .head .val { margin-left: auto; color: var(--f); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cap-bar .track { margin-top: 6px; height: 8px; background: var(--muted); border-radius: var(--r-full); overflow: hidden; }
+.cap-bar .fill { height: 100%; background: var(--a); border-radius: var(--r-full); transition: width var(--m-slow) var(--m-curve); }
+
+/* AppTimelineTile */
+.tl { display: flex; min-height: 52px; }
+.tl .rail { width: 32px; position: relative; display: flex; justify-content: center; }
+.tl .rail::before { content:""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.tl.first .rail::before { top: 50%; } .tl.last .rail::before { bottom: 50%; }
+.tl.passed .rail::before { background: var(--hint); }
+.tl .dot { position: relative; align-self: center; width: 12px; height: 12px; border-radius: 50%; background: var(--card); border: 2px solid var(--border); }
+.tl.passed .dot { background: var(--hint); border-color: var(--hint); }
+.tl.current .dot { width: 16px; height: 16px; background: var(--arr-highlight); border-color: var(--arr-highlight); box-shadow: 0 0 0 4px color-mix(in srgb, var(--arr-highlight) 20%, transparent); }
+.tl .txt { flex: 1; padding: var(--s-md) 0 var(--s-md) var(--s-sm); }
+.tl.passed .txt .t { color: var(--hint); }
+.tl.current .txt .t { color: var(--arr-highlight); font-weight: 700; }
+.tl .tr { align-self: center; }
+
+/* AppListTile / AppKeyValueRow */
+.lt { display: flex; align-items: center; gap: var(--s-md); min-height: 56px; padding: var(--s-sm) var(--s-lg); border-radius: var(--r-md); cursor: pointer; transition: background var(--m-fast) var(--m-curve); }
+.lt.two { min-height: 72px; }
+.lt:hover { background: var(--muted); }
+.lt.sel { background: var(--info-c); }
+.lt .ic { width: 48px; height: 48px; border-radius: var(--r-md); background: var(--muted); color: var(--primary); display: grid; place-items: center; flex: none; }
+.lt .ic.danger { background: var(--danger-c); color: var(--danger); }
+.lt .ic svg { width: 24px; height: 24px; }
+.lt .body { flex: 1; min-width: 0; }
+.lt .t { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.lt .s { margin-top: 2px; font-size: 12px; color: var(--text-2); }
+.lt .chev { color: var(--hint); font-size: 20px; }
+.kv { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px var(--s-md); padding: 6px 0; }
+.kv .k { color: var(--text-2); } .kv .v { font-weight: 600; }
+
+/* AppSegmentedControl */
+.seg { display: flex; padding: var(--s-xs); background: var(--muted); border-radius: var(--r-md); gap: 2px; }
+.seg button { flex: 1; min-height: 40px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text-2); font: inherit; font-weight: 600; cursor: pointer; transition: background var(--m-fast) var(--m-curve); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--primary-t); box-shadow: 0 1px 3px var(--shadow); }
+.seg-cards { display: flex; gap: var(--s-sm); }
+.seg-cards button { flex: 1; min-height: 76px; padding: 10px var(--s-xs); border-radius: var(--r-lg); background: transparent; border: 1px solid var(--border);
+  color: var(--text); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: var(--s-sm); }
+.seg-cards button[aria-pressed="true"] { background: var(--muted); border: 1.5px solid color-mix(in srgb, var(--info) 30%, transparent); }
+.seg-cards .ic { width: 32px; height: 32px; border-radius: 50%; background: var(--info-c); color: var(--info); display: grid; place-items: center; }
+.seg-cards .ic svg { width: 18px; height: 18px; }
+.chips { display: flex; gap: var(--s-sm); overflow-x: auto; }
+.chips button { border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: var(--r-sm); padding: 6px var(--s-md); font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.chips button[aria-pressed="true"] { background: var(--info-c); color: var(--primary-t); border-color: transparent; }
+
+/* AppSearchField */
+.search { display: flex; align-items: center; gap: var(--s-sm); height: 48px; padding: 0 var(--s-md); background: var(--muted); border-radius: var(--r-md); color: var(--text-2); }
+.search input { flex: 1; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; outline: none; }
+.search:focus-within { box-shadow: 0 0 0 2px var(--info); }
+
+/* AppInfoCard */
+.info-card .hd { display: flex; align-items: center; gap: 10px; margin-bottom: var(--s-md); }
+.info-card .hd .ic { width: 32px; height: 32px; border-radius: 50%; background: var(--info-c); color: var(--info); display: grid; place-items: center; }
+.info-card .hd .ic svg { width: 18px; height: 18px; }
+.info-card .hd .t { font-weight: 600; font-size: 16px; }
+.btn-text { margin-left: auto; background: none; border: 0; color: var(--primary-t); font: inherit; font-weight: 600; cursor: pointer; min-height: 40px; padding: 0 var(--s-sm); }
+
+/* Snackbar（showAppSnackBar） */
+.snack { display: flex; align-items: center; gap: var(--s-sm); padding: var(--s-md) var(--s-lg); border-radius: var(--r-md);
+  background: var(--c); color: var(--f); box-shadow: 0 10px 20px var(--shadow); font-weight: 600; }
+.snack svg { width: 20px; height: 20px; }
+
+/* 文件專用 */
+.rule { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-md); }
+.do, .dont { border-radius: var(--r-md); padding: var(--s-md); border-top: 3px solid; background: var(--card); border-left: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.do { border-top-color: var(--success); } .dont { border-top-color: var(--danger); }
+.do b { color: var(--success); } .dont b { color: var(--danger-t); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: var(--s-sm); border-bottom: 1px solid var(--divider); vertical-align: top; }
+th { color: var(--text-2); font-weight: 600; font-size: 12px; }
+footer { margin-top: 48px; color: var(--hint); font-size: 12px; }
+@media (max-width: 720px) { nav.toc { display: none; } .type-row { grid-template-columns: 1fr; gap: 2px; } .rule { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-info" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"/></symbol>
+  <symbol id="i-info-o" viewBox="0 0 24 24"><path fill="currentColor" d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-2 15-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9Z"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path fill="currentColor" d="M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z"/></symbol>
+  <symbol id="i-error" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-2h2v2Zm0-4h-2V7h2v6Z"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><path fill="currentColor" d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h8v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10Zm3.5 1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm9 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM18 11H6V6h12v5Z"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c-4 0-8 .5-8 4v9.5A3.5 3.5 0 0 0 7.5 19L6 20.5v.5h12v-.5L16.5 19a3.5 3.5 0 0 0 3.5-3.5V6c0-3.5-3.58-4-8-4ZM7.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM11 10H6V6h5v4Zm2 0V6h5v4h-5Zm3.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5 12a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm5.8-10L13.2 8l.8.8A7.3 7.3 0 0 0 19 11V9a5.3 5.3 0 0 1-3.8-1.6l-1.9-1.9a2 2 0 0 0-1.4-.5c-.5 0-1 .2-1.4.6L7.4 8.7a2 2 0 0 0 0 2.8L11 14v5h2v-6.2l-2.2-2.3ZM19 12a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 17.3 6.2 3.7-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.5 14l-1.7 7z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12ZM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4Z"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="inner">
+    <div class="logo" aria-hidden="true"></div>
+    <h1>台灣通 Design System</h1>
+    <nav class="toc" aria-label="目錄">
+      <a href="#principles">原則</a><a href="#color">色彩</a><a href="#type">字級</a>
+      <a href="#space">間距</a><a href="#elevation">層級</a><a href="#components">元件</a><a href="#transit">交通</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" aria-label="切換深色模式" title="切換深色模式">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="principles">
+  <h2>設計原則</h2>
+  <p class="lead">從 <code>lib/design_system/</code> 擷取的 Token 與元件。每個數值都對應一個 Dart 常數，頁面不寫死顏色、圓角、時間或字級。</p>
+  <div class="grid g3">
+    <div class="card"><h3 style="margin-top:0">兩層 Token</h3><p class="cap">基礎值（<code>AppSpacing.md = 12</code>）→ 語意角色（<code>AppSpacing.cardPadding</code>、<code>AppColors.dangerText</code>）。元件只讀語意角色。</p></div>
+    <div class="card"><h3 style="margin-top:0">顏色最後推導</h3><p class="cap">每個 <code>AppTone</code> 都帶圖示，狀態元件一律有文字。灰階下仍能分辨狀態，顏色不是唯一訊號。</p></div>
+    <div class="card"><h3 style="margin-top:0">對比優先</h3><p class="cap">小字用 <code>primaryText</code> / <code>warningText</code> / <code>dangerText</code>（≥ 4.5:1），實心 <code>accent</code> 只用於色塊與圖示。</p></div>
+    <div class="card"><h3 style="margin-top:0">深色主題手調</h3><p class="cap">不用 <code>fromSeed</code>：淺／深兩組 <code>AppColors</code> 各自調校。深色主題陰影高度固定 0，改用層級色。</p></div>
+    <div class="card"><h3 style="margin-top:0">識別色不換</h3><p class="cap"><code>TransitBrandColors</code> 代表「是誰」（高鐵、台鐵、YouBike），淺深相同；當文字用時經 <code>readableOn()</code> 調到 4.5:1。</p></div>
+    <div class="card"><h3 style="margin-top:0">尊重減少動態</h3><p class="cap"><code>AppMotion.of(context, …)</code> 在系統要求減少動畫時回傳 0。本頁同樣遵守 <code>prefers-reduced-motion</code>。</p></div>
+  </div>
+</section>
+
+<section id="color">
+  <h2>色彩</h2>
+  <p class="lead"><code>AppColors</code>（ThemeExtension）。右上角可切換淺色／深色，色票會跟著換成另一組值。</p>
+
+  <h3>表面與文字</h3>
+  <div class="grid g4" id="sw-surface"></div>
+
+  <h3>語意狀態</h3>
+  <div class="grid g4" id="sw-status"></div>
+
+  <h3>AppTone：狀態元件共用的五種色調</h3>
+  <p class="cap" style="margin-bottom:12px">container = 淡底　foreground = 底上文字／圖示（≥ 4.5:1）　accent = 實心色（進度條、圓點，不放小字）</p>
+  <div class="grid g4" id="tones"></div>
+</section>
+
+<section id="type">
+  <h2>字級</h2>
+  <p class="lead"><code>AppTypography.textTheme()</code>。不指定字型，交給各平台可顯示繁體中文的系統字型。</p>
+  <div class="card" id="typeList"></div>
+</section>
+
+<section id="space">
+  <h2>間距、圓角與尺寸</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">AppSpacing</h3>
+      <div id="spaceList"></div>
+      <p class="cap" style="margin-top:8px">語意別名：<code>pageMargin</code> 16 · <code>cardPadding</code> 16 · <code>blockGap</code> 16 · <code>sectionGap</code> 24</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">AppRadius</h3>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="radius-box" style="border-radius:8px">sm 8</div>
+        <div class="radius-box" style="border-radius:12px">md 12</div>
+        <div class="radius-box" style="border-radius:16px">lg 16</div>
+        <div class="radius-box" style="border-radius:20px">xl 20</div>
+        <div class="radius-box" style="border-radius:999px;grid-column:span 2">full 999</div>
+      </div>
+      <p class="cap" style="margin-top:8px">卡片 xl · Banner／搜尋框／分段底 md · MetricTile／分段卡 lg · 路線徽章 sm · 到站膠囊 full</p>
+    </div>
+  </div>
+  <h3>AppSizes</h3>
+  <div class="card">
+    <table>
+      <tr><th>Token</th><th>值</th><th>用途</th></tr>
+      <tr><td class="mono">minTouchTarget</td><td>48</td><td>所有可點擊元素的最小觸控範圍</td></tr>
+      <tr><td class="mono">buttonHeight / inputHeight</td><td>48</td><td>一般按鈕、輸入框</td></tr>
+      <tr><td class="mono">iconContainer / Large / Small</td><td>48 / 56 / 32</td><td>AppBar 按鈕與列表圖示 / 首頁交通入口 / 時間軸與卡片標題</td></tr>
+      <tr><td class="mono">iconLg / iconMd / iconSm / iconXs</td><td>24 / 20 / 18 / 14</td><td>主要 / Banner / 輔助 / 徽章內</td></tr>
+      <tr><td class="mono">listItemHeight / TwoLine</td><td>56 / 72</td><td>單行 / 雙行列表</td></tr>
+      <tr><td class="mono">navigationBarHeight</td><td>64</td><td>底部導覽列</td></tr>
+      <tr><td class="mono">segmentMinHeight</td><td>76</td><td>等寬卡片式分段切換</td></tr>
+      <tr><td class="mono">timelineDot / Current / Line</td><td>12 / 16 / 2</td><td>站序時間軸</td></tr>
+      <tr><td class="mono">capacityBarHeight</td><td>8</td><td>容量條</td></tr>
+      <tr><td class="mono">routeBadgeMinWidth</td><td>44</td><td>路線號碼徽章</td></tr>
+      <tr><td class="mono">borderWidth / Selected</td><td>1 / 1.5</td><td>一般 / 選中外框</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="elevation">
+  <h2>層級與動態</h2>
+  <div class="grid g3">
+    <div class="card" style="box-shadow:0 2px 8px var(--shadow)"><b>SurfaceDecoration.card</b><p class="cap">card 底 + border + 陰影 blur 8 / y 2</p></div>
+    <div class="card" style="border:0;box-shadow:0 2px 8px var(--shadow)"><b>cardShadow</b><p class="cap">無邊框，只有陰影</p></div>
+    <div class="card" style="border:0;box-shadow:0 10px 20px var(--shadow)"><b>dialog / floating</b><p class="cap">blur 20 / y 10。Dialog、BottomSheet、Snackbar</p></div>
+    <div class="card" style="background:var(--muted);border:0;box-shadow:none;border-radius:10px"><b>muted</b><p class="cap">圖示底、內嵌區塊、hover 底</p></div>
+    <div class="card" style="background:transparent;box-shadow:none;border-radius:12px"><b>outlined</b><p class="cap">未選中、次要按鈕</p></div>
+    <div class="card" style="background:var(--muted);box-shadow:none;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--info) 30%,transparent)"><b>selected</b><p class="cap">選中狀態：muted 底 + 30% info 邊框</p></div>
+  </div>
+  <h3>AppElevation（Material）</h3>
+  <p class="cap">none 0 · card 1 · raised 3 · overlay 6。深色主題一律 0，改用 Surface Container 層級色。</p>
+  <h3>AppMotion</h3>
+  <div class="card">
+    <div class="row" style="gap:24px">
+      <div><b class="mono">fast 150ms</b><div class="cap">hover、按壓、分段切換</div></div>
+      <div><b class="mono">normal 250ms</b><div class="cap">主題切換、展開</div></div>
+      <div><b class="mono">slow 400ms</b><div class="cap">容量條、頁面轉場</div></div>
+      <div><b class="mono">standard easeOutCubic</b><div class="cap">唯一曲線</div></div>
+      <div><b class="mono">snackBar 4s</b><div class="cap">顯示時間，不受減少動態影響</div></div>
+      <button class="btn-text" id="motionBtn" style="margin-left:0">▶ 播放容量條動畫</button>
+    </div>
+  </div>
+</section>
+
+<section id="components">
+  <h2>元件</h2>
+  <p class="lead"><code>package:…/design_system/design_system.dart</code> 匯出的元件。下面都是可互動的示範。</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">AppBadge</h3>
+      <div class="row">
+        <span class="badge tone-neutral"><svg><use href="#i-info-o"/></svg>未發車</span>
+        <span class="badge tone-info"><svg><use href="#i-info"/></svg>即時</span>
+        <span class="badge tone-success"><svg><use href="#i-check"/></svg>有空位</span>
+        <span class="badge tone-warning"><svg><use href="#i-warn"/></svg>車位少</span>
+        <span class="badge tone-danger"><svg><use href="#i-error"/></svg>已滿</span>
+      </div>
+      <h3>AppRouteBadge</h3>
+      <div class="row">
+        <span class="route" style="background:#1A73E8">307</span>
+        <span class="route" style="background:#2E7D32">綠1</span>
+        <span class="route" style="background:#C62828">紅30</span>
+        <span class="route" style="background:var(--thsr)"><svg width="18" height="18"><use href="#i-train"/></svg>高鐵</span>
+        <span class="route" style="background:var(--tra)">區間</span>
+        <span class="route dense" style="background:#7C5CFC">F</span>
+      </div>
+      <p class="cap" style="margin-top:8px">前景色由 <code>AppColors.onColor(bg)</code> 自動挑黑或白。</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">ArrivalChip</h3>
+      <p class="cap" style="margin-bottom:8px">即時資料用實心底，固定班表只用外框加時鐘圖示。</p>
+      <div class="row">
+        <span class="arrival a-arriving">進站中</span>
+        <span class="arrival a-approach">2 分</span>
+        <span class="arrival a-min">12 分</span>
+        <span class="arrival a-idle">未發車</span>
+        <span class="arrival a-ended">末班駛離</span>
+        <span class="arrival a-abn"><svg><use href="#i-warn"/></svg>不停靠</span>
+        <span class="arrival a-sched"><svg><use href="#i-clock"/></svg>14:35</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>AppBanner</h3>
+  <div class="grid g2">
+    <div class="banner tone-info"><svg class="lead-i"><use href="#i-info"/></svg><div class="body"><div class="t">新功能</div><div class="m">YouBike 站點現在會顯示 30 分鐘後的預測車數。</div></div><button class="act">查看</button></div>
+    <div class="banner tone-warning"><svg class="lead-i"><use href="#i-warn"/></svg><div class="body"><div class="m">部分路線因道路施工改道，到站時間可能不準。</div></div><button class="x" aria-label="關閉" data-dismiss>✕</button></div>
+    <div class="banner tone-danger"><svg class="lead-i"><use href="#i-error"/></svg><div class="body"><div class="t">無法連線</div><div class="m">暫時拿不到即時資料，目前顯示的是固定班表。</div></div><button class="act">重試</button></div>
+    <div class="banner tone-success"><svg class="lead-i"><use href="#i-check"/></svg><div class="body"><div class="m">已加入收藏，可以在首頁快速查看。</div></div><button class="x" aria-label="關閉" data-dismiss>✕</button></div>
+  </div>
+
+  <h3>AppMetricTile / AppCapacityBar</h3>
+  <div class="grid g2">
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="metric tone-success"><div class="lbl"><svg><use href="#i-bike"/></svg>可借</div><div class="v">14<small>輛</small></div></div>
+      <div class="metric tone-warning"><div class="lbl"><svg><use href="#i-pin"/></svg>可還</div><div class="v">3<small>位</small></div></div>
+      <div class="metric tone-info"><div class="lbl"><svg><use href="#i-clock"/></svg>預測</div><div class="v">+5<small>30 分</small></div></div>
+    </div>
+    <div class="card" style="display:grid;gap:14px">
+      <div class="cap-bar" data-v="14" data-m="20"><div class="head"><svg><use href="#i-check"/></svg>可借車輛<span class="val"></span></div><div class="track"><div class="fill" style="width:0"></div></div></div>
+      <div class="cap-bar" data-v="5" data-m="20"><div class="head"><svg><use href="#i-warn"/></svg>可借車輛<span class="val"></span></div><div class="track"><div class="fill" style="width:0"></div></div></div>
+      <div class="cap-bar" data-v="1" data-m="20"><div class="head"><svg><use href="#i-error"/></svg>可借車輛<span class="val"></span></div><div class="track"><div class="fill" style="width:0"></div></div></div>
+      <p class="cap" style="margin:0">色調由 <code>toneFor(ratio)</code> 推導：≤ 10% danger、≤ 30% warning、其餘 success（<code>lowIsGood</code> 會反轉）。</p>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div>
+      <h3>AppTimelineTile</h3>
+      <div class="card" style="padding:4px 16px 4px 8px">
+        <div class="tl first passed"><div class="rail"><span class="dot"></span></div><div class="txt"><div class="t">捷運市政府站</div></div></div>
+        <div class="tl passed"><div class="rail"><span class="dot"></span></div><div class="txt"><div class="t">松壽路口</div></div></div>
+        <div class="tl current"><div class="rail"><span class="dot"></span></div><div class="txt"><div class="t">信義威秀</div><div class="cap">目前位置</div></div><div class="tr"><span class="arrival a-arriving" style="font-size:14px">進站中</span></div></div>
+        <div class="tl"><div class="rail"><span class="dot"></span></div><div class="txt"><div class="t">台北 101</div></div><div class="tr"><span class="arrival a-approach" style="font-size:14px">3 分</span></div></div>
+        <div class="tl last"><div class="rail"><span class="dot"></span></div><div class="txt"><div class="t">世貿中心</div></div><div class="tr"><span class="arrival a-min" style="font-size:14px">8 分</span></div></div>
+      </div>
+    </div>
+    <div>
+      <h3>AppListTile / AppKeyValueRow</h3>
+      <div class="card" style="padding:8px 0">
+        <div class="lt sel"><div class="ic"><svg><use href="#i-bus"/></svg></div><div class="body"><div class="t">公車</div></div><span class="chev">›</span></div>
+        <div class="lt two"><div class="ic"><svg><use href="#i-train"/></svg></div><div class="body"><div class="t">台鐵／高鐵</div><div class="s">時刻表、票價、即時誤點</div></div><span class="chev">›</span></div>
+        <div class="lt"><div class="ic"><svg><use href="#i-star"/></svg></div><div class="body"><div class="t">我的收藏</div></div><span class="badge tone-info">12</span></div>
+        <div class="lt"><div class="ic danger"><svg><use href="#i-trash"/></svg></div><div class="body"><div class="t" style="color:var(--danger-t)">清除快取</div></div></div>
+        <div style="padding:8px 16px 0;border-top:1px solid var(--divider);margin-top:8px">
+          <div class="kv"><span class="k">營運業者</span><span class="v">大都會客運</span></div>
+          <div class="kv"><span class="k">首末班</span><span class="v mono" style="font-size:14px">05:30 – 23:00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>AppSegmentedControl / AppChoiceChipBar / AppSearchField</h3>
+  <div class="grid g2">
+    <div class="card" style="display:grid;gap:16px">
+      <div class="seg" role="group" aria-label="方向">
+        <button aria-pressed="true">去程</button><button aria-pressed="false">返程</button>
+      </div>
+      <div class="seg-cards" role="group" aria-label="收藏分類">
+        <button aria-pressed="true"><span class="ic"><svg><use href="#i-bus"/></svg></span>公車</button>
+        <button aria-pressed="false"><span class="ic"><svg><use href="#i-train"/></svg></span>鐵路</button>
+        <button aria-pressed="false"><span class="ic"><svg><use href="#i-bike"/></svg></span>YouBike</button>
+      </div>
+    </div>
+    <div class="card" style="display:grid;gap:16px">
+      <label class="search"><svg width="20" height="20"><use href="#i-search"/></svg><input placeholder="搜尋路線、站牌" aria-label="搜尋"></label>
+      <div class="chips" role="group" aria-label="篩選">
+        <button aria-pressed="true">全部</button><button aria-pressed="false">台北</button><button aria-pressed="false">新北</button><button aria-pressed="false">桃園</button><button aria-pressed="false">公路客運</button>
+      </div>
+    </div>
+  </div>
+
+  <h3>AppInfoCard / showAppSnackBar</h3>
+  <div class="grid g2">
+    <div class="card info-card">
+      <div class="hd"><span class="ic"><svg><use href="#i-pin"/></svg></span><span class="t">附近站牌</span><button class="btn-text">全部</button></div>
+      <div class="kv"><span class="k">市府轉運站</span><span class="arrival a-min" style="font-size:14px">4 分</span></div>
+      <div class="kv"><span class="k">松仁路口</span><span class="arrival a-sched" style="font-size:14px"><svg><use href="#i-clock"/></svg>14:52</span></div>
+    </div>
+    <div style="display:grid;gap:8px;align-content:start">
+      <div class="snack tone-success"><svg><use href="#i-check"/></svg>已加入收藏</div>
+      <div class="snack tone-danger"><svg><use href="#i-error"/></svg>連線逾時，請稍後再試</div>
+    </div>
+  </div>
+</section>
+
+<section id="transit">
+  <h2>交通識別色</h2>
+  <p class="lead"><code>TransitBrandColors</code>：不隨主題變動。放在色塊上的前景一律用 <code>onBrand</code>（白）；當文字色時用 <code>readableOn()</code>。</p>
+  <div class="grid g4" id="sw-brand"></div>
+  <h3>分類色（地圖／圖表，色盲友善）</h3>
+  <div class="row" id="categorical"></div>
+
+  <h3>用法</h3>
+  <div class="rule">
+    <div class="do"><b>建議</b><p class="cap">狀態用 <code>AppTone</code>，同時給圖示和文字。<br>小字用 <code>dangerText</code>／<code>warningText</code>。<br>品牌色當文字前先過 <code>readableOn()</code>。</p></div>
+    <div class="dont"><b>避免</b><p class="cap">寫死 <code>Color(0xFF…)</code>、<code>Colors.white</code>、<code>Duration(…)</code>。<br>深色 warning #FFB74D 上放白字（只有 1.8:1）。<br>只靠顏色傳達狀態。</p></div>
+  </div>
+</section>
+
+<footer>由 lib/design_system/ 擷取 · 修改 Token 時請同步 Dart 原始碼與這份文件</footer>
+</main>
+
+<script>
+const root = document.documentElement;
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const saved = store.get('ds-theme');
+root.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+document.getElementById('themeBtn').onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  store.set('ds-theme', root.dataset.theme);
+  renderSwatches();
+};
+
+const lum = hex => { const c = hex.replace('#','').match(/../g).map(h => { const v = parseInt(h,16)/255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); }); return .2126*c[0] + .7152*c[1] + .0722*c[2]; };
+const ratio = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+const onColor = bg => ratio('#FFFFFF', bg) >= ratio('#1C1C1E', bg) ? '#FFFFFF' : '#1C1C1E';
+const v = n => getComputedStyle(root).getPropertyValue(n).trim();
+
+function swatch(name, token, note, fixed) {
+  const hex = fixed || v(token);
+  const isHex = /^#[0-9a-f]{6}$/i.test(hex);
+  const fg = isHex ? onColor(hex) : 'var(--text)';
+  const cr = isHex ? ratio(fg, hex).toFixed(1) + ':1' : '';
+  return `<div class="swatch"><div class="chip" style="background:${hex};color:${fg}">${cr}</div><div class="meta"><b>${name}</b><span class="mono cap">${hex.toUpperCase()}</span>${note ? `<div class="cap">${note}</div>` : ''}</div></div>`;
+}
+function renderSwatches() {
+  document.getElementById('sw-surface').innerHTML = [
+    ['cardBackground','--card','卡片、Dialog'],['mutedBackground','--muted','圖示底、分段底'],
+    ['textPrimary','--text','主要文字'],['textSecondary','--text-2','次要文字'],['textHint','--hint','提示（≥ 4.5:1）'],
+    ['border','--border','外框'],['divider','--divider','分隔線'],['primaryText','--primary-t','小字主色'],
+  ].map(a => swatch(...a)).join('');
+  document.getElementById('sw-status').innerHTML = [
+    ['info','--info'],['infoContainer','--info-c'],['success','--success'],['successContainer','--success-c'],
+    ['warning','--warning','只用於圖示／色塊'],['warningContainer','--warning-c'],['warningText','--warning-t','警告小字'],
+    ['danger','--danger'],['dangerContainer','--danger-c'],['dangerText','--danger-t','危險小字'],
+  ].map(a => swatch(...a)).join('');
+  const crOn = (fg, bg) => ratio(v(fg), v(bg)).toFixed(1);
+  const tones = [['neutral','--muted','--text-2','--hint','#i-info-o'],['info','--info-c','--primary-t','--info','#i-info'],
+    ['success','--success-c','--success','--success','#i-check'],['warning','--warning-c','--warning-t','--warning','#i-warn'],
+    ['danger','--danger-c','--danger-t','--danger','#i-error']];
+  document.getElementById('tones').innerHTML = tones.map(([n,c,f,a,i]) =>
+    `<div class="card tone-${n}" style="padding:12px"><div class="row" style="justify-content:space-between"><span class="badge tone-${n}"><svg><use href="${i}"/></svg>${n}</span><span style="width:28px;height:28px;border-radius:50%;background:var(--a)"></span></div><div class="cap mono" style="margin-top:8px">fg / container ${crOn(f,c)}:1</div></div>`).join('');
+}
+const brand = [['brandBlue','#1677FF','Logo 漸層起點'],['brandTeal','#00B8A9','Logo 漸層終點'],['brandSpark','#FFC857','啟動畫面裝飾'],
+  ['thsr','#DC5321','台灣高鐵'],['tra','#003D74','台鐵'],['youBike','#FFB300','YouBike'],['accentOrange','#F28C28','導覽插圖'],['accentViolet','#7C5CFC','導覽插圖']];
+document.getElementById('sw-brand').innerHTML = brand.map(([n,h,d]) => swatch(n,null,d,h)).join('');
+document.getElementById('categorical').innerHTML = ['#3B82F6','#10B981','#F59E0B','#8B5CF6','#EF4444','#14B8A6','#EC4899','#84CC16']
+  .map((h,i) => `<span title="${h}" style="width:44px;height:44px;border-radius:12px;background:${h};display:grid;place-items:center;color:${onColor(h)};font-weight:700">${i+1}</span>`).join('');
+
+const types = [['displaySmall',32,800,1.25,'台灣通'],['headlineSmall',24,700,1.25,'附近站牌'],['titleLarge',20,700,1.25,'307 路 往板橋'],
+  ['titleMedium',16,600,1.3,'捷運市政府站'],['titleSmall',14,600,1.3,'營運資訊'],['bodyLarge',16,400,1.5,'即時到站資料每 20 秒更新一次。'],
+  ['bodyMedium',14,400,1.5,'即時到站資料每 20 秒更新一次。'],['bodySmall',12,400,1.35,'資料來源：TDX 運輸資料流通服務'],
+  ['labelLarge',14,600,1.2,'加入收藏'],['labelMedium',12,600,1.2,'即時'],['labelSmall',11,500,1.2,'更新於 14:32'],
+  ['arrivalTime',17,700,1.0,'12 分　05:30']];
+document.getElementById('typeList').innerHTML = types.map(([n,s,w,h,t]) =>
+  `<div class="type-row"><div><b class="mono">${n}</b><div class="cap">${s} / w${w} / ${h}</div></div><div style="font-size:${s}px;font-weight:${w};line-height:${h};${n==='arrivalTime'?'font-variant-numeric:tabular-nums;':''}${['bodySmall','labelSmall'].includes(n)?'color:var(--text-2)':''}">${t}</div></div>`).join('');
+
+document.getElementById('spaceList').innerHTML = [['xxs',2],['xs',4],['sm',8],['md',12],['lg',16],['xl20',20],['xl',24],['xxl',32]]
+  .map(([n,px]) => `<div class="space-row"><span class="lbl mono">${n} · ${px}</span><span class="bar" style="width:${px*4}px"></span></div>`).join('');
+
+const toneFor = r => r <= .1 ? 'danger' : r <= .3 ? 'warning' : 'success';
+function fillBars() {
+  document.querySelectorAll('.cap-bar').forEach(el => {
+    const r = el.dataset.v / el.dataset.m;
+    el.className = 'cap-bar tone-' + toneFor(r);
+    el.querySelector('.val').textContent = `${el.dataset.v} / ${el.dataset.m}`;
+    const f = el.querySelector('.fill'); f.style.width = '0';
+    requestAnimationFrame(() => requestAnimationFrame(() => f.style.width = (r*100) + '%'));
+  });
+}
+document.getElementById('motionBtn').onclick = fillBars;
+
+document.querySelectorAll('[role=group]').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+document.querySelectorAll('[data-dismiss]').forEach(b => b.onclick = () => b.closest('.banner').style.display = 'none');
+document.querySelectorAll('.lt').forEach(l => l.onclick = () => { document.querySelectorAll('.lt').forEach(x => x.classList.remove('sel')); l.classList.add('sel'); });
+
+renderSwatches(); fillBars();
+</script>
+</body>
+</html>

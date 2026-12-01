@@ -1,0 +1,32 @@
+flowchart TB
+  MAIN["main.dart<br/>AppInitializer・ProviderSetup（16 個全域 Provider）・命名路由表"]
+  LEG["舊架構（未遷入 features）<br/>lib/pages.dart・lib/pages/・task/"]
+  subgraph FEAT["features/#lt;name#gt;（20 個模組）"]
+    direction TB
+    P["pages/ widgets/<br/>StatefulWidget・FutureBuilder・setState"]
+    S["state/ provider/<br/>ChangeNotifier（多為 RequestCache 外觀）"]
+    R["data/<br/>*Repository・get_*.dart"]
+    SV["services/<br/>領域邏輯與 API 包裝"]
+    M["model/ models/"]
+    P --> S --> R --> SV
+    R --> M
+  end
+  subgraph UIKIT["UI 共用層"]
+    direction LR
+    CONST["const/<br/>AppThemes・AppColors・Tokens"]
+    W["widget/<br/>AppCustomBar・AppLoading・狀態元件"]
+  end
+  subgraph INFRA["基礎設施層"]
+    direction LR
+    CORE["core/<br/>cache・city・error・startup"]
+    DBL["database/<br/>TdxApiClient・TokenManager<br/>get_data（MySQL）<br/>sqflite 本機資料庫"]
+    FBL["firebase/<br/>analytics・performance・fcm"]
+  end
+  MAIN --> FEAT
+  MAIN --> LEG
+  P --> UIKIT
+  SV --> INFRA
+  R --> INFRA
+  P -. "跳過 Provider（5 個頁面直接用 get_data）" .-> DBL
+  LEG --> DBL
+  DBL -. "反向依賴 features/bus/model" .-> M

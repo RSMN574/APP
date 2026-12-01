@@ -1,0 +1,28 @@
+{
+    "flutter":  {
+                    "platforms":  {
+                                      "android":  {
+                                                      "default":  {
+                                                                      "projectId":  "taiwanpass-734ec",
+                                                                      "appId":  "1:373390971154:android:078a101437356abd51e3cb",
+                                                                      "fileOutput":  "android/app/google-services.json"
+                                                                  }
+                                                  },
+                                      "dart":  {
+                                                   "lib/firebase_options.dart":  {
+                                                                                     "projectId":  "taiwanpass-734ec",
+                                                                                     "configurations":  {
+                                                                                                            "android":  "1:373390971154:android:078a101437356abd51e3cb",
+                                                                                                            "ios":  "1:373390971154:ios:ff56a2692cc6dd3d51e3cb"
+                                                                                                        }
+                                                                                 }
+                                               }
+                                  }
+                },
+    "firestore":  {
+                      "rules":  "firestore.rules"
+                  },
+    "storage":  {
+                    "rules":  "storage.rules"
+                }
+}

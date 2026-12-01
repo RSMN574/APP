@@ -25,6 +25,12 @@ import '../../../metro/data/repositories/metro_data_repository.dart';
 import '../../../metro/data/state/metro_nearby_view_model.dart';
 import '../state/nearby_metro_view_model.dart';
 import '../widgets/nearby_metro_section.dart';
+import '../../../metro/data/repositories/metro_station_board_repository.dart';
+import '../services/nearby_departure_service.dart';
+import '../state/nearby_departures_view_model.dart';
+import '../widgets/nearby_fastest_section.dart';
+import 'package:com.rsmn574.app/core/transit/next_departure.dart';
+import 'package:com.rsmn574.app/core/localization/l10n.dart';
 import '../../../../core/utils/convert.dart';
 import '../../../../core/widgets/map.dart';
 import '../../../../core/location/district_lookup_service.dart';
@@ -94,6 +100,9 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
   /// 捷運分頁：與捷運頁共用 App 層級的捷運資料層（目錄、距離排序、到站看板）。
   late final NearbyMetroViewModel _metro;
 
+  /// 「最快」分頁：跨交通工具、扣除步行時間後最快能搭上的班次。
+  late final NearbyDeparturesViewModel _fastest;
+
   /// 捷運分頁點選的車站（第二頁顯示完整看板）。
   (MetroCatalog, NearbyMetroStation)? _selectedMetro;
 
@@ -126,6 +135,13 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
       repository: context.read<MetroDataRepository>(),
       location: context.read<LocationService>(),
       limit: AppRemoteConfig.nearbyMetroLimit,
+    );
+    _fastest = NearbyDeparturesViewModel(
+      service: NearbyDepartureService(DefaultNearbyDepartureSources(
+        metroData: context.read<MetroDataRepository>(),
+        metroBoards: context.read<MetroStationBoardRepository>(),
+      )),
+      lifecycle: _lifecycle,
     );
     _busInit();
     _tabSelect.addListener(_handleTabSelectChange);
@@ -169,6 +185,11 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
       locationProvider.latitude,
       locationProvider.longitude,
     );
+    // 「最快」分頁可能在定位完成前就已顯示（當時座標無效），定位後補載入。
+    if (_tabSelect.value == 'fastest') {
+      unawaited(_fastest.update(
+          locationProvider.latitude, locationProvider.longitude));
+    }
     final stations = await _nearby.loadBusMarkerStations(
       locationProvider.latitude,
       locationProvider.longitude,
@@ -183,6 +204,8 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
         Provider.of<LocationProvider>(context, listen: false);
     final lat = locationProvider.latitude;
     final lon = locationProvider.longitude;
+    // 只有「最快」分頁顯示時才定時刷新。
+    _fastest.setActive(_tabSelect.value == 'fastest');
     // 此函式掛在分頁 listener 上（非同步、沒有人 await）：地圖 Marker 載入失敗時必須在此攔截，
     // 否則成為未處理例外。清單區塊由各自的 FutureBuilder 顯示錯誤與重試。
     try {
@@ -195,7 +218,16 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
 
   Future<void> _loadTabMarkers(double lat, double lon,
       {required bool force}) async {
-    if (_tabSelect.value == "bus") {
+    if (_tabSelect.value == 'fastest') {
+      if (!force) unawaited(AppAnalytics.logFeatureOpened('nearby_fastest'));
+      unawaited(_fastest.update(lat, lon));
+      // 地圖仍顯示附近公車站牌。
+      final stations =
+          await _nearby.loadBusMarkerStations(lat, lon, force: force);
+      if (mounted && stations != null && _tabSelect.value == 'fastest') {
+        _loadBusMarkers(stations);
+      }
+    } else if (_tabSelect.value == "bus") {
       await _updateFutureNearStations(force: force);
       final stations =
           await _nearby.loadBusMarkerStations(lat, lon, force: force);
@@ -291,6 +323,7 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
     _markerProvider?.setMarkers({});
     _nearby.dispose();
     _metro.dispose();
+    _fastest.dispose();
     super.dispose();
   }
 
@@ -477,7 +510,15 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                         _mapController = controller;
                       },
                       // 定位按鈕成功後以新位置重新載入附近站牌。
-                      onLocated: (_) => _updateFutureNearStations(force: true),
+                      onLocated: (_) async {
+                        if (_tabSelect.value == 'fastest') {
+                          final loc = Provider.of<LocationProvider>(context,
+                              listen: false);
+                          unawaited(
+                              _fastest.update(loc.latitude, loc.longitude));
+                        }
+                        await _updateFutureNearStations(force: true);
+                      },
                     );
                   },
                 ),
@@ -540,26 +581,47 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                             children: <Widget>[
                               TabWidget(
                                 items: [
+                                  context.l10n.nearbyFastestTab,
                                   AppLocalizations.of(context)!.text_415,
                                   AppLocalizations.of(context)!.text_416,
                                   AppLocalizations.of(context)!.text_417,
                                   AppLocalizations.of(context)!.text_418
                                 ],
                                 icons: const [
+                                  Icons.bolt_rounded,
                                   Icons.directions_bus,
                                   Icons.subway,
                                   Icons.train,
                                   Icons.directions_railway
                                 ],
-                                id: const ["bus", "metro", "train", "HSR"],
+                                id: const [
+                                  "fastest",
+                                  "bus",
+                                  "metro",
+                                  "train",
+                                  "HSR"
+                                ],
                                 buildPageView: (context, controller) {
                                   return PageView.builder(
-                                    itemCount: 4,
+                                    itemCount: 5,
                                     controller: controller,
                                     physics:
                                         const NeverScrollableScrollPhysics(),
                                     itemBuilder: (context, pageIndex) {
-                                      switch (pageIndex) {
+                                      switch (pageIndex - 1) {
+                                        case -1:
+                                          WidgetsBinding.instance
+                                              .addPostFrameCallback((_) {
+                                            if (_tabSelect.value !=
+                                                'fastest') {
+                                              _tabSelect.value = 'fastest';
+                                            }
+                                          });
+                                          return NearbyFastestSection(
+                                            viewModel: _fastest,
+                                            scrollController: scrollController,
+                                            onTap: _openFastestDeparture,
+                                          );
                                         case 0:
                                           WidgetsBinding.instance
                                               .addPostFrameCallback((_) {
@@ -1094,6 +1156,17 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
         onTap: onCardTap,
       ),
     );
+  }
+
+  /// 「最快」分頁點選公車班次：開啟該站牌的到站詳情（與公車分頁點選站牌相同的第二頁）。
+  void _openFastestDeparture(CatchableDeparture item) {
+    final d = item.departure;
+    if (d.mode != TransitMode.bus) return;
+    _stopName.value = d.stationNameZh;
+    _stopNameEn = d.stationNameEn;
+    _stationIDs.value = [d.stationId];
+    _selectStationID.value = d.stationId;
+    _indexNotifier.value = 1;
   }
 
   void _openMetroStation(MetroCatalog catalog, NearbyMetroStation station) {

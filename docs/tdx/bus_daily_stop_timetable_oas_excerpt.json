@@ -1,0 +1,761 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "公共運輸-公車",
+    "version": "v2",
+    "x-source": "https://tdx.transportdata.tw/webapi/File/Swagger/V3/2998e851-81d0-40f5-b26d-77e2f5ac4118",
+    "x-note": "Excerpt of the official TDX OAS (only DailyStopTimeTable paths and referenced schemas). Unmodified content."
+  },
+  "servers": [
+    {
+      "url": "https://tdx.transportdata.tw/api/basic"
+    }
+  ],
+  "paths": {
+    "/v2/Bus/DailyStopTimeTable/City/{City}": {
+      "get": {
+        "tags": [
+          "CityBus"
+        ],
+        "summary": "取得指定[縣市]的市區公車每日站別時刻表資料",
+        "description": "市區公車每日站別時刻表資料",
+        "operationId": "CityBusApi_DailyStopTimeTable_2437",
+        "parameters": [
+          {
+            "name": "City",
+            "in": "path",
+            "description": "欲查詢縣市",
+            "required": true,
+            "schema": {
+              "title": "String",
+              "enum": [
+                "Taichung",
+                "Taoyuan",
+                "Kaohsiung"
+              ],
+              "type": "string",
+              "xml": {}
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "挑選",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "過濾",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "排序",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "取前幾筆",
+            "schema": {
+              "type": "integer",
+              "default": 30
+            }
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "跳過前幾筆",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "health",
+            "in": "query",
+            "description": "加入參數'?health=true'即可查詢此API服務的健康狀態",
+            "schema": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "$format",
+            "in": "query",
+            "description": "指定來源格式",
+            "required": true,
+            "schema": {
+              "enum": [
+                "JSON",
+                "XML"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Array",
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PTX.Service.DTO.Bus.Specification.V2.BusDailyStopTimeTable"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "title": "Array",
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PTX.Service.DTO.Bus.Specification.V2.BusDailyStopTimeTable"
+                  },
+                  "xml": {
+                    "name": "ArrayOfBusDailyStopTimeTable",
+                    "namespace": "https://ptx.transportdata.tw/standard/schema/",
+                    "wrapped": true
+                  }
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "服務端會在 Response 加上 Last-Modified header，表示最近的更新時間。客戶端能利用此時間，於 Request 加上 If-Modified-Since header，若沒有更新，服務端會回應 304 StatusCode 且空值 Content"
+          },
+          "299": {
+            "description": "加入參數'?health=true'即可查詢此API服務的健康狀態",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PTX.Service.DTO.Shared.Specification.V3.Base.DisplayHealth"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/PTX.Service.DTO.Shared.Specification.V3.Base.DisplayHealth"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/Bus/DailyStopTimeTable/City/{City}/{RouteName}": {
+      "get": {
+        "tags": [
+          "CityBus"
+        ],
+        "summary": "取得指定[縣市],[路線名稱]的市區公車每日站別時刻表資料",
+        "description": "市區公車每日站別時刻表資料",
+        "operationId": "CityBusApi_DailyStopTimeTable_2437_1",
+        "parameters": [
+          {
+            "name": "City",
+            "in": "path",
+            "description": "欲查詢縣市",
+            "required": true,
+            "schema": {
+              "title": "String",
+              "enum": [
+                "Taichung",
+                "Taoyuan",
+                "Kaohsiung"
+              ],
+              "type": "string",
+              "xml": {}
+            }
+          },
+          {
+            "name": "RouteName",
+            "in": "path",
+            "description": "繁體中文路線名稱，如'307'",
+            "required": true,
+            "schema": {
+              "title": "String",
+              "type": "string",
+              "xml": {}
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "挑選",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "過濾",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "排序",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "取前幾筆",
+            "schema": {
+              "type": "integer",
+              "default": 30
+            }
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "跳過前幾筆",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "health",
+            "in": "query",
+            "description": "加入參數'?health=true'即可查詢此API服務的健康狀態",
+            "schema": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "$format",
+            "in": "query",
+            "description": "指定來源格式",
+            "required": true,
+            "schema": {
+              "enum": [
+                "JSON",
+                "XML"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Array",
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PTX.Service.DTO.Bus.Specification.V2.BusDailyStopTimeTable"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "title": "Array",
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PTX.Service.DTO.Bus.Specification.V2.BusDailyStopTimeTable"
+                  },
+                  "xml": {
+                    "name": "ArrayOfBusDailyStopTimeTable",
+                    "namespace": "https://ptx.transportdata.tw/standard/schema/",
+                    "wrapped": true
+                  }
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "服務端會在 Response 加上 Last-Modified header，表示最近的更新時間。客戶端能利用此時間，於 Request 加上 If-Modified-Since header，若沒有更新，服務端會回應 304 StatusCode 且空值 Content"
+          },
+          "299": {
+            "description": "加入參數'?health=true'即可查詢此API服務的健康狀態",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PTX.Service.DTO.Shared.Specification.V3.Base.DisplayHealth"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/PTX.Service.DTO.Shared.Specification.V3.Base.DisplayHealth"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PTX.Service.DTO.Bus.Specification.V2.BusDailyStopTimeTable": {
+        "title": "BusDailyStopTimeTable",
+        "required": [
+          "BusDate",
+          "DestinationStopID",
+          "OperatorID",
+          "RouteID",
+          "RouteName",
+          "RouteUID",
+          "Stops",
+          "SubRouteID",
+          "SubRouteUID",
+          "UpdateTime"
+        ],
+        "type": "object",
+        "properties": {
+          "BusDate": {
+            "title": "DateTime",
+            "type": "string",
+            "description": "適用日期",
+            "format": "date-time"
+          },
+          "RouteUID": {
+            "title": "String",
+            "minLength": 1,
+            "type": "string",
+            "description": "路線唯一識別代碼，規則為 {業管機關簡碼} + {RouteID}，其中 {業管機關簡碼} 可於Authority API中的AuthorityCode欄位查詢",
+            "xml": {
+              "name": "RouteUID"
+            }
+          },
+          "RouteID": {
+            "title": "String",
+            "minLength": 1,
+            "type": "string",
+            "description": "地區既用中之路線代碼(為原資料內碼)",
+            "xml": {
+              "name": "RouteID"
+            }
+          },
+          "RouteName": {
+            "title": "NameType",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PTX.Service.DTO.Shared.Specification.V2.Base.NameType"
+              }
+            ],
+            "description": "路線名稱",
+            "xml": {
+              "name": "NameType"
+            }
+          },
+          "OperatorID": {
+            "title": "String",
+            "minLength": 1,
+            "type": "string",
+            "description": "營運業者代碼",
+            "xml": {
+              "name": "OperatorID"
+            }
+          },
+          "OperatorCode": {
+            "title": "String",
+            "type": "string",
+            "description": "營運業者簡碼",
+            "nullable": true,
+            "xml": {
+              "name": "OperatorCode"
+            }
+          },
+          "SubRouteUID": {
+            "title": "String",
+            "minLength": 1,
+            "type": "string",
+            "description": "附屬路線唯一識別代碼，規則為 {業管機關簡碼} + {SubRouteID}，其中 {業管機關簡碼} 可於Authority API中的AuthorityCode欄位查詢",
+            "xml": {
+              "name": "SubRouteUID"
+            }
+          },
+          "SubRouteID": {
+            "title": "String",
+            "minLength": 1,
+            "type": "string",
+            "description": "地區既用中之附屬路線代碼(為原資料內碼)",
+            "xml": {
+              "name": "SubRouteID"
+            }
+          },
+          "SubRouteName": {
+            "title": "NameType",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PTX.Service.DTO.Shared.Specification.V2.Base.NameType"
+              }
+            ],
+            "description": "附屬路線名稱",
+            "nullable": true,
+            "xml": {
+              "name": "NameType"
+            }
+          },
+          "DestinationStopID": {
+            "title": "String",
+            "minLength": 1,
+            "type": "string",
+            "description": "迄點站站牌代碼,機關定義站牌代號(為原資料內碼)",
+            "xml": {
+              "name": "DestinationStopID"
+            }
+          },
+          "DestinationStopName": {
+            "title": "NameType",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PTX.Service.DTO.Shared.Specification.V2.Base.NameType"
+              }
+            ],
+            "description": "迄點站站牌名稱",
+            "nullable": true,
+            "xml": {
+              "name": "NameType"
+            }
+          },
+          "Stops": {
+            "title": "Array",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PTX.Service.DTO.Bus.Specification.V2.BusDailyStopTimeTableStop"
+            },
+            "description": "公車站牌停靠資料",
+            "xml": {
+              "name": "Stop"
+            }
+          },
+          "UpdateTime": {
+            "title": "DateTime",
+            "type": "string",
+            "description": "資料更新日期時間(ISO8601格式:yyyy-MM-ddTHH:mm:sszzz)",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "xml": {
+          "name": "BusDailyStopTimeTable"
+        }
+      },
+      "PTX.Service.DTO.Bus.Specification.V2.BusDailyStopTimeTableStop": {
+        "title": "Stop",
+        "required": [
+          "StopID",
+          "StopUID"
+        ],
+        "type": "object",
+        "properties": {
+          "StopUID": {
+            "title": "String",
+            "minLength": 1,
+            "type": "string",
+            "description": "站牌唯一識別代碼，規則為 {業管機關代碼} + {StopID}，其中 {業管機關代碼} 可於Authority API中的AuthorityCode欄位查詢",
+            "xml": {
+              "name": "StopUID"
+            }
+          },
+          "StopID": {
+            "title": "String",
+            "minLength": 1,
+            "type": "string",
+            "description": "地區既用中之站牌代碼(為原資料內碼)",
+            "xml": {
+              "name": "StopID"
+            }
+          },
+          "StopName": {
+            "title": "NameType",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PTX.Service.DTO.Shared.Specification.V2.Base.NameType"
+              }
+            ],
+            "description": "站牌名稱",
+            "nullable": true,
+            "xml": {
+              "name": "NameType"
+            }
+          },
+          "TimeTables": {
+            "title": "Array",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PTX.Service.DTO.Bus.Specification.V2.BusDailyStopTimeTableTimeTable"
+            },
+            "description": "預定班表",
+            "nullable": true,
+            "xml": {
+              "name": "TimeTable"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "xml": {
+          "name": "Stop"
+        }
+      },
+      "PTX.Service.DTO.Bus.Specification.V2.BusDailyStopTimeTableTimeTable": {
+        "title": "TimeTable",
+        "required": [
+          "ArrivalTime",
+          "DepartureTime",
+          "Sequence",
+          "TimeType"
+        ],
+        "type": "object",
+        "properties": {
+          "Sequence": {
+            "title": "Int32",
+            "type": "integer",
+            "description": "發車順序(由1開始)",
+            "format": "int32"
+          },
+          "TripID": {
+            "title": "String",
+            "type": "string",
+            "description": "班次代碼",
+            "nullable": true,
+            "xml": {
+              "name": "TripID"
+            }
+          },
+          "IsLowFloor": {
+            "type": "boolean",
+            "description": "該路線班次是否使用低地板公車車輛 , 0 = 否 , 1 = 是",
+            "nullable": true
+          },
+          "ArrivalTime": {
+            "title": "String",
+            "minLength": 1,
+            "type": "string",
+            "description": "到站時間，格式為:HH:mm",
+            "xml": {
+              "name": "ArrivalTime"
+            }
+          },
+          "DepartureTime": {
+            "title": "String",
+            "minLength": 1,
+            "type": "string",
+            "description": "離站時間，格式為:HH:mm",
+            "xml": {
+              "name": "DepartureTime"
+            }
+          },
+          "TimeType": {
+            "title": "Int32",
+            "type": "integer",
+            "description": "時刻表時間類型 : [0:'估算時間',1:'表訂時間']",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "xml": {
+          "name": "TimeTable"
+        }
+      },
+      "PTX.Service.DTO.Shared.Specification.V2.Base.NameType": {
+        "title": "NameType",
+        "required": [
+          "Zh_tw"
+        ],
+        "type": "object",
+        "properties": {
+          "Zh_tw": {
+            "title": "String",
+            "minLength": 1,
+            "type": "string",
+            "description": "中文繁體名稱",
+            "xml": {
+              "name": "Zh_tw"
+            }
+          },
+          "En": {
+            "title": "String",
+            "type": "string",
+            "description": "英文名稱",
+            "nullable": true,
+            "xml": {
+              "name": "En"
+            }
+          },
+          "Ja": {
+            "title": "String",
+            "type": "string",
+            "description": "日文名稱",
+            "nullable": true,
+            "xml": {
+              "name": "Ja"
+            }
+          },
+          "Ko": {
+            "title": "String",
+            "type": "string",
+            "description": "韓文名稱",
+            "nullable": true,
+            "xml": {
+              "name": "Ko"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "名稱資料型別",
+        "xml": {
+          "name": "NameType"
+        }
+      },
+      "PTX.Service.DTO.Shared.Specification.V3.Base.DisplayHealth": {
+        "title": "DisplayHealth",
+        "required": [
+          "Inbound",
+          "Outbound",
+          "ServiceID",
+          "ServiceName"
+        ],
+        "type": "object",
+        "properties": {
+          "ServiceID": {
+            "title": "String",
+            "minLength": 1,
+            "type": "string",
+            "description": "API服務代碼",
+            "xml": {
+              "name": "ServiceID"
+            }
+          },
+          "ServiceName": {
+            "title": "String",
+            "minLength": 1,
+            "type": "string",
+            "description": "API服務中文名稱",
+            "xml": {
+              "name": "ServiceName"
+            }
+          },
+          "Inbound": {
+            "title": "Inbound",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PTX.Service.DTO.Shared.Specification.V3.Base.Inbound"
+              }
+            ],
+            "description": "本平台資料來源轉入狀態",
+            "nullable": true,
+            "xml": {
+              "name": "Inbound"
+            }
+          },
+          "Outbound": {
+            "title": "Outbound",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PTX.Service.DTO.Shared.Specification.V3.Base.Outbound"
+              }
+            ],
+            "description": "本平台API狀態",
+            "nullable": true,
+            "xml": {
+              "name": "Outbound"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "API服務健康狀態",
+        "xml": {
+          "name": "DisplayHealth"
+        }
+      },
+      "PTX.Service.DTO.Shared.Specification.V3.Base.Inbound": {
+        "title": "Inbound",
+        "required": [
+          "CheckTime",
+          "Status"
+        ],
+        "type": "object",
+        "properties": {
+          "CheckTime": {
+            "title": "DateTime",
+            "type": "string",
+            "description": "檢核時間",
+            "format": "date-time"
+          },
+          "Status": {
+            "title": "Int32",
+            "type": "integer",
+            "description": "檢核結果狀態 : [0:'失敗',1:'成功',2:'資料清洗中']",
+            "format": "int32"
+          },
+          "Reason": {
+            "title": "String",
+            "type": "string",
+            "description": "檢核失敗原因",
+            "nullable": true,
+            "xml": {
+              "name": "Reason"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "本平台資料來源轉入狀態",
+        "xml": {
+          "name": "Inbound"
+        }
+      },
+      "PTX.Service.DTO.Shared.Specification.V3.Base.Outbound": {
+        "title": "Outbound",
+        "required": [
+          "CheckTime",
+          "Status"
+        ],
+        "type": "object",
+        "properties": {
+          "CheckTime": {
+            "title": "DateTime",
+            "type": "string",
+            "description": "檢核時間",
+            "format": "date-time"
+          },
+          "Status": {
+            "title": "Int32",
+            "type": "integer",
+            "description": "檢核結果狀態 : [0:'失敗',1:'成功',2:'資料清洗中']",
+            "format": "int32"
+          },
+          "Reason": {
+            "title": "String",
+            "type": "string",
+            "description": "檢核失敗原因",
+            "nullable": true,
+            "xml": {
+              "name": "Reason"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "本平台API狀態",
+        "xml": {
+          "name": "Outbound"
+        }
+      }
+    }
+  }
+}

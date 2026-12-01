@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  participant V as Page（StatefulWidget）
+  participant P as XxxProvider
+  participant C as RequestCache（記憶體 TTL）
+  participant R as XxxRepository
+  participant S as Service / get_*.dart
+  participant API as TDX / MySQL / 後端
+  V->>P: context.read#lt;P#gt;().load(key)
+  P->>C: get(key, loader)
+  alt TTL 內且同一請求進行中
+    C-->>P: 共用同一個 Future
+  else 未命中
+    C->>R: loader()
+    R->>S: fetch(...)
+    S->>API: HTTP / SQL
+    API-->>S: JSON / rows
+    S-->>R: Map / List#lt;dynamic#gt;
+    R-->>C: 結果（多數未轉型別）
+  end
+  P-->>V: Future
+  V->>V: FutureBuilder / setState 管理畫面狀態
+  Note over V,P: Provider 多半不持有畫面狀態，<br/>載入中 / 錯誤 / 空資料由各頁自行處理

@@ -1,6 +1,12 @@
+import 'dart:async';
+
 import 'package:com.rsmn574.app/core/utils/external_link.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../core/update/code_push_controller.dart';
+import '../../../../core/update/code_push_restart_prompt.dart';
 
 import '../../../../core/localization/l10n.dart';
 import '../services/update_service.dart';
@@ -62,6 +68,10 @@ class _AppUpdateSectionState extends State<AppUpdateSection> {
       _updateAvailable = false;
     });
 
+    // 熱更新與 GitHub Releases 各自獨立；熱更新失敗不影響版本檢查。
+    final codePush = context.read<CodePushController?>();
+    if (codePush != null && codePush.isSupported) unawaited(codePush.check(force: true));
+
     try {
       final info = await PackageInfo.fromPlatform();
       final release = await _service.fetchLatestRelease();
@@ -106,6 +116,9 @@ class _AppUpdateSectionState extends State<AppUpdateSection> {
     final cs = theme.colorScheme;
     final l10n = context.l10n;
     final title = l10n.settingsAppUpdates;
+    final codePush = context.watch<CodePushController?>();
+    final patch = codePush?.currentPatch;
+    final codePushStatus = codePush?.status;
     final message = switch (_status) {
       _UpdateStatus.idle => null,
       _UpdateStatus.checking => l10n.updateChecking,
@@ -160,6 +173,33 @@ class _AppUpdateSectionState extends State<AppUpdateSection> {
                 ),
               ],
             ),
+            if (patch != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                l10n.codePushPatchNumber(patch),
+                style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+              ),
+            ],
+            if (codePushStatus == CodePushStatus.downloading) ...[
+              const SizedBox(height: 12),
+              Text(l10n.codePushDownloading, style: theme.textTheme.bodyMedium),
+            ],
+            if (codePushStatus == CodePushStatus.restartRequired) ...[
+              const SizedBox(height: 12),
+              Text(l10n.codePushReadyMessage, style: theme.textTheme.bodyMedium),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerRight,
+                child: FilledButton.icon(
+                  onPressed: () => restartForCodePush(
+                    ScaffoldMessenger.of(context),
+                    l10n.codePushRestartFailed,
+                  ),
+                  icon: const Icon(Icons.restart_alt, size: 18),
+                  label: Text(l10n.codePushRestartNow),
+                ),
+              ),
+            ],
             if (message != null) ...[
               const SizedBox(height: 12),
               Text(message, style: theme.textTheme.bodyMedium),

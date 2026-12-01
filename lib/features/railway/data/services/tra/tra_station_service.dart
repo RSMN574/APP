@@ -13,8 +13,7 @@ class TraStationService {
 
   /// 取得全部臺鐵車站（供車站選擇）。
   Future<List<Map<String, dynamic>>> fetchStations() async {
-    final List stationData = await mysqlSelect(
-        "SELECT StationID,StationClass,StationName,StationPosition,LocationCity FROM Train.Train_Station;");
+    final stationData = await fetchTraStationRows();
 
     return stationData.map<Map<String, dynamic>>((item) {
       final stationName = json.decode(item["StationName"]);

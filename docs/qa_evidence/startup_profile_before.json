@@ -1,0 +1,95 @@
+{
+  "label": "before",
+  "runs": 7,
+  "median_total_time_ms": 2439,
+  "median_first_frame_ms": 1244,
+  "median_home_visible_ms": 2404,
+  "median_home_interactive_ms": 3585,
+  "median_pss_kb": 715289,
+  "results": [
+    {
+      "run": 1,
+      "total_time_ms": 2395,
+      "wait_time_ms": 2404,
+      "marks": {
+        "first_frame": 1232,
+        "home_visible": 2412,
+        "home_interactive": 3610
+      },
+      "durations": {},
+      "pss_kb": 732625
+    },
+    {
+      "run": 2,
+      "total_time_ms": 2439,
+      "wait_time_ms": 2442,
+      "marks": {
+        "first_frame": 1262,
+        "home_visible": 2404,
+        "home_interactive": 3592
+      },
+      "durations": {},
+      "pss_kb": 720668
+    },
+    {
+      "run": 3,
+      "total_time_ms": 2333,
+      "wait_time_ms": 2337,
+      "marks": {
+        "first_frame": 1185,
+        "home_visible": 2352,
+        "home_interactive": 3483
+      },
+      "durations": {},
+      "pss_kb": 714094
+    },
+    {
+      "run": 4,
+      "total_time_ms": 2401,
+      "wait_time_ms": 2404,
+      "marks": {
+        "first_frame": 1244,
+        "home_visible": 2403,
+        "home_interactive": 3611
+      },
+      "durations": {},
+      "pss_kb": 715289
+    },
+    {
+      "run": 5,
+      "total_time_ms": 2440,
+      "wait_time_ms": 2443,
+      "marks": {
+        "first_frame": 1265,
+        "home_visible": 2429,
+        "home_interactive": 3572
+      },
+      "durations": {},
+      "pss_kb": 700507
+    },
+    {
+      "run": 6,
+      "total_time_ms": 2492,
+      "wait_time_ms": 2497,
+      "marks": {
+        "first_frame": 1152,
+        "home_visible": 2315,
+        "home_interactive": 3585
+      },
+      "durations": {},
+      "pss_kb": 715937
+    },
+    {
+      "run": 7,
+      "total_time_ms": 2621,
+      "wait_time_ms": 2624,
+      "marks": {
+        "first_frame": 1266,
+        "home_visible": 2430,
+        "home_interactive": 3579
+      },
+      "durations": {},
+      "pss_kb": 706567
+    }
+  ]
+}

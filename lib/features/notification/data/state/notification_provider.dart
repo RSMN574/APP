@@ -1,12 +1,25 @@
-﻿import 'package:com.rsmn574.app/core/state/load_state.dart';
+import 'dart:async';
+
+import 'package:com.rsmn574.app/core/state/load_state.dart';
+import 'package:com.rsmn574.app/database/sql/sqlite.dart';
 import 'package:com.rsmn574.app/features/notification/data/repositories/notification_repository.dart';
 import 'package:flutter/foundation.dart';
 
 class NotificationProvider extends ChangeNotifier {
-  NotificationProvider({NotificationRepository? repository})
-      : _repository = repository ?? NotificationRepository();
+  /// [changes]：通知資料寫入後的事件（預設為 [DatabaseHelper.changes]）。
+  /// 已載入過的話，收到事件就重新讀取，讓開著的訊息頁即時出現新推播。
+  NotificationProvider({
+    NotificationRepository? repository,
+    Stream<void>? changes,
+  }) : _repository = repository ?? NotificationRepository() {
+    _changesSubscription = (changes ?? DatabaseHelper.changes).listen((_) {
+      if (_state.status == ViewState.initial) return;
+      unawaited(load());
+    });
+  }
 
   final NotificationRepository _repository;
+  late final StreamSubscription<void> _changesSubscription;
   LoadState<List<NotificationItem>> _state = const LoadState.initial();
   int _requestId = 0;
   bool _disposed = false;
@@ -20,9 +33,8 @@ class NotificationProvider extends ChangeNotifier {
     try {
       final items = await _repository.getNotifications();
       if (requestId != _requestId) return;
-      _setState(items.isEmpty
-          ? const LoadState.empty()
-          : LoadState.success(items));
+      _setState(
+          items.isEmpty ? const LoadState.empty() : LoadState.success(items));
     } catch (error) {
       if (requestId != _requestId) return;
       _setState(LoadState.error(error));
@@ -38,6 +50,7 @@ class NotificationProvider extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    unawaited(_changesSubscription.cancel());
     super.dispose();
   }
 }

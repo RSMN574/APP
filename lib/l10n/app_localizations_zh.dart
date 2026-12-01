@@ -5316,4 +5316,95 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get commonOpenLinkFailed => '無法開啟連結，請稍後再試。';
+
+  @override
+  String get codePushReadyMessage => '已下載新的更新，重新啟動 App 即可套用';
+
+  @override
+  String get codePushRestartNow => '重新啟動';
+
+  @override
+  String get codePushRestartFailed => '無法自動重新啟動，請手動關閉 App 後再開啟';
+
+  @override
+  String codePushPatchNumber(int patch) {
+    return '熱更新修補：#$patch';
+  }
+
+  @override
+  String get codePushDownloading => '正在下載熱更新…';
+
+  @override
+  String get nearbyFastestTab => '最快';
+
+  @override
+  String get nearbyFastestTitle => '最快能搭上';
+
+  @override
+  String get nearbyFastestModeBus => '公車';
+
+  @override
+  String get nearbyFastestModeMetro => '捷運';
+
+  @override
+  String get nearbyFastestModeTra => '臺鐵';
+
+  @override
+  String get nearbyFastestModeThsr => '高鐵';
+
+  @override
+  String get nearbyFastestDue => '進站中';
+
+  @override
+  String nearbyFastestMinutes(int minutes) {
+    return '$minutes 分';
+  }
+
+  @override
+  String get nearbyFastestLeaveNow => '現在出發';
+
+  @override
+  String nearbyFastestLeaveWithin(int minutes) {
+    return '$minutes 分鐘內出發';
+  }
+
+  @override
+  String nearbyFastestWalk(int minutes) {
+    return '步行約 $minutes 分';
+  }
+
+  @override
+  String nearbyFastestToward(String destination) {
+    return '往 $destination';
+  }
+
+  @override
+  String get nearbyFastestLive => '即時';
+
+  @override
+  String get nearbyFastestScheduled => '時刻表';
+
+  @override
+  String nearbyFastestDelay(int minutes) {
+    return '誤點 $minutes 分';
+  }
+
+  @override
+  String get nearbyFastestEmpty => '步行 1.5 公里內，90 分鐘內沒有能搭上的班次';
+
+  @override
+  String nearbyFastestPartial(String modes) {
+    return '部分資料暫時無法取得：$modes';
+  }
+
+  @override
+  String get nearbyFastestNoLocation => '需要定位才能找出最快能搭上的車';
+
+  @override
+  String nearbyFastestUpdated(String time) {
+    return '更新於 $time';
+  }
+
+  @override
+  String get nearbyFastestHint => '已扣除步行時間；只列出走過去還來得及的班次';
 }

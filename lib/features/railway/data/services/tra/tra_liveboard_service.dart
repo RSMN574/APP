@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
-import 'package:com.rsmn574.app/database/get_data.dart';
 import 'package:com.rsmn574.app/database/tdx_api_client.dart';
 
 /// 臺鐵（TRA）即時資料服務：車站即時看板、單一車次即時位置、誤點資訊。
@@ -18,7 +17,6 @@ class TraLiveboardService {
     final url =
         "https://tdx.transportdata.tw/api/basic/v2/Rail/TRA/LiveBoard/Station/$stationID?%24&%24format=JSON";
     try {
-      await connMysql();
       final response = await TdxApiClient().getRaw(
         Uri.parse(url),
         headers: {'accept': 'application/json'},
@@ -37,6 +35,27 @@ class TraLiveboardService {
       debugPrint('TraLiveboardService.fetchStationLiveBoard error: $e');
     }
     return [];
+  }
+
+  /// 車站即時看板的完整資料列（車次、車種、終點、表定時間、誤點），供「下一班」使用。
+  ///
+  /// 失敗時拋出例外（不回傳空清單），讓附近頁能區分「沒有班次」與「載入失敗」。
+  Future<List<Map<String, dynamic>>> fetchStationDepartures(
+      String stationID) async {
+    final url =
+        'https://tdx.transportdata.tw/api/basic/v2/Rail/TRA/LiveBoard/Station/$stationID?%24format=JSON';
+    final response = await TdxApiClient().getRaw(
+      Uri.parse(url),
+      headers: {'accept': 'application/json'},
+    ).timeout(const Duration(seconds: 20));
+    if (response.statusCode != 200) {
+      throw HttpException('TDX TRA LiveBoard error: ${response.statusCode}');
+    }
+    final data = jsonDecode(response.body);
+    if (data is! List) {
+      throw const FormatException('TDX TRA LiveBoard: unexpected body');
+    }
+    return [for (final e in data) if (e is Map) Map<String, dynamic>.from(e)];
   }
 
   /// 單一車次的即時位置（v3 TrainLiveBoard/TrainNo）。

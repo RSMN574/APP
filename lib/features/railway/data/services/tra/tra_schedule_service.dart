@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-import 'package:com.rsmn574.app/database/get_data.dart';
 import 'package:com.rsmn574.app/database/tdx_api_client.dart';
 
 import '../../../../../core/config/app_config.dart';
@@ -46,7 +45,6 @@ class TraScheduleService {
         "https://tdx.transportdata.tw/api/basic/v2/Rail/TRA/DailyTimetable/Station/$stationID/$dateStr?%24format=JSON";
 
     try {
-      await connMysql();
       final response = await TdxApiClient().getRaw(
         Uri.parse(url),
         headers: {'accept': 'application/json'},

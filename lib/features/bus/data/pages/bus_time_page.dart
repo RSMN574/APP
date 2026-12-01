@@ -1425,53 +1425,57 @@ class _BusTimeState extends State<BusTime>
               width: isSelected ? 1.5 : 1,
             ),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min, // 關鍵：避免撐開
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 24,
-                height: 24,
-                decoration: BoxDecoration(
-                  color: colorScheme.primary.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(6),
+          // 高度固定 64（對齊 TabBar）；大字級時整體縮小，不溢出。
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisSize: MainAxisSize.min, // 關鍵：避免撐開
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 24,
+                  height: 24,
+                  decoration: BoxDecoration(
+                    color: colorScheme.primary.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Icon(
+                    icon,
+                    size: 16,
+                    color: colorScheme.primary,
+                  ),
                 ),
-                child: Icon(
-                  icon,
-                  size: 16,
-                  color: colorScheme.primary,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                text,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  height: 1.0,
-                  color:
-                      isSelected ? colorScheme.primary : colorScheme.onSurface,
-                ),
-              ),
-              SizedBox(
-                width: 70,
-                child: Text(
+                const SizedBox(height: 2),
+                Text(
                   text,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w500,
-                    color: colorScheme.onSurfaceVariant,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
                     height: 1.0,
+                    color:
+                        isSelected ? colorScheme.primary : colorScheme.onSurface,
                   ),
                 ),
-              ),
-            ],
+                SizedBox(
+                  width: 70,
+                  child: Text(
+                    text,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w500,
+                      color: colorScheme.onSurfaceVariant,
+                      height: 1.0,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

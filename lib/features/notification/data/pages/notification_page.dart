@@ -1,3 +1,4 @@
+import 'package:com.rsmn574.app/core/lifecycle/lifecycle_coordinator.dart';
 import 'package:com.rsmn574.app/core/widgets/app_custom_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:com.rsmn574.app/features/notification/data/state/notification_provider.dart';
@@ -11,19 +12,39 @@ class NotificationPage extends StatefulWidget {
   _NotificationPageState createState() => _NotificationPageState();
 }
 
-class _NotificationPageState extends State<NotificationPage> {
+class _NotificationPageState extends State<NotificationPage>
+    implements LifecycleAware {
   List<Map<String, String>> get notifications => context
       .watch<NotificationProvider>()
       .items
       .map((item) => item.toMap())
       .toList();
 
+  LifecycleCoordinator? _lifecycle;
+
   @override
   void initState() {
     super.initState();
+    _lifecycle = context.read<LifecycleCoordinator>()..register(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) context.read<NotificationProvider>().load();
     });
+  }
+
+  @override
+  void dispose() {
+    _lifecycle?.unregister(this);
+    super.dispose();
+  }
+
+  @override
+  void onAppBackground() {}
+
+  // App 在背景時收到的推播由 FCM 背景 isolate 寫入資料庫，主 isolate 收不到寫入事件；
+  // 回前景（例如點系統通知回到 App）時重新讀取，才看得到剛收到的訊息。
+  @override
+  void onAppForeground(Duration backgroundFor) {
+    if (mounted) context.read<NotificationProvider>().load();
   }
 
   @override

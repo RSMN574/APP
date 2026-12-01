@@ -1,0 +1,43 @@
+flowchart TB
+  subgraph ENTRY["入口與整合頁"]
+    direction LR
+    home["home"]
+    nearby["nearby_stations<br/>（import bus 14 次）"]
+    settings["settings"]
+  end
+  subgraph TRANSIT["交通功能模組"]
+    direction LR
+    bus["bus"]
+    railway["railway"]
+    youbike["youbike"]
+    alerts["transit_alerts"]
+    weather["weather"]
+    metro["metro<br/>（無跨 feature 依賴）"]
+    others["airport・parking・ev_charging<br/>traffic・taxi・notification"]
+  end
+  subgraph ACCOUNT["帳號"]
+    direction LR
+    auth["auth"]
+    sync["sync"]
+    startup["startup"]
+  end
+  subgraph INFRA["基礎設施"]
+    direction LR
+    database[("database/<br/>get_data（MySQL）・TdxApiClient<br/>bus 16・railway 17 處 import")]
+    common["features/common<br/>RequestCache"]
+  end
+  home --> bus
+  home --> youbike
+  home --> alerts
+  home --> weather
+  nearby --> bus
+  nearby --> railway
+  railway --> bus
+  settings --> auth
+  settings --> startup
+  auth <-- "循環依賴" --> sync
+  TRANSIT --> database
+  nearby --> database
+  railway --> common
+  others --> common
+  database -. "反向依賴（import bus model）" .-> bus

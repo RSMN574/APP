@@ -1,0 +1,23 @@
+flowchart TB
+  FE["FlutterError.onError"]
+  PD["PlatformDispatcher.onError"]
+  ISO["Isolate.addErrorListener"]
+  NF["recordNonFatal()<br/>班表 Provider・站牌 ETA・啟動延遲工作"]
+  OLD["其他功能<br/>print / debugPrint / catch(_)"]
+  H["AppErrorHandler"]
+  CL{"classify()<br/>network・timeout・auth・server<br/>parse・cancelled・unknown"}
+  FILT["過濾 cancelled<br/>1 分鐘去重<br/>sanitize（Token・URL 查詢・Email）"]
+  REP["ErrorReporter 介面"]
+  CR["CrashlyticsErrorReporter"]
+  NOOP["NoopErrorReporter<br/>（Firebase 未初始化 / 測試）"]
+  FC["Firebase Crashlytics<br/>custom keys：app_version・build_number<br/>city・feature・error_category"]
+  AN["AppAnalytics.logApiError()"]
+  FE --> H
+  PD --> H
+  ISO --> H
+  NF --> H
+  OLD -. 未接入 .-> X["不會上報"]
+  H --> CL --> FILT --> REP
+  REP --> CR --> FC
+  REP --> NOOP
+  NF -. 班表錯誤 .-> AN

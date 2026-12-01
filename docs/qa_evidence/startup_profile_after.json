@@ -1,0 +1,116 @@
+{
+  "label": "after",
+  "runs": 7,
+  "median_total_time_ms": 1645,
+  "median_first_frame_ms": 214,
+  "median_home_visible_ms": 704,
+  "median_home_interactive_ms": 1866,
+  "median_pss_kb": 715750,
+  "results": [
+    {
+      "run": 1,
+      "total_time_ms": 1687,
+      "wait_time_ms": 1691,
+      "marks": {
+        "first_frame": 240,
+        "home_visible": 750,
+        "home_interactive": 1950
+      },
+      "durations": {
+        "firebase_init": 224,
+        "bootstrap": 876
+      },
+      "pss_kb": 715750
+    },
+    {
+      "run": 2,
+      "total_time_ms": 1662,
+      "wait_time_ms": 1668,
+      "marks": {
+        "first_frame": 221,
+        "home_visible": 712,
+        "home_interactive": 1811
+      },
+      "durations": {
+        "firebase_init": 203,
+        "bootstrap": 1312
+      },
+      "pss_kb": 725076
+    },
+    {
+      "run": 3,
+      "total_time_ms": 1618,
+      "wait_time_ms": 1622,
+      "marks": {
+        "first_frame": 195,
+        "home_visible": 685,
+        "home_interactive": 1797
+      },
+      "durations": {
+        "firebase_init": 179,
+        "bootstrap": 1343
+      },
+      "pss_kb": 720640
+    },
+    {
+      "run": 4,
+      "total_time_ms": 1638,
+      "wait_time_ms": 1645,
+      "marks": {
+        "first_frame": 203,
+        "home_visible": 693,
+        "home_interactive": 1832
+      },
+      "durations": {
+        "firebase_init": 188,
+        "bootstrap": 844
+      },
+      "pss_kb": 712419
+    },
+    {
+      "run": 5,
+      "total_time_ms": 1653,
+      "wait_time_ms": 1659,
+      "marks": {
+        "first_frame": 219,
+        "home_visible": 710,
+        "home_interactive": 1866
+      },
+      "durations": {
+        "firebase_init": 204,
+        "bootstrap": 1412
+      },
+      "pss_kb": 708923
+    },
+    {
+      "run": 6,
+      "total_time_ms": 1642,
+      "wait_time_ms": 1648,
+      "marks": {
+        "first_frame": 214,
+        "home_visible": 704,
+        "home_interactive": 1957
+      },
+      "durations": {
+        "firebase_init": 199,
+        "bootstrap": 2733
+      },
+      "pss_kb": 763872
+    },
+    {
+      "run": 7,
+      "total_time_ms": 1645,
+      "wait_time_ms": 1654,
+      "marks": {
+        "first_frame": 211,
+        "home_visible": 704,
+        "home_interactive": 2022
+      },
+      "durations": {
+        "firebase_init": 196,
+        "bootstrap": 1369
+      },
+      "pss_kb": 712387
+    }
+  ]
+}

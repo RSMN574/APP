@@ -1,0 +1,32 @@
+sequenceDiagram
+  autonumber
+  participant Caller as Repository / Service
+  participant Client as TdxApiClient
+  participant TM as TokenManager（單例）
+  participant SS as FlutterSecureStorage
+  participant TS as Token 服務
+  participant TDX as TDX API
+  Caller->>Client: getRaw(uri)
+  Client->>TM: getToken()
+  alt 記憶體 Token 未過期
+    TM-->>Client: token
+  else 讀取 SecureStorage
+    TM->>SS: read(server_token, token_expire)
+    alt 未過期
+      SS-->>TM: token
+    else 過期或不存在
+      TM->>TS: POST（Bearer API Key、X-Timestamp）
+      TS-->>TM: {token}
+      TM->>SS: write（假設 1 小時有效）
+    end
+  end
+  Client->>TDX: GET（Authorization: Bearer token）
+  alt 200
+    TDX-->>Client: JSON
+  else 401（只重試一次）
+    Client->>TM: refreshToken()（併發共用同一 Future）
+    Client->>TDX: 重送
+  else 其他狀態 / 逾時 20s
+    Client-->>Caller: HttpException / TimeoutException
+  end
+  Note over TM: startAutoRefresh()：每 55 分鐘背景更新

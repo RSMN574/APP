@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:com.rsmn574.app/database/get_data.dart';
+import 'package:com.rsmn574.app/core/network/backend_client.dart';
 
 /// 高鐵（THSR）車站服務：車站清單。
 class ThsrStationService {
@@ -8,8 +8,8 @@ class ThsrStationService {
 
   /// 取得全部高鐵車站（供車站選擇）。
   Future<List<Map<String, dynamic>>> fetchStations() async {
-    final List stationData = await mysqlSelect(
-        "SELECT StationID, StationName, StationPosition, URL FROM HSR.HSR_Station ORDER BY StationID;");
+    final stationData =
+        await BackendClient.instance.getRows('api/rail/hsr/stations');
 
     return stationData.map<Map<String, dynamic>>((item) {
       final stationName = json.decode(item["StationName"]);

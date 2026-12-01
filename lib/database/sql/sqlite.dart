@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
@@ -30,13 +32,22 @@ class DatabaseHelper {
     );
   }
 
+  static final StreamController<void> _changes =
+      StreamController<void>.broadcast();
+
+  /// 本 isolate 寫入通知後發出事件，讓已開啟的訊息頁即時刷新。
+  /// 背景 isolate（FCM 背景 handler）的寫入不會經過這裡，由回前景時重新讀取補上。
+  static Stream<void> get changes => _changes.stream;
+
   Future<void> insertNotification(Map<String, String> notification) async {
     final db = await database;
     await db.insert('notifications', notification);
+    _changes.add(null);
   }
 
+  /// 最新的通知在最前面。
   Future<List<Map<String, dynamic>>> getNotifications() async {
     final db = await database;
-    return await db.query('notifications');
+    return await db.query('notifications', orderBy: 'id DESC');
   }
 }

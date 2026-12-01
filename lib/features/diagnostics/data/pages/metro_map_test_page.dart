@@ -3,7 +3,6 @@ import 'dart:collection';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 
-import 'package:com.rsmn574.app/database/get_data.dart';
 import 'package:com.rsmn574.app/l10n/app_localizations.dart';
 ValueNotifier<List<dynamic>> facilitiesNotifier = ValueNotifier([]);
 class Pair<T1, T2> {
@@ -402,24 +401,10 @@ class _MetroMapPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 }
-// 异步获取车站信息
+// 车站出口／设施：原本直連 MySQL 的 MRT 表，後端第一期不提供（僅 Debug／QA 頁），
+// App 移除資料庫直連後改為明確失敗，畫面顯示既有的錯誤文字。
 Future<List> _getStationInfo(String station) async {
-  // 这里需要添加数据库查询的实际代码
-  var stationExit = await mysqlSelect(
-      "SELECT * FROM MRT.MRT_taichung_stationExit WHERE JSON_UNQUOTE(JSON_EXTRACT(StationName, '\$.Zh_tw'))='$station'");
-
-  var i = (await mysqlSelect(
-      "SELECT info FROM MRT.MRT_Taichung_station WHERE StationNameZh_tw ='$station'"));
-
-  try {
-    facilitiesNotifier.value = json.decode(i[0]["info"]);
-  } catch (e) {
-    print(e);
-  }
-
-  // 假设你想展示 stationname_zh_tw 和一些其他信息
-
-  return stationExit;
+  throw UnsupportedError('Station exits are not available without MySQL');
 }
 
 // 車站資訊頁面

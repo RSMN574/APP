@@ -1,0 +1,21 @@
+flowchart TB
+  subgraph APP["台灣通 Flutter App（Android）"]
+    direction LR
+    UI["Pages / Widgets<br/>features/*/pages・lib/pages"]
+    ST["Provider（ChangeNotifier）<br/>16 個全域 + 頁面級"]
+    DATA["Repository / Service<br/>get_*.dart"]
+    LOCAL["本機儲存<br/>sqflite・SharedPreferences<br/>SecureStorage・FileApiCache"]
+    UI --> ST --> DATA --> LOCAL
+    UI -. "部分頁面直接呼叫" .-> DATA
+  end
+  subgraph REMOTE["遠端服務"]
+    direction LR
+    TDX["TDX API<br/>tdx.transportdata.tw"]
+    TOKEN["Token 服務<br/>TOKEN_SERVICE_URL"]
+    BE["自建後端 SERVICE_URL<br/>bootstrap・metro v2<br/>TRA・YouBike 預測"]
+    DB[("MySQL<br/>App 直接連線")]
+    EXT["CWA 氣象<br/>Google Maps / Places"]
+  end
+  FB["Firebase<br/>Auth・Firestore・FCM・Crashlytics・Analytics・Performance"]
+  DATA --> REMOTE
+  APP --> FB

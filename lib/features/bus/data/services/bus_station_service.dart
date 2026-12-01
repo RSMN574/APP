@@ -4,57 +4,38 @@ import 'package:flutter/foundation.dart';
 
 import 'package:com.rsmn574.app/database/get_data.dart';
 
-import '../../../../core/city/taiwan_city.dart';
+import '../../../../core/network/backend_client.dart';
 import 'bus_route_service.dart';
 
-/// 站牌資料服務（MySQL / 後端）。
+/// 站牌資料服務（後端 `/api/bus/stations/*`）。
 class BusStationService {
   const BusStationService();
 
-  /// 站牌名稱搜尋：表名白名單 + LIKE 轉義（在 mysqlSelect 尚未支援參數化前的緩解）。
+  /// 站牌名稱搜尋（`GET /api/bus/stations/search`，後端參數化並跳脫 LIKE）。
   Future<List<String>> searchStopNames({
     required String city,
     required String keyword,
     required String languageCode,
   }) async {
-    if (keyword.isEmpty || !BusRouteService.allowedCityIds.contains(city)) {
+    final q = keyword.trim();
+    if (q.isEmpty || !BusRouteService.allowedCityIds.contains(city)) {
       return const [];
     }
-
-
-    final escaped = _escapeLikeInput(keyword);
-    // TDX City（Taichung）→ 資料庫 LocationCityCode（TXG），對照來自 TaiwanCity。
-    final cityCode = TaiwanCity.tryParse(city)?.cityCode;
-    final rawData;
-    print(city);
-if(city=="InterCity"){
-  rawData = await mysqlSelect(
-    "SELECT * FROM Bus.Bus_InterCity_Station "
-        "WHERE JSON_UNQUOTE(JSON_EXTRACT(StationName, '\$.Zh_tw')) "
-        "LIKE '%$escaped%'",
-  );
-}else{
-  // 3. 套進 LocationCityCode 做搜尋
-  rawData = await mysqlSelect(
-    "SELECT StationName FROM Bus.bus_station "
-        "WHERE LocationCityCode='$cityCode' "
-        "AND JSON_UNQUOTE(JSON_EXTRACT(StationName, '\$.Zh_tw')) "
-        "LIKE '%$escaped%'",
-  );
-
-}
-
+    final rawData = await BackendClient.instance.getRows(
+      'api/bus/stations/search',
+      query: {'city': city, 'q': _limit(q)},
+    );
     return _collectStopNames(rawData, keyword, languageCode);
   }
 
   /// 國道/台灣好行（TaiwanTrip）站牌名稱搜尋。
   Future<List<String>> searchTaiwanTripStopNames(String keyword) async {
-    final rawData = await mysqlSelect(
-      "SELECT StationName FROM Bus.Bus_TaiwanTrip_Stop "
-      "WHERE JSON_UNQUOTE(JSON_EXTRACT(StationName, '\$.Zh_tw')) "
-      "LIKE '%${_escapeLikeInput(keyword)}%'",
+    final q = keyword.trim();
+    if (q.isEmpty) return const [];
+    final rawData = await BackendClient.instance.getRows(
+      'api/bus/taiwantrip/stations/search',
+      query: {'q': _limit(q)},
     );
-
     return _collectStopNames(rawData, keyword, 'zh');
   }
 
@@ -93,9 +74,6 @@ if(city=="InterCity"){
     return out;
   }
 
-  static String _escapeLikeInput(String input) => input
-      .replaceAll(r'\', r'\\')
-      .replaceAll('%', r'\%')
-      .replaceAll('_', r'\_')
-      .replaceAll("'", r"\'");
+  /// 後端的搜尋關鍵字最多 50 字。
+  static String _limit(String q) => q.length > 50 ? q.substring(0, 50) : q;
 }

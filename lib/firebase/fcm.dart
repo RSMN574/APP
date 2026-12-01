@@ -43,25 +43,50 @@ void setupForegroundMessageHandler() {
   print("前台消息处理已启动");
   _onMessageSubscription =
       FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-    if (message.notification != null) {
-      unawaited(_persistAndShowNotification(message));
-    }
+    final record = notificationRecordFor(message);
+    if (record == null) return;
+    unawaited(_persistAndShowNotification(message, record));
   });
 }
 
-Future<void> _persistAndShowNotification(RemoteMessage message) async {
-  final notification = {
-    'title': message.notification?.title ?? '無標題',
-    'description': message.notification?.body ?? '無内容',
-    'time': DateTime.now().toString(),
+/// 推播要寫進「訊息」頁的資料；同時支援 `notification` 與僅含 data 的訊息。
+///
+/// 標題與內容都沒有時回傳 null（例如純資料同步訊息），不寫入也不顯示。
+@visibleForTesting
+Map<String, String>? notificationRecordFor(RemoteMessage message,
+    {DateTime? now}) {
+  final title =
+      message.notification?.title ?? message.data['title']?.toString() ?? '';
+  final body =
+      message.notification?.body ?? message.data['body']?.toString() ?? '';
+  if (title.isEmpty && body.isEmpty) return null;
+  return {
+    'title': title.isEmpty ? '無標題' : title,
+    'description': body.isEmpty ? '無内容' : body,
+    'time': (now ?? DateTime.now()).toString(),
   };
+}
+
+Future<void> _persistNotification(Map<String, String> record) async {
   try {
-    await DatabaseHelper().insertNotification(notification);
+    await DatabaseHelper().insertNotification(record);
   } catch (error, stackTrace) {
     debugPrint('Unable to persist notification: $error');
     debugPrint('$stackTrace');
   }
-  await showFlutterNotification(message);
+}
+
+Future<void> _persistAndShowNotification(
+  RemoteMessage message,
+  Map<String, String> record,
+) async {
+  await _persistNotification(record);
+  await flutterLocalNotificationsPlugin.show(
+    _notificationId(message),
+    record['title'],
+    record['description'],
+    _androidNotificationDetails,
+  );
 }
 
 void disposeFirebaseMessagingListeners() {
@@ -71,27 +96,16 @@ void disposeFirebaseMessagingListeners() {
   _onMessageOpenedAppSubscription = null;
 }
 
-// 显示通知
-Future<void> showFlutterNotification(RemoteMessage message) async {
-  const AndroidNotificationDetails androidPlatformChannelSpecifics =
-      AndroidNotificationDetails(
+// 前景與背景 isolate 共用的通知樣式
+const NotificationDetails _androidNotificationDetails = NotificationDetails(
+  android: AndroidNotificationDetails(
     'high_importance_channel', // 通知渠道 ID
     'High Importance Notifications', // 通知渠道名称
     channelDescription: 'This channel is used for important notifications.',
     importance: Importance.max,
     priority: Priority.high,
-  );
-
-  const NotificationDetails platformChannelSpecifics =
-      NotificationDetails(android: androidPlatformChannelSpecifics);
-
-  await flutterLocalNotificationsPlugin.show(
-    _notificationId(message),
-    message.notification?.title,
-    message.notification?.body,
-    platformChannelSpecifics,
-  );
-}
+  ),
+);
 
 // 请求通知权限
 Future<void> requestPermission() async {
@@ -153,7 +167,8 @@ Future<void> setupFirebaseMessaging() async {
 /// 若這裡再顯示一次就會出現重複通知。只有「僅含 data」且帶標題或內容的訊息
 /// 才需要自行顯示。
 @visibleForTesting
-({String title, String body})? backgroundNotificationContent(RemoteMessage message) {
+({String title, String body})? backgroundNotificationContent(
+    RemoteMessage message) {
   if (message.notification != null) return null;
   final title = message.data['title']?.toString() ?? '';
   final body = message.data['body']?.toString() ?? '';
@@ -167,39 +182,33 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // 並避免同一 isolate 重複初始化（core/duplicate-app）。
   if (Firebase.apps.isEmpty) {
     try {
-      await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+      await Firebase.initializeApp(
+          options: DefaultFirebaseOptions.currentPlatform);
     } on FirebaseException catch (e) {
       if (e.code != 'duplicate-app') rethrow;
     }
   }
 
+  // 背景／關閉時收到的推播也要寫進「訊息」頁。帶 notification 的訊息由系統顯示，
+  // 但先前在這裡直接 return，導致訊息頁永遠看不到背景收到的 Firebase 通知。
+  final record = notificationRecordFor(message);
+  if (record != null) await _persistNotification(record);
+
   final content = backgroundNotificationContent(message);
   if (content == null) return;
 
-  // 初始化本地通知插件
-  final flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  // 初始化本地通知插件（背景 isolate 不共用主程式的實例）
+  final backgroundNotifications = FlutterLocalNotificationsPlugin();
   const AndroidInitializationSettings initializationSettingsAndroid =
       AndroidInitializationSettings('@mipmap/ic_launcher');
   const InitializationSettings initializationSettings =
       InitializationSettings(android: initializationSettingsAndroid);
-  await flutterLocalNotificationsPlugin.initialize(initializationSettings);
+  await backgroundNotifications.initialize(initializationSettings);
 
-  const AndroidNotificationDetails androidPlatformChannelSpecifics =
-      AndroidNotificationDetails(
-    'high_importance_channel',
-    'High Importance Notifications',
-    channelDescription: 'This channel is used for important notifications.',
-    importance: Importance.max,
-    priority: Priority.high,
-  );
-
-  const NotificationDetails platformChannelSpecifics =
-      NotificationDetails(android: androidPlatformChannelSpecifics);
-
-  await flutterLocalNotificationsPlugin.show(
+  await backgroundNotifications.show(
     _notificationId(message),
     content.title,
     content.body,
-    platformChannelSpecifics,
+    _androidNotificationDetails,
   );
 }

@@ -5585,4 +5585,100 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get commonOpenLinkFailed =>
       'Couldn\'t open the link. Please try again later.';
+
+  @override
+  String get codePushReadyMessage =>
+      'An update has been downloaded. Restart the app to apply it.';
+
+  @override
+  String get codePushRestartNow => 'Restart';
+
+  @override
+  String get codePushRestartFailed =>
+      'Couldn\'t restart automatically. Please close and reopen the app.';
+
+  @override
+  String codePushPatchNumber(int patch) {
+    return 'Hot update patch: #$patch';
+  }
+
+  @override
+  String get codePushDownloading => 'Downloading update…';
+
+  @override
+  String get nearbyFastestTab => 'Fastest';
+
+  @override
+  String get nearbyFastestTitle => 'Catch next';
+
+  @override
+  String get nearbyFastestModeBus => 'Bus';
+
+  @override
+  String get nearbyFastestModeMetro => 'Metro';
+
+  @override
+  String get nearbyFastestModeTra => 'TRA';
+
+  @override
+  String get nearbyFastestModeThsr => 'THSR';
+
+  @override
+  String get nearbyFastestDue => 'Due';
+
+  @override
+  String nearbyFastestMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get nearbyFastestLeaveNow => 'Leave now';
+
+  @override
+  String nearbyFastestLeaveWithin(int minutes) {
+    return 'Leave within $minutes min';
+  }
+
+  @override
+  String nearbyFastestWalk(int minutes) {
+    return '$minutes min walk';
+  }
+
+  @override
+  String nearbyFastestToward(String destination) {
+    return 'To $destination';
+  }
+
+  @override
+  String get nearbyFastestLive => 'Live';
+
+  @override
+  String get nearbyFastestScheduled => 'Scheduled';
+
+  @override
+  String nearbyFastestDelay(int minutes) {
+    return '$minutes min late';
+  }
+
+  @override
+  String get nearbyFastestEmpty =>
+      'No departures you can catch within a 1.5 km walk in the next 90 minutes';
+
+  @override
+  String nearbyFastestPartial(String modes) {
+    return 'Some data is unavailable: $modes';
+  }
+
+  @override
+  String get nearbyFastestNoLocation =>
+      'Location is needed to find the fastest departure';
+
+  @override
+  String nearbyFastestUpdated(String time) {
+    return 'Updated $time';
+  }
+
+  @override
+  String get nearbyFastestHint =>
+      'Walking time included; only departures you can still reach are shown';
 }

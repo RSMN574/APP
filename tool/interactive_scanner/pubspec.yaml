@@ -1,0 +1,13 @@
+name: interactive_scanner
+description: >-
+  台灣通互動元件靜態盤點工具：以 analyzer AST 掃描 lib/ 內所有互動元件
+  （onTap/onPressed/onChanged… 事件回呼、輸入框、捲動、彈出視窗、導航），
+  產生 test/reports/interactive_inventory.{json,md} 與執行期比對用的索引。
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  analyzer: ^8.2.0
+  path: ^1.9.0

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色模式：與 Flutter SplashPage 深色漸層起點一致，避免轉場閃白/閃黑 -->
+    <color name="splash_background">#071A36</color>
+</resources>

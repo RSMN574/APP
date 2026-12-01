@@ -10094,6 +10094,156 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'無法開啟連結，請稍後再試。'**
   String get commonOpenLinkFailed;
+
+  /// No description provided for @codePushReadyMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'已下載新的更新，重新啟動 App 即可套用'**
+  String get codePushReadyMessage;
+
+  /// No description provided for @codePushRestartNow.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新啟動'**
+  String get codePushRestartNow;
+
+  /// No description provided for @codePushRestartFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法自動重新啟動，請手動關閉 App 後再開啟'**
+  String get codePushRestartFailed;
+
+  /// 設定頁顯示目前的 Shorebird 修補編號
+  ///
+  /// In zh, this message translates to:
+  /// **'熱更新修補：#{patch}'**
+  String codePushPatchNumber(int patch);
+
+  /// No description provided for @codePushDownloading.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在下載熱更新…'**
+  String get codePushDownloading;
+
+  /// No description provided for @nearbyFastestTab.
+  ///
+  /// In zh, this message translates to:
+  /// **'最快'**
+  String get nearbyFastestTab;
+
+  /// No description provided for @nearbyFastestTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'最快能搭上'**
+  String get nearbyFastestTitle;
+
+  /// No description provided for @nearbyFastestModeBus.
+  ///
+  /// In zh, this message translates to:
+  /// **'公車'**
+  String get nearbyFastestModeBus;
+
+  /// No description provided for @nearbyFastestModeMetro.
+  ///
+  /// In zh, this message translates to:
+  /// **'捷運'**
+  String get nearbyFastestModeMetro;
+
+  /// No description provided for @nearbyFastestModeTra.
+  ///
+  /// In zh, this message translates to:
+  /// **'臺鐵'**
+  String get nearbyFastestModeTra;
+
+  /// No description provided for @nearbyFastestModeThsr.
+  ///
+  /// In zh, this message translates to:
+  /// **'高鐵'**
+  String get nearbyFastestModeThsr;
+
+  /// No description provided for @nearbyFastestDue.
+  ///
+  /// In zh, this message translates to:
+  /// **'進站中'**
+  String get nearbyFastestDue;
+
+  /// 距離車子到站還有幾分鐘
+  ///
+  /// In zh, this message translates to:
+  /// **'{minutes} 分'**
+  String nearbyFastestMinutes(int minutes);
+
+  /// No description provided for @nearbyFastestLeaveNow.
+  ///
+  /// In zh, this message translates to:
+  /// **'現在出發'**
+  String get nearbyFastestLeaveNow;
+
+  /// 最晚幾分鐘內要出門才搭得上
+  ///
+  /// In zh, this message translates to:
+  /// **'{minutes} 分鐘內出發'**
+  String nearbyFastestLeaveWithin(int minutes);
+
+  /// 走到車站的估計時間
+  ///
+  /// In zh, this message translates to:
+  /// **'步行約 {minutes} 分'**
+  String nearbyFastestWalk(int minutes);
+
+  /// 班車的終點站
+  ///
+  /// In zh, this message translates to:
+  /// **'往 {destination}'**
+  String nearbyFastestToward(String destination);
+
+  /// No description provided for @nearbyFastestLive.
+  ///
+  /// In zh, this message translates to:
+  /// **'即時'**
+  String get nearbyFastestLive;
+
+  /// No description provided for @nearbyFastestScheduled.
+  ///
+  /// In zh, this message translates to:
+  /// **'時刻表'**
+  String get nearbyFastestScheduled;
+
+  /// 臺鐵誤點分鐘數
+  ///
+  /// In zh, this message translates to:
+  /// **'誤點 {minutes} 分'**
+  String nearbyFastestDelay(int minutes);
+
+  /// No description provided for @nearbyFastestEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'步行 1.5 公里內，90 分鐘內沒有能搭上的班次'**
+  String get nearbyFastestEmpty;
+
+  /// 列出取得失敗的交通工具
+  ///
+  /// In zh, this message translates to:
+  /// **'部分資料暫時無法取得：{modes}'**
+  String nearbyFastestPartial(String modes);
+
+  /// No description provided for @nearbyFastestNoLocation.
+  ///
+  /// In zh, this message translates to:
+  /// **'需要定位才能找出最快能搭上的車'**
+  String get nearbyFastestNoLocation;
+
+  /// 資料更新時間（HH:mm）
+  ///
+  /// In zh, this message translates to:
+  /// **'更新於 {time}'**
+  String nearbyFastestUpdated(String time);
+
+  /// No description provided for @nearbyFastestHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'已扣除步行時間；只列出走過去還來得及的班次'**
+  String get nearbyFastestHint;
 }
 
 class _AppLocalizationsDelegate

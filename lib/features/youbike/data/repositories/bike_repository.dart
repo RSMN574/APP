@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:com.rsmn574.app/features/youbike/data/services/get_bike.dart';
-import 'package:com.rsmn574.app/database/get_data.dart';
+import 'package:com.rsmn574.app/core/network/backend_client.dart';
 import 'package:com.rsmn574.app/models/bike.dart';
 import 'package:com.rsmn574.app/core/utils/convert.dart';
 
@@ -10,14 +10,11 @@ class BikeRepository {
   const BikeRepository();
 
   Future<List<YouBikeStation>> fetchStations(String city) async {
-    final cityCode = convertCityCode(city);
-print(cityCode);
-    final result = await executeQueryWithRetry(
-      'SELECT * FROM Bike.bike_station WHERE AuthorityID = ?',
-      params: [cityCode],
+    // 後端以縣市代碼（AuthorityID，例如 TXG）查詢；TDX City 名稱或代碼都接受。
+    final rows = await BackendClient.instance.getRows(
+      'api/bike/stations',
+      query: {'city': convertCityCode(city)},
     );
-
-    final rows = result.rows.map((row) => row.assoc()).toList();
 
     return rows.map(_parseStationRow).toList(growable: false);
   }

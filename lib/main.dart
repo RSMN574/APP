@@ -19,6 +19,8 @@ import 'package:com.rsmn574.app/secure_storage/secure_storage.dart';
 import 'package:com.rsmn574.app/features/notification/data/services/arrival_reminder_task.dart';
 import 'package:com.rsmn574.app/features/diagnostics/data/pages/metro_map_test_page.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'core/update/code_push_controller.dart';
+import 'core/update/code_push_restart_prompt.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -34,6 +36,7 @@ import 'core/city/taiwan_city.dart';
 import 'core/localization/app_language.dart';
 import 'core/error/app_error_handler.dart';
 import 'package:com.rsmn574.app/features/diagnostics/data/pages/diagnostics_page.dart';
+import 'package:com.rsmn574.app/design_system/gallery/design_system_gallery.dart';
 import 'core/startup/startup_metrics.dart';
 import 'core/lifecycle/app_lifecycle_diagnostics.dart';
 import 'firebase/analytics_service.dart';
@@ -60,7 +63,6 @@ import 'features/railway/data/pages/train_page.dart';
 import 'features/taxi/data/pages/taxi_page.dart';
 import 'features/taxi/data/state/taxi_provider.dart';
 import 'database/sql/schedule.dart';
-import 'database/get_data.dart';
 import 'database/token_manager.dart';
 import 'firebase/fcm.dart';
 import 'firebase_options.dart';
@@ -223,6 +225,7 @@ class ProviderSetup {
     LocationService? locationService,
     DistrictLookupService? districtLookup,
     ApiCache? apiCache,
+    CodePushController Function()? codePushController,
   }) {
     return [
       if (cityProvider != null)
@@ -267,6 +270,21 @@ class ProviderSetup {
           return detector;
         },
       ),
+      // 熱更新（Shorebird）：首頁可互動後檢查一次，回前景離開夠久再查；
+      // debug／一般 flutter build 無引擎，不會發出任何請求。
+      ChangeNotifierProvider<CodePushController>(
+        lazy: false,
+        create: (context) {
+          final controller = codePushController?.call() ?? CodePushController();
+          context.read<LifecycleCoordinator>().register(controller);
+          if (controller.isSupported) {
+            unawaited(StartupMetrics.homeInteractive
+                .timeout(const Duration(seconds: 5), onTimeout: () {})
+                .then((_) => controller.check()));
+          }
+          return controller;
+        },
+      ),
       ChangeNotifierProvider(create: (_) => MarkerProvider()),
       ChangeNotifierProvider(create: (_) => PolylineProvider()),
       ChangeNotifierProvider.value(value: appProvider),
@@ -309,6 +327,7 @@ class AppRoutes {
   static const String IntercityBus = "IntercityBus";
   static const String test = "test";
   static const String diagnostics = "/debug/diagnostics";
+  static const String designSystem = "/debug/design-system";
   static const String parking = "parking";
   static const String traffic = "traffic";
   static const String speedometer = "speedometer";
@@ -397,37 +416,14 @@ class _NavigationBarAppState extends State<NavigationBarApp>
       diagnostics.logResumeStage(resumeId, 'provider state checked');
       diagnostics.logResumeStage(resumeId, 'cache validation started');
       diagnostics.logResumeStage(resumeId, 'cache validation completed');
-      diagnostics.logResumeStage(resumeId, 'network validation started');
-      diagnostics.setApiState('mysql_reconnect_check');
-      unawaited(connMysql().catchError((Object error, StackTrace stackTrace) {
-        diagnostics.setApiState('mysql_reconnect_failed');
-        diagnostics.logResumeStage(
-          resumeId,
-          'network validation failed',
-          elapsedMs: sw.elapsedMilliseconds,
-          error: error,
-          stackTrace: stackTrace,
-        );
-      }).whenComplete(() {
-        diagnostics.setApiState('idle');
-        diagnostics.logResumeStage(
-          resumeId,
-          'network validation completed',
-          elapsedMs: sw.elapsedMilliseconds,
-        );
-        diagnostics.logResumeStage(resumeId, 'service recovery started');
-        diagnostics.logResumeStage(
-          resumeId,
-          'service recovery completed',
-          elapsedMs: sw.elapsedMilliseconds,
-        );
-        diagnostics.logResumeStage(resumeId, 'data refresh queued');
-        diagnostics.logResumeStage(
-          resumeId,
-          'resume handler completed',
-          elapsedMs: sw.elapsedMilliseconds,
-        );
-      }));
+      // App 不再直連 MySQL：回前景時不需要重新建立資料庫連線；
+      // 後端是無狀態的 HTTP 請求，各功能的 PeriodicRefresher 會自行更新資料。
+      diagnostics.logResumeStage(resumeId, 'data refresh queued');
+      diagnostics.logResumeStage(
+        resumeId,
+        'resume handler completed',
+        elapsedMs: sw.elapsedMilliseconds,
+      );
     }
   }
 
@@ -460,7 +456,9 @@ class _NavigationBarAppState extends State<NavigationBarApp>
 
           debugShowCheckedModeBanner: false,
           // 橫向瀏海／挖孔：左右安全區統一處理（見 HorizontalSafeArea）。
-          builder: (context, child) => HorizontalSafeArea(child: child ?? const SizedBox.shrink()),
+          builder: (context, child) => CodePushRestartPrompt(
+            child: HorizontalSafeArea(child: child ?? const SizedBox.shrink()),
+          ),
           navigatorObservers: [
             AppLifecycleRouteObserver(),
             ...widget.navigatorObservers,
@@ -492,6 +490,9 @@ class _NavigationBarAppState extends State<NavigationBarApp>
             // QA B17：測試頁只在 Debug build 註冊。
             if (kDebugMode)
               AppRoutes.test: (BuildContext context) => (MetroMapScreen()),
+            if (kDebugMode)
+              AppRoutes.designSystem: (BuildContext context) =>
+                  const DesignSystemGallery(),
             if (AppDiagnostics.enabled)
               AppRoutes.diagnostics: (BuildContext context) =>
                   const DiagnosticsPage(),

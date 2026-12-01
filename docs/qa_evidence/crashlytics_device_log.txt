@@ -1,0 +1,47 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of crash
+11-19 20:07:40.479 E/AndroidRuntime(17265): FATAL EXCEPTION: main
+11-19 20:07:40.479 E/AndroidRuntime(17265): Process: com.rsmn574.app, PID: 17265
+11-19 20:07:40.479 E/AndroidRuntime(17265): io.flutter.plugins.firebase.crashlytics.FirebaseCrashlyticsTestCrash: This is a test crash caused by calling .crash() in Dart.
+11-19 20:07:40.479 E/AndroidRuntime(17265): 	at io.flutter.plugins.firebase.crashlytics.FlutterFirebaseCrashlyticsPlugin.lambda$crash$1(FlutterFirebaseCrashlyticsPlugin.java:91)
+11-19 20:07:40.479 E/AndroidRuntime(17265): 	at io.flutter.plugins.firebase.crashlytics.FlutterFirebaseCrashlyticsPlugin$$ExternalSyntheticLambda3.run(D8$$SyntheticClass:0)
+11-19 20:07:40.479 E/AndroidRuntime(17265): 	at android.os.Handler.handleCallback(Handler.java:938)
+11-19 20:07:40.479 E/AndroidRuntime(17265): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+11-19 20:07:40.479 E/AndroidRuntime(17265): 	at android.os.Looper.loop(Looper.java:236)
+11-19 20:07:40.479 E/AndroidRuntime(17265): 	at android.app.ActivityThread.main(ActivityThread.java:8060)
+11-19 20:07:40.479 E/AndroidRuntime(17265): 	at java.lang.reflect.Method.invoke(Native Method)
+11-19 20:07:40.479 E/AndroidRuntime(17265): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:656)
+11-19 20:07:40.479 E/AndroidRuntime(17265): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:967)
+11-19 20:07:40.491 D/FirebaseCrashlytics(17265): Handling uncaught exception "io.flutter.plugins.firebase.crashlytics.FirebaseCrashlyticsTestCrash: This is a test crash caused by calling .crash() in Dart." from thread main
+11-19 20:07:40.559 D/FirebaseCrashlytics(17265): No userId set for session 6AFEE642010A000143719686F76085E2
+11-19 20:07:40.560 D/FirebaseCrashlytics(17265): appQualitySessionId: 62949c758f944a0a844c3da0206a2ce7
+11-19 20:07:40.569 D/FirebaseCrashlytics(17265): Opening a new session with ID 6AFEE68C0239000243719686F76085E2
+11-19 20:07:40.573 D/FirebaseCrashlytics(17265): Crashlytics automatic data collection ENABLED by API.
+11-19 20:07:40.574 D/FirebaseCrashlytics(17265): Logging app exception event to Firebase Analytics
+11-19 20:07:40.584 D/FirebaseCrashlytics(17265): Sending report through Google DataTransport: 6AFEE642010A000143719686F76085E2
+11-19 20:07:40.608 D/FirebaseCrashlytics(17265): Crashlytics report successfully enqueued to DataTransport: 6AFEE642010A000143719686F76085E2
+11-19 20:07:40.608 D/FirebaseCrashlytics(17265): Deleted report file: /data/user/0/com.rsmn574.app/files/.crashlytics.v3/com.rsmn574.app/priority-reports/6AFEE642010A000143719686F76085E2
+11-19 20:07:40.609 D/FirebaseCrashlytics(17265): Completed exception processing. Invoking default exception handler.
+11-19 20:07:42.535 I/FirebaseCrashlytics(18065): Initializing Firebase Crashlytics 20.0.6 for com.rsmn574.app
+11-19 20:07:42.551 D/FirebaseCrashlytics(18065): Crashlytics automatic data collection ENABLED by API.
+11-19 20:07:42.554 D/FirebaseCrashlytics(18065): AnalyticsConnector now available.
+11-19 20:07:42.569 D/FirebaseCrashlytics(18065): Registered Firebase Analytics listener.
+11-19 20:07:42.571 D/FirebaseCrashlytics(18065): Could not find resources: 0 0 0
+11-19 20:07:42.571 D/FirebaseCrashlytics(18065): Mapping file ID is: 00000000000000000000000000000000
+11-19 20:07:42.576 D/FirebaseCrashlytics(18065): Checking for cached settings...
+11-19 20:07:42.579 D/FirebaseCrashlytics(18065): Loaded cached settings: {"settings_version":3,"cache_duration":162072,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_analytics":false,"prompt_enabled":false,"push_enabled":false,"firebase_crashlytics_enabled":false,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6ae1ecc4853be15817ece347","bundle_id":"com.rsmn574.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true,"expires_at":1795251813063}
+11-19 20:07:42.594 D/FirebaseCrashlytics(18065): Registering RemoteConfig Rollouts subscriber
+11-19 20:07:42.646 D/FirebaseCrashlytics(18065): Successfully configured exception handler.
+11-19 20:07:42.646 D/FirebaseCrashlytics(18065): Initializing Crashlytics blocked main for 120 ms
+11-19 20:07:42.648 D/FirebaseCrashlytics(18065): Opening a new session with ID 6AFEE68E024400014691E401F36F2EFB
+11-19 20:07:42.649 D/FirebaseCrashlytics(18065): Crashlytics automatic data collection ENABLED by API.
+11-19 20:07:42.680 D/FirebaseCrashlytics(18065): Registered Firebase Analytics event receiver for breadcrumbs
+11-19 20:07:42.688 I/FirebaseCrashlytics(18065): No version control information found
+11-19 20:07:42.693 D/FirebaseCrashlytics(18065): No userId set for session 6AFEE68C0239000243719686F76085E2
+11-19 20:07:42.726 D/FirebaseCrashlytics(18065): Crashlytics automatic data collection ENABLED by API.
+11-19 20:07:42.784 D/FirebaseCrashlytics(18065): App Quality Sessions session changed: SessionDetails(sessionId=62949c758f944a0a844c3da0206a2ce7)
+11-19 20:07:46.428 D/FirebaseCrashlytics(18065): Crashlytics automatic data collection ENABLED by API.
+11-19 20:07:46.443 D/FirebaseCrashlytics(18065): Crashlytics automatic data collection ENABLED by API.
+11-19 20:07:46.460 D/FirebaseCrashlytics(18065): App Quality Sessions session changed: SessionDetails(sessionId=d9f9e8557b2a4d419e835c363db1e2c9)
+11-19 20:07:46.726 D/FirebaseCrashlytics(18065): Crashlytics automatic data collection ENABLED by API.
