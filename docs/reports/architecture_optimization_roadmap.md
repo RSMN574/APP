@@ -235,6 +235,110 @@
 | 部署 | ⏳ | 正式後端第一期端點仍回 404（**未部署**）：必須先依 server `docs/phase1_mysql_endpoints.md` 第 6 節部署，再發版 App；之後跑實機正式資料探針（已加入後端端點）：**待外部驗證** | `docs/release/backend_migration_deploy_checklist.md` |
 | 待辦 | ⏳ | `dart_defines.json`／CI secret `DART_DEFINES_JSON` 可移除 `DATABASE_*`（已無程式讀取）；資料庫帳號降權或改密碼（舊 APK 仍含帳密）；`legacyRow` 過渡層日後可隨各頁重構改為直接讀物件；後端驗證 App Check（第一期 §8.6） | — |
 
+### 第十九批（2026-12-01）：跨交通工具「下一班」共用模型與附近頁「最快能搭上」
+
+依 `taiwan_transit_architecture_and_strategy.md` §9 方向 B（B1、B2），為之後的桌面小工具、上下車提醒、轉乘規劃打底。
+
+| 項目 | 狀態 | 內容 | 證據 |
+|---|---|---|---|
+| 共用模型 | ✅ | `core/transit/next_departure.dart`：`NextDeparture`（交通工具、即時／時刻表、站、路線、往哪、**絕對時間** `departAt`、誤點、更新時間）；`CatchableRanker`（直線距離 ×1.25 ÷ 70 m/分 + 1 分緩衝；排除 1.5 km 外、來不及、90 分鐘後；同站同路線同方向只留最早一班；依到站時間 → 距離 → 即時優先排序） | `test/core/transit/next_departure_test.dart`（8 項） |
+| 轉換器 | ✅ | 公車 `BusDepartureAdapter`（EstimateTime→即時；StopStatus=1＋NextBusTime→時刻表；交管／末班／未營運略過）、捷運 `MetroDepartureAdapter`（沿用 `MetroNextArrival.pick`）、臺鐵／高鐵 `RailDepartureAdapter`（臺鐵即時看板含誤點、高鐵站別時刻表；跨午夜處理） | `test/core/transit/departure_adapters_test.dart`（7 項） |
+| 資料來源 | ✅ | 新增會拋例外的 `TraLiveboardService.fetchStationDepartures`、`ThsrScheduleService.fetchStationTimetable`（既有 `fetchStationLiveBoard` 失敗仍回 `[]`，**未修改**，列為待辦） | — |
+| 彙整服務 | ✅ | `NearbyDepartureService`：最近 4 個公車站、2 個捷運站、1 個臺鐵站、1 個高鐵站（皆限步行 1.5 km）並行取得；單一交通工具失敗時其他照常顯示並列在 `failedModes`；有站點的交通工具全部失敗才拋出（不回空結果） | `test/features/nearby_stations/nearby_departure_service_test.dart`（4 項） |
+| 附近頁 | ✅ | 新增第一個分頁「最快」：`NearbyDeparturesViewModel`（`LoadState`、分頁顯示時每 30 秒刷新、背景暫停、刷新失敗保留舊資料）＋ `NearbyFastestSection`（沿用 `NearbyStationCard`；顯示幾分到站、即時／時刻表、誤點、「N 分鐘內出發」、部分資料無法取得提示）；點公車班次開啟站牌到站詳情；地圖仍顯示公車站牌 | `test/features/nearby_stations/nearby_fastest_section_test.dart`（5 項，含英文） |
+| l10n | ✅ | 以 `scripts/l10n_merge.py` 新增 20 個 `nearbyFastest*` 字串（zh／en） | — |
+| 驗證 | ✅ | 全部主機測試 652 項通過；`flutter analyze` 0 error，新檔案無 warning | — |
+| 實機 | ⏳ | 正式 TDX 資料下的排序、刷新與耗電未在 MI 9 實測：**待外部驗證** | — |
+| 待辦 | ⏳ | `nearby_stations_page.dart` 在 HEAD 即未通過 `dart format`，CI 會因此檔報格式差異（依規則未整檔格式化）；捷運／臺鐵／高鐵卡片點擊尚無對應詳情；`fetchStationLiveBoard` 吞錯；公車終點站依 `by-names` 補充，查不到時只顯示路線名 | — |
+
+### 第二十批（2026-12-01）：桌面小工具「收藏站牌」
+
+依 `taiwan_transit_architecture_and_strategy.md` §9 方向 A1；使用第十九批的 `NextDeparture`。
+
+| 項目 | 狀態 | 內容 | 證據 |
+|---|---|---|---|
+| 套件 | ✅ | `home_widget` ^0.10.0（加入前確認 zh／en ARB 皆 1691 個 key）。會帶入 `glance-appwidget` 與 WorkManager，APK 會變大，大小未量測 | `pubspec.yaml` |
+| 資料 | ✅ | `FavoriteStopDepartureService`：最近收藏的 2 個公車站牌，每站最早 3 班（同路線同方向只留一班）；單站失敗只標記該站，全部失敗才拋出。公車終點站邏輯抽成 `BusDepartureAdapter.headsignFromRoute`，附近頁與小工具共用 | `test/features/home_screen_widget/favorite_stops_widget_test.dart` |
+| 資料格式 | ✅ | `FavoriteStopsWidgetPayload`（JSON v1）：文字依 App 語言翻好後寫入，時間用 epoch 毫秒；失敗時保留上次資料並標示「暫時無法更新」 | 同上 |
+| 同步 | ✅ | `FavoriteStopsWidgetSync`：桌面上有小工具才發請求；寫入 → 重繪 → `scheduleWidgetUpdates` 在每班車到站時重繪（原生端隱藏已過站班次，不聯網）；多次呼叫合併 | 同上（共 11 項） |
+| 觸發 | ✅ | `FavoriteStopsWidgetController`：首頁可互動後、回前景超過 1 分鐘、收藏站牌新增／移除／清除（`FavoriteService.stopChanges`）；小工具「更新」按鈕走背景 isolate（`favoriteStopsWidgetCallback`） | `lib/main.dart` |
+| 原生 | ✅ | `FavoriteStopsWidgetProvider.kt`（RemoteViews）、版面、深淺色配色、中英文清單文字；兩個 receiver 都設 `exported=false`（背景 receiver 用明確元件的 PendingIntent）；`updatePeriodMillis` 30 分鐘只做原生重繪 | `flutter build apk --debug` 成功 |
+| 修正 | ✅ | 第一次跑全部測試有 195 項失敗：Provider `dispose` 從已失效的 context 讀取 `LifecycleCoordinator`；改為建立時交給 controller 保管 | 全部主機測試 663 項通過 |
+| 實機（2026-12-02，MI 9／Android 11，debug） | ✅ | 放上桌面後顯示收藏站牌「臺中二中」3 班與終點站，深色配色正常；「更新」按鈕在 App 執行中與**冷啟動**（`am kill` 後）皆於約 2～6 秒內寫入新資料；系統已登記 06:04（第一班）的精準重繪鬧鐘。第一次點「更新」未寫入且無任何 log，重建後無法重現，原因未確定（已在背景入口加上錯誤紀錄以便追查） | `docs/qa_evidence/home_widget_2026-12-01/`（截圖 01–05） |
+| 實機抓到的問題 | ✅ | ① manifest 缺 `HomeWidgetScheduledUpdateReceiver`，排程重繪不會送達（主機測試無法發現）→ 已補；② 標題「更新 00:20」是 24 小時制、班次是「上午6:04」→ 更新時間改為範本，由原生端依手機 12／24 小時制填入 | 同上 |
+| 未實測 | ⏳ | 排程重繪實際送達（需等到 06:04）、空狀態與失敗狀態的畫面、淺色模式、英文介面、重開機後重新排程：**待外部驗證** | — |
+| 待辦 | ⏳ | 只支援公車收藏站牌（捷運、臺鐵的收藏尚無資料表）；沒有定時聯網更新（依設計，避免耗電）；點小工具只會開啟 App，不會直接跳到該站牌；後端 `api/bus/stations/info` 不分城市 | — |
+
+### 第二十一批（2026-12-02）：上車提醒改版與下車提醒
+
+依 `taiwan_transit_architecture_and_strategy.md` §9 方向 A3。
+
+| 項目 | 狀態 | 內容 | 證據 |
+|---|---|---|---|
+| 既有問題 | ✅ | ① `commute_page` 對火車行程呼叫 `startReminder` 丟 `ArgumentError`，未處理且中斷後續公車行程 → 非公車略過、單筆失敗只記錄；② 提醒發出後任務不移除，背景鬧鐘永遠每分鐘執行 → 改為下列規則；③ 門檻寫死 5 分鐘；④ 精準鬧鐘權限被撤銷時 `android_alarm_manager_plus` 只記錄錯誤、不排程（提醒靜默失效） | `test/features/notification/boarding_reminder_test.dart` |
+| 上車提醒 | ✅ | `BoardingReminder`（v2，SharedPreferences `boardingReminders.v2`；首次讀取遷移舊 `reminderTasks`）＋純函式 `BoardingReminderPlanner`：預估 ≤ 提前分鐘 → 通知；否則在提醒時間點前 1 分鐘再查（1～10 分鐘）；無即時預估 3 分鐘、查詢失敗 1 分鐘後重試；建立 3 小時未到站移除；已通知者保留到當天結束（避免通勤頁重複加入）。只排一個單次鬧鐘，無待檢查提醒即取消；有權限用精準鬧鐘，否則非精準。可選提前 3／5／10 分鐘 | 同上（9 項） |
+| 下車提醒 | ✅ | `AlightingReminderController`（App 層級）：geolocator 前景定位服務（通知列「下車提醒進行中」），距目的地站牌 400 m 內通知一次並停止；精度差於 150 m 的定位略過；2 小時或定位錯誤自動停止。公車時刻頁站牌選單新增「下車提醒／取消下車提醒」。只需「使用 App 時」定位權限；新增 `FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_LOCATION` | `test/features/notification/alighting_reminder_test.dart`（8 項） |
+| 驗證 | ✅ | 全部主機測試 685 項通過；`analyze` 0 error；已建置並安裝到 MI 9 | — |
+| 實機 | ⏳ | 尚未在 MI 9 上操作（下車提醒觸發、前景服務通知、上車提醒鬧鐘與實際到站通知、精準鬧鐘權限關閉時的退回）：**待外部驗證** | — |
+| 上架 | ⏳ | Play Console 需申報「前景服務：定位」用途（可能要求示範影片）：**待外部處理** | — |
+
+### 第二十二批（2026-12-02）：桌面小工具第二版（點擊導頁、可調大小、附近最快、捷運／臺鐵收藏）
+
+| 項目 | 狀態 | 內容 | 證據 |
+|---|---|---|---|
+| 點擊導頁 | ✅ | `WidgetLaunchLink`（`taiwantransit://widget/…`：公車站牌、捷運站、臺鐵站、附近）由 Flutter 寫進資料，原生端設為點擊 Intent；`WidgetLaunchRouter` 處理冷啟動與執行中點擊，首頁可互動後才導頁。新增 `appNavigatorKey`、`appHomeTabRequest`（切到附近分頁）。公車站牌開到站詳情；捷運、臺鐵目前開對應功能首頁（尚不能直接定位到該站） | `test/features/home_screen_widget/widget_launch_test.dart` |
+| 即時標示 | ✅ | 時刻表（非即時）班次顯示「約 上午6:04」並改用次要文字色（不只靠顏色區分） | — |
+| 可調大小 | ✅ | 收藏站牌版面 4 站 × 4 班、附近最快 5 列（皆由腳本產生 XML 與 Kotlin ID 表）；原生端依小工具高度決定顯示量，調整大小時（`onAppWidgetOptionsChanged`）不需 App 即重排。資料改為最多 4 站 × 4 班 | 同下 |
+| 附近最快小工具 | ✅ | `NearbyFastestWidgetSync`＋`NearbyFastestWidgetProvider.kt`：沿用 `NearbyDepartureService`；**不申請背景定位**，以 App 在前景取得的最後位置（`LastLocationStore`，移動 150 m 以上或隔 5 分鐘才記）計算並標示「位置 HH:mm」；隱藏「最晚出門時間」已過的班次並在這些時間點排程重繪；沒有位置時提示開 App | `test/features/home_screen_widget/nearby_fastest_widget_test.dart` |
+| 統一入口 | ✅ | home_widget 只能註冊一個背景回呼：`homeWidgetBackgroundCallback` 依按鈕 URI 分派；`HomeWidgetsController` 取代 `FavoriteStopsWidgetController`，管理兩個小工具與最後位置 | 同上 |
+| 捷運／臺鐵收藏 | ✅ | favorites.db v5 新增 `FavoritesStation`（升級以 `CREATE TABLE IF NOT EXISTS`，保留既有收藏）；共用 `FavoriteStationButton` 放在捷運站資訊頁標題列與附近頁臺鐵卡片；小工具依收藏時間合併公車站牌與捷運／臺鐵車站 | `test/database/favorite_station_test.dart` |
+| 驗證 | ✅ | 全部主機測試 700 項通過；`analyze` 0 error；debug APK 建置並安裝到 MI 9，系統已登記兩個小工具 provider | — |
+| 實機 | 🟡 | MI 9 已確認：收藏站牌顯示即時班次並以強調色標示；點站名開啟臺中二中到站詳情；附近最快以最後位置列出 5 班並標示位置時間；臺鐵收藏（五權）出現在收藏站牌小工具。調整大小、更新鍵、點附近最快導頁、捷運收藏的實機畫面：**待外部驗證** | `docs/qa_evidence/home_widget_2026-12-01/10_v2_start.png`～`15_nearby_metro_fixed.png` |
+| 修正：台中捷運不出現 | ✅ | 實測發現 440 m 外的水安宮（G10）沒出現在附近最快。台中捷運沒有即時看板和站別時刻表，只有班距，`MetroNextArrival.pick` 回空。新增 `MetroDepartureAdapter.fromBoards`／`fromHeadway`：兩者都沒有時，以目前時段班距產生每條路線一筆「現在＋最長班距」（保守估計，標「約」，非營運時段不產生）；附近最快與收藏站牌共用。實機已出現「烏日文心北屯線・水安宮・約 19:57」 | `test/core/transit/departure_adapters_test.dart`（新增 2 項） |
+| 修正：收藏站被限流 | ✅ | 實測「臺中一中」被標失敗，logcat 為 TDX **429**：App 啟動時首頁請求加上兩個小工具同時同步。改為兩個小工具依序同步；收藏站單站遇 429 時等 2 秒重試一次（其他錯誤不重試）。重裝後三站皆有班次、logcat 無 429 | `favorite_stops_widget_test.dart`（新增 1 項）；相關 98 項主機測試通過 |
+
+### 第二十三批（2026-12-02）：附近高鐵分頁、車站收藏擴及臺鐵／捷運／高鐵各頁
+
+| 項目 | 狀態 | 內容 | 證據 |
+|---|---|---|---|
+| 附近高鐵分頁 | ✅ | 原本只有佔位文字。比照臺鐵：`NearbyStationService.fetchNearbyHsrStations`（60 km 內最多 3 站、依距離排序、失敗拋出）→ Repository／Provider（TTL 快取、合併請求）→ `NearbyHsrList` 卡片（站名、距離、收藏）；地圖標出高鐵站（`NearbyStationType.hsr`）；點卡片開高鐵車站時刻 | `test/features/railway/hsr_station_page_test.dart` |
+| 高鐵車站時刻頁 | ✅ | 新增 `HsrStationPage`：TDX 高鐵當日站別時刻表，列出今天接下來的班次（時間、車次、南下／北上、終點、幾分後），載入／空／錯誤（`AppErrorView`）／下拉更新；標題列收藏。高鐵「車站查詢」選站後可開此頁並收藏；快速選擇站名時清掉先前選的車站，避免收藏或開啟到別站 | 同上 |
+| 收藏擴及各頁 | ✅ | `FavoriteStationMode`（metro／tra／thsr）統一代碼。愛心新增於：臺鐵車站頁標題列、附近捷運卡片與捷運站詳情、附近高鐵卡片、高鐵車站時刻頁、高鐵車站查詢（原本已有：捷運站資訊頁、附近臺鐵卡片）。有收藏按鈕的卡片改以愛心取代右側箭頭（小螢幕＋大字時原本超出 14 px，由 `nearby_metro_test` 抓到） | `nearby_metro_test.dart`（加暫存 favorites.db：`test/helpers/temp_favorites_db.dart`） |
+| 小工具 | ✅ | 收藏站牌小工具支援高鐵收藏（`thsrDepartures`，當日時刻表，標「約」）；點臺鐵站直接開臺鐵車站頁、點高鐵站開高鐵車站時刻（新增 `HsrStationLink`，連結帶英文站名） | `favorite_stops_widget_test.dart`、`widget_launch_test.dart` |
+| 捷運即時資訊 | ℹ️ | 以 App Token 直接查 TDX：台北捷運 LiveBoard 正常；**台中捷運 LiveBoard、StationTimeTable 皆回 400（TDX 不提供）**，只有 Frequency。App 以班距估算（第 22 批），屬資料源限制 | 本機探針（不含憑證） |
+| 驗證 | ✅ | 全部主機測試 715 項通過；`analyze` 0 error；互動元件清單重新掃描（994 項）；debug APK 已安裝到 MI 9 | — |
+| 實機 | ✅ | MI 9（以 adb 點擊、UI 樹確認）：附近高鐵分頁列出台中 5.8 km／彰化 32.0 km／雲林 52.1 km 並有愛心；點台中開高鐵車站時刻（8 班，時間、車次、北上／南下、終點、幾分後）；收藏後小工具資料出現台中 4 班（標「約」）、連結為 hsr-station；捷運水安宮卡片、臺鐵五權車站頁標題列有愛心；以小工具相同 Intent 開 hsr-station／tra-station 連結，分別進入高鐵台中站、五權車站頁。未實際用手指點桌面小工具 | `docs/qa_evidence/home_widget_2026-12-01/17_*`～`24_*` |
+| 修正：最快分頁點班次顯示「開發中」 | ✅ | 實測發現（第 19 批遺留）：「最快」點公車班次會切到站牌詳情，但詳情只認「公車」分頁，落到「開發中」預設畫面。改為「最快」也顯示站牌到站詳情；實機已顯示 23 路到站時間 | `18_fastest_tap_bus.png` |
+| 觀察：啟動時 TDX 限流 | ⏳ | logcat 可見 App 啟動時連續 429（捷運班距、公車到站、附近最快）。第 22 批只處理了小工具；App 啟動時的整體請求量仍待降低 | — |
+
+### 第二十四批（2026-12-02）：TDX 全域並行上限與 429 冷卻重試
+
+| 項目 | 狀態 | 內容 | 證據 |
+|---|---|---|---|
+| 啟動請求盤點 | ✅ | 主機量測（`startup_requests_test` 同設定）啟動到首頁共 4 支 TDX：公車／捷運／高鐵警示（`TransitAlertRepository` 以 `Future.wait` 並行 3 支）與行政區定位（`CityAutoDetector`）。實機另有：附近頁「最快」一次並行查公車 ETA＋路線、捷運 Frequency／看板、臺鐵、高鐵；兩個桌面小工具同步（第 22 批已改依序）。全專案 30 餘處 `TdxApiClient()` 即建即用，各自獨立，原本沒有任何共同節流 | 本批量測（暫時測試印出 URL，已刪除） |
+| 全域並行上限 | ✅ | 新增 `TdxRequestGate`（`lib/database/tdx_request_gate.dart`）：全 App 共用（`TdxRequestGate.shared`），同時最多 4 個 TDX 請求，其餘 FIFO 排隊；排隊中被 `abortTrigger` 取消會移出佇列並拋 `TdxRequestCancelledException`。`TdxApiClient.getRaw` 每次送出前取得名額、結束（含失敗、逾時）必定歸還；逾時只計算實際送出時間，不含排隊 | `test/database/tdx_request_gate_test.dart` |
+| 429 冷卻＋重試一次 | ✅ | 收到 429 時：依 `Retry-After`（秒數或 HTTP 日期）或預設 1 秒，讓**共用閘門整體冷卻**（排隊中的其他請求也暫停，避免接連被 429），冷卻在歸還名額**之前**設定（測試抓到原本順序會讓下一個請求立刻送出）；本請求重新排隊重試一次。`Retry-After` 超過 5 秒不重試、直接拋出；第二次仍 429 照常拋 `HttpException('TDX API error: 429 …')`，`AppErrorHandler` 仍分類為 rateLimited。符合「失敗必須拋出」 | 同上（共 10 項：並行峰值、FIFO、冷卻、取消、失敗歸還、預設退避、Retry-After、二次 429 拋出、過長不重試、冷卻擋住排隊請求） |
+| 與第 22 批的關係 | ℹ️ | 收藏站單站 429 重試（`favorite_stop_departure_service.dart`）保留為外層防線；client 已先重試一次，持續被限流時同一站最多 4 次請求 | — |
+| 啟動請求數 | ✅ | 未改變請求內容，`startup_requests_test` 仍為 4 支、不含航空資料 | `test/audit/startup_requests_test.dart` |
+| 非首屏延後 | ⏸️ | 未做：首頁警示中心在第一屏可見，行政區定位決定城市，皆屬首屏；附近頁只有在使用者切過去才載入。改由全域閘門控制尖峰 | — |
+| 驗證 | ✅ | 全部主機測試 725 項通過（第 23 批 715 項＋本批 10 項）；`flutter analyze` 0 error；`tdx_api_client.dart`、新檔已 `dart format`（CI 會檢查變更檔） | — |
+| 實機 | ✅ | MI 9 安裝 debug APK，冷啟動 5 輪（停在首頁；啟動後切到站牌分頁「最快」），logcat 皆 **0 筆 429／rateLimited**、無 flutter error；「最快」顯示即時公車班次。限制：未在同一時段量測改版前基準，429 也受當下 TDX 總流量影響，長期效果仍待觀察；小工具同時同步的情境未另測 | `docs/qa_evidence/tdx_rate_limit_2026-12-02/` |
+
+### 第二十五批（2026-12-02）：顯示問題稽核（響應式掃描補盲區）
+
+| 項目 | 狀態 | 內容 | 證據 |
+|---|---|---|---|
+| 掃描盲區 | ✅ | 原本掃描對附近頁只看預設「最快」分頁，也沒有點進站牌詳情。新增僅供掃描的狀態：附近頁公車／捷運／火車／高鐵分頁與公車站牌詳情（窄螢幕先水平捲動分頁列；先按 X 清除測試間殘留的選取狀態）。新增裝置設定 `landscape_statusbar`（851×393、頂端狀態列，對應 MI 9 橫向） | `test/responsive/responsive_sweep_test.dart` |
+| 公車站牌詳情：橫向溢出 7.6～16 px | ✅ | 面板高度小於標頭時改以 `OverflowBox`＋`ClipRect` 保留完整版面並裁切，拉高面板即可看到 | `nearby_stations_page.dart`（`BusStopList`） |
+| 公車站牌詳情：字級 2.0 時 A／B 分頁溢出 9 px | ✅ | 分頁列高度隨系統字級增加（`_stopTabBarHeight`） | 同上 |
+| 公車站牌詳情：字級 2.0 窄螢幕路線列溢出 12 px | ✅ | 方向改 `Text.rich`（不會溢出）；字級 ≥ 1.5 時車牌移到文字欄下方 | 同上 |
+| 捷運頁：橫向地圖控制落在手勢列下方 | ✅ | 地圖區保留底部安全區；可用高度 < 480 時整頁可上下捲動，地圖維持可用大小；地圖高度不足時縮放按鈕改橫排 | `metro_page.dart`、`metro_geo_map.dart` |
+| 驗證 | ✅ | 全部主機測試 791 項通過（含新增的掃描狀態與裝置設定）；響應式掃描 0 個問題；`flutter analyze` 0 error。`metro_page.dart`、`metro_geo_map.dart` 原本未格式化，因 CI 檢查變更檔而整檔 `dart format` | `test/reports/responsive/responsive.json` |
+| 附近頁面板在橫向無法拉高（實機發現） | ✅ | 拖曳把手原本在面板外（`top: -10`），`Stack` 不對自身範圍外做點擊判定，看得到卻拖不動；直向還能拖清單，橫向清單被底部導覽列蓋住，面板完全拉不高、看不到站點清單。改為面板內最上方整條寬 24 px 的拖曳區，拖曳時 `jumpTo` 跟手（原本每個事件 `animateTo` 互相取消，實機幾乎不動），範圍與 min／max 一致 | `nearby_stations_page.dart`、`test/features/nearby_stations/nearby_sheet_handle_test.dart`（直向＋橫向） |
+| 實機（MI 9 橫向，profile） | ✅ | 捷運頁：上方完整、捲動後地圖與三顆縮放按鈕都在手勢列上方；附近頁：分頁列完整、把手可拉高面板、公車卡片與站牌詳情完整顯示。已知：右下角浮動重新整理鈕會蓋住路線列最右側的「›」（既有設計） | `build/phone_shots/12`～`24` |
+| 浮動重新整理鈕蓋住內容 | ✅ | 站牌詳情（第二頁）標頭已有重新整理，浮動鈕在第二頁隱藏，不再蓋住路線列右側的車牌與箭頭；第一頁各分頁清單（最快、公車、捷運、火車、高鐵）底部留 `kNearbyFabClearance`（88）空白，最後一項可捲到按鈕上方 | `nearby_stations_page.dart`、`nearby_station_card.dart`、`nearby_hsr_section.dart`、`nearby_fastest_section.dart`、`nearby_sheet_handle_test.dart` |
+| 驗證（最終） | ✅ | 主機測試 794 項全部通過；響應式掃描 0 問題；`flutter analyze` 0 error；手機方向與常亮設定已還原。浮動鈕修正未再上實機（主機測試驗證） | — |
+
 ## 短期（1～2 週）：止血與低風險高收益
 
 | 週 | 項目 | 優先級 | 產出 | 驗證 | 風險 |
