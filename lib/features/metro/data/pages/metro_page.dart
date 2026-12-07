@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-
 import '../../../../firebase/analytics_service.dart';
 import '../../../../core/widgets/app_custom_bar.dart';
 import '../model/metro_models.dart';
@@ -86,7 +85,8 @@ class _MetroState extends State<Metro> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final s = MetroStrings.of(context);
-    final status = context.select<MetroProvider, MetroLoadStatus>((p) => p.status);
+    final status =
+        context.select<MetroProvider, MetroLoadStatus>((p) => p.status);
 
     return Scaffold(
       appBar: AppCustomBar(
@@ -119,6 +119,24 @@ class _MetroState extends State<Metro> with SingleTickerProviderStateMixin {
     final s = MetroStrings.of(context);
     final stale = context.select<MetroProvider, bool>((p) => p.isStale);
 
+    // 橫向等矮視窗：上方的系統選單、搜尋與分頁列會把地圖擠到幾乎沒有高度。
+    // 可用高度不足時給整頁最小高度並可上下捲動，地圖維持可用大小。
+    return LayoutBuilder(builder: (context, constraints) {
+      final page = _buildReadyColumn(context, s, stale);
+      if (!constraints.hasBoundedHeight ||
+          constraints.maxHeight >= _kMinReadyHeight) {
+        return page;
+      }
+      return SingleChildScrollView(
+        child: SizedBox(height: _kMinReadyHeight, child: page),
+      );
+    });
+  }
+
+  /// 系統選單＋搜尋＋分頁列約 220，地圖至少保留約 260。
+  static const double _kMinReadyHeight = 480;
+
+  Widget _buildReadyColumn(BuildContext context, MetroStrings s, bool stale) {
     return Column(
       children: [
         if (stale)
@@ -128,37 +146,46 @@ class _MetroState extends State<Metro> with SingleTickerProviderStateMixin {
             onAction: () => context.read<MetroProvider>().load(),
             icon: Icons.cloud_off_rounded,
           ),
-        const Padding(padding: EdgeInsets.fromLTRB(16, 16, 16, 0), child: MetroSystemDropdown()),
-        Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: MetroSearchSection(controller: _search)),
+        const Padding(
+            padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: MetroSystemDropdown()),
+        Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: MetroSearchSection(controller: _search)),
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Stack(
-              children: [
-                Container(
-                  decoration: MetroTheme.cardDecoration(context, radius: 16, shadow: 0.05),
-                  clipBehavior: Clip.antiAlias,
-                  child: Column(
-                    children: [
-                      _PageTabBar(controller: _tabs),
-                      Expanded(
-                        child: TabBarView(
-                          controller: _tabs,
-                          // 地圖會用到平移手勢，因此不允許左右滑動換分頁（與 Bus 頁的 PageView 相同）
-                          physics: const NeverScrollableScrollPhysics(),
-                          children: [
-                            MetroGeoMap(onOpenPlan: () => _tabs.animateTo(1)),
-                            MetroPlanTab(onShowOnMap: _showRouteOnMap),
-                            MetroLinesTab(onShowLine: _showLineOnMap),
-                            const MetroNearbyTab(),
-                          ],
+          // 底部保留系統手勢列／導覽列的空間，地圖控制不會落在手勢區下方。
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Stack(
+                children: [
+                  Container(
+                    decoration: MetroTheme.cardDecoration(context,
+                        radius: 16, shadow: 0.05),
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      children: [
+                        _PageTabBar(controller: _tabs),
+                        Expanded(
+                          child: TabBarView(
+                            controller: _tabs,
+                            // 地圖會用到平移手勢，因此不允許左右滑動換分頁（與 Bus 頁的 PageView 相同）
+                            physics: const NeverScrollableScrollPhysics(),
+                            children: [
+                              MetroGeoMap(onOpenPlan: () => _tabs.animateTo(1)),
+                              MetroPlanTab(onShowOnMap: _showRouteOnMap),
+                              MetroLinesTab(onShowLine: _showLineOnMap),
+                              const MetroNearbyTab(),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-                MetroSuggestionsOverlay(onPick: _pickGroup),
-              ],
+                  MetroSuggestionsOverlay(onPick: _pickGroup),
+                ],
+              ),
             ),
           ),
         ),
@@ -176,12 +203,16 @@ class _PageTabBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = MetroStrings.of(context);
     final locale = metroLocale(context);
-    final system = context.select<MetroProvider, MetroSystem?>((p) => p.selectedSystem);
+    final system =
+        context.select<MetroProvider, MetroSystem?>((p) => p.selectedSystem);
     final plan = context.select<MetroProvider, Object?>((p) => p.plan);
-    final hasStart = context.select<MetroProvider, bool>((p) => p.startGroup != null);
-    final hasEnd = context.select<MetroProvider, bool>((p) => p.endGroup != null);
+    final hasStart =
+        context.select<MetroProvider, bool>((p) => p.startGroup != null);
+    final hasEnd =
+        context.select<MetroProvider, bool>((p) => p.endGroup != null);
     final p = context.read<MetroProvider>();
-    final nearestName = context.select<MetroNearbyViewModel, String?>((vm) => vm.nearest?.group.name.resolve(locale));
+    final nearestName = context.select<MetroNearbyViewModel, String?>(
+        (vm) => vm.nearest?.group.name.resolve(locale));
 
     final planSub = plan != null
         ? s.routeSummaryShort(p.plan!.rideStops, p.plan!.transferCount)
@@ -190,10 +221,22 @@ class _PageTabBar extends StatelessWidget {
     return MetroTabBar(
       controller: controller,
       tabs: [
-        MetroTabSpec(icon: Icons.map_rounded, title: s.tabMap, subtitle: system?.name.resolve(locale)),
-        MetroTabSpec(icon: Icons.alt_route_rounded, title: s.tabPlan, subtitle: planSub),
-        MetroTabSpec(icon: Icons.timeline_rounded, title: s.tabLines, subtitle: system == null ? null : s.lineCountLabel(system.lineUids.length)),
-        MetroTabSpec(icon: Icons.near_me_rounded, title: context.l10n.metroTabNearby, subtitle: nearestName),
+        MetroTabSpec(
+            icon: Icons.map_rounded,
+            title: s.tabMap,
+            subtitle: system?.name.resolve(locale)),
+        MetroTabSpec(
+            icon: Icons.alt_route_rounded, title: s.tabPlan, subtitle: planSub),
+        MetroTabSpec(
+            icon: Icons.timeline_rounded,
+            title: s.tabLines,
+            subtitle: system == null
+                ? null
+                : s.lineCountLabel(system.lineUids.length)),
+        MetroTabSpec(
+            icon: Icons.near_me_rounded,
+            title: context.l10n.metroTabNearby,
+            subtitle: nearestName),
       ],
     );
   }

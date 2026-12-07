@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../../../const/app_design_tokens.dart';
 
+/// 附近站點頁右下角浮動重新整理鈕（距底 20、高 56）佔用的高度再加 12 間距：
+/// 各分頁清單底部留這段空白，最後一項可捲到按鈕上方，不會被蓋住。
+const double kNearbyFabClearance = 20 + 56 + 12;
+
 /// 附近站點頁第一頁（公車、捷運、火車分頁）共用的車站卡片外觀。
 ///
 /// 只負責樣式：左側色條、圓形圖示、站名、副標、距離、箭頭，以及可選的 [footer]
@@ -16,6 +20,7 @@ class NearbyStationCard extends StatelessWidget {
     this.distance,
     this.footer,
     this.onTap,
+    this.trailing,
   });
 
   /// 色條與圖示的顏色（例如路線色、品牌色）。
@@ -28,6 +33,9 @@ class NearbyStationCard extends StatelessWidget {
   final String? distance;
   final Widget? footer;
   final VoidCallback? onTap;
+
+  /// 距離標籤之後的額外動作（例如收藏按鈕）；有設定時取代右側箭頭。
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -88,9 +96,14 @@ class NearbyStationCard extends StatelessWidget {
                             const SizedBox(width: AppSpacing.sm),
                             if (distance != null)
                               NearbyDistancePill(text: distance!),
-                            Icon(Icons.chevron_right_rounded,
-                                color: cs.onSurfaceVariant,
-                                size: AppSizes.iconMd),
+                            // 有額外動作（收藏）時不放箭頭：整張卡片仍可點，
+                            // 也讓小螢幕＋大字時標題列放得下。
+                            if (trailing != null)
+                              trailing!
+                            else
+                              Icon(Icons.chevron_right_rounded,
+                                  color: cs.onSurfaceVariant,
+                                  size: AppSizes.iconMd),
                           ],
                         ),
                         if (footer != null) footer!,

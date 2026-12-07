@@ -1,35 +1,35 @@
 # 台灣通互動元件盤點報告
 
-> 由 `dart run tool/interactive_scanner/bin/scan.dart` 自動產生（2026-11-26T19:33:14.673919）。
+> 由 `dart run tool/interactive_scanner/bin/scan.dart` 自動產生（2026-12-02T19:59:58.116855）。
 > 測試狀態由 `dart run tool/interactive_scanner/bin/merge_results.dart` 依自動化測試結果回填。
 
 ## 摘要
 
 | 項目 | 數量 |
 |---|---|
-| 掃描檔案（lib/，排除產生檔） | 262 |
-| 互動元件項目總數 | 943 |
-| 事件回呼（callback） | 389 |
-| 內建互動（輸入／捲動／選單…） | 164 |
-| 彈出視窗／提示（popup） | 122 |
-| 共用元件實例（usage） | 223 |
-| 待人工確認 | 40 |
+| 掃描檔案（lib/，排除產生檔） | 295 |
+| 互動元件項目總數 | 994 |
+| 事件回呼（callback） | 403 |
+| 內建互動（輸入／捲動／選單…） | 168 |
+| 彈出視窗／提示（popup） | 133 |
+| 共用元件實例（usage） | 245 |
+| 待人工確認 | 43 |
 
 ### 依操作類型
 
 | 操作 | 數量 |
 |---|---|
-| 點擊 | 339 |
-| 共用元件實例 | 170 |
-| 捲動 | 102 |
-| 顯示提示 | 65 |
-| 彈出視窗 | 57 |
-| 頁面內嵌（實例） | 53 |
+| 點擊 | 350 |
+| 共用元件實例 | 187 |
+| 捲動 | 106 |
+| 顯示提示 | 75 |
+| 彈出視窗 | 58 |
+| 頁面內嵌（實例） | 58 |
 | 輸入 | 25 |
 | 選擇 | 25 |
 | 開啟選單 | 19 |
 | 左右滑動切頁 | 16 |
-| 下拉刷新 | 11 |
+| 下拉刷新 | 14 |
 | 切換 | 9 |
 | 拖曳面板 | 7 |
 | 地圖載入 | 6 |
@@ -78,25 +78,30 @@
 | `airport.airport_page.L2196C14.InkWell.onTap` | airport | FlightInfoCard | InkWell | 出發 | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
 | `airport.airport_page.L2286C30.SingleChildScrollView.inherent` | airport | FlightInfoCard | SingleChildScrollView | 登機門 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
 
-### app（15）
+### app（20）
 
 | Widget ID | Feature | Page | Widget Type | Widget Name | Interaction | Callback | Expected Behavior | Test Status |
 |---|---|---|---|---|---|---|---|---|
-| `app.main.L343C18.NavigationBarApp.usage` | app | (top-level) | NavigationBarApp | (未命名 NavigationBarApp) | 共用元件實例 | `(實例)` | 在 (top-level) 中使用 NavigationBarApp；其內部互動元件（見 lib/main.dart）在此頁面情境可正常運作 | 未測試 |
-| `app.main.L444C12.GestureDetector.onTap` | app | NavigationBarApp | GestureDetector | 台灣通 | 點擊 | `onTap` | 收起鍵盤 | 未測試 |
-| `app.main.L519C23.StartupGate.usage` | app | NavigationBarApp | StartupGate | (未命名 StartupGate) | 共用元件實例 | `(實例)` | 在 NavigationBarApp 中使用 StartupGate；其內部互動元件（見 lib/features/startup/data/pages/startup_gate.dart）在此頁面情境可正常運作 | 未測試 |
-| `app.main.L519C41.TaiwanPass.usage` | app | NavigationBarApp | TaiwanPass | (未命名 TaiwanPass) | 頁面內嵌（實例） | `(實例)` | 於 NavigationBarApp 內嵌 TaiwanPass，其互動元件在此情境下皆可操作 | 未測試 |
-| `app.main.L595C16.Home.usage` | app | TaiwanPass | Home | (未命名 Home) | 頁面內嵌（實例） | `(實例)` | 於 TaiwanPass 內嵌 Home，其互動元件在此情境下皆可操作 | 未測試 |
-| `app.main.L597C16.Commute.usage` | app | TaiwanPass | Commute | (未命名 Commute) | 共用元件實例 | `(實例)` | 在 TaiwanPass 中使用 Commute；其內部互動元件（見 lib/features/railway/data/pages/commute_page.dart）在此頁面情境可正常運作 | 未測試 |
-| `app.main.L599C22.NearbyStationsPage.usage` | app | TaiwanPass | NearbyStationsPage | (未命名 NearbyStationsPage) | 頁面內嵌（實例） | `(實例)` | 於 TaiwanPass 內嵌 NearbyStationsPage，其互動元件在此情境下皆可操作 | 未測試 |
-| `app.main.L601C16.InfoPages.usage` | app | TaiwanPass | InfoPages | (未命名 InfoPages) | 共用元件實例 | `(實例)` | 在 TaiwanPass 中使用 InfoPages；其內部互動元件（見 lib/features/profile/data/pages/info_pages.dart）在此頁面情境可正常運作 | 未測試 |
-| `app.main.L615C15.AppCustomBar.usage` | app | TaiwanPass | AppCustomBar | (未命名 AppCustomBar) | 共用元件實例 | `(實例)` | 在 TaiwanPass 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `app.main.L658C30.DropdownButton.inherent` | app | TaiwanPass | DropdownButton | Icon(arrow_drop_down_rounded) | 開啟選單 | `(內建)` | 點擊開啟選單並可選擇項目 | 未測試 |
-| `app.main.L658C30.DropdownButton.onChanged` | app | TaiwanPass | DropdownButton | Icon(arrow_drop_down_rounded) | 選擇 | `onChanged` | 呼叫 cityProvider.setCity()；更新選取／切換狀態 | 未測試 |
-| `app.main.L802C22.InkWell.onTap` | app | TaiwanPass | InkWell | {SvgAssets.notifications} | 點擊 | `onTap` | 導航至 NotificationPage | 未測試 |
-| `app.main.L822C13.GestureDetector.onTap` | app | TaiwanPass | GestureDetector | (未命名 GestureDetector) | 點擊 | `onTap` | 收起鍵盤 | 未測試 |
-| `app.main.L824C16.PageView.onPageChanged` | app | TaiwanPass | PageView | (未命名 PageView) | 左右滑動切頁 | `onPageChanged` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
-| `app.main.L859C20.NavigationBar.onDestinationSelected` | app | TaiwanPass | NavigationBar | (未命名 NavigationBar) | 底部導航切換 | `onDestinationSelected` | 捲動／移動畫面或地圖 | 未測試 |
+| `app.main.L320C36.BusStopInfo.usage` | app | ProviderSetup | BusStopInfo | {link.stopName} | 頁面內嵌（實例） | `(實例)` | 於 ProviderSetup 內嵌 BusStopInfo，其互動元件在此情境下皆可操作 | 未測試 |
+| `app.main.L323C22.StationPage.usage` | app | ProviderSetup | StationPage | (未命名 StationPage) | 頁面內嵌（實例） | `(實例)` | 於 ProviderSetup 內嵌 StationPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `app.main.L332C39.HsrStationPage.usage` | app | ProviderSetup | HsrStationPage | (未命名 HsrStationPage) | 頁面內嵌（實例） | `(實例)` | 於 ProviderSetup 內嵌 HsrStationPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `app.main.L413C16.ProviderSetup.usage` | app | (top-level) | ProviderSetup | {appProvider} | 共用元件實例 | `(實例)` | 在 (top-level) 中使用 ProviderSetup；其內部互動元件（見 lib/main.dart）在此頁面情境可正常運作 | 未測試 |
+| `app.main.L418C18.NavigationBarApp.usage` | app | (top-level) | NavigationBarApp | (未命名 NavigationBarApp) | 共用元件實例 | `(實例)` | 在 (top-level) 中使用 NavigationBarApp；其內部互動元件（見 lib/main.dart）在此頁面情境可正常運作 | 未測試 |
+| `app.main.L496C12.GestureDetector.onTap` | app | NavigationBarApp | GestureDetector | 台灣通 | 點擊 | `onTap` | 收起鍵盤 | 未測試 |
+| `app.main.L518C40.CodePushRestartPrompt.usage` | app | NavigationBarApp | CodePushRestartPrompt | (未命名 CodePushRestartPrompt) | 共用元件實例 | `(實例)` | 在 NavigationBarApp 中使用 CodePushRestartPrompt；其內部互動元件（見 lib/core/update/code_push_restart_prompt.dart）在此頁面情境可正常運作 | 未測試 |
+| `app.main.L574C23.StartupGate.usage` | app | NavigationBarApp | StartupGate | (未命名 StartupGate) | 共用元件實例 | `(實例)` | 在 NavigationBarApp 中使用 StartupGate；其內部互動元件（見 lib/features/startup/data/pages/startup_gate.dart）在此頁面情境可正常運作 | 未測試 |
+| `app.main.L574C41.TaiwanPass.usage` | app | NavigationBarApp | TaiwanPass | (未命名 TaiwanPass) | 頁面內嵌（實例） | `(實例)` | 於 NavigationBarApp 內嵌 TaiwanPass，其互動元件在此情境下皆可操作 | 未測試 |
+| `app.main.L662C16.Home.usage` | app | TaiwanPass | Home | (未命名 Home) | 頁面內嵌（實例） | `(實例)` | 於 TaiwanPass 內嵌 Home，其互動元件在此情境下皆可操作 | 未測試 |
+| `app.main.L664C16.Commute.usage` | app | TaiwanPass | Commute | (未命名 Commute) | 共用元件實例 | `(實例)` | 在 TaiwanPass 中使用 Commute；其內部互動元件（見 lib/features/railway/data/pages/commute_page.dart）在此頁面情境可正常運作 | 未測試 |
+| `app.main.L666C22.NearbyStationsPage.usage` | app | TaiwanPass | NearbyStationsPage | (未命名 NearbyStationsPage) | 頁面內嵌（實例） | `(實例)` | 於 TaiwanPass 內嵌 NearbyStationsPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `app.main.L668C16.InfoPages.usage` | app | TaiwanPass | InfoPages | (未命名 InfoPages) | 共用元件實例 | `(實例)` | 在 TaiwanPass 中使用 InfoPages；其內部互動元件（見 lib/features/profile/data/pages/info_pages.dart）在此頁面情境可正常運作 | 未測試 |
+| `app.main.L682C15.AppCustomBar.usage` | app | TaiwanPass | AppCustomBar | (未命名 AppCustomBar) | 共用元件實例 | `(實例)` | 在 TaiwanPass 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `app.main.L725C30.DropdownButton.inherent` | app | TaiwanPass | DropdownButton | Icon(arrow_drop_down_rounded) | 開啟選單 | `(內建)` | 點擊開啟選單並可選擇項目 | 未測試 |
+| `app.main.L725C30.DropdownButton.onChanged` | app | TaiwanPass | DropdownButton | Icon(arrow_drop_down_rounded) | 選擇 | `onChanged` | 呼叫 cityProvider.setCity()；更新選取／切換狀態 | 未測試 |
+| `app.main.L869C22.InkWell.onTap` | app | TaiwanPass | InkWell | {SvgAssets.notifications} | 點擊 | `onTap` | 導航至 NotificationPage | 未測試 |
+| `app.main.L889C13.GestureDetector.onTap` | app | TaiwanPass | GestureDetector | (未命名 GestureDetector) | 點擊 | `onTap` | 收起鍵盤 | 未測試 |
+| `app.main.L891C16.PageView.onPageChanged` | app | TaiwanPass | PageView | (未命名 PageView) | 左右滑動切頁 | `onPageChanged` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
+| `app.main.L926C20.NavigationBar.onDestinationSelected` | app | TaiwanPass | NavigationBar | (未命名 NavigationBar) | 底部導航切換 | `onDestinationSelected` | 捲動／移動畫面或地圖 | 未測試 |
 
 ### auth（48）
 
@@ -151,7 +156,7 @@
 | `auth.auth_password_field.L42C21.IconButton.onPressed` | auth | AuthPasswordField | IconButton | 顯示密碼 | 點擊 | `onPressed` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
 | `auth.auth_submit_button.L23C14.FilledButton.onPressed` | auth | AuthSubmitButton | FilledButton | 處理中… | 點擊 | `onPressed` | 委派：執行使用端傳入的 `onPressed`（行為見各使用位置的「實例」項目） | 未測試 |
 
-### bus（190）
+### bus（198）
 
 | Widget ID | Feature | Page | Widget Type | Widget Name | Interaction | Callback | Expected Behavior | Test Status |
 |---|---|---|---|---|---|---|---|---|
@@ -218,52 +223,60 @@
 | `bus.bus_stop_info_page.L525C26.ListTile.onTap` | bus | BusStopInfo | ListTile | 未知站名 | 點擊 | `onTap` | 導航至 BusTime；開啟 SnackBar；呼叫 BusProvider.fetchRouteById()；載入／查詢資料 | 未測試 |
 | `bus.bus_stop_info_page.L541C55.SnackBar.showSnackBar` | bus | BusStopInfo | SnackBar | 獲取公車路線資料失敗，請稍後再試 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「獲取公車路線資料失敗，請稍後再試」 | 未測試 |
 | `bus.bus_stop_info_page.L552C49.BusTime.usage` | bus | BusStopInfo | BusTime | (未命名 BusTime) | 頁面內嵌（實例） | `(實例)` | 於 BusStopInfo 內嵌 BusTime，其互動元件在此情境下皆可操作 | 未測試 |
-| `bus.bus_stop_info_page.L713C5.Dialog.showDialog` | bus | BusStopInfo | Dialog | 站牌資訊 | 彈出視窗 | `showDialog` | 開啟 Dialog「站牌資訊」；開啟 Dialog；關閉並回傳結果 `closes` | 未測試 |
-| `bus.bus_stop_info_page.L774C11.TextButton.onPressed` | bus | BusStopInfo | TextButton | 關閉 | 點擊 | `onPressed` | 關閉並回傳結果 `closes` | 未測試 |
-| `bus.bus_stop_info_page.L813C19.AppLoadingError.usage` | bus | BusStopInfo | AppLoadingError | (未命名 AppLoadingError) | 共用元件實例 | `(實例)` | 在 BusStopInfo 中使用 AppLoadingError；其內部互動元件（見 lib/core/widgets/app_loading.dart）在此頁面情境可正常運作 | 未測試 |
-| `bus.bus_stop_info_page.L825C19.AppEmptyState.usage` | bus | BusStopInfo | AppEmptyState | Icon(departure_board_rounded) | 共用元件實例 | `(實例)` | 在 BusStopInfo 中使用 AppEmptyState；其內部互動元件（見 lib/core/widgets/app_loading.dart）在此頁面情境可正常運作 | 未測試 |
-| `bus.bus_stop_info_page.L836C19.AppCustomBar.usage` | bus | BusStopInfo | AppCustomBar | {widget.stop} | 共用元件實例 | `(實例)` | 在 BusStopInfo 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `bus.bus_stop_info_page.L841C15.ƒappBarActionButton.onPressed` | bus | BusStopInfo | ƒappBarActionButton | 重新整理 | 點擊 | `onPressed` | 呼叫 BusProvider.loadStopInfo()；更新選取／切換狀態；變更輸入框內容；載入／查詢資料 `destructive` | 未測試 |
-| `bus.bus_stop_info_page.L857C24.PopupMenuButton.inherent` | bus | BusStopInfo | PopupMenuButton | 更多選項 | 開啟選單 | `(內建)` | 點擊開啟選單並可選擇項目 | 未測試 |
-| `bus.bus_stop_info_page.L857C24.PopupMenuButton.onSelected` | bus | BusStopInfo | PopupMenuButton | 更多選項 | 選擇 | `onSelected` | 開啟 Dialog；開啟 QuickAlert 對話框；關閉並回傳結果 `closes` | 未測試 |
-| `bus.bus_stop_info_page.L940C26.TabBarView.inherent` | bus | BusStopInfo | TabBarView | (未命名 TabBarView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
-| `bus.bus_stop_info_page.L1025C32.GestureDetector.onTap` | bus | BusStopInfo | GestureDetector | {seconds} 秒 | 點擊 | `onTap` | 呼叫 BusProvider.loadStopInfo()；更新選取值（ValueNotifier）；更新選取／切換狀態；變更輸入框內容；載入／查詢資料 `destructive` | 未測試 |
-| `bus.bus_stop_info_page.L1106C22.ƒ_buildTabButton.onTap` | bus | BusStopInfo | ƒ_buildTabButton | Icon(directions_bus) | 點擊 | `onTap` | 切換分頁；捲動／移動畫面或地圖 | 未測試 |
-| `bus.bus_stop_info_page.L1140C21.SingleChildScrollView.inherent` | bus | BusStopInfo | SingleChildScrollView | (未命名 SingleChildScrollView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `bus.bus_stop_info_page.L1176C14.InkWell.onTap` | bus | BusStopInfo | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
-| `bus.bus_time_page.L278C39.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 載入路線失敗 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「載入路線失敗」 | 未測試 |
-| `bus.bus_time_page.L512C39.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 載入路線失敗 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「載入路線失敗」 | 未測試 |
-| `bus.bus_time_page.L686C5.Dialog.showDialog` | bus | BusTime | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉並回傳結果；更新選取／切換狀態；載入／查詢資料 `closes` | 未測試 |
-| `bus.bus_time_page.L746C28.InkWell.onTap` | bus | BusTime | InkWell | 關閉 | 點擊 | `onTap` | 關閉並回傳結果 `closes` | 未測試 |
-| `bus.bus_time_page.L818C5.Dialog.showDialog` | bus | BusTime | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉並回傳結果；更新選取／切換狀態；載入／查詢資料 `closes` | 未測試 |
-| `bus.bus_time_page.L894C28.InkWell.onTap` | bus | BusTime | InkWell | 關閉 | 點擊 | `onTap` | 關閉並回傳結果 `closes` | 未測試 |
-| `bus.bus_time_page.L935C25.BusSchedulePage.usage` | bus | BusTime | BusSchedulePage | (未命名 BusSchedulePage) | 共用元件實例 | `(實例)` | 在 BusTime 中使用 BusSchedulePage；其內部互動元件（見 lib/features/bus/data/pages/bus_schedule_page.dart）在此頁面情境可正常運作 | 未測試 |
-| `bus.bus_time_page.L948C66.BusDetailPage.usage` | bus | BusTime | BusDetailPage | (未命名 BusDetailPage) | 頁面內嵌（實例） | `(實例)` | 於 BusTime 內嵌 BusDetailPage，其互動元件在此情境下皆可操作 | 未測試 |
-| `bus.bus_time_page.L993C23.AppCustomBar.usage` | bus | BusTime | AppCustomBar | (未命名 AppCustomBar) | 共用元件實例 | `(實例)` | 在 BusTime 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `bus.bus_time_page.L1007C15.DraggableScrollableSheet.inherent` | bus | BusTime | DraggableScrollableSheet | (未命名 DraggableScrollableSheet) | 拖曳面板 | `(內建)` | 上下拖曳展開／收合面板 | 未測試 |
-| `bus.bus_time_page.L1013C26.SingleChildScrollView.inherent` | bus | BusTime | SingleChildScrollView | 公車資訊 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `bus.bus_time_page.L1020C35.AppCustomBar.usage` | bus | BusTime | AppCustomBar | (未命名 AppCustomBar) | 共用元件實例 | `(實例)` | 在 BusTime 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `bus.bus_time_page.L1031C40.PopupMenuButton.inherent` | bus | BusTime | PopupMenuButton | Icon(more_vert_rounded) | 開啟選單 | `(內建)` | 點擊開啟選單並可選擇項目 | 未測試 |
-| `bus.bus_time_page.L1031C40.PopupMenuButton.onSelected` | bus | BusTime | PopupMenuButton | Icon(more_vert_rounded) | 選擇 | `onSelected` | 導航至 BusDetailPage、BusSchedulePage；開啟 Dialog；開啟 QuickAlert 對話框；關閉並回傳結果；更新選取／切換狀態；載入／查詢資料 `closes` | 未測試 |
-| `bus.bus_time_page.L1119C40.TabBarView.inherent` | bus | BusTime | TabBarView | (未命名 TabBarView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
-| `bus.bus_time_page.L1219C48.GestureDetector.onTap` | bus | BusTime | GestureDetector | {seconds} 秒 | 點擊 | `onTap` | 開啟 SnackBar；呼叫 _vm.load()；呼叫 _vm.takeInitialTabIndex()；呼叫 _vm.stopsForTab()；更新選取值（ValueNotifier）；切換分頁；捲動／移動畫面或地圖；載入／查詢資料 | 未測試 |
-| `bus.bus_time_page.L1334C13.FilledButton.onPressed` | bus | BusTime | FilledButton | 重試 | 點擊 | `onPressed` | 開啟 SnackBar；呼叫 _vm.load()；呼叫 _vm.takeInitialTabIndex()；呼叫 _vm.stopsForTab()；呼叫 provider.fetchRouteShape()；呼叫 PolylineProvider.setPolylines()；呼叫 BusProvider.fetchRealtimePositions()；更新選取值（ValueNotifier）；更新選取／切換狀態；切換分頁；變更輸入框內容；捲動／移動畫面或地圖；載入／查詢資料 `destructive` | 未測試 |
-| `bus.bus_time_page.L1375C28.ƒ_buildTabButton.onTap` | bus | BusTime | ƒ_buildTabButton | {tab0Text} | 點擊 | `onTap` | 切換分頁；捲動／移動畫面或地圖 | 未測試 |
-| `bus.bus_time_page.L1385C28.ƒ_buildTabButton.onTap` | bus | BusTime | ƒ_buildTabButton | {tab1Text} | 點擊 | `onTap` | 切換分頁；捲動／移動畫面或地圖 | 未測試 |
-| `bus.bus_time_page.L1410C14.InkWell.onTap` | bus | BusTime | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
-| `bus.bus_time_page.L1485C12.RefreshIndicator.onRefresh` | bus | BusTime | RefreshIndicator | 最近 | 下拉刷新 | `onRefresh` | 開啟 SnackBar；呼叫 _vm.restartCountdownIfLive()；呼叫 _vm.load()；呼叫 _vm.takeInitialTabIndex()；呼叫 _vm.stopsForTab()；更新選取值（ValueNotifier）；切換分頁；捲動／移動畫面或地圖；載入／查詢資料 | 未測試 |
-| `bus.bus_time_page.L1490C14.ListView.inherent` | bus | BusTime | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `bus.bus_time_page.L1514C20.ListTile.onTap` | bus | BusTime | ListTile | 最近 | 點擊 | `onTap` | 開啟 Dialog | 未測試 |
-| `bus.bus_time_page.L1606C12.Dialog.showDialog` | bus | BusTime | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉目前頁面／對話框 `closes` | 未測試 |
-| `bus.bus_time_page.L1619C22.SingleChildScrollView.inherent` | bus | BusTime | SingleChildScrollView | (未命名 SingleChildScrollView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `bus.bus_time_page.L1743C14.InkWell.onTap` | bus | BusTime | InkWell | Icon(arrow_forward_ios) | 點擊 | `onTap` | 更新選取／切換狀態 | 未測試 |
-| `bus.bus_time_page.L1805C16.InkWell.onTap` | bus | BusTime | InkWell | 關閉 | 點擊 | `onTap` | 關閉目前頁面／對話框 `closes` | 未測試 |
-| `bus.bus_time_page.L1861C19.AppCustomBar.usage` | bus | BusTime | AppCustomBar | 下班車資訊 | 共用元件實例 | `(實例)` | 在 BusTime 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `bus.bus_time_page.L1865C17.ListView.inherent` | bus | BusTime | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `bus.bus_time_page.L1945C35.BusStopInfo.usage` | bus | BusTime | BusStopInfo | {stopName} | 頁面內嵌（實例） | `(實例)` | 於 BusTime 內嵌 BusStopInfo，其互動元件在此情境下皆可操作 | 未測試 |
-| `bus.bus_time_page.L1968C17.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 站牌資料不完整，無法建立提醒 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「站牌資料不完整，無法建立提醒」 | 未測試 |
-| `bus.bus_time_page.L1992C17.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 已設定到站提醒：{stop} | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「已設定到站提醒：{stop}」 | 未測試 |
-| `bus.bus_time_page.L2002C17.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 提醒設定失敗，請稍後再試 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「提醒設定失敗，請稍後再試」 | 未測試 |
+| `bus.bus_stop_info_page.L722C5.Dialog.showDialog` | bus | BusStopInfo | Dialog | 站牌資訊 | 彈出視窗 | `showDialog` | 開啟 Dialog「站牌資訊」；開啟 Dialog；關閉並回傳結果 `closes` | 未測試 |
+| `bus.bus_stop_info_page.L783C11.TextButton.onPressed` | bus | BusStopInfo | TextButton | 關閉 | 點擊 | `onPressed` | 關閉並回傳結果 `closes` | 未測試 |
+| `bus.bus_stop_info_page.L822C19.AppLoadingError.usage` | bus | BusStopInfo | AppLoadingError | (未命名 AppLoadingError) | 共用元件實例 | `(實例)` | 在 BusStopInfo 中使用 AppLoadingError；其內部互動元件（見 lib/core/widgets/app_loading.dart）在此頁面情境可正常運作 | 未測試 |
+| `bus.bus_stop_info_page.L834C19.AppEmptyState.usage` | bus | BusStopInfo | AppEmptyState | Icon(departure_board_rounded) | 共用元件實例 | `(實例)` | 在 BusStopInfo 中使用 AppEmptyState；其內部互動元件（見 lib/core/widgets/app_loading.dart）在此頁面情境可正常運作 | 未測試 |
+| `bus.bus_stop_info_page.L845C19.AppCustomBar.usage` | bus | BusStopInfo | AppCustomBar | {widget.stop} | 共用元件實例 | `(實例)` | 在 BusStopInfo 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `bus.bus_stop_info_page.L850C15.ƒappBarActionButton.onPressed` | bus | BusStopInfo | ƒappBarActionButton | 重新整理 | 點擊 | `onPressed` | 呼叫 BusProvider.loadStopInfo()；更新選取／切換狀態；變更輸入框內容；載入／查詢資料 `destructive` | 未測試 |
+| `bus.bus_stop_info_page.L866C24.PopupMenuButton.inherent` | bus | BusStopInfo | PopupMenuButton | 更多選項 | 開啟選單 | `(內建)` | 點擊開啟選單並可選擇項目 | 未測試 |
+| `bus.bus_stop_info_page.L866C24.PopupMenuButton.onSelected` | bus | BusStopInfo | PopupMenuButton | 更多選項 | 選擇 | `onSelected` | 開啟 Dialog；開啟 QuickAlert 對話框；關閉並回傳結果 `closes` | 未測試 |
+| `bus.bus_stop_info_page.L949C26.TabBarView.inherent` | bus | BusStopInfo | TabBarView | (未命名 TabBarView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
+| `bus.bus_stop_info_page.L1034C32.GestureDetector.onTap` | bus | BusStopInfo | GestureDetector | {seconds} 秒 | 點擊 | `onTap` | 呼叫 BusProvider.loadStopInfo()；更新選取值（ValueNotifier）；更新選取／切換狀態；變更輸入框內容；載入／查詢資料 `destructive` | 未測試 |
+| `bus.bus_stop_info_page.L1115C22.ƒ_buildTabButton.onTap` | bus | BusStopInfo | ƒ_buildTabButton | Icon(directions_bus) | 點擊 | `onTap` | 切換分頁；捲動／移動畫面或地圖 | 未測試 |
+| `bus.bus_stop_info_page.L1149C21.SingleChildScrollView.inherent` | bus | BusStopInfo | SingleChildScrollView | (未命名 SingleChildScrollView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `bus.bus_stop_info_page.L1185C14.InkWell.onTap` | bus | BusStopInfo | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `bus.bus_time_page.L280C39.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 載入路線失敗 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「載入路線失敗」 | 未測試 |
+| `bus.bus_time_page.L514C39.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 載入路線失敗 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「載入路線失敗」 | 未測試 |
+| `bus.bus_time_page.L688C5.Dialog.showDialog` | bus | BusTime | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉並回傳結果；更新選取／切換狀態；載入／查詢資料 `closes` | 未測試 |
+| `bus.bus_time_page.L748C28.InkWell.onTap` | bus | BusTime | InkWell | 關閉 | 點擊 | `onTap` | 關閉並回傳結果 `closes` | 未測試 |
+| `bus.bus_time_page.L820C5.Dialog.showDialog` | bus | BusTime | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉並回傳結果；更新選取／切換狀態；載入／查詢資料 `closes` | 未測試 |
+| `bus.bus_time_page.L896C28.InkWell.onTap` | bus | BusTime | InkWell | 關閉 | 點擊 | `onTap` | 關閉並回傳結果 `closes` | 未測試 |
+| `bus.bus_time_page.L937C25.BusSchedulePage.usage` | bus | BusTime | BusSchedulePage | (未命名 BusSchedulePage) | 共用元件實例 | `(實例)` | 在 BusTime 中使用 BusSchedulePage；其內部互動元件（見 lib/features/bus/data/pages/bus_schedule_page.dart）在此頁面情境可正常運作 | 未測試 |
+| `bus.bus_time_page.L950C66.BusDetailPage.usage` | bus | BusTime | BusDetailPage | (未命名 BusDetailPage) | 頁面內嵌（實例） | `(實例)` | 於 BusTime 內嵌 BusDetailPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `bus.bus_time_page.L995C23.AppCustomBar.usage` | bus | BusTime | AppCustomBar | (未命名 AppCustomBar) | 共用元件實例 | `(實例)` | 在 BusTime 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `bus.bus_time_page.L1009C15.DraggableScrollableSheet.inherent` | bus | BusTime | DraggableScrollableSheet | (未命名 DraggableScrollableSheet) | 拖曳面板 | `(內建)` | 上下拖曳展開／收合面板 | 未測試 |
+| `bus.bus_time_page.L1015C26.SingleChildScrollView.inherent` | bus | BusTime | SingleChildScrollView | 公車資訊 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `bus.bus_time_page.L1022C35.AppCustomBar.usage` | bus | BusTime | AppCustomBar | (未命名 AppCustomBar) | 共用元件實例 | `(實例)` | 在 BusTime 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `bus.bus_time_page.L1033C40.PopupMenuButton.inherent` | bus | BusTime | PopupMenuButton | Icon(more_vert_rounded) | 開啟選單 | `(內建)` | 點擊開啟選單並可選擇項目 | 未測試 |
+| `bus.bus_time_page.L1033C40.PopupMenuButton.onSelected` | bus | BusTime | PopupMenuButton | Icon(more_vert_rounded) | 選擇 | `onSelected` | 導航至 BusDetailPage、BusSchedulePage；開啟 Dialog；開啟 QuickAlert 對話框；關閉並回傳結果；更新選取／切換狀態；載入／查詢資料 `closes` | 未測試 |
+| `bus.bus_time_page.L1121C40.TabBarView.inherent` | bus | BusTime | TabBarView | (未命名 TabBarView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
+| `bus.bus_time_page.L1221C48.GestureDetector.onTap` | bus | BusTime | GestureDetector | {seconds} 秒 | 點擊 | `onTap` | 開啟 SnackBar；呼叫 _vm.load()；呼叫 _vm.takeInitialTabIndex()；呼叫 _vm.stopsForTab()；更新選取值（ValueNotifier）；切換分頁；捲動／移動畫面或地圖；載入／查詢資料 | 未測試 |
+| `bus.bus_time_page.L1336C13.FilledButton.onPressed` | bus | BusTime | FilledButton | 重試 | 點擊 | `onPressed` | 開啟 SnackBar；呼叫 _vm.load()；呼叫 _vm.takeInitialTabIndex()；呼叫 _vm.stopsForTab()；呼叫 provider.fetchRouteShape()；呼叫 PolylineProvider.setPolylines()；呼叫 BusProvider.fetchRealtimePositions()；更新選取值（ValueNotifier）；更新選取／切換狀態；切換分頁；變更輸入框內容；捲動／移動畫面或地圖；載入／查詢資料 `destructive` | 未測試 |
+| `bus.bus_time_page.L1377C28.ƒ_buildTabButton.onTap` | bus | BusTime | ƒ_buildTabButton | {tab0Text} | 點擊 | `onTap` | 切換分頁；捲動／移動畫面或地圖 | 未測試 |
+| `bus.bus_time_page.L1387C28.ƒ_buildTabButton.onTap` | bus | BusTime | ƒ_buildTabButton | {tab1Text} | 點擊 | `onTap` | 切換分頁；捲動／移動畫面或地圖 | 未測試 |
+| `bus.bus_time_page.L1412C14.InkWell.onTap` | bus | BusTime | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `bus.bus_time_page.L1491C12.RefreshIndicator.onRefresh` | bus | BusTime | RefreshIndicator | 最近 | 下拉刷新 | `onRefresh` | 開啟 SnackBar；呼叫 _vm.restartCountdownIfLive()；呼叫 _vm.load()；呼叫 _vm.takeInitialTabIndex()；呼叫 _vm.stopsForTab()；更新選取值（ValueNotifier）；切換分頁；捲動／移動畫面或地圖；載入／查詢資料 | 未測試 |
+| `bus.bus_time_page.L1496C14.ListView.inherent` | bus | BusTime | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `bus.bus_time_page.L1520C20.ListTile.onTap` | bus | BusTime | ListTile | 最近 | 點擊 | `onTap` | 開啟 Dialog | 未測試 |
+| `bus.bus_time_page.L1612C12.Dialog.showDialog` | bus | BusTime | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉目前頁面／對話框 `closes` | 未測試 |
+| `bus.bus_time_page.L1625C22.SingleChildScrollView.inherent` | bus | BusTime | SingleChildScrollView | (未命名 SingleChildScrollView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `bus.bus_time_page.L1768C14.InkWell.onTap` | bus | BusTime | InkWell | Icon(arrow_forward_ios) | 點擊 | `onTap` | 更新選取／切換狀態 | 未測試 |
+| `bus.bus_time_page.L1830C16.InkWell.onTap` | bus | BusTime | InkWell | 關閉 | 點擊 | `onTap` | 關閉目前頁面／對話框 `closes` | 未測試 |
+| `bus.bus_time_page.L1889C19.AppCustomBar.usage` | bus | BusTime | AppCustomBar | 下班車資訊 | 共用元件實例 | `(實例)` | 在 BusTime 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `bus.bus_time_page.L1893C17.ListView.inherent` | bus | BusTime | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `bus.bus_time_page.L1973C35.BusStopInfo.usage` | bus | BusTime | BusStopInfo | {stopName} | 頁面內嵌（實例） | `(實例)` | 於 BusTime 內嵌 BusStopInfo，其互動元件在此情境下皆可操作 | 未測試 |
+| `bus.bus_time_page.L1992C17.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 已取消下車提醒 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「已取消下車提醒」 | 未測試 |
+| `bus.bus_time_page.L2002C17.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 這個站牌沒有座標，無法使用下車提醒 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「這個站牌沒有座標，無法使用下車提醒」 | 未測試 |
+| `bus.bus_time_page.L2019C19.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 已開始下車提醒：{stop} | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「已開始下車提醒：{stop}」 | 未測試 |
+| `bus.bus_time_page.L2022C19.SnackBarAction.onPressed` | bus | BusTime | SnackBarAction | 取消 | 點擊 | `onPressed` | 待人工確認：=> unawaited(controller.cancel()) ⚠️ | 未測試 |
+| `bus.bus_time_page.L2028C19.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 需要定位權限才能使用下車提醒 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「需要定位權限才能使用下車提醒」 | 未測試 |
+| `bus.bus_time_page.L2031C19.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 無法開始下車提醒，請稍後再試 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「無法開始下車提醒，請稍後再試」 | 未測試 |
+| `bus.bus_time_page.L2052C17.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 站牌資料不完整，無法建立提醒 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「站牌資料不完整，無法建立提醒」 | 未測試 |
+| `bus.bus_time_page.L2064C31.Dialog.showDialog` | bus | BusTime | Dialog | 要在到站前幾分鐘提醒？ | 彈出視窗 | `showDialog` | 開啟 Dialog「要在到站前幾分鐘提醒？」；開啟 Dialog；關閉並回傳結果 `closes` | 未測試 |
+| `bus.bus_time_page.L2070C13.SimpleDialogOption.onPressed` | bus | BusTime | SimpleDialogOption | 到站前 {minutes} 分鐘 | 點擊 | `onPressed` | 關閉並回傳結果 `closes` | 未測試 |
+| `bus.bus_time_page.L2097C17.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 已設定：{stop}，到站前 {minutes} 分鐘提醒 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「已設定：{stop}，到站前 {minutes} 分鐘提醒」 | 未測試 |
+| `bus.bus_time_page.L2107C17.SnackBar.showSnackBar` | bus | BusTime | SnackBar | 提醒設定失敗，請稍後再試 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「提醒設定失敗，請稍後再試」 | 未測試 |
 | `bus.intercity_bus_page.L152C12.AppCustomBar.usage` | bus | IntercityBus | AppCustomBar | (未命名 AppCustomBar) | 共用元件實例 | `(實例)` | 在 IntercityBus 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
 | `bus.intercity_bus_page.L180C9.IconButton.onPressed` | bus | IntercityBus | IconButton | Icon(info_outline_rounded) | 點擊 | `onPressed` | 開啟 BottomSheet；更新選取／切換狀態 | 未測試 |
 | `bus.intercity_bus_page.L189C5.BottomSheet.showModalBottomSheet` | bus | IntercityBus | BottomSheet | 票價說明 | 彈出視窗 | `showModalBottomSheet` | 開啟 BottomSheet「票價說明」；開啟 BottomSheet；更新選取／切換狀態 | 未測試 |
@@ -358,16 +371,16 @@
 | `diagnostics.diagnostics_page.L107C38.Dialog.showDialog` | diagnostics | DiagnosticsPage | Dialog | 確定要讓 App 閃退？ | 彈出視窗 | `showDialog` | 開啟 Dialog「確定要讓 App 閃退？」；開啟 Dialog；關閉並回傳結果 `closes` | 未測試 |
 | `diagnostics.diagnostics_page.L114C27.TextButton.onPressed` | diagnostics | DiagnosticsPage | TextButton | 取消 | 點擊 | `onPressed` | 關閉並回傳結果 `closes` | 未測試 |
 | `diagnostics.diagnostics_page.L118C27.FilledButton.onPressed` | diagnostics | DiagnosticsPage | FilledButton | 閃退 | 點擊 | `onPressed` | 關閉並回傳結果 `closes` | 未測試 |
-| `diagnostics.metro_map_test_page.L169C15.AppCustomBar.usage` | diagnostics | MetroMapScreen | AppCustomBar | 動態捷運路線圖 | 共用元件實例 | `(實例)` | 在 MetroMapScreen 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `diagnostics.metro_map_test_page.L174C11.InteractiveViewer.inherent` | diagnostics | MetroMapScreen | InteractiveViewer | (未命名 InteractiveViewer) | 縮放／拖曳 | `(內建)` | 雙指縮放與拖曳 | 未測試 |
-| `diagnostics.metro_map_test_page.L183C22.GestureDetector.onTapUp` | diagnostics | MetroMapScreen | GestureDetector | (未命名 GestureDetector) | 點擊 | `onTapUp` | 更新選取／切換狀態 | 未測試 |
-| `diagnostics.metro_map_test_page.L230C14.GestureDetector.onTap` | diagnostics | MetroMapScreen | GestureDetector | (未命名 GestureDetector) | 點擊 | `onTap` | 開啟 BottomSheet；開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料 | 未測試 |
-| `diagnostics.metro_map_test_page.L267C5.Dialog.showDialog` | diagnostics | MetroMapScreen | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉並回傳結果；載入／查詢資料 `closes` | 未測試 |
-| `diagnostics.metro_map_test_page.L280C11.TextButton.onPressed` | diagnostics | MetroMapScreen | TextButton | 關閉 | 點擊 | `onPressed` | 關閉並回傳結果 `closes` | 未測試 |
-| `diagnostics.metro_map_test_page.L446C3.BottomSheet.showModalBottomSheet` | diagnostics | (top-level) | BottomSheet | ExitName | 彈出視窗 | `showModalBottomSheet` | 開啟 BottomSheet「ExitName」；開啟 BottomSheet；開啟 SnackBar；更新選取值（ValueNotifier）；更新選取／切換狀態；載入／查詢資料 | 未測試 |
-| `diagnostics.metro_map_test_page.L460C20.SingleChildScrollView.inherent` | diagnostics | (top-level) | SingleChildScrollView | 車站設施 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `diagnostics.metro_map_test_page.L471C30.ListTile.onTap` | diagnostics | (top-level) | ListTile | Icon(stairs) | 點擊 | `onTap` | 開啟 SnackBar | 未測試 |
-| `diagnostics.metro_map_test_page.L492C57.SnackBar.showSnackBar` | diagnostics | (top-level) | SnackBar | ExitName | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「ExitName」 | 未測試 |
+| `diagnostics.metro_map_test_page.L168C15.AppCustomBar.usage` | diagnostics | MetroMapScreen | AppCustomBar | 動態捷運路線圖 | 共用元件實例 | `(實例)` | 在 MetroMapScreen 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `diagnostics.metro_map_test_page.L173C11.InteractiveViewer.inherent` | diagnostics | MetroMapScreen | InteractiveViewer | (未命名 InteractiveViewer) | 縮放／拖曳 | `(內建)` | 雙指縮放與拖曳 | 未測試 |
+| `diagnostics.metro_map_test_page.L182C22.GestureDetector.onTapUp` | diagnostics | MetroMapScreen | GestureDetector | (未命名 GestureDetector) | 點擊 | `onTapUp` | 更新選取／切換狀態 | 未測試 |
+| `diagnostics.metro_map_test_page.L229C14.GestureDetector.onTap` | diagnostics | MetroMapScreen | GestureDetector | (未命名 GestureDetector) | 點擊 | `onTap` | 開啟 BottomSheet；開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料 | 未測試 |
+| `diagnostics.metro_map_test_page.L266C5.Dialog.showDialog` | diagnostics | MetroMapScreen | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉並回傳結果；載入／查詢資料 `closes` | 未測試 |
+| `diagnostics.metro_map_test_page.L279C11.TextButton.onPressed` | diagnostics | MetroMapScreen | TextButton | 關閉 | 點擊 | `onPressed` | 關閉並回傳結果 `closes` | 未測試 |
+| `diagnostics.metro_map_test_page.L431C3.BottomSheet.showModalBottomSheet` | diagnostics | (top-level) | BottomSheet | ExitName | 彈出視窗 | `showModalBottomSheet` | 開啟 BottomSheet「ExitName」；開啟 BottomSheet；開啟 SnackBar；載入／查詢資料 | 未測試 |
+| `diagnostics.metro_map_test_page.L445C20.SingleChildScrollView.inherent` | diagnostics | (top-level) | SingleChildScrollView | 車站設施 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `diagnostics.metro_map_test_page.L456C30.ListTile.onTap` | diagnostics | (top-level) | ListTile | Icon(stairs) | 點擊 | `onTap` | 開啟 SnackBar | 未測試 |
+| `diagnostics.metro_map_test_page.L477C57.SnackBar.showSnackBar` | diagnostics | (top-level) | SnackBar | ExitName | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「ExitName」 | 未測試 |
 
 ### ev_charging（20）
 
@@ -426,7 +439,7 @@
 | `home.transport_grid.L263C14.InkWell.onTap` | home | TransportGrid | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 導航至 Bus、route:route | 未測試 |
 | `home.transport_grid.L335C66.Bus.usage` | home | TransportGrid | Bus | (未命名 Bus) | 頁面內嵌（實例） | `(實例)` | 於 TransportGrid 內嵌 Bus，其互動元件在此情境下皆可操作 | 未測試 |
 
-### metro（85）
+### metro（86）
 
 | Widget ID | Feature | Page | Widget Type | Widget Name | Interaction | Callback | Expected Behavior | Test Status |
 |---|---|---|---|---|---|---|---|---|
@@ -497,19 +510,20 @@
 | `metro.metro_state_views.L40C12.AppEmptyState.usage` | metro | MetroEmptyView | AppEmptyState | {icon} | 共用元件實例 | `(實例)` | 在 MetroEmptyView 中使用 AppEmptyState；其內部互動元件（見 lib/core/widgets/app_loading.dart）在此頁面情境可正常運作 | 未測試 |
 | `metro.metro_state_views.L66C56.TextButton.onPressed` | metro | MetroNoticeBar | TextButton | (未命名 TextButton) | 點擊 | `onPressed` | 委派：執行使用端傳入的 `onAction`（行為見各使用位置的「實例」項目） | 未測試 |
 | `metro.metro_station_board_section.L46C11.TextButton.onPressed` | metro | MetroStationBoardSection | TextButton | 重試 | 點擊 | `onPressed` | 委派：執行使用端傳入的 `load`（行為見各使用位置的「實例」項目） | 未測試 |
-| `metro.metro_station_sheet.L27C10.BottomSheet.showModalBottomSheet` | metro | (top-level) | BottomSheet | (showModalBottomSheet) | 彈出視窗 | `showModalBottomSheet` | 開啟 BottomSheet；開啟 BottomSheet；載入／查詢資料 | 未測試 |
-| `metro.metro_station_sheet.L43C20.MetroStationBoardViewModel.usage` | metro | (top-level) | MetroStationBoardViewModel | (未命名 MetroStationBoardViewModel) | 共用元件實例 | `(實例)` | 在 (top-level) 中使用 MetroStationBoardViewModel；其內部互動元件（見 lib/features/metro/data/state/metro_station_board_view_model.dart）在此頁面情境可正常運作 | 未測試 |
-| `metro.metro_station_sheet.L47C14.MetroGroupSheet.usage` | metro | (top-level) | MetroGroupSheet | (未命名 MetroGroupSheet) | 共用元件實例 | `(實例)` | 在 (top-level) 中使用 MetroGroupSheet；其內部互動元件（見 lib/features/metro/data/widgets/metro_station_sheet.dart）在此頁面情境可正常運作 | 未測試 |
-| `metro.metro_station_sheet.L103C14.SingleChildScrollView.inherent` | metro | MetroGroupSheet | SingleChildScrollView | 座標 {lat}, {lng} | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `metro.metro_station_sheet.L177C26.FilledButton.onPressed` | metro | MetroGroupSheet | FilledButton | {s.setStart} | 點擊 | `onPressed` | 關閉並回傳結果；呼叫 provider.setStartGroup()；更新選取／切換狀態 `closes` | 未測試 |
-| `metro.metro_station_sheet.L188C26.OutlinedButton.onPressed` | metro | MetroGroupSheet | OutlinedButton | {s.setEnd} | 點擊 | `onPressed` | 關閉並回傳結果；呼叫 provider.setEndGroup()；更新選取／切換狀態 `closes` | 未測試 |
-| `metro.metro_station_sheet.L201C13.MetroStationBoardSection.usage` | metro | MetroGroupSheet | MetroStationBoardSection | (未命名 MetroStationBoardSection) | 共用元件實例 | `(實例)` | 在 MetroGroupSheet 中使用 MetroStationBoardSection；其內部互動元件（見 lib/features/metro/data/widgets/metro_station_board_section.dart）在此頁面情境可正常運作 | 未測試 |
-| `metro.metro_station_sheet.L240C28.MetroErrorView.usage` | metro | MetroGroupSheet | MetroErrorView | (未命名 MetroErrorView) | 共用元件實例 | `(實例)` | 在 MetroGroupSheet 中使用 MetroErrorView；其內部互動元件（見 lib/features/metro/data/widgets/metro_state_views.dart）在此頁面情境可正常運作 | 未測試 |
-| `metro.metro_station_sheet.L256C24._DetailBody.usage` | metro | MetroGroupSheet | _DetailBody | (未命名 _DetailBody) | 共用元件實例 | `(實例)` | 在 MetroGroupSheet 中使用 _DetailBody；其內部互動元件（見 lib/features/metro/data/widgets/metro_station_sheet.dart）在此頁面情境可正常運作 | 未測試 |
-| `metro.metro_station_sheet.L420C44._MapLinks.usage` | metro | _DetailBody | _MapLinks | {s.stationMaps} | 共用元件實例 | `(實例)` | 在 _DetailBody 中使用 _MapLinks；其內部互動元件（見 lib/features/metro/data/widgets/metro_station_sheet.dart）在此頁面情境可正常運作 | 未測試 |
-| `metro.metro_station_sheet.L422C38._MapLinks.usage` | metro | _DetailBody | _MapLinks | {s.interiorMaps} | 共用元件實例 | `(實例)` | 在 _DetailBody 中使用 _MapLinks；其內部互動元件（見 lib/features/metro/data/widgets/metro_station_sheet.dart）在此頁面情境可正常運作 | 未測試 |
-| `metro.metro_station_sheet.L431C22.ExpansionTile.inherent` | metro | _DetailBody | ExpansionTile | ${s.modeLabel(e.key)} (${e.value.length}) | 展開／收合 | `(內建)` | 點擊展開／收合內容 | 未測試 |
-| `metro.metro_station_sheet.L510C13.TextButton.onPressed` | metro | _MapLinks | TextButton | Icon(map_outlined) | 點擊 | `onPressed` | 待人工確認：=> openExternalLink(context, Uri.parse(m.url)) ⚠️ | 未測試 |
+| `metro.metro_station_sheet.L29C10.BottomSheet.showModalBottomSheet` | metro | (top-level) | BottomSheet | (showModalBottomSheet) | 彈出視窗 | `showModalBottomSheet` | 開啟 BottomSheet；開啟 BottomSheet；載入／查詢資料 | 未測試 |
+| `metro.metro_station_sheet.L45C20.MetroStationBoardViewModel.usage` | metro | (top-level) | MetroStationBoardViewModel | (未命名 MetroStationBoardViewModel) | 共用元件實例 | `(實例)` | 在 (top-level) 中使用 MetroStationBoardViewModel；其內部互動元件（見 lib/features/metro/data/state/metro_station_board_view_model.dart）在此頁面情境可正常運作 | 未測試 |
+| `metro.metro_station_sheet.L49C14.MetroGroupSheet.usage` | metro | (top-level) | MetroGroupSheet | (未命名 MetroGroupSheet) | 共用元件實例 | `(實例)` | 在 (top-level) 中使用 MetroGroupSheet；其內部互動元件（見 lib/features/metro/data/widgets/metro_station_sheet.dart）在此頁面情境可正常運作 | 未測試 |
+| `metro.metro_station_sheet.L105C14.SingleChildScrollView.inherent` | metro | MetroGroupSheet | SingleChildScrollView | 座標 {lat}, {lng} | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `metro.metro_station_sheet.L133C17.FavoriteStationButton.usage` | metro | MetroGroupSheet | FavoriteStationButton | (未命名 FavoriteStationButton) | 共用元件實例 | `(實例)` | 在 MetroGroupSheet 中使用 FavoriteStationButton；其內部互動元件（見 lib/core/widgets/favorite_station_button.dart）在此頁面情境可正常運作 | 未測試 |
+| `metro.metro_station_sheet.L186C26.FilledButton.onPressed` | metro | MetroGroupSheet | FilledButton | {s.setStart} | 點擊 | `onPressed` | 關閉並回傳結果；呼叫 provider.setStartGroup()；更新選取／切換狀態 `closes` | 未測試 |
+| `metro.metro_station_sheet.L197C26.OutlinedButton.onPressed` | metro | MetroGroupSheet | OutlinedButton | {s.setEnd} | 點擊 | `onPressed` | 關閉並回傳結果；呼叫 provider.setEndGroup()；更新選取／切換狀態 `closes` | 未測試 |
+| `metro.metro_station_sheet.L210C13.MetroStationBoardSection.usage` | metro | MetroGroupSheet | MetroStationBoardSection | (未命名 MetroStationBoardSection) | 共用元件實例 | `(實例)` | 在 MetroGroupSheet 中使用 MetroStationBoardSection；其內部互動元件（見 lib/features/metro/data/widgets/metro_station_board_section.dart）在此頁面情境可正常運作 | 未測試 |
+| `metro.metro_station_sheet.L249C28.MetroErrorView.usage` | metro | MetroGroupSheet | MetroErrorView | (未命名 MetroErrorView) | 共用元件實例 | `(實例)` | 在 MetroGroupSheet 中使用 MetroErrorView；其內部互動元件（見 lib/features/metro/data/widgets/metro_state_views.dart）在此頁面情境可正常運作 | 未測試 |
+| `metro.metro_station_sheet.L265C24._DetailBody.usage` | metro | MetroGroupSheet | _DetailBody | (未命名 _DetailBody) | 共用元件實例 | `(實例)` | 在 MetroGroupSheet 中使用 _DetailBody；其內部互動元件（見 lib/features/metro/data/widgets/metro_station_sheet.dart）在此頁面情境可正常運作 | 未測試 |
+| `metro.metro_station_sheet.L429C44._MapLinks.usage` | metro | _DetailBody | _MapLinks | {s.stationMaps} | 共用元件實例 | `(實例)` | 在 _DetailBody 中使用 _MapLinks；其內部互動元件（見 lib/features/metro/data/widgets/metro_station_sheet.dart）在此頁面情境可正常運作 | 未測試 |
+| `metro.metro_station_sheet.L431C38._MapLinks.usage` | metro | _DetailBody | _MapLinks | {s.interiorMaps} | 共用元件實例 | `(實例)` | 在 _DetailBody 中使用 _MapLinks；其內部互動元件（見 lib/features/metro/data/widgets/metro_station_sheet.dart）在此頁面情境可正常運作 | 未測試 |
+| `metro.metro_station_sheet.L440C22.ExpansionTile.inherent` | metro | _DetailBody | ExpansionTile | ${s.modeLabel(e.key)} (${e.value.length}) | 展開／收合 | `(內建)` | 點擊展開／收合內容 | 未測試 |
+| `metro.metro_station_sheet.L519C13.TextButton.onPressed` | metro | _MapLinks | TextButton | Icon(map_outlined) | 點擊 | `onPressed` | 待人工確認：=> openExternalLink(context, Uri.parse(m.url)) ⚠️ | 未測試 |
 | `metro.metro_suggestions.L34C14.ListTile.onTap` | metro | MetroGroupTile | ListTile | Icon(place) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
 | `metro.metro_suggestions.L89C15.ListView.inherent` | metro | MetroSuggestionsOverlay | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
 | `metro.metro_suggestions.L92C46.MetroGroupTile.onTap` | metro | MetroSuggestionsOverlay | MetroGroupTile | (未命名 MetroGroupTile) | 點擊 | `onTap` | 待人工確認：=> onPick(results[i]) ⚠️ | 未測試 |
@@ -520,85 +534,103 @@
 
 | Widget ID | Feature | Page | Widget Type | Widget Name | Interaction | Callback | Expected Behavior | Test Status |
 |---|---|---|---|---|---|---|---|---|
-| `mileage.mileage_page.L220C53.RailQrScannerPage.usage` | mileage | MileagePage | RailQrScannerPage | (未命名 RailQrScannerPage) | 頁面內嵌（實例） | `(實例)` | 於 MileagePage 內嵌 RailQrScannerPage，其互動元件在此情境下皆可操作 | 未測試 |
-| `mileage.mileage_page.L507C35.SnackBar.showSnackBar` | mileage | MileagePage | SnackBar | (ScaffoldMessenger.of(context)showSnackBar) | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息 | 未測試 |
-| `mileage.mileage_page.L530C15.AppCustomBar.usage` | mileage | MileagePage | AppCustomBar | 鐵道與航空里程 | 共用元件實例 | `(實例)` | 在 MileagePage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `mileage.mileage_page.L535C13.RefreshIndicator.onRefresh` | mileage | MileagePage | RefreshIndicator | (未命名 RefreshIndicator) | 下拉刷新 | `onRefresh` | 更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料；寫入偏好設定 | 未測試 |
-| `mileage.mileage_page.L537C22.ListView.inherent` | mileage | MileagePage | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `mileage.mileage_page.L624C12.SegmentedButton.onSelectionChanged` | mileage | MileagePage | SegmentedButton | (未命名 SegmentedButton) | 選擇 | `onSelectionChanged` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
-| `mileage.mileage_page.L677C11.SegmentedButton.onSelectionChanged` | mileage | MileagePage | SegmentedButton | (未命名 SegmentedButton) | 選擇 | `onSelectionChanged` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
-| `mileage.mileage_page.L715C24.InkWell.onTap` | mileage | MileagePage | InkWell | 時間 | 點擊 | `onTap` | 開啟 DatePicker；開啟 TimePicker；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
-| `mileage.mileage_page.L717C40.DatePicker.showDatePicker` | mileage | MileagePage | DatePicker | (showDatePicker) | 彈出視窗 | `showDatePicker` | 開啟 DatePicker；開啟 DatePicker | 未測試 |
-| `mileage.mileage_page.L725C40.TimePicker.showTimePicker` | mileage | MileagePage | TimePicker | (showTimePicker) | 彈出視窗 | `showTimePicker` | 開啟 TimePicker；開啟 TimePicker | 未測試 |
-| `mileage.mileage_page.L752C24.FilledButton.onPressed` | mileage | MileagePage | FilledButton | 掃描 QR | 點擊 | `onPressed` | 導航至 RailQrScannerPage；開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 `destructive` | 未測試 |
-| `mileage.mileage_page.L760C24.OutlinedButton.onPressed` | mileage | MileagePage | OutlinedButton | 新增紀錄 | 點擊 | `onPressed` | 開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容；載入／查詢資料；寫入偏好設定 `destructive` | 未測試 |
-| `mileage.mileage_page.L815C24.InkWell.onTap` | mileage | MileagePage | InkWell | 搭乘日期 | 點擊 | `onTap` | 開啟 DatePicker；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
-| `mileage.mileage_page.L817C40.DatePicker.showDatePicker` | mileage | MileagePage | DatePicker | (showDatePicker) | 彈出視窗 | `showDatePicker` | 開啟 DatePicker；開啟 DatePicker | 未測試 |
-| `mileage.mileage_page.L846C20.FilledButton.onPressed` | mileage | MileagePage | FilledButton | 新增航空紀錄 | 點擊 | `onPressed` | 開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 `destructive` | 未測試 |
-| `mileage.mileage_page.L858C12.TextField.inherent` | mileage | MileagePage | TextField | (未命名 TextField) | 輸入 | `(內建)` | 可輸入文字並顯示；各類輸入不崩潰 | 未測試 |
-| `mileage.mileage_page.L918C12.Dismissible.onDismissed` | mileage | MileagePage | Dismissible | 台鐵 | 滑動刪除 | `onDismissed` | 更新頁面狀態（setState）；更新選取／切換狀態 `destructive` | 未測試 |
-| `mileage.mileage_page.L955C12.Dismissible.onDismissed` | mileage | MileagePage | Dismissible | ${record.airline} ${record.flightNo} | 滑動刪除 | `onDismissed` | 更新頁面狀態（setState）；更新選取／切換狀態 `destructive` | 未測試 |
-| `mileage.mileage_page.L1003C15.AppCustomBar.usage` | mileage | RailQrScannerPage | AppCustomBar | 掃描車票 QR | 共用元件實例 | `(實例)` | 在 RailQrScannerPage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `mileage.mileage_page.L1006C13.MobileScanner.inherent` | mileage | RailQrScannerPage | MobileScanner | (未命名 MobileScanner) | 相機掃描 | `(內建)` | 開啟相機掃描條碼（需實機） `camera` | 未測試 |
+| `mileage.mileage_page.L221C53.RailQrScannerPage.usage` | mileage | MileagePage | RailQrScannerPage | (未命名 RailQrScannerPage) | 頁面內嵌（實例） | `(實例)` | 於 MileagePage 內嵌 RailQrScannerPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `mileage.mileage_page.L501C35.SnackBar.showSnackBar` | mileage | MileagePage | SnackBar | (ScaffoldMessenger.of(context)showSnackBar) | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息 | 未測試 |
+| `mileage.mileage_page.L524C15.AppCustomBar.usage` | mileage | MileagePage | AppCustomBar | 鐵道與航空里程 | 共用元件實例 | `(實例)` | 在 MileagePage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `mileage.mileage_page.L529C13.RefreshIndicator.onRefresh` | mileage | MileagePage | RefreshIndicator | (未命名 RefreshIndicator) | 下拉刷新 | `onRefresh` | 更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料；寫入偏好設定 | 未測試 |
+| `mileage.mileage_page.L531C22.ListView.inherent` | mileage | MileagePage | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `mileage.mileage_page.L618C12.SegmentedButton.onSelectionChanged` | mileage | MileagePage | SegmentedButton | (未命名 SegmentedButton) | 選擇 | `onSelectionChanged` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
+| `mileage.mileage_page.L671C11.SegmentedButton.onSelectionChanged` | mileage | MileagePage | SegmentedButton | (未命名 SegmentedButton) | 選擇 | `onSelectionChanged` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
+| `mileage.mileage_page.L709C24.InkWell.onTap` | mileage | MileagePage | InkWell | 時間 | 點擊 | `onTap` | 開啟 DatePicker；開啟 TimePicker；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
+| `mileage.mileage_page.L711C40.DatePicker.showDatePicker` | mileage | MileagePage | DatePicker | (showDatePicker) | 彈出視窗 | `showDatePicker` | 開啟 DatePicker；開啟 DatePicker | 未測試 |
+| `mileage.mileage_page.L719C40.TimePicker.showTimePicker` | mileage | MileagePage | TimePicker | (showTimePicker) | 彈出視窗 | `showTimePicker` | 開啟 TimePicker；開啟 TimePicker | 未測試 |
+| `mileage.mileage_page.L746C24.FilledButton.onPressed` | mileage | MileagePage | FilledButton | 掃描 QR | 點擊 | `onPressed` | 導航至 RailQrScannerPage；開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 `destructive` | 未測試 |
+| `mileage.mileage_page.L754C24.OutlinedButton.onPressed` | mileage | MileagePage | OutlinedButton | 新增紀錄 | 點擊 | `onPressed` | 開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容；載入／查詢資料；寫入偏好設定 `destructive` | 未測試 |
+| `mileage.mileage_page.L809C24.InkWell.onTap` | mileage | MileagePage | InkWell | 搭乘日期 | 點擊 | `onTap` | 開啟 DatePicker；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
+| `mileage.mileage_page.L811C40.DatePicker.showDatePicker` | mileage | MileagePage | DatePicker | (showDatePicker) | 彈出視窗 | `showDatePicker` | 開啟 DatePicker；開啟 DatePicker | 未測試 |
+| `mileage.mileage_page.L840C20.FilledButton.onPressed` | mileage | MileagePage | FilledButton | 新增航空紀錄 | 點擊 | `onPressed` | 開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 `destructive` | 未測試 |
+| `mileage.mileage_page.L852C12.TextField.inherent` | mileage | MileagePage | TextField | (未命名 TextField) | 輸入 | `(內建)` | 可輸入文字並顯示；各類輸入不崩潰 | 未測試 |
+| `mileage.mileage_page.L912C12.Dismissible.onDismissed` | mileage | MileagePage | Dismissible | 台鐵 | 滑動刪除 | `onDismissed` | 更新頁面狀態（setState）；更新選取／切換狀態 `destructive` | 未測試 |
+| `mileage.mileage_page.L949C12.Dismissible.onDismissed` | mileage | MileagePage | Dismissible | ${record.airline} ${record.flightNo} | 滑動刪除 | `onDismissed` | 更新頁面狀態（setState）；更新選取／切換狀態 `destructive` | 未測試 |
+| `mileage.mileage_page.L997C15.AppCustomBar.usage` | mileage | RailQrScannerPage | AppCustomBar | 掃描車票 QR | 共用元件實例 | `(實例)` | 在 RailQrScannerPage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `mileage.mileage_page.L1000C13.MobileScanner.inherent` | mileage | RailQrScannerPage | MobileScanner | (未命名 MobileScanner) | 相機掃描 | `(內建)` | 開啟相機掃描條碼（需實機） `camera` | 未測試 |
 
-### nearby_stations（45）
+### nearby_stations（63）
 
 | Widget ID | Feature | Page | Widget Type | Widget Name | Interaction | Callback | Expected Behavior | Test Status |
 |---|---|---|---|---|---|---|---|---|
-| `nearby_stations.nearby_stations_page.L308C22.Marker.onTap` | nearby_stations | NearbyStationsPage | Marker | (未命名 Marker) | 點擊地圖 Marker | `onTap` | 更新選取值（ValueNotifier）；更新選取／切換狀態；捲動／移動畫面或地圖 `destructive` | 未測試 |
-| `nearby_stations.nearby_stations_page.L474C28.ƒmap.onMapCreated` | nearby_stations | NearbyStationsPage | ƒmap | (未命名 ƒmap) | 地圖載入 | `onMapCreated` | 待人工確認：{_mapController = controller;} ⚠️ | 未測試 |
-| `nearby_stations.nearby_stations_page.L487C13.DraggableScrollableSheet.inherent` | nearby_stations | NearbyStationsPage | DraggableScrollableSheet | (未命名 DraggableScrollableSheet) | 拖曳面板 | `(內建)` | 上下拖曳展開／收合面板 | 未測試 |
-| `nearby_stations.nearby_stations_page.L500C30.GestureDetector.onPanUpdate` | nearby_stations | NearbyStationsPage | GestureDetector | (未命名 GestureDetector) | 拖曳 | `onPanUpdate` | 捲動／移動畫面或地圖 | 未測試 |
-| `nearby_stations.nearby_stations_page.L541C31.TabWidget.usage` | nearby_stations | NearbyStationsPage | TabWidget | (未命名 TabWidget) | 共用元件實例 | `(實例)` | 在 NearbyStationsPage 中使用 TabWidget；其內部互動元件（見 lib/core/widgets/tab.dart）在此頁面情境可正常運作 | 未測試 |
-| `nearby_stations.nearby_stations_page.L556C42.PageView.inherent` | nearby_stations | NearbyStationsPage | PageView | (未命名 PageView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
-| `nearby_stations.nearby_stations_page.L570C50.SingleChildScrollView.inherent` | nearby_stations | NearbyStationsPage | SingleChildScrollView | 找不到附近的站牌 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `nearby_stations.nearby_stations_page.L620C57.ElevatedButton.onPressed` | nearby_stations | NearbyStationsPage | ElevatedButton | 重試 | 點擊 | `onPressed` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
-| `nearby_stations.nearby_stations_page.L765C50.SingleChildScrollView.inherent` | nearby_stations | NearbyStationsPage | SingleChildScrollView | (未命名 SingleChildScrollView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `nearby_stations.nearby_stations_page.L767C52.NearbyMetroList.usage` | nearby_stations | NearbyStationsPage | NearbyMetroList | (未命名 NearbyMetroList) | 共用元件實例 | `(實例)` | 在 NearbyStationsPage 中使用 NearbyMetroList；其內部互動元件（見 lib/features/nearby_stations/data/widgets/nearby_metro_section.dart）在此頁面情境可正常運作 | 未測試 |
-| `nearby_stations.nearby_stations_page.L782C50.SingleChildScrollView.inherent` | nearby_stations | NearbyStationsPage | SingleChildScrollView | 找不到附近的站牌 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `nearby_stations.nearby_stations_page.L825C57.ElevatedButton.onPressed` | nearby_stations | NearbyStationsPage | ElevatedButton | 重試 | 點擊 | `onPressed` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
-| `nearby_stations.nearby_stations_page.L872C66.NearbyStationCard.onTap` | nearby_stations | NearbyStationsPage | NearbyStationCard | Icon(train_rounded) | 點擊 | `onTap` | 導航至 StationPage | 未測試 |
-| `nearby_stations.nearby_stations_page.L923C75.StationPage.usage` | nearby_stations | NearbyStationsPage | StationPage | (未命名 StationPage) | 頁面內嵌（實例） | `(實例)` | 於 NearbyStationsPage 內嵌 StationPage，其互動元件在此情境下皆可操作 | 未測試 |
-| `nearby_stations.nearby_stations_page.L1008C24.InkWell.onTap` | nearby_stations | NearbyStationsPage | InkWell | Icon(refresh_rounded) | 點擊 | `onTap` | 更新選取／切換狀態；載入／查詢資料 | 未測試 |
-| `nearby_stations.nearby_stations_page.L1079C12.GestureDetector.onHorizontalDragEnd` | nearby_stations | NearbyStationsPage | GestureDetector | Icon(directions_bus_rounded) | 水平滑動 | `onHorizontalDragEnd` | 更新選取值（ValueNotifier） | 未測試 |
-| `nearby_stations.nearby_stations_page.L1079C12.GestureDetector.onTap` | nearby_stations | NearbyStationsPage | GestureDetector | Icon(directions_bus_rounded) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onCardTap`（行為見各使用位置的「實例」項目） | 未測試 |
-| `nearby_stations.nearby_stations_page.L1088C14.NearbyStationCard.onTap` | nearby_stations | NearbyStationsPage | NearbyStationCard | Icon(directions_bus_rounded) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onCardTap`（行為見各使用位置的「實例」項目） | 未測試 |
-| `nearby_stations.nearby_stations_page.L1137C18.BusStopList.usage` | nearby_stations | NearbyStationsPage | BusStopList | {_stopName.value} | 共用元件實例 | `(實例)` | 在 NearbyStationsPage 中使用 BusStopList；其內部互動元件（見 lib/features/nearby_stations/data/pages/nearby_stations_page.dart）在此頁面情境可正常運作 | 未測試 |
-| `nearby_stations.nearby_stations_page.L1153C17.NearbyMetroStationDetail.usage` | nearby_stations | NearbyStationsPage | NearbyMetroStationDetail | (未命名 NearbyMetroStationDetail) | 共用元件實例 | `(實例)` | 在 NearbyStationsPage 中使用 NearbyMetroStationDetail；其內部互動元件（見 lib/features/nearby_stations/data/widgets/nearby_metro_section.dart）在此頁面情境可正常運作 | 未測試 |
-| `nearby_stations.nearby_stations_page.L1422C18.AppErrorView.usage` | nearby_stations | BusStopList | AppErrorView | (未命名 AppErrorView) | 共用元件實例 | `(實例)` | 在 BusStopList 中使用 AppErrorView；其內部互動元件（見 lib/core/widgets/app_error_view.dart）在此頁面情境可正常運作 | 未測試 |
-| `nearby_stations.nearby_stations_page.L1453C24.AppCustomBar.usage` | nearby_stations | BusStopList | AppCustomBar | Icon(close_rounded) | 共用元件實例 | `(實例)` | 在 BusStopList 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `nearby_stations.nearby_stations_page.L1458C28.IconButton.onPressed` | nearby_stations | BusStopList | IconButton | Icon(close_rounded) | 點擊 | `onPressed` | 待人工確認：{if (_indexNotifier.value > 0) {_indexNotifier.value--; _NearbyStationsPageState… `destructive` ⚠️ | 未測試 |
-| `nearby_stations.nearby_stations_page.L1477C30.IconButton.onPressed` | nearby_stations | BusStopList | IconButton | Icon(refresh_rounded) | 點擊 | `onPressed` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容；載入／查詢資料 `destructive` | 未測試 |
-| `nearby_stations.nearby_stations_page.L1497C30.PopupMenuButton.inherent` | nearby_stations | BusStopList | PopupMenuButton | Icon(more_vert_rounded) | 開啟選單 | `(內建)` | 點擊開啟選單並可選擇項目 | 未測試 |
-| `nearby_stations.nearby_stations_page.L1497C30.PopupMenuButton.onSelected` | nearby_stations | BusStopList | PopupMenuButton | Icon(more_vert_rounded) | 選擇 | `onSelected` | 開啟 Dialog；開啟 QuickAlert 對話框 | 未測試 |
-| `nearby_stations.nearby_stations_page.L1579C22.TabBarView.inherent` | nearby_stations | BusStopList | TabBarView | (未命名 TabBarView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
-| `nearby_stations.nearby_stations_page.L1605C34.AppErrorView.usage` | nearby_stations | BusStopList | AppErrorView | (未命名 AppErrorView) | 共用元件實例 | `(實例)` | 在 BusStopList 中使用 AppErrorView；其內部互動元件（見 lib/core/widgets/app_error_view.dart）在此頁面情境可正常運作 | 未測試 |
-| `nearby_stations.nearby_stations_page.L1683C28.GestureDetector.onTap` | nearby_stations | BusStopList | GestureDetector | {label} | 點擊 | `onTap` | 切換分頁；捲動／移動畫面或地圖 | 未測試 |
-| `nearby_stations.nearby_stations_page.L1769C12.RefreshIndicator.onRefresh` | nearby_stations | BusStopList | RefreshIndicator | 未知 | 下拉刷新 | `onRefresh` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容；載入／查詢資料 `destructive` | 未測試 |
-| `nearby_stations.nearby_stations_page.L1798C26.InkWell.onTap` | nearby_stations | BusStopList | InkWell | 未知 | 點擊 | `onTap` | 導航至 BusTime | 未測試 |
-| `nearby_stations.nearby_stations_page.L1811C49.BusTime.usage` | nearby_stations | BusStopList | BusTime | (未命名 BusTime) | 頁面內嵌（實例） | `(實例)` | 於 BusStopList 內嵌 BusTime，其互動元件在此情境下皆可操作 | 未測試 |
-| `nearby_stations.nearby_stations_page.L1969C5.Dialog.showDialog` | nearby_stations | BusStopList | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉並回傳結果；更新選取值（ValueNotifier） `closes` | 未測試 |
-| `nearby_stations.nearby_stations_page.L2057C16.InkWell.onTap` | nearby_stations | BusStopList | InkWell | Icon(check_rounded) | 點擊 | `onTap` | 關閉並回傳結果；更新選取值（ValueNotifier） `closes` | 未測試 |
-| `nearby_stations.nearby_metro_section.L84C19.FilledButton.onPressed` | nearby_stations | NearbyMetroList | FilledButton | 重試 | 點擊 | `onPressed` | 委派：執行使用端傳入的 `onRetry`（行為見各使用位置的「實例」項目） | 未測試 |
-| `nearby_stations.nearby_metro_section.L110C17.NearbyMetroStationCard.onTap` | nearby_stations | NearbyMetroList | NearbyMetroStationCard | (未命名 NearbyMetroStationCard) | 點擊 | `onTap` | 待人工確認：=> onStationTap(catalog, s) ⚠️ | 未測試 |
-| `nearby_stations.nearby_metro_section.L141C24.MetroStationBoardViewModel.usage` | nearby_stations | NearbyMetroStationCard | MetroStationBoardViewModel | (未命名 MetroStationBoardViewModel) | 共用元件實例 | `(實例)` | 在 NearbyMetroStationCard 中使用 MetroStationBoardViewModel；其內部互動元件（見 lib/features/metro/data/state/metro_station_board_view_model.dart）在此頁面情境可正常運作 | 未測試 |
-| `nearby_stations.nearby_metro_section.L147C14._CardBody.onTap` | nearby_stations | NearbyMetroStationCard | _CardBody | (未命名 _CardBody) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
-| `nearby_stations.nearby_metro_section.L173C12.NearbyStationCard.onTap` | nearby_stations | _CardBody | NearbyStationCard | {name} | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
-| `nearby_stations.nearby_metro_section.L365C24.MetroStationBoardViewModel.usage` | nearby_stations | NearbyMetroStationDetail | MetroStationBoardViewModel | (未命名 MetroStationBoardViewModel) | 共用元件實例 | `(實例)` | 在 NearbyMetroStationDetail 中使用 MetroStationBoardViewModel；其內部互動元件（見 lib/features/metro/data/state/metro_station_board_view_model.dart）在此頁面情境可正常運作 | 未測試 |
-| `nearby_stations.nearby_metro_section.L372C11.AppCustomBar.usage` | nearby_stations | NearbyMetroStationDetail | AppCustomBar | Icon(close_rounded) | 共用元件實例 | `(實例)` | 在 NearbyMetroStationDetail 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `nearby_stations.nearby_metro_section.L378C19.IconButton.onPressed` | nearby_stations | NearbyMetroStationDetail | IconButton | Icon(close_rounded) | 點擊 | `onPressed` | 委派：執行使用端傳入的 `onClose`（行為見各使用位置的「實例」項目） | 未測試 |
-| `nearby_stations.nearby_metro_section.L386C20.ListView.inherent` | nearby_stations | NearbyMetroStationDetail | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `nearby_stations.nearby_metro_section.L415C17.MetroStationBoardSection.usage` | nearby_stations | NearbyMetroStationDetail | MetroStationBoardSection | (未命名 MetroStationBoardSection) | 共用元件實例 | `(實例)` | 在 NearbyMetroStationDetail 中使用 MetroStationBoardSection；其內部互動元件（見 lib/features/metro/data/widgets/metro_station_board_section.dart）在此頁面情境可正常運作 | 未測試 |
-| `nearby_stations.nearby_station_card.L49C16.InkWell.onTap` | nearby_stations | NearbyStationCard | InkWell | Icon(chevron_right_rounded) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `nearby_stations.nearby_stations_page.L142C16.NearbyDeparturesViewModel.usage` | nearby_stations | NearbyStationsPage | NearbyDeparturesViewModel | (未命名 NearbyDeparturesViewModel) | 共用元件實例 | `(實例)` | 在 NearbyStationsPage 中使用 NearbyDeparturesViewModel；其內部互動元件（見 lib/features/nearby_stations/data/state/nearby_departures_view_model.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_stations_page.L347C22.Marker.onTap` | nearby_stations | NearbyStationsPage | Marker | (未命名 Marker) | 點擊地圖 Marker | `onTap` | 更新選取值（ValueNotifier）；更新選取／切換狀態；捲動／移動畫面或地圖 `destructive` | 未測試 |
+| `nearby_stations.nearby_stations_page.L513C28.ƒmap.onMapCreated` | nearby_stations | NearbyStationsPage | ƒmap | (未命名 ƒmap) | 地圖載入 | `onMapCreated` | 待人工確認：{_mapController = controller;} ⚠️ | 未測試 |
+| `nearby_stations.nearby_stations_page.L534C13.DraggableScrollableSheet.inherent` | nearby_stations | NearbyStationsPage | DraggableScrollableSheet | (未命名 DraggableScrollableSheet) | 拖曳面板 | `(內建)` | 上下拖曳展開／收合面板 | 未測試 |
+| `nearby_stations.nearby_stations_page.L547C30.GestureDetector.onPanUpdate` | nearby_stations | NearbyStationsPage | GestureDetector | (未命名 GestureDetector) | 拖曳 | `onPanUpdate` | 捲動／移動畫面或地圖 | 未測試 |
+| `nearby_stations.nearby_stations_page.L588C31.TabWidget.usage` | nearby_stations | NearbyStationsPage | TabWidget | (未命名 TabWidget) | 共用元件實例 | `(實例)` | 在 NearbyStationsPage 中使用 TabWidget；其內部互動元件（見 lib/core/widgets/tab.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_stations_page.L611C42.PageView.inherent` | nearby_stations | NearbyStationsPage | PageView | (未命名 PageView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
+| `nearby_stations.nearby_stations_page.L626C50.NearbyFastestSection.onTap` | nearby_stations | NearbyStationsPage | NearbyFastestSection | (未命名 NearbyFastestSection) | 點擊 | `onTap` | 更新選取值（ValueNotifier） | 未測試 |
+| `nearby_stations.nearby_stations_page.L638C50.SingleChildScrollView.inherent` | nearby_stations | NearbyStationsPage | SingleChildScrollView | 找不到附近的站牌 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `nearby_stations.nearby_stations_page.L688C57.ElevatedButton.onPressed` | nearby_stations | NearbyStationsPage | ElevatedButton | 重試 | 點擊 | `onPressed` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
+| `nearby_stations.nearby_stations_page.L833C50.SingleChildScrollView.inherent` | nearby_stations | NearbyStationsPage | SingleChildScrollView | (未命名 SingleChildScrollView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `nearby_stations.nearby_stations_page.L835C52.NearbyMetroList.usage` | nearby_stations | NearbyStationsPage | NearbyMetroList | (未命名 NearbyMetroList) | 共用元件實例 | `(實例)` | 在 NearbyStationsPage 中使用 NearbyMetroList；其內部互動元件（見 lib/features/nearby_stations/data/widgets/nearby_metro_section.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_stations_page.L850C50.SingleChildScrollView.inherent` | nearby_stations | NearbyStationsPage | SingleChildScrollView | 找不到附近的站牌 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `nearby_stations.nearby_stations_page.L893C57.ElevatedButton.onPressed` | nearby_stations | NearbyStationsPage | ElevatedButton | 重試 | 點擊 | `onPressed` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
+| `nearby_stations.nearby_stations_page.L940C66.NearbyStationCard.onTap` | nearby_stations | NearbyStationsPage | NearbyStationCard | Icon(train_rounded) | 點擊 | `onTap` | 導航至 StationPage | 未測試 |
+| `nearby_stations.nearby_stations_page.L975C65.FavoriteStationButton.usage` | nearby_stations | NearbyStationsPage | FavoriteStationButton | (未命名 FavoriteStationButton) | 共用元件實例 | `(實例)` | 在 NearbyStationsPage 中使用 FavoriteStationButton；其內部互動元件（見 lib/core/widgets/favorite_station_button.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_stations_page.L1010C75.StationPage.usage` | nearby_stations | NearbyStationsPage | StationPage | (未命名 StationPage) | 頁面內嵌（實例） | `(實例)` | 於 NearbyStationsPage 內嵌 StationPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `nearby_stations.nearby_stations_page.L1061C50.NearbyHsrList.usage` | nearby_stations | NearbyStationsPage | NearbyHsrList | (未命名 NearbyHsrList) | 共用元件實例 | `(實例)` | 在 NearbyStationsPage 中使用 NearbyHsrList；其內部互動元件（見 lib/features/nearby_stations/data/widgets/nearby_hsr_section.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_stations_page.L1098C24.InkWell.onTap` | nearby_stations | NearbyStationsPage | InkWell | Icon(refresh_rounded) | 點擊 | `onTap` | 更新選取／切換狀態；載入／查詢資料 | 未測試 |
+| `nearby_stations.nearby_stations_page.L1169C12.GestureDetector.onHorizontalDragEnd` | nearby_stations | NearbyStationsPage | GestureDetector | Icon(directions_bus_rounded) | 水平滑動 | `onHorizontalDragEnd` | 更新選取值（ValueNotifier） | 未測試 |
+| `nearby_stations.nearby_stations_page.L1169C12.GestureDetector.onTap` | nearby_stations | NearbyStationsPage | GestureDetector | Icon(directions_bus_rounded) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onCardTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `nearby_stations.nearby_stations_page.L1178C14.NearbyStationCard.onTap` | nearby_stations | NearbyStationsPage | NearbyStationCard | Icon(directions_bus_rounded) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onCardTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `nearby_stations.nearby_stations_page.L1238C18.BusStopList.usage` | nearby_stations | NearbyStationsPage | BusStopList | {_stopName.value} | 共用元件實例 | `(實例)` | 在 NearbyStationsPage 中使用 BusStopList；其內部互動元件（見 lib/features/nearby_stations/data/pages/nearby_stations_page.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_stations_page.L1254C17.NearbyMetroStationDetail.usage` | nearby_stations | NearbyStationsPage | NearbyMetroStationDetail | (未命名 NearbyMetroStationDetail) | 共用元件實例 | `(實例)` | 在 NearbyStationsPage 中使用 NearbyMetroStationDetail；其內部互動元件（見 lib/features/nearby_stations/data/widgets/nearby_metro_section.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_stations_page.L1523C18.AppErrorView.usage` | nearby_stations | BusStopList | AppErrorView | (未命名 AppErrorView) | 共用元件實例 | `(實例)` | 在 BusStopList 中使用 AppErrorView；其內部互動元件（見 lib/core/widgets/app_error_view.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_stations_page.L1554C24.AppCustomBar.usage` | nearby_stations | BusStopList | AppCustomBar | Icon(close_rounded) | 共用元件實例 | `(實例)` | 在 BusStopList 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_stations_page.L1559C28.IconButton.onPressed` | nearby_stations | BusStopList | IconButton | Icon(close_rounded) | 點擊 | `onPressed` | 待人工確認：{if (_indexNotifier.value > 0) {_indexNotifier.value--; _NearbyStationsPageState… `destructive` ⚠️ | 未測試 |
+| `nearby_stations.nearby_stations_page.L1578C30.IconButton.onPressed` | nearby_stations | BusStopList | IconButton | Icon(refresh_rounded) | 點擊 | `onPressed` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容；載入／查詢資料 `destructive` | 未測試 |
+| `nearby_stations.nearby_stations_page.L1598C30.PopupMenuButton.inherent` | nearby_stations | BusStopList | PopupMenuButton | Icon(more_vert_rounded) | 開啟選單 | `(內建)` | 點擊開啟選單並可選擇項目 | 未測試 |
+| `nearby_stations.nearby_stations_page.L1598C30.PopupMenuButton.onSelected` | nearby_stations | BusStopList | PopupMenuButton | Icon(more_vert_rounded) | 選擇 | `onSelected` | 開啟 Dialog；開啟 QuickAlert 對話框 | 未測試 |
+| `nearby_stations.nearby_stations_page.L1680C22.TabBarView.inherent` | nearby_stations | BusStopList | TabBarView | (未命名 TabBarView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
+| `nearby_stations.nearby_stations_page.L1706C34.AppErrorView.usage` | nearby_stations | BusStopList | AppErrorView | (未命名 AppErrorView) | 共用元件實例 | `(實例)` | 在 BusStopList 中使用 AppErrorView；其內部互動元件（見 lib/core/widgets/app_error_view.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_stations_page.L1784C28.GestureDetector.onTap` | nearby_stations | BusStopList | GestureDetector | {label} | 點擊 | `onTap` | 切換分頁；捲動／移動畫面或地圖 | 未測試 |
+| `nearby_stations.nearby_stations_page.L1870C12.RefreshIndicator.onRefresh` | nearby_stations | BusStopList | RefreshIndicator | 未知 | 下拉刷新 | `onRefresh` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容；載入／查詢資料 `destructive` | 未測試 |
+| `nearby_stations.nearby_stations_page.L1899C26.InkWell.onTap` | nearby_stations | BusStopList | InkWell | 未知 | 點擊 | `onTap` | 導航至 BusTime | 未測試 |
+| `nearby_stations.nearby_stations_page.L1912C49.BusTime.usage` | nearby_stations | BusStopList | BusTime | (未命名 BusTime) | 頁面內嵌（實例） | `(實例)` | 於 BusStopList 內嵌 BusTime，其互動元件在此情境下皆可操作 | 未測試 |
+| `nearby_stations.nearby_stations_page.L2070C5.Dialog.showDialog` | nearby_stations | BusStopList | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉並回傳結果；更新選取值（ValueNotifier） `closes` | 未測試 |
+| `nearby_stations.nearby_stations_page.L2158C16.InkWell.onTap` | nearby_stations | BusStopList | InkWell | Icon(check_rounded) | 點擊 | `onTap` | 關閉並回傳結果；更新選取值（ValueNotifier） `closes` | 未測試 |
+| `nearby_stations.nearby_departures_view_model.L23C9.PeriodicRefresher.onRefresh` | nearby_stations | NearbyDeparturesViewModel | PeriodicRefresher | (未命名 PeriodicRefresher) | 下拉刷新 | `onRefresh` | 載入／查詢資料 | 未測試 |
+| `nearby_stations.nearby_fastest_section.L52C17.AppErrorView.usage` | nearby_stations | NearbyFastestSection | AppErrorView | (未命名 AppErrorView) | 共用元件實例 | `(實例)` | 在 NearbyFastestSection 中使用 AppErrorView；其內部互動元件（見 lib/core/widgets/app_error_view.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_fastest_section.L59C18._Results.onTap` | nearby_stations | NearbyFastestSection | _Results | (未命名 _Results) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `nearby_stations.nearby_fastest_section.L67C16.RefreshIndicator.onRefresh` | nearby_stations | NearbyFastestSection | RefreshIndicator | (未命名 RefreshIndicator) | 下拉刷新 | `onRefresh` | 委派：執行使用端傳入的 `refresh`（行為見各使用位置的「實例」項目） | 未測試 |
+| `nearby_stations.nearby_fastest_section.L69C18.ListView.inherent` | nearby_stations | NearbyFastestSection | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `nearby_stations.nearby_fastest_section.L147C20.AppErrorView.usage` | nearby_stations | _Results | AppErrorView | (未命名 AppErrorView) | 共用元件實例 | `(實例)` | 在 _Results 中使用 AppErrorView；其內部互動元件（見 lib/core/widgets/app_error_view.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_fastest_section.L162C13._DepartureCard.onTap` | nearby_stations | _Results | _DepartureCard | (未命名 _DepartureCard) | 點擊 | `onTap` | 待人工確認：=> onTap!(item) ⚠️ | 未測試 |
+| `nearby_stations.nearby_fastest_section.L215C12.NearbyStationCard.onTap` | nearby_stations | _DepartureCard | NearbyStationCard | 往 {destination} | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `nearby_stations.nearby_hsr_section.L31C12.SingleChildScrollView.inherent` | nearby_stations | NearbyHsrList | SingleChildScrollView | 附近 60 公里內沒有高鐵站 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `nearby_stations.nearby_hsr_section.L45C22.AppErrorView.usage` | nearby_stations | NearbyHsrList | AppErrorView | (未命名 AppErrorView) | 共用元件實例 | `(實例)` | 在 NearbyHsrList 中使用 AppErrorView；其內部互動元件（見 lib/core/widgets/app_error_view.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_hsr_section.L81C12.NearbyStationCard.onTap` | nearby_stations | NearbyHsrList | NearbyStationCard | {title} | 點擊 | `onTap` | 導航至 HsrStationPage | 未測試 |
+| `nearby_stations.nearby_hsr_section.L90C13.FavoriteStationButton.usage` | nearby_stations | NearbyHsrList | FavoriteStationButton | (未命名 FavoriteStationButton) | 共用元件實例 | `(實例)` | 在 NearbyHsrList 中使用 FavoriteStationButton；其內部互動元件（見 lib/core/widgets/favorite_station_button.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_hsr_section.L99C33.HsrStationPage.usage` | nearby_stations | NearbyHsrList | HsrStationPage | (未命名 HsrStationPage) | 頁面內嵌（實例） | `(實例)` | 於 NearbyHsrList 內嵌 HsrStationPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `nearby_stations.nearby_metro_section.L86C19.FilledButton.onPressed` | nearby_stations | NearbyMetroList | FilledButton | 重試 | 點擊 | `onPressed` | 委派：執行使用端傳入的 `onRetry`（行為見各使用位置的「實例」項目） | 未測試 |
+| `nearby_stations.nearby_metro_section.L112C17.NearbyMetroStationCard.onTap` | nearby_stations | NearbyMetroList | NearbyMetroStationCard | (未命名 NearbyMetroStationCard) | 點擊 | `onTap` | 待人工確認：=> onStationTap(catalog, s) ⚠️ | 未測試 |
+| `nearby_stations.nearby_metro_section.L143C24.MetroStationBoardViewModel.usage` | nearby_stations | NearbyMetroStationCard | MetroStationBoardViewModel | (未命名 MetroStationBoardViewModel) | 共用元件實例 | `(實例)` | 在 NearbyMetroStationCard 中使用 MetroStationBoardViewModel；其內部互動元件（見 lib/features/metro/data/state/metro_station_board_view_model.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_metro_section.L149C14._CardBody.onTap` | nearby_stations | NearbyMetroStationCard | _CardBody | (未命名 _CardBody) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `nearby_stations.nearby_metro_section.L175C12.NearbyStationCard.onTap` | nearby_stations | _CardBody | NearbyStationCard | {name} | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `nearby_stations.nearby_metro_section.L368C24.MetroStationBoardViewModel.usage` | nearby_stations | NearbyMetroStationDetail | MetroStationBoardViewModel | (未命名 MetroStationBoardViewModel) | 共用元件實例 | `(實例)` | 在 NearbyMetroStationDetail 中使用 MetroStationBoardViewModel；其內部互動元件（見 lib/features/metro/data/state/metro_station_board_view_model.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_metro_section.L375C11.AppCustomBar.usage` | nearby_stations | NearbyMetroStationDetail | AppCustomBar | Icon(close_rounded) | 共用元件實例 | `(實例)` | 在 NearbyMetroStationDetail 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_metro_section.L381C19.IconButton.onPressed` | nearby_stations | NearbyMetroStationDetail | IconButton | Icon(close_rounded) | 點擊 | `onPressed` | 委派：執行使用端傳入的 `onClose`（行為見各使用位置的「實例」項目） | 未測試 |
+| `nearby_stations.nearby_metro_section.L390C20.ListView.inherent` | nearby_stations | NearbyMetroStationDetail | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `nearby_stations.nearby_metro_section.L419C17.MetroStationBoardSection.usage` | nearby_stations | NearbyMetroStationDetail | MetroStationBoardSection | (未命名 MetroStationBoardSection) | 共用元件實例 | `(實例)` | 在 NearbyMetroStationDetail 中使用 MetroStationBoardSection；其內部互動元件（見 lib/features/metro/data/widgets/metro_station_board_section.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_metro_section.L433C52.FavoriteStationButton.usage` | nearby_stations | (top-level) | FavoriteStationButton | (未命名 FavoriteStationButton) | 共用元件實例 | `(實例)` | 在 (top-level) 中使用 FavoriteStationButton；其內部互動元件（見 lib/core/widgets/favorite_station_button.dart）在此頁面情境可正常運作 | 未測試 |
+| `nearby_stations.nearby_station_card.L53C16.InkWell.onTap` | nearby_stations | NearbyStationCard | InkWell | Icon(chevron_right_rounded) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
 
 ### notification（4）
 
 | Widget ID | Feature | Page | Widget Type | Widget Name | Interaction | Callback | Expected Behavior | Test Status |
 |---|---|---|---|---|---|---|---|---|
-| `notification.notification_page.L35C15.AppCustomBar.usage` | notification | NotificationPage | AppCustomBar | 通知中心 | 共用元件實例 | `(實例)` | 在 NotificationPage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `notification.notification_page.L55C14.SingleChildScrollView.inherent` | notification | NotificationPage | SingleChildScrollView | 暫無新通知 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `notification.notification_page.L131C18.ListView.inherent` | notification | NotificationPage | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `notification.notification_page.L208C16.InkWell.onTap` | notification | NotificationPage | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 待人工確認：=> _handleNotificationTap(notification) ⚠️ | 未測試 |
+| `notification.notification_page.L56C15.AppCustomBar.usage` | notification | NotificationPage | AppCustomBar | 通知中心 | 共用元件實例 | `(實例)` | 在 NotificationPage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `notification.notification_page.L76C14.SingleChildScrollView.inherent` | notification | NotificationPage | SingleChildScrollView | 暫無新通知 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `notification.notification_page.L152C18.ListView.inherent` | notification | NotificationPage | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `notification.notification_page.L229C16.InkWell.onTap` | notification | NotificationPage | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 待人工確認：=> _handleNotificationTap(notification) ⚠️ | 未測試 |
 
 ### parking（23）
 
@@ -650,77 +682,80 @@
 | `profile.taiwan_cities_page.L77C13.GridView.inherent` | profile | TaiwanCitiesPage | GridView | (未命名 GridView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
 | `profile.taiwan_cities_page.L165C22.GestureDetector.onTap` | profile | TaiwanCitiesPage | GestureDetector | Icon(beenhere_rounded) | 點擊 | `onTap` | 開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
 
-### railway（186）
+### railway（197）
 
 | Widget ID | Feature | Page | Widget Type | Widget Name | Interaction | Callback | Expected Behavior | Test Status |
 |---|---|---|---|---|---|---|---|---|
-| `railway.commute_page.L124C12.RefreshIndicator.onRefresh` | railway | Commute | RefreshIndicator | (未命名 RefreshIndicator) | 下拉刷新 | `onRefresh` | 呼叫 RailwayProvider.loadSchedules()；更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料 | 未測試 |
-| `railway.commute_page.L129C13.ListView.inherent` | railway | Commute | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `railway.commute_page.L143C14.SingleChildScrollView.inherent` | railway | Commute | SingleChildScrollView | 還沒有規劃的行程 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `railway.commute_page.L165C13.ElevatedButton.onPressed` | railway | Commute | ElevatedButton | 新增行程 | 點擊 | `onPressed` | 待人工確認：空回呼（無動作） ⚠️ | 未測試 |
-| `railway.commute_page.L187C12.Dialog.showDialog` | railway | Commute | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；開啟 SnackBar；關閉並回傳結果；呼叫 RailwayProvider.removeSchedule()；更新選取／切換狀態；載入／查詢資料 `destructive,closes` | 未測試 |
-| `railway.commute_page.L304C30.ElevatedButton.onPressed` | railway | Commute | ElevatedButton | 關閉 | 點擊 | `onPressed` | 關閉目前頁面／對話框 `closes` | 未測試 |
-| `railway.commute_page.L339C12.InkWell.onTap` | railway | Commute | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 開啟 Dialog；開啟 SnackBar；關閉並回傳結果；呼叫 RailwayProvider.removeSchedule()；呼叫 RailwayProvider.loadSchedules()；更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料 `destructive,closes` | 未測試 |
-| `railway.commute_page.L352C43.SnackBar.showSnackBar` | railway | Commute | SnackBar | 行程錯誤！ | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「行程錯誤！」 | 未測試 |
-| `railway.commute_page.L356C43.SnackBar.showSnackBar` | railway | Commute | SnackBar | 行程刪除成功！ | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「行程刪除成功！」 | 未測試 |
-| `railway.commute_page.L359C43.SnackBar.showSnackBar` | railway | Commute | SnackBar | 行程刪除失败。 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「行程刪除失败。」 | 未測試 |
-| `railway.commute_page.L366C11.Dialog.showDialog` | railway | Commute | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉目前頁面／對話框；更新選取／切換狀態 `closes` | 未測試 |
-| `railway.commute_page.L476C36.ElevatedButton.onPressed` | railway | Commute | ElevatedButton | 關閉 | 點擊 | `onPressed` | 關閉目前頁面／對話框 `closes` | 未測試 |
-| `railway.commute_page.L574C18.InkWell.onLongPress` | railway | Commute | InkWell | 未知路線 | 長按 | `onLongPress` | 開啟 Dialog；關閉目前頁面／對話框；更新選取／切換狀態 `destructive,closes` | 未測試 |
-| `railway.commute_page.L574C18.InkWell.onTap` | railway | Commute | InkWell | 未知路線 | 點擊 | `onTap` | 導航至 BusTime；開啟 SnackBar；載入／查詢資料 | 未測試 |
-| `railway.commute_page.L587C49.SnackBar.showSnackBar` | railway | Commute | SnackBar | 獲取公車路線資料失敗，請稍後再試 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「獲取公車路線資料失敗，請稍後再試」 | 未測試 |
-| `railway.commute_page.L595C43.BusTime.usage` | railway | Commute | BusTime | (未命名 BusTime) | 頁面內嵌（實例） | `(實例)` | 於 Commute 內嵌 BusTime，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.commute_page.L740C5.Dialog.showDialog` | railway | Commute | Dialog | 更新失敗。 | 彈出視窗 | `showDialog` | 開啟 Dialog「更新失敗。」；開啟 Dialog；開啟 SnackBar；關閉並回傳結果；呼叫 RailwayProvider.updateSchedule() `closes` | 未測試 |
-| `railway.commute_page.L778C17.TextField.inherent` | railway | Commute | TextField | 請輸入座位號 | 輸入 | `(內建)` | 可輸入文字並顯示；各類輸入不崩潰 | 未測試 |
-| `railway.commute_page.L803C30.ElevatedButton.onPressed` | railway | Commute | ElevatedButton | 取消 | 點擊 | `onPressed` | 關閉並回傳結果 `closes` | 未測試 |
-| `railway.commute_page.L824C30.ElevatedButton.onPressed` | railway | Commute | ElevatedButton | 確認 | 點擊 | `onPressed` | 開啟 SnackBar；關閉並回傳結果；呼叫 RailwayProvider.updateSchedule() `closes` | 未測試 |
-| `railway.commute_page.L841C61.SnackBar.showSnackBar` | railway | Commute | SnackBar | 更新失敗。 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「更新失敗。」 | 未測試 |
-| `railway.commute_page.L847C61.SnackBar.showSnackBar` | railway | Commute | SnackBar | 更新成功！ | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「更新成功！」 | 未測試 |
-| `railway.commute_page.L853C61.SnackBar.showSnackBar` | railway | Commute | SnackBar | 更新失敗。 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「更新失敗。」 | 未測試 |
-| `railway.commute_page.L910C18.InkWell.onLongPress` | railway | Commute | InkWell | (未命名 InkWell) | 長按 | `onLongPress` | 開啟 Dialog；關閉目前頁面／對話框；更新選取／切換狀態 `destructive,closes` | 未測試 |
-| `railway.commute_page.L910C18.InkWell.onTap` | railway | Commute | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 導航至 TrainSchedulePage、HSRSchedulePage；呼叫 RailwayProvider.thsrTrain() | 未測試 |
-| `railway.commute_page.L923C43.TrainSchedulePage.usage` | railway | Commute | TrainSchedulePage | (未命名 TrainSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 Commute 內嵌 TrainSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.commute_page.L934C43.HSRSchedulePage.usage` | railway | Commute | HSRSchedulePage | (未命名 HSRSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 Commute 內嵌 HSRSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.commute_page.L1148C12.GestureDetector.onTap` | railway | Commute | GestureDetector | 填寫座位 | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
-| `railway.commute_page.L1275C9.CustomBottomNavigationBar.onTap` | railway | Commute | CustomBottomNavigationBar | (未命名 CustomBottomNavigationBar) | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；捲動／移動畫面或地圖 | 未測試 |
-| `railway.commute_page.L1280C18.PageView.onPageChanged` | railway | Commute | PageView | (未命名 PageView) | 左右滑動切頁 | `onPageChanged` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
-| `railway.commute_page.L1346C12.GestureDetector.onTap` | railway | CustomBottomNavigationBar | GestureDetector | (未命名 GestureDetector) | 點擊 | `onTap` | 待人工確認：=> onTap(index) ⚠️ | 未測試 |
-| `railway.hsr_page.L84C15.AppCustomBar.usage` | railway | HSR | AppCustomBar | 高鐵查詢系統 | 共用元件實例 | `(實例)` | 在 HSR 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `railway.hsr_page.L86C17.TabBar.inherent` | railway | HSR | TabBar | (未命名 TabBar) | 分頁切換 | `(內建)` | 點擊分頁切換內容 | 未測試 |
-| `railway.hsr_page.L99C13.TabBarView.inherent` | railway | HSR | TabBarView | (未命名 TabBarView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
-| `railway.hsr_page.L102C11.TripNumberSearchPage.usage` | railway | HSR | TripNumberSearchPage | (未命名 TripNumberSearchPage) | 頁面內嵌（實例） | `(實例)` | 於 HSR 內嵌 TripNumberSearchPage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.hsr_page.L103C11.RouteSearchPage.usage` | railway | HSR | RouteSearchPage | (未命名 RouteSearchPage) | 頁面內嵌（實例） | `(實例)` | 於 HSR 內嵌 RouteSearchPage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.hsr_page.L107C11.StationSearchPage.usage` | railway | HSR | StationSearchPage | (未命名 StationSearchPage) | 頁面內嵌（實例） | `(實例)` | 於 HSR 內嵌 StationSearchPage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.hsr_page.L148C26.DatePicker.showDatePicker` | railway | TripNumberSearchPage | DatePicker | (showDatePicker) | 彈出視窗 | `showDatePicker` | 開啟 DatePicker；開啟 DatePicker | 未測試 |
-| `railway.hsr_page.L186C16.SingleChildScrollView.inherent` | railway | TripNumberSearchPage | SingleChildScrollView | 高鐵車次查詢 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `railway.hsr_page.L212C30.TextField.onChanged` | railway | TripNumberSearchPage | TextField | 輸入高鐵車次，例如：1110 | 輸入 | `onChanged` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
-| `railway.hsr_page.L252C30.InkWell.onTap` | railway | TripNumberSearchPage | InkWell | Icon(calendar_today_rounded) | 點擊 | `onTap` | 開啟 DatePicker；更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
-| `railway.hsr_page.L299C21.ƒ_buildPrimaryButton.onTap` | railway | TripNumberSearchPage | ƒ_buildPrimaryButton | 立即查詢 | 點擊 | `onTap` | 導航至 HSRSchedulePage；開啟 SnackBar；呼叫 RailwayProvider.thsrTrain() | 未測試 |
-| `railway.hsr_page.L321C61.HSRSchedulePage.usage` | railway | TripNumberSearchPage | HSRSchedulePage | (未命名 HSRSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 TripNumberSearchPage 內嵌 HSRSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.hsr_page.L366C45.ƒ_buildChip.onTap` | railway | TripNumberSearchPage | ƒ_buildChip | {context} | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
-| `railway.hsr_page.L414C30.DatePicker.showDatePicker` | railway | RouteSearchPage | DatePicker | (showDatePicker) | 彈出視窗 | `showDatePicker` | 開啟 DatePicker；開啟 DatePicker | 未測試 |
-| `railway.hsr_page.L441C30.TimePicker.showTimePicker` | railway | RouteSearchPage | TimePicker | (showTimePicker) | 彈出視窗 | `showTimePicker` | 開啟 TimePicker；開啟 TimePicker | 未測試 |
-| `railway.hsr_page.L515C28.StationDialog.usage` | railway | RouteSearchPage | StationDialog | {context} | 共用元件實例 | `(實例)` | 在 RouteSearchPage 中使用 StationDialog；其內部互動元件（見 lib/features/railway/data/widgets/train_station_dialog.dart）在此頁面情境可正常運作 | 未測試 |
-| `railway.hsr_page.L545C16.SingleChildScrollView.inherent` | railway | RouteSearchPage | SingleChildScrollView | 高鐵站站查詢 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `railway.hsr_page.L561C21._PickerTile.onTap` | railway | RouteSearchPage | _PickerTile | 出發站 | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
-| `railway.hsr_page.L573C30.IconButton.onPressed` | railway | RouteSearchPage | IconButton | Icon(swap_vert_rounded) | 點擊 | `onPressed` | 開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
-| `railway.hsr_page.L596C21._PickerTile.onTap` | railway | RouteSearchPage | _PickerTile | 到達站 | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
-| `railway.hsr_page.L606C21._PickerTile.onTap` | railway | RouteSearchPage | _PickerTile | 出發時間 | 點擊 | `onTap` | 開啟 DatePicker；開啟 TimePicker；更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
-| `railway.hsr_page.L616C21.ƒ_buildPrimaryButton.onTap` | railway | RouteSearchPage | ƒ_buildPrimaryButton | 查詢班次 | 點擊 | `onTap` | 導航至 RoutePage；開啟 SnackBar | 未測試 |
-| `railway.hsr_page.L631C51.RoutePage.usage` | railway | RouteSearchPage | RoutePage | (未命名 RoutePage) | 頁面內嵌（實例） | `(實例)` | 於 RouteSearchPage 內嵌 RoutePage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.hsr_page.L742C28.StationDialog.usage` | railway | StationSearchPage | StationDialog | {context} | 共用元件實例 | `(實例)` | 在 StationSearchPage 中使用 StationDialog；其內部互動元件（見 lib/features/railway/data/widgets/train_station_dialog.dart）在此頁面情境可正常運作 | 未測試 |
-| `railway.hsr_page.L759C16.SingleChildScrollView.inherent` | railway | StationSearchPage | SingleChildScrollView | 高鐵車站查詢 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `railway.hsr_page.L775C21._PickerTile.onTap` | railway | StationSearchPage | _PickerTile | 高鐵車站 | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
-| `railway.hsr_page.L784C21.ƒ_buildPrimaryButton.onTap` | railway | StationSearchPage | ƒ_buildPrimaryButton | 查詢車站 | 點擊 | `onTap` | 開啟外部連結 `external` | 未測試 |
-| `railway.hsr_page.L826C42.ƒ_buildChip.onTap` | railway | StationSearchPage | ƒ_buildChip | {context} | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
-| `railway.hsr_page.L901C15.AppCustomBar.usage` | railway | RoutePage | AppCustomBar | (未命名 AppCustomBar) | 共用元件實例 | `(實例)` | 在 RoutePage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `railway.hsr_page.L995C24.ScrollablePositionedList.inherent` | railway | RoutePage | ScrollablePositionedList | (未命名 ScrollablePositionedList) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `railway.hsr_page.L1256C16.InkWell.onTap` | railway | RoutePage | InkWell | Icon(train_rounded) | 點擊 | `onTap` | 導航至 HSRSchedulePage；呼叫 RailwayProvider.thsrTrain() | 未測試 |
-| `railway.hsr_page.L1266C39.HSRSchedulePage.usage` | railway | RoutePage | HSRSchedulePage | (未命名 HSRSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 RoutePage 內嵌 HSRSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.hsr_page.L1547C14.InkWell.onTap` | railway | _PickerTile | InkWell | Icon(check_rounded) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
-| `railway.hsr_page.L1701C16.InkWell.onTap` | railway | (top-level) | InkWell | Icon(search_rounded) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
-| `railway.hsr_page.L1802C12.InkWell.onTap` | railway | (top-level) | InkWell | {label} | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
-| `railway.hsr_page.L1831C33.SnackBar.showSnackBar` | railway | (top-level) | SnackBar | (ScaffoldMessenger.of(context)showSnackBar) | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息 | 未測試 |
+| `railway.commute_page.L118C12.RefreshIndicator.onRefresh` | railway | Commute | RefreshIndicator | (未命名 RefreshIndicator) | 下拉刷新 | `onRefresh` | 呼叫 RailwayProvider.loadSchedules()；更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料 | 未測試 |
+| `railway.commute_page.L123C13.ListView.inherent` | railway | Commute | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.commute_page.L137C14.SingleChildScrollView.inherent` | railway | Commute | SingleChildScrollView | 還沒有規劃的行程 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.commute_page.L159C13.ElevatedButton.onPressed` | railway | Commute | ElevatedButton | 新增行程 | 點擊 | `onPressed` | 待人工確認：空回呼（無動作） ⚠️ | 未測試 |
+| `railway.commute_page.L181C12.Dialog.showDialog` | railway | Commute | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；開啟 SnackBar；關閉並回傳結果；呼叫 RailwayProvider.removeSchedule()；更新選取／切換狀態；載入／查詢資料 `destructive,closes` | 未測試 |
+| `railway.commute_page.L298C30.ElevatedButton.onPressed` | railway | Commute | ElevatedButton | 關閉 | 點擊 | `onPressed` | 關閉目前頁面／對話框 `closes` | 未測試 |
+| `railway.commute_page.L333C12.InkWell.onTap` | railway | Commute | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 開啟 Dialog；開啟 SnackBar；關閉並回傳結果；呼叫 RailwayProvider.removeSchedule()；呼叫 RailwayProvider.loadSchedules()；更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料 `destructive,closes` | 未測試 |
+| `railway.commute_page.L346C43.SnackBar.showSnackBar` | railway | Commute | SnackBar | 行程錯誤！ | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「行程錯誤！」 | 未測試 |
+| `railway.commute_page.L350C43.SnackBar.showSnackBar` | railway | Commute | SnackBar | 行程刪除成功！ | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「行程刪除成功！」 | 未測試 |
+| `railway.commute_page.L353C43.SnackBar.showSnackBar` | railway | Commute | SnackBar | 行程刪除失败。 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「行程刪除失败。」 | 未測試 |
+| `railway.commute_page.L360C11.Dialog.showDialog` | railway | Commute | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉目前頁面／對話框；更新選取／切換狀態 `closes` | 未測試 |
+| `railway.commute_page.L470C36.ElevatedButton.onPressed` | railway | Commute | ElevatedButton | 關閉 | 點擊 | `onPressed` | 關閉目前頁面／對話框 `closes` | 未測試 |
+| `railway.commute_page.L568C18.InkWell.onLongPress` | railway | Commute | InkWell | 未知路線 | 長按 | `onLongPress` | 開啟 Dialog；關閉目前頁面／對話框；更新選取／切換狀態 `destructive,closes` | 未測試 |
+| `railway.commute_page.L568C18.InkWell.onTap` | railway | Commute | InkWell | 未知路線 | 點擊 | `onTap` | 導航至 BusTime；開啟 SnackBar；載入／查詢資料 | 未測試 |
+| `railway.commute_page.L581C49.SnackBar.showSnackBar` | railway | Commute | SnackBar | 獲取公車路線資料失敗，請稍後再試 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「獲取公車路線資料失敗，請稍後再試」 | 未測試 |
+| `railway.commute_page.L589C43.BusTime.usage` | railway | Commute | BusTime | (未命名 BusTime) | 頁面內嵌（實例） | `(實例)` | 於 Commute 內嵌 BusTime，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.commute_page.L734C5.Dialog.showDialog` | railway | Commute | Dialog | 更新失敗。 | 彈出視窗 | `showDialog` | 開啟 Dialog「更新失敗。」；開啟 Dialog；開啟 SnackBar；關閉並回傳結果；呼叫 RailwayProvider.updateSchedule() `closes` | 未測試 |
+| `railway.commute_page.L772C17.TextField.inherent` | railway | Commute | TextField | 請輸入座位號 | 輸入 | `(內建)` | 可輸入文字並顯示；各類輸入不崩潰 | 未測試 |
+| `railway.commute_page.L797C30.ElevatedButton.onPressed` | railway | Commute | ElevatedButton | 取消 | 點擊 | `onPressed` | 關閉並回傳結果 `closes` | 未測試 |
+| `railway.commute_page.L818C30.ElevatedButton.onPressed` | railway | Commute | ElevatedButton | 確認 | 點擊 | `onPressed` | 開啟 SnackBar；關閉並回傳結果；呼叫 RailwayProvider.updateSchedule() `closes` | 未測試 |
+| `railway.commute_page.L835C61.SnackBar.showSnackBar` | railway | Commute | SnackBar | 更新失敗。 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「更新失敗。」 | 未測試 |
+| `railway.commute_page.L841C61.SnackBar.showSnackBar` | railway | Commute | SnackBar | 更新成功！ | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「更新成功！」 | 未測試 |
+| `railway.commute_page.L847C61.SnackBar.showSnackBar` | railway | Commute | SnackBar | 更新失敗。 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「更新失敗。」 | 未測試 |
+| `railway.commute_page.L904C18.InkWell.onLongPress` | railway | Commute | InkWell | (未命名 InkWell) | 長按 | `onLongPress` | 開啟 Dialog；關閉目前頁面／對話框；更新選取／切換狀態 `destructive,closes` | 未測試 |
+| `railway.commute_page.L904C18.InkWell.onTap` | railway | Commute | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 導航至 TrainSchedulePage、HSRSchedulePage；呼叫 RailwayProvider.thsrTrain() | 未測試 |
+| `railway.commute_page.L917C43.TrainSchedulePage.usage` | railway | Commute | TrainSchedulePage | (未命名 TrainSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 Commute 內嵌 TrainSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.commute_page.L928C43.HSRSchedulePage.usage` | railway | Commute | HSRSchedulePage | (未命名 HSRSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 Commute 內嵌 HSRSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.commute_page.L1142C12.GestureDetector.onTap` | railway | Commute | GestureDetector | 填寫座位 | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `railway.commute_page.L1269C9.CustomBottomNavigationBar.onTap` | railway | Commute | CustomBottomNavigationBar | (未命名 CustomBottomNavigationBar) | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；捲動／移動畫面或地圖 | 未測試 |
+| `railway.commute_page.L1274C18.PageView.onPageChanged` | railway | Commute | PageView | (未命名 PageView) | 左右滑動切頁 | `onPageChanged` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
+| `railway.commute_page.L1340C12.GestureDetector.onTap` | railway | CustomBottomNavigationBar | GestureDetector | (未命名 GestureDetector) | 點擊 | `onTap` | 待人工確認：=> onTap(index) ⚠️ | 未測試 |
+| `railway.hsr_page.L88C15.AppCustomBar.usage` | railway | HSR | AppCustomBar | 高鐵查詢系統 | 共用元件實例 | `(實例)` | 在 HSR 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.hsr_page.L90C17.TabBar.inherent` | railway | HSR | TabBar | (未命名 TabBar) | 分頁切換 | `(內建)` | 點擊分頁切換內容 | 未測試 |
+| `railway.hsr_page.L103C13.TabBarView.inherent` | railway | HSR | TabBarView | (未命名 TabBarView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
+| `railway.hsr_page.L106C11.TripNumberSearchPage.usage` | railway | HSR | TripNumberSearchPage | (未命名 TripNumberSearchPage) | 頁面內嵌（實例） | `(實例)` | 於 HSR 內嵌 TripNumberSearchPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.hsr_page.L107C11.RouteSearchPage.usage` | railway | HSR | RouteSearchPage | (未命名 RouteSearchPage) | 頁面內嵌（實例） | `(實例)` | 於 HSR 內嵌 RouteSearchPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.hsr_page.L111C11.StationSearchPage.usage` | railway | HSR | StationSearchPage | (未命名 StationSearchPage) | 頁面內嵌（實例） | `(實例)` | 於 HSR 內嵌 StationSearchPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.hsr_page.L152C26.DatePicker.showDatePicker` | railway | TripNumberSearchPage | DatePicker | (showDatePicker) | 彈出視窗 | `showDatePicker` | 開啟 DatePicker；開啟 DatePicker | 未測試 |
+| `railway.hsr_page.L190C16.SingleChildScrollView.inherent` | railway | TripNumberSearchPage | SingleChildScrollView | 高鐵車次查詢 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.hsr_page.L216C30.TextField.onChanged` | railway | TripNumberSearchPage | TextField | 輸入高鐵車次，例如：1110 | 輸入 | `onChanged` | 更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
+| `railway.hsr_page.L256C30.InkWell.onTap` | railway | TripNumberSearchPage | InkWell | Icon(calendar_today_rounded) | 點擊 | `onTap` | 開啟 DatePicker；更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
+| `railway.hsr_page.L303C21.ƒ_buildPrimaryButton.onTap` | railway | TripNumberSearchPage | ƒ_buildPrimaryButton | 立即查詢 | 點擊 | `onTap` | 導航至 HSRSchedulePage；開啟 SnackBar；呼叫 RailwayProvider.thsrTrain() | 未測試 |
+| `railway.hsr_page.L325C61.HSRSchedulePage.usage` | railway | TripNumberSearchPage | HSRSchedulePage | (未命名 HSRSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 TripNumberSearchPage 內嵌 HSRSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.hsr_page.L370C45.ƒ_buildChip.onTap` | railway | TripNumberSearchPage | ƒ_buildChip | {context} | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
+| `railway.hsr_page.L418C30.DatePicker.showDatePicker` | railway | RouteSearchPage | DatePicker | (showDatePicker) | 彈出視窗 | `showDatePicker` | 開啟 DatePicker；開啟 DatePicker | 未測試 |
+| `railway.hsr_page.L445C30.TimePicker.showTimePicker` | railway | RouteSearchPage | TimePicker | (showTimePicker) | 彈出視窗 | `showTimePicker` | 開啟 TimePicker；開啟 TimePicker | 未測試 |
+| `railway.hsr_page.L519C28.StationDialog.usage` | railway | RouteSearchPage | StationDialog | {context} | 共用元件實例 | `(實例)` | 在 RouteSearchPage 中使用 StationDialog；其內部互動元件（見 lib/features/railway/data/widgets/train_station_dialog.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.hsr_page.L549C16.SingleChildScrollView.inherent` | railway | RouteSearchPage | SingleChildScrollView | 高鐵站站查詢 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.hsr_page.L565C21._PickerTile.onTap` | railway | RouteSearchPage | _PickerTile | 出發站 | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
+| `railway.hsr_page.L577C30.IconButton.onPressed` | railway | RouteSearchPage | IconButton | Icon(swap_vert_rounded) | 點擊 | `onPressed` | 開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
+| `railway.hsr_page.L600C21._PickerTile.onTap` | railway | RouteSearchPage | _PickerTile | 到達站 | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
+| `railway.hsr_page.L610C21._PickerTile.onTap` | railway | RouteSearchPage | _PickerTile | 出發時間 | 點擊 | `onTap` | 開啟 DatePicker；開啟 TimePicker；更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
+| `railway.hsr_page.L620C21.ƒ_buildPrimaryButton.onTap` | railway | RouteSearchPage | ƒ_buildPrimaryButton | 查詢班次 | 點擊 | `onTap` | 導航至 RoutePage；開啟 SnackBar | 未測試 |
+| `railway.hsr_page.L635C51.RoutePage.usage` | railway | RouteSearchPage | RoutePage | (未命名 RoutePage) | 頁面內嵌（實例） | `(實例)` | 於 RouteSearchPage 內嵌 RoutePage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.hsr_page.L760C23.HsrStationPage.usage` | railway | StationSearchPage | HsrStationPage | (未命名 HsrStationPage) | 頁面內嵌（實例） | `(實例)` | 於 StationSearchPage 內嵌 HsrStationPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.hsr_page.L770C28.StationDialog.usage` | railway | StationSearchPage | StationDialog | {context} | 共用元件實例 | `(實例)` | 在 StationSearchPage 中使用 StationDialog；其內部互動元件（見 lib/features/railway/data/widgets/train_station_dialog.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.hsr_page.L787C16.SingleChildScrollView.inherent` | railway | StationSearchPage | SingleChildScrollView | 高鐵車站查詢 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.hsr_page.L803C21._PickerTile.onTap` | railway | StationSearchPage | _PickerTile | 高鐵車站 | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
+| `railway.hsr_page.L812C21.ƒ_buildPrimaryButton.onTap` | railway | StationSearchPage | ƒ_buildPrimaryButton | 查詢車站 | 點擊 | `onTap` | 開啟外部連結 `external` | 未測試 |
+| `railway.hsr_page.L824C36.OutlinedButton.onPressed` | railway | StationSearchPage | OutlinedButton | 查看本站時刻 | 點擊 | `onPressed` | 導航至 HsrStationPage；更新選取／切換狀態 | 未測試 |
+| `railway.hsr_page.L830C27.FavoriteStationButton.usage` | railway | StationSearchPage | FavoriteStationButton | (未命名 FavoriteStationButton) | 共用元件實例 | `(實例)` | 在 StationSearchPage 中使用 FavoriteStationButton；其內部互動元件（見 lib/core/widgets/favorite_station_button.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.hsr_page.L876C42.ƒ_buildChip.onTap` | railway | StationSearchPage | ƒ_buildChip | {context} | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
+| `railway.hsr_page.L954C15.AppCustomBar.usage` | railway | RoutePage | AppCustomBar | (未命名 AppCustomBar) | 共用元件實例 | `(實例)` | 在 RoutePage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.hsr_page.L1048C24.ScrollablePositionedList.inherent` | railway | RoutePage | ScrollablePositionedList | (未命名 ScrollablePositionedList) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.hsr_page.L1309C16.InkWell.onTap` | railway | RoutePage | InkWell | Icon(train_rounded) | 點擊 | `onTap` | 導航至 HSRSchedulePage；呼叫 RailwayProvider.thsrTrain() | 未測試 |
+| `railway.hsr_page.L1319C39.HSRSchedulePage.usage` | railway | RoutePage | HSRSchedulePage | (未命名 HSRSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 RoutePage 內嵌 HSRSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.hsr_page.L1600C14.InkWell.onTap` | railway | _PickerTile | InkWell | Icon(check_rounded) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `railway.hsr_page.L1754C16.InkWell.onTap` | railway | (top-level) | InkWell | Icon(search_rounded) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `railway.hsr_page.L1855C12.InkWell.onTap` | railway | (top-level) | InkWell | {label} | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `railway.hsr_page.L1884C33.SnackBar.showSnackBar` | railway | (top-level) | SnackBar | (ScaffoldMessenger.of(context)showSnackBar) | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息 | 未測試 |
 | `railway.hsr_schedule_page.L44C15.AppCustomBar.usage` | railway | HSRSchedulePage | AppCustomBar | 高鐵列車時刻表 | 共用元件實例 | `(實例)` | 在 HSRSchedulePage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
 | `railway.hsr_schedule_page.L50C20.IconButton.onPressed` | railway | HSRSchedulePage | IconButton | Icon(add_rounded) | 點擊 | `onPressed` | 開啟 Dialog；開啟 SnackBar；更新選取／切換狀態；載入／查詢資料 | 未測試 |
 | `railway.hsr_schedule_page.L57C38.Dialog.showDialog` | railway | HSRSchedulePage | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；更新選取／切換狀態 | 未測試 |
@@ -733,89 +768,97 @@
 | `railway.hsr_schedule_page.L214C5.Dialog.showDialog` | railway | HSRSchedulePage | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉並回傳結果 `closes` | 未測試 |
 | `railway.hsr_schedule_page.L225C20.SingleChildScrollView.inherent` | railway | HSRSchedulePage | SingleChildScrollView | 台灣高鐵700T | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
 | `railway.hsr_schedule_page.L297C28.TextButton.onPressed` | railway | HSRSchedulePage | TextButton | 關閉 | 點擊 | `onPressed` | 關閉並回傳結果 `closes` | 未測試 |
-| `railway.train_page.L105C15.AppCustomBar.usage` | railway | Train | AppCustomBar | 火車查詢系統 | 共用元件實例 | `(實例)` | 在 Train 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `railway.train_page.L134C17.TabBar.inherent` | railway | Train | TabBar | (未命名 TabBar) | 分頁切換 | `(內建)` | 點擊分頁切換內容 | 未測試 |
-| `railway.train_page.L151C13.TabBarView.inherent` | railway | Train | TabBarView | (未命名 TabBarView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
-| `railway.train_page.L154C11.TripNumberSearchPage.usage` | railway | Train | TripNumberSearchPage | (未命名 TripNumberSearchPage) | 頁面內嵌（實例） | `(實例)` | 於 Train 內嵌 TripNumberSearchPage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.train_page.L155C11.RouteSearchPage.usage` | railway | Train | RouteSearchPage | (未命名 RouteSearchPage) | 頁面內嵌（實例） | `(實例)` | 於 Train 內嵌 RouteSearchPage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.train_page.L159C11.StationSearchPage.usage` | railway | Train | StationSearchPage | (未命名 StationSearchPage) | 頁面內嵌（實例） | `(實例)` | 於 Train 內嵌 StationSearchPage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.train_page.L199C36.DatePicker.showDatePicker` | railway | TripNumberSearchPage | DatePicker | (showDatePicker) | 彈出視窗 | `showDatePicker` | 開啟 DatePicker；開啟 DatePicker | 未測試 |
-| `railway.train_page.L241C16.SingleChildScrollView.inherent` | railway | TripNumberSearchPage | SingleChildScrollView | 車次查詢 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `railway.train_page.L288C32.TextField.inherent` | railway | TripNumberSearchPage | TextField | 輸入車次號碼，例如：101 | 輸入 | `(內建)` | 可輸入文字並顯示；各類輸入不崩潰 | 未測試 |
-| `railway.train_page.L311C32.InkWell.onTap` | railway | TripNumberSearchPage | InkWell | Icon(calendar_today_rounded) | 點擊 | `onTap` | 開啟 DatePicker；更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
-| `railway.train_page.L364C34.InkWell.onTap` | railway | TripNumberSearchPage | InkWell | 立即查詢 | 點擊 | `onTap` | 導航至 TrainSchedulePage；開啟 SnackBar；呼叫 RailwayProvider.traTrain()；更新選取／切換狀態 | 未測試 |
-| `railway.train_page.L367C63.SnackBar.showSnackBar` | railway | TripNumberSearchPage | SnackBar | 請輸入車次號碼 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「請輸入車次號碼」 | 未測試 |
-| `railway.train_page.L382C63.SnackBar.showSnackBar` | railway | TripNumberSearchPage | SnackBar | 請輸入有效的車次編號 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「請輸入有效的車次編號」 | 未測試 |
-| `railway.train_page.L401C65.SnackBar.showSnackBar` | railway | TripNumberSearchPage | SnackBar | 查無此車次資訊 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「查無此車次資訊」 | 未測試 |
-| `railway.train_page.L416C61.TrainSchedulePage.usage` | railway | TripNumberSearchPage | TrainSchedulePage | (未命名 TrainSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 TripNumberSearchPage 內嵌 TrainSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.train_page.L426C63.SnackBar.showSnackBar` | railway | TripNumberSearchPage | SnackBar | (ScaffoldMessenger.of(context)showSnackBar) | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息 | 未測試 |
-| `railway.train_page.L606C30.DatePicker.showDatePicker` | railway | RouteSearchPage | DatePicker | (showDatePicker) | 彈出視窗 | `showDatePicker` | 開啟 DatePicker；開啟 DatePicker | 未測試 |
-| `railway.train_page.L631C30.TimePicker.showTimePicker` | railway | RouteSearchPage | TimePicker | (showTimePicker) | 彈出視窗 | `showTimePicker` | 開啟 TimePicker；開啟 TimePicker | 未測試 |
-| `railway.train_page.L643C37.SnackBar.showSnackBar` | railway | RouteSearchPage | SnackBar | 不能選擇過去的時間，請重新選擇。 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「不能選擇過去的時間，請重新選擇。」 | 未測試 |
-| `railway.train_page.L673C39.SnackBar.showSnackBar` | railway | RouteSearchPage | SnackBar | 出發地和目的地不能相同 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「出發地和目的地不能相同」 | 未測試 |
-| `railway.train_page.L698C14.InkWell.onTap` | railway | RouteSearchPage | InkWell | Icon(check_rounded) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
-| `railway.train_page.L774C16.SingleChildScrollView.inherent` | railway | RouteSearchPage | SingleChildScrollView | 站站查詢 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `railway.train_page.L815C23.ƒ_buildPickerTile.onTap` | railway | RouteSearchPage | ƒ_buildPickerTile | 出發地 | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
-| `railway.train_page.L826C37.StationDialog.usage` | railway | RouteSearchPage | StationDialog | {context} | 共用元件實例 | `(實例)` | 在 RouteSearchPage 中使用 StationDialog；其內部互動元件（見 lib/features/railway/data/widgets/train_station_dialog.dart）在此頁面情境可正常運作 | 未測試 |
-| `railway.train_page.L847C32.IconButton.onPressed` | railway | RouteSearchPage | IconButton | Icon(swap_vert_rounded) | 點擊 | `onPressed` | 開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
-| `railway.train_page.L866C23.ƒ_buildPickerTile.onTap` | railway | RouteSearchPage | ƒ_buildPickerTile | 目的地 | 點擊 | `onTap` | 開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
-| `railway.train_page.L877C37.StationDialog.usage` | railway | RouteSearchPage | StationDialog | {context} | 共用元件實例 | `(實例)` | 在 RouteSearchPage 中使用 StationDialog；其內部互動元件（見 lib/features/railway/data/widgets/train_station_dialog.dart）在此頁面情境可正常運作 | 未測試 |
-| `railway.train_page.L896C61.SnackBar.showSnackBar` | railway | RouteSearchPage | SnackBar | 出發地和目的地不能相同 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「出發地和目的地不能相同」 | 未測試 |
-| `railway.train_page.L910C23.ƒ_buildPickerTile.onTap` | railway | RouteSearchPage | ƒ_buildPickerTile | 出發時間 | 點擊 | `onTap` | 開啟 DatePicker；開啟 TimePicker；開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
-| `railway.train_page.L938C36.InkWell.onTap` | railway | RouteSearchPage | InkWell | 查詢班次 | 點擊 | `onTap` | 導航至 RoutePage；開啟 SnackBar | 未測試 |
-| `railway.train_page.L942C40.SnackBar.showSnackBar` | railway | RouteSearchPage | SnackBar | 請選擇出發地 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「請選擇出發地」 | 未測試 |
-| `railway.train_page.L954C40.SnackBar.showSnackBar` | railway | RouteSearchPage | SnackBar | 請選擇目的地 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「請選擇目的地」 | 未測試 |
-| `railway.train_page.L967C59.RoutePage.usage` | railway | RouteSearchPage | RoutePage | (未命名 RoutePage) | 頁面內嵌（實例） | `(實例)` | 於 RouteSearchPage 內嵌 RoutePage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.train_page.L1153C30.DatePicker.showDatePicker` | railway | StationSearchPage | DatePicker | (showDatePicker) | 彈出視窗 | `showDatePicker` | 開啟 DatePicker；開啟 DatePicker | 未測試 |
-| `railway.train_page.L1178C30.TimePicker.showTimePicker` | railway | StationSearchPage | TimePicker | (showTimePicker) | 彈出視窗 | `showTimePicker` | 開啟 TimePicker；開啟 TimePicker | 未測試 |
-| `railway.train_page.L1190C37.SnackBar.showSnackBar` | railway | StationSearchPage | SnackBar | 不能選擇過去的時間，請重新選擇。 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「不能選擇過去的時間，請重新選擇。」 | 未測試 |
-| `railway.train_page.L1214C14.InkWell.onTap` | railway | StationSearchPage | InkWell | Icon(check_rounded) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
-| `railway.train_page.L1289C16.SingleChildScrollView.inherent` | railway | StationSearchPage | SingleChildScrollView | 車站查詢 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `railway.train_page.L1330C23.ƒ_buildPickerTile.onTap` | railway | StationSearchPage | ƒ_buildPickerTile | 車站名稱 | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
-| `railway.train_page.L1341C37.StationDialog.usage` | railway | StationSearchPage | StationDialog | {context} | 共用元件實例 | `(實例)` | 在 StationSearchPage 中使用 StationDialog；其內部互動元件（見 lib/features/railway/data/widgets/train_station_dialog.dart）在此頁面情境可正常運作 | 未測試 |
-| `railway.train_page.L1355C23.ƒ_buildPickerTile.onTap` | railway | StationSearchPage | ƒ_buildPickerTile | 出發時間 | 點擊 | `onTap` | 開啟 DatePicker；開啟 TimePicker；開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
-| `railway.train_page.L1383C36.InkWell.onTap` | railway | StationSearchPage | InkWell | 查詢列車 | 點擊 | `onTap` | 導航至 StationPage；開啟 SnackBar | 未測試 |
-| `railway.train_page.L1387C40.SnackBar.showSnackBar` | railway | StationSearchPage | SnackBar | 請選擇車站 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「請選擇車站」 | 未測試 |
-| `railway.train_page.L1409C46.StationPage.usage` | railway | StationSearchPage | StationPage | (未命名 StationPage) | 頁面內嵌（實例） | `(實例)` | 於 StationSearchPage 內嵌 StationPage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.train_page.L1520C36.InkWell.onTap` | railway | StationSearchPage | InkWell | {stationName} | 點擊 | `onTap` | 變更輸入框內容 | 未測試 |
-| `railway.train_page.L1660C15.AppCustomBar.usage` | railway | StationPage | AppCustomBar | {station} 車站 | 共用元件實例 | `(實例)` | 在 StationPage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `railway.train_page.L1665C17.TabBar.inherent` | railway | StationPage | TabBar | (未命名 TabBar) | 分頁切換 | `(內建)` | 點擊分頁切換內容 | 未測試 |
-| `railway.train_page.L1680C13.TabBarView.inherent` | railway | StationPage | TabBarView | (未命名 TabBarView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
-| `railway.train_page.L1791C18.SingleChildScrollView.inherent` | railway | StationPage | SingleChildScrollView | 未知車站 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `railway.train_page.L2155C26.TabBarView.inherent` | railway | StationPage | TabBarView | (未命名 TabBarView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
-| `railway.train_page.L2355C18.TabBar.inherent` | railway | StationPage | TabBar | (未命名 TabBar) | 分頁切換 | `(內建)` | 點擊分頁切換內容 | 未測試 |
-| `railway.train_page.L2355C18.TabBar.onTap` | railway | StationPage | TabBar | (未命名 TabBar) | 點擊 | `onTap` | 待人工確認：{_scrollToClosest(isNorth: index == 0, delayMs: 200);} ⚠️ | 未測試 |
-| `railway.train_page.L2422C12.ScrollablePositionedList.inherent` | railway | StationPage | ScrollablePositionedList | (未命名 ScrollablePositionedList) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `railway.train_page.L2458C16.InkWell.onTap` | railway | StationPage | InkWell | 往 {station} | 點擊 | `onTap` | 導航至 TrainSchedulePage；開啟 SnackBar；更新選取／切換狀態 | 未測試 |
-| `railway.train_page.L2462C45.SnackBar.showSnackBar` | railway | StationPage | SnackBar | 車次號碼無效：{trainNo} | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「車次號碼無效：{trainNo}」 | 未測試 |
-| `railway.train_page.L2475C39.TrainSchedulePage.usage` | railway | StationPage | TrainSchedulePage | (未命名 TrainSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 StationPage 內嵌 TrainSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.train_page.L2742C12.InkWell.onTap` | railway | RoutePage | InkWell | 出發 | 點擊 | `onTap` | 導航至 TrainSchedulePage；開啟 SnackBar；更新選取／切換狀態 | 未測試 |
-| `railway.train_page.L2747C41.SnackBar.showSnackBar` | railway | RoutePage | SnackBar | 車次號碼無效：{trainNo} | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「車次號碼無效：{trainNo}」 | 未測試 |
-| `railway.train_page.L2761C39.TrainSchedulePage.usage` | railway | RoutePage | TrainSchedulePage | (未命名 TrainSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 RoutePage 內嵌 TrainSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.train_page.L2771C43.SnackBar.showSnackBar` | railway | RoutePage | SnackBar | 查詢車次 {trainNo} 失敗 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「查詢車次 {trainNo} 失敗」 | 未測試 |
-| `railway.train_page.L2983C28.InkWell.onTap` | railway | RoutePage | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 導航至 TrainSchedulePage；開啟 SnackBar；更新選取／切換狀態 | 未測試 |
-| `railway.train_page.L2997C28.InkWell.onTap` | railway | RoutePage | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 導航至 TrainSchedulePage；開啟 SnackBar；更新選取／切換狀態 | 未測試 |
-| `railway.train_page.L3020C37.SnackBar.showSnackBar` | railway | RoutePage | SnackBar | 車次號碼無效：{trainNo} | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「車次號碼無效：{trainNo}」 | 未測試 |
-| `railway.train_page.L3033C35.TrainSchedulePage.usage` | railway | RoutePage | TrainSchedulePage | (未命名 TrainSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 RoutePage 內嵌 TrainSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
-| `railway.train_page.L3043C39.SnackBar.showSnackBar` | railway | RoutePage | SnackBar | 查詢車次 {trainNo} 失敗 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「查詢車次 {trainNo} 失敗」 | 未測試 |
-| `railway.train_page.L3214C15.AppCustomBar.usage` | railway | RoutePage | AppCustomBar | (未命名 AppCustomBar) | 共用元件實例 | `(實例)` | 在 RoutePage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `railway.train_page.L3391C24.ScrollablePositionedList.inherent` | railway | RoutePage | ScrollablePositionedList | (未命名 ScrollablePositionedList) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
-| `railway.train_schedule_page.L236C54.PeriodicRefresher.onRefresh` | railway | TrainSchedulePage | PeriodicRefresher | (未命名 PeriodicRefresher) | 下拉刷新 | `onRefresh` | 更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料 | 未測試 |
-| `railway.train_schedule_page.L668C17.AppCustomBar.usage` | railway | TrainSchedulePage | AppCustomBar | 車次 {trainNo} | 共用元件實例 | `(實例)` | 在 TrainSchedulePage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `railway.train_schedule_page.L671C15.AppErrorView.usage` | railway | TrainSchedulePage | AppErrorView | (未命名 AppErrorView) | 共用元件實例 | `(實例)` | 在 TrainSchedulePage 中使用 AppErrorView；其內部互動元件（見 lib/core/widgets/app_error_view.dart）在此頁面情境可正常運作 | 未測試 |
-| `railway.train_schedule_page.L697C9.DraggableScrollableSheet.inherent` | railway | TrainSchedulePage | DraggableScrollableSheet | (未命名 DraggableScrollableSheet) | 拖曳面板 | `(內建)` | 上下拖曳展開／收合面板 | 未測試 |
-| `railway.train_schedule_page.L704C23.AppCustomBar.usage` | railway | TrainSchedulePage | AppCustomBar | 列車時刻表 | 共用元件實例 | `(實例)` | 在 TrainSchedulePage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
-| `railway.train_schedule_page.L713C28.IconButton.onPressed` | railway | TrainSchedulePage | IconButton | 加入行程 | 點擊 | `onPressed` | 開啟 Dialog；開啟 SnackBar；更新選取／切換狀態；載入／查詢資料 | 未測試 |
-| `railway.train_schedule_page.L721C46.Dialog.showDialog` | railway | TrainSchedulePage | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；更新選取／切換狀態 | 未測試 |
-| `railway.train_schedule_page.L724C36.StationSelectionDialog.usage` | railway | TrainSchedulePage | StationSelectionDialog | (未命名 StationSelectionDialog) | 共用元件實例 | `(實例)` | 在 TrainSchedulePage 中使用 StationSelectionDialog；其內部互動元件（見 lib/features/railway/data/widgets/route_planner.dart）在此頁面情境可正常運作 | 未測試 |
-| `railway.train_schedule_page.L774C59.SnackBar.showSnackBar` | railway | TrainSchedulePage | SnackBar | 該行程已經存在 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「該行程已經存在」 | 未測試 |
-| `railway.train_schedule_page.L786C59.SnackBar.showSnackBar` | railway | TrainSchedulePage | SnackBar | 行程添加成功 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「行程添加成功」 | 未測試 |
-| `railway.train_schedule_page.L798C59.SnackBar.showSnackBar` | railway | TrainSchedulePage | SnackBar | 添加行程失敗 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「添加行程失敗」 | 未測試 |
-| `railway.train_schedule_page.L825C28.IconButton.onPressed` | railway | TrainSchedulePage | IconButton | 列車資訊 | 點擊 | `onPressed` | 開啟 Dialog；關閉目前頁面／對話框 `closes` | 未測試 |
-| `railway.train_schedule_page.L828C25.Dialog.showDialog` | railway | TrainSchedulePage | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉目前頁面／對話框 `closes` | 未測試 |
-| `railway.train_schedule_page.L934C46.TextButton.onPressed` | railway | TrainSchedulePage | TextButton | 關閉 | 點擊 | `onPressed` | 關閉目前頁面／對話框 `closes` | 未測試 |
-| `railway.train_schedule_page.L962C21.RefreshIndicator.onRefresh` | railway | TrainSchedulePage | RefreshIndicator | 停靠站資訊 | 下拉刷新 | `onRefresh` | 呼叫 RailwayProvider.traTrain()；更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料 | 未測試 |
-| `railway.train_schedule_page.L967C24.SingleChildScrollView.inherent` | railway | TrainSchedulePage | SingleChildScrollView | 停靠站資訊 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.hsr_station_page.L102C15.AppCustomBar.usage` | railway | HsrStationPage | AppCustomBar | 高鐵{station}站 | 共用元件實例 | `(實例)` | 在 HsrStationPage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.hsr_station_page.L105C11.FavoriteStationButton.usage` | railway | HsrStationPage | FavoriteStationButton | (未命名 FavoriteStationButton) | 共用元件實例 | `(實例)` | 在 HsrStationPage 中使用 FavoriteStationButton；其內部互動元件（見 lib/core/widgets/favorite_station_button.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.hsr_station_page.L113C13.RefreshIndicator.onRefresh` | railway | HsrStationPage | RefreshIndicator | (未命名 RefreshIndicator) | 下拉刷新 | `onRefresh` | 更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料 | 未測試 |
+| `railway.hsr_station_page.L122C28.AppErrorView.usage` | railway | HsrStationPage | AppErrorView | (未命名 AppErrorView) | 共用元件實例 | `(實例)` | 在 HsrStationPage 中使用 AppErrorView；其內部互動元件（見 lib/core/widgets/app_error_view.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.hsr_station_page.L133C12.ListView.inherent` | railway | HsrStationPage | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.hsr_station_page.L142C17.AppErrorView.usage` | railway | HsrStationPage | AppErrorView | (未命名 AppErrorView) | 共用元件實例 | `(實例)` | 在 HsrStationPage 中使用 AppErrorView；其內部互動元件（見 lib/core/widgets/app_error_view.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.hsr_station_page.L157C44.SingleChildScrollView.inherent` | railway | HsrStationPage | SingleChildScrollView | {child} | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.train_page.L107C15.AppCustomBar.usage` | railway | Train | AppCustomBar | 火車查詢系統 | 共用元件實例 | `(實例)` | 在 Train 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.train_page.L136C17.TabBar.inherent` | railway | Train | TabBar | (未命名 TabBar) | 分頁切換 | `(內建)` | 點擊分頁切換內容 | 未測試 |
+| `railway.train_page.L153C13.TabBarView.inherent` | railway | Train | TabBarView | (未命名 TabBarView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
+| `railway.train_page.L156C11.TripNumberSearchPage.usage` | railway | Train | TripNumberSearchPage | (未命名 TripNumberSearchPage) | 頁面內嵌（實例） | `(實例)` | 於 Train 內嵌 TripNumberSearchPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.train_page.L157C11.RouteSearchPage.usage` | railway | Train | RouteSearchPage | (未命名 RouteSearchPage) | 頁面內嵌（實例） | `(實例)` | 於 Train 內嵌 RouteSearchPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.train_page.L161C11.StationSearchPage.usage` | railway | Train | StationSearchPage | (未命名 StationSearchPage) | 頁面內嵌（實例） | `(實例)` | 於 Train 內嵌 StationSearchPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.train_page.L201C36.DatePicker.showDatePicker` | railway | TripNumberSearchPage | DatePicker | (showDatePicker) | 彈出視窗 | `showDatePicker` | 開啟 DatePicker；開啟 DatePicker | 未測試 |
+| `railway.train_page.L243C16.SingleChildScrollView.inherent` | railway | TripNumberSearchPage | SingleChildScrollView | 車次查詢 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.train_page.L290C32.TextField.inherent` | railway | TripNumberSearchPage | TextField | 輸入車次號碼，例如：101 | 輸入 | `(內建)` | 可輸入文字並顯示；各類輸入不崩潰 | 未測試 |
+| `railway.train_page.L313C32.InkWell.onTap` | railway | TripNumberSearchPage | InkWell | Icon(calendar_today_rounded) | 點擊 | `onTap` | 開啟 DatePicker；更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
+| `railway.train_page.L366C34.InkWell.onTap` | railway | TripNumberSearchPage | InkWell | 立即查詢 | 點擊 | `onTap` | 導航至 TrainSchedulePage；開啟 SnackBar；呼叫 RailwayProvider.traTrain()；更新選取／切換狀態 | 未測試 |
+| `railway.train_page.L369C63.SnackBar.showSnackBar` | railway | TripNumberSearchPage | SnackBar | 請輸入車次號碼 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「請輸入車次號碼」 | 未測試 |
+| `railway.train_page.L384C63.SnackBar.showSnackBar` | railway | TripNumberSearchPage | SnackBar | 請輸入有效的車次編號 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「請輸入有效的車次編號」 | 未測試 |
+| `railway.train_page.L403C65.SnackBar.showSnackBar` | railway | TripNumberSearchPage | SnackBar | 查無此車次資訊 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「查無此車次資訊」 | 未測試 |
+| `railway.train_page.L418C61.TrainSchedulePage.usage` | railway | TripNumberSearchPage | TrainSchedulePage | (未命名 TrainSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 TripNumberSearchPage 內嵌 TrainSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.train_page.L428C63.SnackBar.showSnackBar` | railway | TripNumberSearchPage | SnackBar | (ScaffoldMessenger.of(context)showSnackBar) | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息 | 未測試 |
+| `railway.train_page.L608C30.DatePicker.showDatePicker` | railway | RouteSearchPage | DatePicker | (showDatePicker) | 彈出視窗 | `showDatePicker` | 開啟 DatePicker；開啟 DatePicker | 未測試 |
+| `railway.train_page.L633C30.TimePicker.showTimePicker` | railway | RouteSearchPage | TimePicker | (showTimePicker) | 彈出視窗 | `showTimePicker` | 開啟 TimePicker；開啟 TimePicker | 未測試 |
+| `railway.train_page.L645C37.SnackBar.showSnackBar` | railway | RouteSearchPage | SnackBar | 不能選擇過去的時間，請重新選擇。 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「不能選擇過去的時間，請重新選擇。」 | 未測試 |
+| `railway.train_page.L675C39.SnackBar.showSnackBar` | railway | RouteSearchPage | SnackBar | 出發地和目的地不能相同 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「出發地和目的地不能相同」 | 未測試 |
+| `railway.train_page.L700C14.InkWell.onTap` | railway | RouteSearchPage | InkWell | Icon(check_rounded) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `railway.train_page.L776C16.SingleChildScrollView.inherent` | railway | RouteSearchPage | SingleChildScrollView | 站站查詢 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.train_page.L817C23.ƒ_buildPickerTile.onTap` | railway | RouteSearchPage | ƒ_buildPickerTile | 出發地 | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
+| `railway.train_page.L828C37.StationDialog.usage` | railway | RouteSearchPage | StationDialog | {context} | 共用元件實例 | `(實例)` | 在 RouteSearchPage 中使用 StationDialog；其內部互動元件（見 lib/features/railway/data/widgets/train_station_dialog.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.train_page.L849C32.IconButton.onPressed` | railway | RouteSearchPage | IconButton | Icon(swap_vert_rounded) | 點擊 | `onPressed` | 開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
+| `railway.train_page.L868C23.ƒ_buildPickerTile.onTap` | railway | RouteSearchPage | ƒ_buildPickerTile | 目的地 | 點擊 | `onTap` | 開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
+| `railway.train_page.L879C37.StationDialog.usage` | railway | RouteSearchPage | StationDialog | {context} | 共用元件實例 | `(實例)` | 在 RouteSearchPage 中使用 StationDialog；其內部互動元件（見 lib/features/railway/data/widgets/train_station_dialog.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.train_page.L898C61.SnackBar.showSnackBar` | railway | RouteSearchPage | SnackBar | 出發地和目的地不能相同 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「出發地和目的地不能相同」 | 未測試 |
+| `railway.train_page.L912C23.ƒ_buildPickerTile.onTap` | railway | RouteSearchPage | ƒ_buildPickerTile | 出發時間 | 點擊 | `onTap` | 開啟 DatePicker；開啟 TimePicker；開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
+| `railway.train_page.L940C36.InkWell.onTap` | railway | RouteSearchPage | InkWell | 查詢班次 | 點擊 | `onTap` | 導航至 RoutePage；開啟 SnackBar | 未測試 |
+| `railway.train_page.L944C40.SnackBar.showSnackBar` | railway | RouteSearchPage | SnackBar | 請選擇出發地 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「請選擇出發地」 | 未測試 |
+| `railway.train_page.L956C40.SnackBar.showSnackBar` | railway | RouteSearchPage | SnackBar | 請選擇目的地 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「請選擇目的地」 | 未測試 |
+| `railway.train_page.L969C59.RoutePage.usage` | railway | RouteSearchPage | RoutePage | (未命名 RoutePage) | 頁面內嵌（實例） | `(實例)` | 於 RouteSearchPage 內嵌 RoutePage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.train_page.L1155C30.DatePicker.showDatePicker` | railway | StationSearchPage | DatePicker | (showDatePicker) | 彈出視窗 | `showDatePicker` | 開啟 DatePicker；開啟 DatePicker | 未測試 |
+| `railway.train_page.L1180C30.TimePicker.showTimePicker` | railway | StationSearchPage | TimePicker | (showTimePicker) | 彈出視窗 | `showTimePicker` | 開啟 TimePicker；開啟 TimePicker | 未測試 |
+| `railway.train_page.L1192C37.SnackBar.showSnackBar` | railway | StationSearchPage | SnackBar | 不能選擇過去的時間，請重新選擇。 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「不能選擇過去的時間，請重新選擇。」 | 未測試 |
+| `railway.train_page.L1216C14.InkWell.onTap` | railway | StationSearchPage | InkWell | Icon(check_rounded) | 點擊 | `onTap` | 委派：執行使用端傳入的 `onTap`（行為見各使用位置的「實例」項目） | 未測試 |
+| `railway.train_page.L1291C16.SingleChildScrollView.inherent` | railway | StationSearchPage | SingleChildScrollView | 車站查詢 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.train_page.L1332C23.ƒ_buildPickerTile.onTap` | railway | StationSearchPage | ƒ_buildPickerTile | 車站名稱 | 點擊 | `onTap` | 更新頁面狀態（setState）；更新選取／切換狀態；變更輸入框內容 | 未測試 |
+| `railway.train_page.L1343C37.StationDialog.usage` | railway | StationSearchPage | StationDialog | {context} | 共用元件實例 | `(實例)` | 在 StationSearchPage 中使用 StationDialog；其內部互動元件（見 lib/features/railway/data/widgets/train_station_dialog.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.train_page.L1357C23.ƒ_buildPickerTile.onTap` | railway | StationSearchPage | ƒ_buildPickerTile | 出發時間 | 點擊 | `onTap` | 開啟 DatePicker；開啟 TimePicker；開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態 | 未測試 |
+| `railway.train_page.L1385C36.InkWell.onTap` | railway | StationSearchPage | InkWell | 查詢列車 | 點擊 | `onTap` | 導航至 StationPage；開啟 SnackBar | 未測試 |
+| `railway.train_page.L1389C40.SnackBar.showSnackBar` | railway | StationSearchPage | SnackBar | 請選擇車站 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「請選擇車站」 | 未測試 |
+| `railway.train_page.L1411C46.StationPage.usage` | railway | StationSearchPage | StationPage | (未命名 StationPage) | 頁面內嵌（實例） | `(實例)` | 於 StationSearchPage 內嵌 StationPage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.train_page.L1522C36.InkWell.onTap` | railway | StationSearchPage | InkWell | {stationName} | 點擊 | `onTap` | 變更輸入框內容 | 未測試 |
+| `railway.train_page.L1662C15.AppCustomBar.usage` | railway | StationPage | AppCustomBar | {station} 車站 | 共用元件實例 | `(實例)` | 在 StationPage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.train_page.L1669C13.FavoriteStationButton.usage` | railway | StationPage | FavoriteStationButton | (未命名 FavoriteStationButton) | 共用元件實例 | `(實例)` | 在 StationPage 中使用 FavoriteStationButton；其內部互動元件（見 lib/core/widgets/favorite_station_button.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.train_page.L1678C17.TabBar.inherent` | railway | StationPage | TabBar | (未命名 TabBar) | 分頁切換 | `(內建)` | 點擊分頁切換內容 | 未測試 |
+| `railway.train_page.L1693C13.TabBarView.inherent` | railway | StationPage | TabBarView | (未命名 TabBarView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
+| `railway.train_page.L1804C18.SingleChildScrollView.inherent` | railway | StationPage | SingleChildScrollView | 未知車站 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.train_page.L2168C26.TabBarView.inherent` | railway | StationPage | TabBarView | (未命名 TabBarView) | 左右滑動切頁 | `(內建)` | 左右滑動切換頁面 | 未測試 |
+| `railway.train_page.L2368C18.TabBar.inherent` | railway | StationPage | TabBar | (未命名 TabBar) | 分頁切換 | `(內建)` | 點擊分頁切換內容 | 未測試 |
+| `railway.train_page.L2368C18.TabBar.onTap` | railway | StationPage | TabBar | (未命名 TabBar) | 點擊 | `onTap` | 待人工確認：{_scrollToClosest(isNorth: index == 0, delayMs: 200);} ⚠️ | 未測試 |
+| `railway.train_page.L2435C12.ScrollablePositionedList.inherent` | railway | StationPage | ScrollablePositionedList | (未命名 ScrollablePositionedList) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.train_page.L2471C16.InkWell.onTap` | railway | StationPage | InkWell | 往 {station} | 點擊 | `onTap` | 導航至 TrainSchedulePage；開啟 SnackBar；更新選取／切換狀態 | 未測試 |
+| `railway.train_page.L2475C45.SnackBar.showSnackBar` | railway | StationPage | SnackBar | 車次號碼無效：{trainNo} | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「車次號碼無效：{trainNo}」 | 未測試 |
+| `railway.train_page.L2488C39.TrainSchedulePage.usage` | railway | StationPage | TrainSchedulePage | (未命名 TrainSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 StationPage 內嵌 TrainSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.train_page.L2755C12.InkWell.onTap` | railway | RoutePage | InkWell | 出發 | 點擊 | `onTap` | 導航至 TrainSchedulePage；開啟 SnackBar；更新選取／切換狀態 | 未測試 |
+| `railway.train_page.L2760C41.SnackBar.showSnackBar` | railway | RoutePage | SnackBar | 車次號碼無效：{trainNo} | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「車次號碼無效：{trainNo}」 | 未測試 |
+| `railway.train_page.L2774C39.TrainSchedulePage.usage` | railway | RoutePage | TrainSchedulePage | (未命名 TrainSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 RoutePage 內嵌 TrainSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.train_page.L2784C43.SnackBar.showSnackBar` | railway | RoutePage | SnackBar | 查詢車次 {trainNo} 失敗 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「查詢車次 {trainNo} 失敗」 | 未測試 |
+| `railway.train_page.L2996C28.InkWell.onTap` | railway | RoutePage | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 導航至 TrainSchedulePage；開啟 SnackBar；更新選取／切換狀態 | 未測試 |
+| `railway.train_page.L3010C28.InkWell.onTap` | railway | RoutePage | InkWell | (未命名 InkWell) | 點擊 | `onTap` | 導航至 TrainSchedulePage；開啟 SnackBar；更新選取／切換狀態 | 未測試 |
+| `railway.train_page.L3033C37.SnackBar.showSnackBar` | railway | RoutePage | SnackBar | 車次號碼無效：{trainNo} | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「車次號碼無效：{trainNo}」 | 未測試 |
+| `railway.train_page.L3046C35.TrainSchedulePage.usage` | railway | RoutePage | TrainSchedulePage | (未命名 TrainSchedulePage) | 頁面內嵌（實例） | `(實例)` | 於 RoutePage 內嵌 TrainSchedulePage，其互動元件在此情境下皆可操作 | 未測試 |
+| `railway.train_page.L3056C39.SnackBar.showSnackBar` | railway | RoutePage | SnackBar | 查詢車次 {trainNo} 失敗 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「查詢車次 {trainNo} 失敗」 | 未測試 |
+| `railway.train_page.L3227C15.AppCustomBar.usage` | railway | RoutePage | AppCustomBar | (未命名 AppCustomBar) | 共用元件實例 | `(實例)` | 在 RoutePage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.train_page.L3404C24.ScrollablePositionedList.inherent` | railway | RoutePage | ScrollablePositionedList | (未命名 ScrollablePositionedList) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `railway.train_schedule_page.L237C54.PeriodicRefresher.onRefresh` | railway | TrainSchedulePage | PeriodicRefresher | (未命名 PeriodicRefresher) | 下拉刷新 | `onRefresh` | 更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料 | 未測試 |
+| `railway.train_schedule_page.L653C17.AppCustomBar.usage` | railway | TrainSchedulePage | AppCustomBar | 車次 {trainNo} | 共用元件實例 | `(實例)` | 在 TrainSchedulePage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.train_schedule_page.L656C15.AppErrorView.usage` | railway | TrainSchedulePage | AppErrorView | (未命名 AppErrorView) | 共用元件實例 | `(實例)` | 在 TrainSchedulePage 中使用 AppErrorView；其內部互動元件（見 lib/core/widgets/app_error_view.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.train_schedule_page.L682C9.DraggableScrollableSheet.inherent` | railway | TrainSchedulePage | DraggableScrollableSheet | (未命名 DraggableScrollableSheet) | 拖曳面板 | `(內建)` | 上下拖曳展開／收合面板 | 未測試 |
+| `railway.train_schedule_page.L689C23.AppCustomBar.usage` | railway | TrainSchedulePage | AppCustomBar | 列車時刻表 | 共用元件實例 | `(實例)` | 在 TrainSchedulePage 中使用 AppCustomBar；其內部互動元件（見 lib/design_system/components/app_custom_bar.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.train_schedule_page.L698C28.IconButton.onPressed` | railway | TrainSchedulePage | IconButton | 加入行程 | 點擊 | `onPressed` | 開啟 Dialog；開啟 SnackBar；更新選取／切換狀態；載入／查詢資料 | 未測試 |
+| `railway.train_schedule_page.L706C46.Dialog.showDialog` | railway | TrainSchedulePage | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；更新選取／切換狀態 | 未測試 |
+| `railway.train_schedule_page.L709C36.StationSelectionDialog.usage` | railway | TrainSchedulePage | StationSelectionDialog | (未命名 StationSelectionDialog) | 共用元件實例 | `(實例)` | 在 TrainSchedulePage 中使用 StationSelectionDialog；其內部互動元件（見 lib/features/railway/data/widgets/route_planner.dart）在此頁面情境可正常運作 | 未測試 |
+| `railway.train_schedule_page.L759C59.SnackBar.showSnackBar` | railway | TrainSchedulePage | SnackBar | 該行程已經存在 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「該行程已經存在」 | 未測試 |
+| `railway.train_schedule_page.L771C59.SnackBar.showSnackBar` | railway | TrainSchedulePage | SnackBar | 行程添加成功 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「行程添加成功」 | 未測試 |
+| `railway.train_schedule_page.L783C59.SnackBar.showSnackBar` | railway | TrainSchedulePage | SnackBar | 添加行程失敗 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「添加行程失敗」 | 未測試 |
+| `railway.train_schedule_page.L810C28.IconButton.onPressed` | railway | TrainSchedulePage | IconButton | 列車資訊 | 點擊 | `onPressed` | 開啟 Dialog；關閉目前頁面／對話框 `closes` | 未測試 |
+| `railway.train_schedule_page.L813C25.Dialog.showDialog` | railway | TrainSchedulePage | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉目前頁面／對話框 `closes` | 未測試 |
+| `railway.train_schedule_page.L919C46.TextButton.onPressed` | railway | TrainSchedulePage | TextButton | 關閉 | 點擊 | `onPressed` | 關閉目前頁面／對話框 `closes` | 未測試 |
+| `railway.train_schedule_page.L947C21.RefreshIndicator.onRefresh` | railway | TrainSchedulePage | RefreshIndicator | 停靠站資訊 | 下拉刷新 | `onRefresh` | 呼叫 RailwayProvider.traTrain()；更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料 | 未測試 |
+| `railway.train_schedule_page.L952C24.SingleChildScrollView.inherent` | railway | TrainSchedulePage | SingleChildScrollView | 停靠站資訊 | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
 | `railway.hsr_station_dialog.L28C12.Dialog.showDialog` | railway | StationDialog | Dialog | (showDialog) | 彈出視窗 | `showDialog` | 開啟 Dialog；開啟 Dialog；關閉並回傳結果；更新頁面狀態（setState）；更新選取／切換狀態 `closes` | 未測試 |
 | `railway.hsr_station_dialog.L122C38.InkWell.onTap` | railway | StationDialog | InkWell | Icon(close_rounded) | 點擊 | `onTap` | 關閉並回傳結果 `closes` | 未測試 |
 | `railway.hsr_station_dialog.L197C40.ListView.inherent` | railway | StationDialog | ListView | (未命名 ListView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
@@ -841,7 +884,7 @@
 | `railway.train_station_dialog.L595C42.InkWell.onTap` | railway | StationDialog | InkWell | 取消 | 點擊 | `onTap` | 關閉並回傳結果 `closes` | 未測試 |
 | `railway.train_station_dialog.L637C42.InkWell.onTap` | railway | StationDialog | InkWell | 確認選擇 | 點擊 | `onTap` | 關閉並回傳結果 `closes` | 未測試 |
 
-### settings（37）
+### settings（38）
 
 | Widget ID | Feature | Page | Widget Type | Widget Name | Interaction | Callback | Expected Behavior | Test Status |
 |---|---|---|---|---|---|---|---|---|
@@ -880,13 +923,18 @@
 | `settings.settings_page.L495C5.Dialog.showDialog` | settings | SettingsPage | Dialog | 資料來源 | 彈出視窗 | `showDialog` | 開啟 Dialog「資料來源」；開啟 Dialog；關閉並回傳結果 `closes` | 未測試 |
 | `settings.settings_page.L503C20.SingleChildScrollView.inherent` | settings | SettingsPage | SingleChildScrollView | 本應用的數據來源於以下平台： | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
 | `settings.settings_page.L534C13.TextButton.onPressed` | settings | SettingsPage | TextButton | 確定 | 點擊 | `onPressed` | 關閉並回傳結果 `closes` | 未測試 |
-| `settings.app_update_section.L150C17.IconButton.onPressed` | settings | AppUpdateSection | IconButton | 檢查更新 | 點擊 | `onPressed` | 更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料 | 未測試 |
-| `settings.app_update_section.L185C24.FilledButton.onPressed` | settings | AppUpdateSection | FilledButton | 查看更新 | 點擊 | `onPressed` | 待人工確認：async {final uri = _releaseUrl; if (uri == null) return; await openExternalLink(… ⚠️ | 未測試 |
+| `settings.app_update_section.L163C17.IconButton.onPressed` | settings | AppUpdateSection | IconButton | 檢查更新 | 點擊 | `onPressed` | 更新頁面狀態（setState）；更新選取／切換狀態；載入／查詢資料 | 未測試 |
+| `settings.app_update_section.L193C24.FilledButton.onPressed` | settings | AppUpdateSection | FilledButton | 重新啟動 | 點擊 | `onPressed` | 待人工確認：=> restartForCodePush(ScaffoldMessenger.of(context), l10n.codePushRestartFailed) ⚠️ | 未測試 |
+| `settings.app_update_section.L225C24.FilledButton.onPressed` | settings | AppUpdateSection | FilledButton | 查看更新 | 點擊 | `onPressed` | 待人工確認：async {final uri = _releaseUrl; if (uri == null) return; await openExternalLink(… ⚠️ | 未測試 |
 
-### shared:core（26）
+### shared:core（33）
 
 | Widget ID | Feature | Page | Widget Type | Widget Name | Interaction | Callback | Expected Behavior | Test Status |
 |---|---|---|---|---|---|---|---|---|
+| `core.code_push_restart_prompt.L57C15.SnackBarAction.onPressed` | shared:core | CodePushRestartPrompt | SnackBarAction | 重新啟動 | 點擊 | `onPressed` | 開啟 SnackBar | 未測試 |
+| `core.code_push_restart_prompt.L63C15.SnackBar.showSnackBar` | shared:core | CodePushRestartPrompt | SnackBar | (messengershowSnackBar) | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息 | 未測試 |
+| `core.code_push_restart_prompt.L90C15.SnackBar.showSnackBar` | shared:core | (top-level) | SnackBar | (messengershowSnackBar) | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息 | 未測試 |
+| `core.code_push_restart_prompt.L92C15.SnackBar.showSnackBar` | shared:core | (top-level) | SnackBar | (messengershowSnackBar) | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息 | 未測試 |
 | `core.external_link.L18C35.SnackBar.showSnackBar` | shared:core | (top-level) | SnackBar | 無法開啟連結，請稍後再試。 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「無法開啟連結，請稍後再試。」 | 未測試 |
 | `core.app_error_view.L47C11.FilledButton.onPressed` | shared:core | AppErrorView | FilledButton | 重試 | 點擊 | `onPressed` | 委派：執行使用端傳入的 `onRetry`（行為見各使用位置的「實例」項目） | 未測試 |
 | `core.app_error_view.L60C14.SingleChildScrollView.inherent` | shared:core | AppErrorView | SingleChildScrollView | {content} | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
@@ -899,6 +947,9 @@
 | `core.app_loading.L341C11._ErrorBanner.usage` | shared:core | AppLoadStateView | _ErrorBanner | (未命名 _ErrorBanner) | 共用元件實例 | `(實例)` | 在 AppLoadStateView 中使用 _ErrorBanner；其內部互動元件（見 lib/core/widgets/app_loading.dart）在此頁面情境可正常運作 | 未測試 |
 | `core.app_loading.L365C13.TextButton.onPressed` | shared:core | _ErrorBanner | TextButton | (未命名 TextButton) | 點擊 | `onPressed` | 委派：執行使用端傳入的 `onRetry`（行為見各使用位置的「實例」項目） | 未測試 |
 | `core.app_loading.L397C14.SingleChildScrollView.inherent` | shared:core | _StateLayout | SingleChildScrollView | (未命名 SingleChildScrollView) | 捲動 | `(內建)` | 可上下（或左右）捲動，捲動中不崩潰 | 未測試 |
+| `core.favorite_station_button.L85C18.SnackBar.showSnackBar` | shared:core | FavoriteStationButton | SnackBar | 已取消收藏：{name} | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「已取消收藏：{name}」 `destructive` | 未測試 |
+| `core.favorite_station_button.L94C13.SnackBar.showSnackBar` | shared:core | FavoriteStationButton | SnackBar | 收藏失敗，請稍後再試 | 顯示提示 | `showSnackBar` | 顯示 SnackBar 提示訊息「收藏失敗，請稍後再試」 | 未測試 |
+| `core.favorite_station_button.L104C12.IconButton.onPressed` | shared:core | FavoriteStationButton | IconButton | 取消收藏 | 點擊 | `onPressed` | 開啟 SnackBar；更新頁面狀態（setState）；更新選取／切換狀態 `destructive` | 未測試 |
 | `core.map.L216C14.GoogleMap.onCameraIdle` | shared:core | map | GoogleMap | (未命名 GoogleMap) | 地圖縮放／拖曳 | `onCameraIdle` | 待人工確認：{_cameraMoveTimer?.cancel(); if (mounted && widget.onCameraIdle != null) {widget… ⚠️ | 未測試 |
 | `core.map.L216C14.GoogleMap.onCameraMove` | shared:core | map | GoogleMap | (未命名 GoogleMap) | 地圖縮放／拖曳 | `onCameraMove` | 待人工確認：{if (_cameraMoveTimer?.isActive ?? false) {_cameraMoveTimer?.cancel();} _cameraM… ⚠️ | 未測試 |
 | `core.map.L216C14.GoogleMap.onMapCreated` | shared:core | map | GoogleMap | (未命名 GoogleMap) | 地圖載入 | `onMapCreated` | 呼叫 LocationService.current()；呼叫 LocationProvider.setLocation()；更新頁面狀態（setState）；更新選取／切換狀態；捲動／移動畫面或地圖；載入／查詢資料 `permission` | 未測試 |

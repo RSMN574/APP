@@ -22,14 +22,35 @@ class AppDatabase {
 
     return await openDatabase(
       path,
-      version: 3, // 從 1 升到 2，觸發重建
-      onCreate: (db, version) async => _createTables(db),
-      onUpgrade: (db, oldV, newV) async {
-        await db.execute('DROP TABLE IF EXISTS bus_route');
-        await db.execute('DROP TABLE IF EXISTS meta');
+      // 3：bus_route 欄位對齊 MySQL（重建）；4：新增 rail_station（臺鐵／高鐵車站）。
+      version: 4,
+      onCreate: (db, version) async {
         await _createTables(db);
+        await _createRailStations(db);
+      },
+      onUpgrade: (db, oldV, newV) async {
+        if (oldV < 3) {
+          await db.execute('DROP TABLE IF EXISTS bus_route');
+          await db.execute('DROP TABLE IF EXISTS meta');
+          await _createTables(db);
+        }
+        if (oldV < 4) await _createRailStations(db);
       },
     );
+  }
+
+  /// 臺鐵／高鐵車站（BootstrapService 啟動時由後端下載，見 RailStationStore）。
+  /// data 為後端回傳的整筆資料（JSON），讀出後形狀與 API 回應相同。
+  Future<void> _createRailStations(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS rail_station (
+        operator TEXT NOT NULL,
+        ord INTEGER NOT NULL,
+        station_id TEXT,
+        data TEXT NOT NULL,
+        PRIMARY KEY (operator, ord)
+      )
+    ''');
   }
 
   // 欄位名稱、順序完全對齊 MySQL Bus.bus_route

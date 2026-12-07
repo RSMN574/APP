@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
 import 'package:com.rsmn574.app/const/app_colors.dart';
 import 'package:com.rsmn574.app/core/widgets/app_loading.dart';
+import 'package:com.rsmn574.app/core/widgets/app_error_view.dart';
 
 class NotificationPage extends StatefulWidget {
   @override
@@ -59,12 +60,28 @@ class _NotificationPageState extends State<NotificationPage>
         // 「⋮ 更多選項」已移除（2026-11-24 稽核）：_showMoreOptions 是空函式，點了沒有反應，
         // NotificationProvider 也沒有可提供的操作（僅 load）。
       ),
-      body: context.watch<NotificationProvider>().state.isLoading &&
-              notifications.isEmpty
-          ? const AppPageLoading()
-          : notifications.isEmpty
-              ? _buildEmptyState(context)
-              : _buildNotificationList(),
+      body: _buildBody(context),
+    );
+  }
+
+  // 「讀取失敗」與「沒有通知」必須能區分：先前錯誤也顯示「暫無新通知」，
+  // 資料庫讀取失敗時使用者會以為沒有收到推播。
+  Widget _buildBody(BuildContext context) {
+    final state = context.watch<NotificationProvider>().state;
+    final items = notifications;
+    if (state.isLoading && items.isEmpty) return const AppPageLoading();
+    final error = state.hasError ? state.error : null;
+    void retry() => context.read<NotificationProvider>().load();
+    if (error != null && items.isEmpty) {
+      return AppErrorView(error: error, onRetry: retry);
+    }
+    if (items.isEmpty) return _buildEmptyState(context);
+    if (error == null) return _buildNotificationList();
+    return Column(
+      children: [
+        AppErrorView(error: error, onRetry: retry, compact: true),
+        Expanded(child: _buildNotificationList()),
+      ],
     );
   }
 

@@ -18,6 +18,10 @@
     <!-- Android 13（API 33）以上的通知權限 -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- 下車提醒：使用者按下後於前景啟動的定位前景服務（Android 14+ 需要宣告類型權限）。
+         不需要 ACCESS_BACKGROUND_LOCATION。上架時須在 Play Console 申報前景服務用途。 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
 
     <application
         android:name="${applicationName}"
@@ -86,6 +90,53 @@
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 桌面小工具「收藏站牌」（資料由 App 寫入，見 FavoriteStopsWidgetProvider）。 -->
+        <receiver
+            android:name=".FavoriteStopsWidgetProvider"
+            android:exported="false"
+            android:label="@string/favorite_stops_widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/favorite_stops_widget_info" />
+        </receiver>
+
+        <!-- 桌面小工具「附近最快」（以 App 最後位置計算，見 NearbyFastestWidgetProvider）。 -->
+        <receiver
+            android:name=".NearbyFastestWidgetProvider"
+            android:exported="false"
+            android:label="@string/nearby_fastest_widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/nearby_fastest_widget_info" />
+        </receiver>
+
+        <!-- 小工具排程重繪（每班車到站時隱藏已過站班次）：重開機、App 更新、精準鬧鐘權限變更後重新排程。
+             少了它 scheduleWidgetUpdates 不會送達（2026-12-02 實機 log 發現）。 -->
+        <receiver
+            android:name="es.antonborri.home_widget.HomeWidgetScheduledUpdateReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 小工具「更新」按鈕：以明確元件的 PendingIntent 觸發，不需對外公開。 -->
+        <receiver
+            android:name="es.antonborri.home_widget.HomeWidgetBackgroundReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="es.antonborri.home_widget.action.BACKGROUND" />
             </intent-filter>
         </receiver>
     </application>

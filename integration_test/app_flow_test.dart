@@ -10,7 +10,6 @@ import 'dart:io';
 
 import 'package:com.rsmn574.app/const/regular_class.dart';
 import 'package:com.rsmn574.app/const/regular_const.dart';
-import 'package:com.rsmn574.app/database/token_manager.dart';
 import 'package:com.rsmn574.app/l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:com.rsmn574.app/core/cache/api_cache.dart';
@@ -22,6 +21,8 @@ import 'package:com.rsmn574.app/features/bus/data/pages/bus_schedule_page.dart';
 import 'package:com.rsmn574.app/main.dart' as app;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -124,10 +125,10 @@ void main() {
     final repository = BusScheduleRepository(
       remote: BusScheduleRemoteDataSource(
         client: TdxApiClient(
-          loadToken: () async {
-            if (!online) throw const SocketException('offline (simulated)');
-            return TokenManager().getToken();
-          },
+          clientFactory: () => online
+              ? http.Client()
+              : MockClient((_) async =>
+                  throw const SocketException('offline (simulated)')),
         ),
       ),
       cache: MemoryApiCache(),
@@ -141,7 +142,7 @@ void main() {
     await _pumpUntil(tester, find.textContaining('無法載入班表'));
     expect(tester.takeException(), isNull);
 
-    online = true; // 恢復網路後，Token 由 TokenManager 正常取得
+    online = true; // 恢復網路後改用真正的 HTTP client（經後端 /api/tdx 代理）
     await tester.tap(find.byIcon(Icons.refresh_rounded).first);
     await tester.pump(const Duration(seconds: 1));
     expect(tester.takeException(), isNull);

@@ -2891,5 +2891,172 @@
       }
     }
   },
-  "nearbyFastestHint": "已扣除步行時間；只列出走過去還來得及的班次"
+  "nearbyFastestHint": "已扣除步行時間；只列出走過去還來得及的班次",
+  "homeWidgetTitle": "收藏站牌",
+  "homeWidgetUpdated": "更新 {time}",
+  "@homeWidgetUpdated": {
+    "description": "小工具資料更新時間（HH:mm）",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetEmpty": "在 App 中收藏公車站牌後，這裡會顯示到站時間",
+  "homeWidgetStale": "暫時無法更新，顯示上次資料",
+  "homeWidgetFailed": "無法取得到站資料，請點更新重試",
+  "homeWidgetNoDeparture": "目前沒有班次",
+  "homeWidgetStopFailed": "這站暫時無法取得",
+  "busReminderLeadTitle": "要在到站前幾分鐘提醒？",
+  "busReminderLeadOption": "到站前 {minutes} 分鐘",
+  "@busReminderLeadOption": {
+    "description": "上車提醒的提前時間選項",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "busReminderSetLead": "已設定：{stop}，到站前 {minutes} 分鐘提醒",
+  "@busReminderSetLead": {
+    "description": "上車提醒設定成功",
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "alightingOptionTitle": "下車提醒",
+  "alightingOptionSubtitle": "坐車時用定位，接近這站時提醒你下車",
+  "alightingCancelOptionTitle": "取消下車提醒",
+  "alightingCancelOptionSubtitle": "目前提醒：{stop}",
+  "@alightingCancelOptionSubtitle": {
+    "description": "進行中的下車提醒目的地",
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "alightingStarted": "已開始下車提醒：{stop}",
+  "@alightingStarted": {
+    "description": "下車提醒開始",
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "alightingCancel": "取消",
+  "alightingCancelled": "已取消下車提醒",
+  "alightingPermissionDenied": "需要定位權限才能使用下車提醒",
+  "alightingNoPosition": "這個站牌沒有座標，無法使用下車提醒",
+  "alightingFailed": "無法開始下車提醒，請稍後再試",
+  "alightingServiceTitle": "下車提醒進行中",
+  "alightingServiceText": "目的地：{stop}（接近時會提醒你）",
+  "@alightingServiceText": {
+    "description": "下車提醒前景服務通知內容",
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "alightingChannelName": "下車提醒",
+  "alightingTitle": "準備下車",
+  "alightingBody": "快到 {stop} 了，請準備下車。",
+  "@alightingBody": {
+    "description": "下車提醒通知內容",
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetApprox": "約",
+  "homeWidgetNearbyTitle": "附近最快",
+  "homeWidgetNearbyLocation": "位置 {time}",
+  "@homeWidgetNearbyLocation": {
+    "description": "小工具使用的位置取得時間（{time} 由原生端填入）",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetNearbyNoLocation": "打開 App 取得位置後，這裡會顯示附近最快能搭上的車",
+  "homeWidgetNearbyEmpty": "步行可到的範圍內，90 分鐘內沒有能搭上的班次",
+  "favoriteStationAdd": "加入收藏",
+  "favoriteStationRemove": "取消收藏",
+  "favoriteStationAdded": "已加入收藏：{name}（桌面小工具「收藏站牌」會顯示）",
+  "@favoriteStationAdded": {
+    "description": "收藏車站成功",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "favoriteStationRemoved": "已取消收藏：{name}",
+  "@favoriteStationRemoved": {
+    "description": "取消收藏車站",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "favoriteStationFailed": "收藏失敗，請稍後再試",
+  "hsrStationTitle": "高鐵{station}站",
+  "@hsrStationTitle": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "hsrStationEmpty": "今天這一站已經沒有班次了",
+  "hsrStationFootnote": "依高鐵當日時刻表，實際以車站公告為準",
+  "hsrStationTrainNo": "車次 {trainNo}",
+  "@hsrStationTrainNo": {
+    "placeholders": {
+      "trainNo": {
+        "type": "String"
+      }
+    }
+  },
+  "hsrStationMinutes": "{minutes} 分",
+  "@hsrStationMinutes": {
+    "description": "距離發車的分鐘數",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hsrDirectionSouth": "南下",
+  "hsrDirectionNorth": "北上",
+  "hsrStationOpen": "查看本站時刻",
+  "nearbyHsrEmpty": "附近 60 公里內沒有高鐵站",
+  "parkingLiveUnavailable": "即時剩餘車位暫時無法取得，先顯示停車場資料",
+  "evAvailableCount": "空槍 {available}／{total}",
+  "@evAvailableCount": {
+    "description": "充電站目前空閒的充電槍數／有即時資料的總槍數",
+    "placeholders": {
+      "available": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "evAllBusy": "全部使用中",
+  "evAllOffline": "暫停服務",
+  "evNoLive": "無即時資訊",
+  "evOnlyAvailable": "只看有空槍",
+  "evAvailabilityUnavailable": "即時空槍資訊暫時無法取得，先顯示充電站資料"
 }

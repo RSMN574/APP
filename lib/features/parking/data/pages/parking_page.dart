@@ -21,6 +21,7 @@ import '../../../../core/utils/share.dart';
 import '../../../../firebase/analytics_service.dart';
 import 'package:com.rsmn574.app/core/widgets/app_loading.dart';
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
+import 'package:com.rsmn574.app/core/error/app_error_handler.dart';
 
 /// 🟢 強型別停車場資料模型
 /// 目的：將原本散落各處且反覆 json.decode 的資料在網絡層一次性解析完畢
@@ -67,6 +68,9 @@ class ParkingLot {
   });
 
   static const String _unnamedSentinel = '未命名停車場';
+
+  /// 後端（MySQL 字串）與 TDX（數字或布林）兩種寫法。
+  static bool _flag(dynamic v) => v == true || v == 1 || v == '1';
 
   /// 工廠建構子：安全解析靜態 (MySQL) + 即時 (TDX) 資料
   factory ParkingLot.fromMap(
@@ -131,16 +135,11 @@ class ParkingLot {
       carParkType: park["CarParkType"],
       chargeTypes: park["ChargeTypes"],
       description: park["Description"]?.toString() ?? "無營運描述",
-      isFreeOutOfHours: park["IsFreeParkingOutOfHours"] == "1" ||
-          park["IsFreeParkingOutOfHours"] == 1,
-      hasEV: park["EVRechargingAvailable"] == "1" ||
-          park["EVRechargingAvailable"] == 1,
-      overnightPermitted:
-          park["OvernightPermitted"] == "1" || park["OvernightPermitted"] == 1,
-      vehicleDetection:
-          park["VehicleDetection"] == "1" || park["VehicleDetection"] == 1,
-      wheelchairAccessible: park["WheelchairAccessible"] == "1" ||
-          park["WheelchairAccessible"] == 1,
+      isFreeOutOfHours: _flag(park["IsFreeParkingOutOfHours"]),
+      hasEV: _flag(park["EVRechargingAvailable"]),
+      overnightPermitted: _flag(park["OvernightPermitted"]),
+      vehicleDetection: _flag(park["VehicleDetection"]),
+      wheelchairAccessible: _flag(park["WheelchairAccessible"]),
     );
   }
 
@@ -228,6 +227,10 @@ class _ParkingState extends State<Parking> {
 
   // 地圖與搜尋控制
   GoogleMapController? _mapController;
+
+  /// 最近的停車場；地圖在載入完成後才建立，以此作為初始鏡頭位置，
+  /// 切換到其他縣市時地圖才會移過去（原本停在使用者所在城市）。
+  LatLng? _cameraTarget;
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
 
@@ -311,6 +314,9 @@ class _ParkingState extends State<Parking> {
     setState(() {
       _isLoading = true;
       _hasLoadError = false;
+      // 載入中地圖會被移除；舊控制器已失效。
+      _mapController = null;
+      _cameraTarget = null;
     });
 
     final locationProvider = Provider.of<LocationProvider>(
@@ -329,8 +335,17 @@ class _ParkingState extends State<Parking> {
       ];
       if (!mounted) return;
 
-      /// 2. 取得 TDX 即時剩餘車位資料
-      List liveRaw = await parkingProvider.liveStatus(cityCode);
+      /// 2. 取得 TDX 即時剩餘車位資料（只是補充：失敗時仍顯示停車場，並提示）
+      List liveRaw = const [];
+      var liveFailed = false;
+      try {
+        liveRaw = await parkingProvider.liveStatus(cityCode);
+      } on Exception catch (e, st) {
+        liveFailed = true;
+        unawaited(AppErrorHandler.recordNonFatal(e, st,
+            feature: 'parking', reason: 'live_availability'));
+      }
+      if (!mounted) return;
       Map<String, Map<String, dynamic>> liveMap = {
         for (var item in liveRaw)
           item["CarParkID"].toString(): Map<String, dynamic>.from(item),
@@ -360,15 +375,23 @@ class _ParkingState extends State<Parking> {
       });
 
       if (!mounted) return;
+      final nearest =
+          parsedLots.where((p) => p.lat != 0.0 && p.lng != 0.0).firstOrNull;
       setState(() {
         _allParking = parsedLots;
         _filteredStations = List.from(parsedLots);
         _isLoading = false;
         _hasLoadError = false;
+        _cameraTarget =
+            nearest == null ? null : LatLng(nearest.lat, nearest.lng);
       });
 
       /// 5. 更新地圖標記
       _loadMarkers();
+      if (liveFailed) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+            SnackBar(content: Text(context.l10n.parkingLiveUnavailable)));
+      }
     } catch (e) {
       debugPrint("Fetch data error: $e");
       if (!mounted) return;
@@ -507,6 +530,11 @@ class _ParkingState extends State<Parking> {
                 children: [
                   // 地圖背景元件
                   map(
+                    key: ValueKey(_correspondingIDNotifier.value),
+                    initialCameraPosition: _cameraTarget == null
+                        ? null
+                        : CameraPosition(target: _cameraTarget!, zoom: 14),
+                    followUserOnStart: _cameraTarget == null,
                     onMapCreated: (GoogleMapController controller) {
                       _mapController = controller;
                     },

@@ -93,12 +93,46 @@ class BackendClient {
     final key = target.toString();
     final cached = _etagCache[key];
 
-    final http.Response res;
+    final res = await _send(target, cached?.etag);
+    if (res.statusCode == 304 && cached != null) {
+      _touch(key, cached);
+      return cached.body;
+    }
+    final body = _decode(res);
+
+    final etag = res.headers['etag'];
+    if (etag != null && etag.isNotEmpty) {
+      _touch(key, _EtagEntry(etag, body));
+    }
+    return body;
+  }
+
+  /// 條件式 GET（ETag 由呼叫端保存，例如寫入 SQLite 的資料）。
+  ///
+  /// 伺服器回 304 時回傳 null（呼叫端沿用本地資料）；200 時回傳內容與新的 ETag；
+  /// 其他狀態與網路錯誤照常拋出 [BackendException]。不經過記憶體 ETag 快取。
+  Future<({Object? body, String? etag})?> getIfChanged(
+    String path, {
+    String? etag,
+    Map<String, Object?>? query,
+  }) async {
+    final hasEtag = etag != null && etag.isNotEmpty;
+    final res = await _send(uri(path, query), hasEtag ? etag : null);
+    if (res.statusCode == 304 && hasEtag) return null;
+    final body = _decode(res);
+    final newEtag = res.headers['etag'];
+    return (
+      body: body,
+      etag: newEtag == null || newEtag.isEmpty ? null : newEtag
+    );
+  }
+
+  Future<http.Response> _send(Uri target, String? ifNoneMatch) async {
     final client = _clientFactory();
     try {
-      res = await client.get(target, headers: {
+      return await client.get(target, headers: {
         'Accept': 'application/json',
-        if (cached != null) 'If-None-Match': cached.etag,
+        if (ifNoneMatch != null) 'If-None-Match': ifNoneMatch,
       }).timeout(_timeout);
     } on TimeoutException {
       throw const BackendException(ErrorCode.timeout);
@@ -111,30 +145,21 @@ class BackendClient {
     } finally {
       client.close();
     }
+  }
 
-    if (res.statusCode == 304 && cached != null) {
-      _touch(key, cached);
-      return cached.body;
-    }
+  /// 200 → 解碼 JSON；其他狀態拋出 [BackendException]。
+  static Object? _decode(http.Response res) {
     if (res.statusCode != 200) {
       throw BackendException(
         BackendException.codeForStatus(res.statusCode),
         statusCode: res.statusCode,
       );
     }
-
-    final Object? body;
     try {
-      body = jsonDecode(utf8.decode(res.bodyBytes));
+      return jsonDecode(utf8.decode(res.bodyBytes));
     } on FormatException {
       throw BackendException(ErrorCode.parse, statusCode: res.statusCode);
     }
-
-    final etag = res.headers['etag'];
-    if (etag != null && etag.isNotEmpty) {
-      _touch(key, _EtagEntry(etag, body));
-    }
-    return body;
   }
 
   /// 404 視為「查無資料」回傳 null；其他失敗照常拋出。

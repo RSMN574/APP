@@ -5681,4 +5681,198 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get nearbyFastestHint =>
       'Walking time included; only departures you can still reach are shown';
+
+  @override
+  String get homeWidgetTitle => 'Saved stops';
+
+  @override
+  String homeWidgetUpdated(String time) {
+    return 'Updated $time';
+  }
+
+  @override
+  String get homeWidgetEmpty =>
+      'Save a bus stop in the app to see arrivals here';
+
+  @override
+  String get homeWidgetStale => 'Couldn\'t update. Showing last data';
+
+  @override
+  String get homeWidgetFailed =>
+      'Couldn\'t load arrivals. Tap refresh to retry';
+
+  @override
+  String get homeWidgetNoDeparture => 'No upcoming buses';
+
+  @override
+  String get homeWidgetStopFailed => 'Unavailable right now';
+
+  @override
+  String get busReminderLeadTitle =>
+      'Remind me how many minutes before arrival?';
+
+  @override
+  String busReminderLeadOption(int minutes) {
+    return '$minutes min before';
+  }
+
+  @override
+  String busReminderSetLead(String stop, int minutes) {
+    return 'Set: $stop, $minutes min before arrival';
+  }
+
+  @override
+  String get alightingOptionTitle => 'Alighting alert';
+
+  @override
+  String get alightingOptionSubtitle =>
+      'Uses location while riding and alerts you near this stop';
+
+  @override
+  String get alightingCancelOptionTitle => 'Cancel alighting alert';
+
+  @override
+  String alightingCancelOptionSubtitle(String stop) {
+    return 'Current: $stop';
+  }
+
+  @override
+  String alightingStarted(String stop) {
+    return 'Alighting alert on: $stop';
+  }
+
+  @override
+  String get alightingCancel => 'Cancel';
+
+  @override
+  String get alightingCancelled => 'Alighting alert cancelled';
+
+  @override
+  String get alightingPermissionDenied =>
+      'Location permission is needed for alighting alerts';
+
+  @override
+  String get alightingNoPosition =>
+      'This stop has no location, so alighting alerts aren\'t available';
+
+  @override
+  String get alightingFailed =>
+      'Couldn\'t start the alighting alert. Try again later';
+
+  @override
+  String get alightingServiceTitle => 'Alighting alert on';
+
+  @override
+  String alightingServiceText(String stop) {
+    return 'Destination: $stop (we\'ll alert you when close)';
+  }
+
+  @override
+  String get alightingChannelName => 'Alighting alerts';
+
+  @override
+  String get alightingTitle => 'Get ready to get off';
+
+  @override
+  String alightingBody(String stop) {
+    return 'Almost at $stop. Get ready to get off.';
+  }
+
+  @override
+  String get homeWidgetApprox => '~';
+
+  @override
+  String get homeWidgetNearbyTitle => 'Catch next nearby';
+
+  @override
+  String homeWidgetNearbyLocation(String time) {
+    return 'Location $time';
+  }
+
+  @override
+  String get homeWidgetNearbyNoLocation =>
+      'Open the app to get your location and see the fastest departures nearby';
+
+  @override
+  String get homeWidgetNearbyEmpty =>
+      'No departures you can catch within walking distance in the next 90 minutes';
+
+  @override
+  String get favoriteStationAdd => 'Save station';
+
+  @override
+  String get favoriteStationRemove => 'Remove from saved';
+
+  @override
+  String favoriteStationAdded(String name) {
+    return 'Saved: $name (shown in the Saved stops widget)';
+  }
+
+  @override
+  String favoriteStationRemoved(String name) {
+    return 'Removed: $name';
+  }
+
+  @override
+  String get favoriteStationFailed =>
+      'Couldn\'t update saved stations. Try again later';
+
+  @override
+  String hsrStationTitle(String station) {
+    return 'THSR $station';
+  }
+
+  @override
+  String get hsrStationEmpty => 'No more trains from this station today';
+
+  @override
+  String get hsrStationFootnote =>
+      'Based on today\'s THSR timetable. Follow station announcements.';
+
+  @override
+  String hsrStationTrainNo(String trainNo) {
+    return 'Train $trainNo';
+  }
+
+  @override
+  String hsrStationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get hsrDirectionSouth => 'Southbound';
+
+  @override
+  String get hsrDirectionNorth => 'Northbound';
+
+  @override
+  String get hsrStationOpen => 'View station departures';
+
+  @override
+  String get nearbyHsrEmpty => 'No THSR stations within 60 km';
+
+  @override
+  String get parkingLiveUnavailable =>
+      'Live availability is unavailable right now. Showing car park info only.';
+
+  @override
+  String evAvailableCount(int available, int total) {
+    return '$available of $total free';
+  }
+
+  @override
+  String get evAllBusy => 'All in use';
+
+  @override
+  String get evAllOffline => 'Out of service';
+
+  @override
+  String get evNoLive => 'No live status';
+
+  @override
+  String get evOnlyAvailable => 'Free chargers only';
+
+  @override
+  String get evAvailabilityUnavailable =>
+      'Live charger status is unavailable; showing stations only';
 }

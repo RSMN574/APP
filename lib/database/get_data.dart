@@ -6,6 +6,7 @@ import 'package:com.rsmn574.app/models/bus_route.dart';
 import '../core/network/backend_client.dart';
 import '../core/utils/convert.dart';
 import 'tdx_api_client.dart';
+import 'rail_station_store.dart';
 
 // 第二期：App 不再直連 MySQL，原本的查詢改呼叫後端唯讀端點
 // （規格見 server 專案 docs/phase1_mysql_endpoints.md）。
@@ -117,9 +118,10 @@ Future<List<Map<String, dynamic>>> fetchTrainStationFacility(
   ];
 }
 
-/// 臺鐵全部車站（`GET /api/rail/tra/stations`，有 ETag）。
+/// 臺鐵全部車站：讀 SQLite（BootstrapService 啟動時由 `GET /api/rail/tra/stations` 下載）；
+/// 本地沒有資料時才即時下載，失敗拋出。
 Future<List<Map<String, dynamic>>> fetchTraStationRows() =>
-    _backend.getRows('api/rail/tra/stations');
+    RailStationStore.instance.stations(RailStationStore.tra);
 
 /// 距離最近的臺鐵車站（依直線距離排序，最多 [count] 站）。
 Future<List> getNearTrainStation(double latitude, double longitude,

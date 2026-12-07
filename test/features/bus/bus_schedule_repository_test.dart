@@ -26,8 +26,6 @@ class _Harness {
   Completer<void>? gate;
 
   TdxApiClient client() => TdxApiClient(
-        loadToken: () async => 'test-token',
-        refreshToken: () async => 'test-token',
         clientFactory: () => MockClient((request) async {
           requests.add(request.url);
           if (gate != null) await gate!.future;

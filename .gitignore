@@ -47,3 +47,13 @@ dart_defines.json
 
 # QA 產物
 /coverage/
+/test/reports/screenshots/
+/test/reports/results/
+/test/goldens/failures/
+
+# 本機暫存與原生建置產物
+/.tmp_work/
+/android/app/.cxx/
+
+# Firebase 設定（含 API 金鑰）
+/android/app/google-services.json

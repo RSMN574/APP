@@ -43,6 +43,66 @@ abstract final class MetroDepartureAdapter {
     return result;
   }
 
+  /// 從看板取下一班：先用即時／站別時刻表（[MetroNextArrival.pick]）；兩者都沒有
+  /// （例如台中捷運只提供班距）時，改用目前時段的班距，以「現在＋最長班距」作為
+  /// 保守的預估班次（[DepartureSource.scheduled]，畫面會標「約」）。
+  static List<NextDeparture> fromBoards(
+    List<MetroStationBoard> boards, {
+    required MetroStationGroup group,
+    required MetroCatalog catalog,
+    required DateTime now,
+    int maxDirections = 8,
+  }) {
+    final picked = fromArrivals(
+      MetroNextArrival.pick(boards, now, maxDirections: maxDirections),
+      group: group,
+      catalog: catalog,
+      now: now,
+    );
+    if (picked.isNotEmpty) return picked;
+    return fromHeadway(boards, group: group, catalog: catalog, now: now);
+  }
+
+  /// 只有班距時：每條路線一筆（方向未知，不填終點）。不在營運時段（沒有班距）時回傳空。
+  static List<NextDeparture> fromHeadway(
+    List<MetroStationBoard> boards, {
+    required MetroStationGroup group,
+    required MetroCatalog catalog,
+    required DateTime now,
+  }) {
+    MetroHeadway? headway;
+    for (final b in boards) {
+      final h = b.headway;
+      if (h == null || h.maxMinutes <= 0) continue;
+      if (headway == null || h.maxMinutes < headway.maxMinutes) headway = h;
+    }
+    if (headway == null) return const [];
+    final lines = <MetroLine>[
+      for (final uid in group.lineUids)
+        if (catalog.lineByUid[uid] case final line?) line,
+    ];
+    final departAt = now.add(Duration(minutes: headway.maxMinutes));
+    final updatedAt = boards.first.fetchedAt;
+    NextDeparture build(String lineId, MetroLine? line) => NextDeparture(
+          mode: TransitMode.metro,
+          source: DepartureSource.scheduled,
+          stationId: group.id,
+          stationNameZh: group.name.zh ?? group.name.en ?? '',
+          stationNameEn: group.name.en ?? group.name.zh ?? '',
+          lineId: lineId,
+          lineNameZh: line?.name.zh ?? line?.name.en ?? lineId,
+          lineNameEn: line?.name.en ?? line?.name.zh ?? lineId,
+          departAt: departAt,
+          updatedAt: updatedAt,
+        );
+    if (lines.isEmpty) return [build(group.id, null)];
+    final seen = <String>{};
+    return [
+      for (final line in lines)
+        if (seen.add(line.id)) build(line.id, line),
+    ];
+  }
+
   static MetroLine? _line(
       MetroCatalog catalog, MetroStationGroup group, String lineId) {
     MetroLine? fallback;

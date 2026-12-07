@@ -1,4 +1,6 @@
 import 'package:com.rsmn574.app/core/error/error_mapper.dart';
+import 'package:com.rsmn574.app/core/transit/favorite_station_mode.dart';
+import 'package:com.rsmn574.app/core/widgets/favorite_station_button.dart';
 import 'dart:async';
 
 import 'package:provider/provider.dart';
@@ -425,7 +427,8 @@ class _TripNumberSearchPageState extends State<TripNumberSearchPage> {
                                 if (!context.mounted) return;
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: Text(ErrorMapper.message(l10n, e)),  // 連線失敗不是「查無車次」
+                                    content: Text(ErrorMapper.message(
+                                        l10n, e)), // 連線失敗不是「查無車次」
                                     backgroundColor: colors.warning,
                                     behavior: SnackBarBehavior.floating,
                                     shape: RoundedRectangleBorder(
@@ -1662,6 +1665,17 @@ class _StationPageState extends State<StationPage>
             isEnglish && widget.stationNameEn.trim().isNotEmpty
                 ? widget.stationNameEn
                 : widget.stationName),
+        actions: [
+          if (widget.stationID.isNotEmpty)
+            FavoriteStationButton(
+              mode: FavoriteStationMode.tra,
+              stationId: widget.stationID,
+              nameZh: widget.stationName,
+              nameEn: widget.stationNameEn.trim().isEmpty
+                  ? null
+                  : widget.stationNameEn,
+            ),
+        ],
         bottom: TabBar(
           controller: _tabController,
           indicatorColor: colors.info,
@@ -1713,8 +1727,7 @@ class _StationPageState extends State<StationPage>
             child: Container(
               padding: const EdgeInsets.all(20),
               decoration: SurfaceDecoration.cardShadow(context, radius: 20),
-              child:
-                  AppInlineLoading(color: colors.info, strokeWidth: 3),
+              child: AppInlineLoading(color: colors.info, strokeWidth: 3),
             ),
           );
         } else if (snapshot.hasError) {
@@ -3253,8 +3266,7 @@ class _RoutePageState extends State<RoutePage> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    AppInlineLoading(
-                        color: colors.info, strokeWidth: 3),
+                    AppInlineLoading(color: colors.info, strokeWidth: 3),
                     const SizedBox(height: 16),
                     Text(l10n.text_894,
                         style: TextStyle(

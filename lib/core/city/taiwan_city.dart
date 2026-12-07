@@ -4,8 +4,8 @@
 /// - [bus]：公車頁原有的可選縣市清單；
 /// - [metro]：TDX OAS `/v2/Rail/Metro` 的 RailSystem 所在縣市
 ///   （TRTC／TRTCMG 臺北、NTMC／NTDLRT／NTALRT 新北、TYMC 桃園、TMRT 臺中、KRTC／KLRT 高雄）；
-/// - [parking]：停車頁原有清單（臺中、桃園）；
-/// - [evCharging]：充電站頁原有清單（臺中）。
+/// - [parking]：TDX `Parking/OffStreet/CarPark/City/{City}` 有資料的縣市（2026-12-03 實測：新北為 0 筆）；
+/// - [evCharging]：TDX `EV/Station/City/{City}` 有資料的縣市（2026-12-03 實測：連江回 400）。
 /// 台鐵、高鐵、航空、YouBike 等不依縣市切換或 App 未限制縣市，不在此列。
 enum CityTransportType { bus, metro, parking, evCharging }
 
@@ -54,7 +54,8 @@ class TaiwanCity {
   /// 其他常見寫法（例如 `Hsinchu County` 以外的 `HsinchuCity`）。
   final List<String> aliases;
 
-  bool supports(CityTransportType type) => supportedTransportTypes.contains(type);
+  bool supports(CityTransportType type) =>
+      supportedTransportTypes.contains(type);
 
   /// 依介面語言取得顯示名稱（`en` → 英文，其他 → 中文）。
   /// 只用於顯示；API 與保存請用 [tdxCityName] / [cityNameZh] / [cityCode]。
@@ -71,7 +72,11 @@ class TaiwanCity {
     sortOrder: 1,
     tdxCityName: 'Keelung',
     authorityCode: 'KEE',
-    supportedTransportTypes: {CityTransportType.bus},
+    supportedTransportTypes: {
+      CityTransportType.bus,
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
   );
 
   static const taipei = TaiwanCity(
@@ -81,7 +86,12 @@ class TaiwanCity {
     sortOrder: 2,
     tdxCityName: 'Taipei',
     authorityCode: 'TPE',
-    supportedTransportTypes: {CityTransportType.bus, CityTransportType.metro},
+    supportedTransportTypes: {
+      CityTransportType.bus,
+      CityTransportType.metro,
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
   );
 
   static const newTaipei = TaiwanCity(
@@ -91,7 +101,11 @@ class TaiwanCity {
     sortOrder: 3,
     tdxCityName: 'NewTaipei',
     authorityCode: 'NWT',
-    supportedTransportTypes: {CityTransportType.bus, CityTransportType.metro},
+    supportedTransportTypes: {
+      CityTransportType.bus,
+      CityTransportType.metro,
+      CityTransportType.evCharging
+    },
   );
 
   static const taoyuan = TaiwanCity(
@@ -101,7 +115,12 @@ class TaiwanCity {
     sortOrder: 4,
     tdxCityName: 'Taoyuan',
     authorityCode: 'TAO',
-    supportedTransportTypes: {CityTransportType.bus, CityTransportType.metro, CityTransportType.parking},
+    supportedTransportTypes: {
+      CityTransportType.bus,
+      CityTransportType.metro,
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
   );
 
   static const hsinchu = TaiwanCity(
@@ -111,7 +130,11 @@ class TaiwanCity {
     sortOrder: 5,
     tdxCityName: 'Hsinchu',
     authorityCode: 'HSZ',
-    supportedTransportTypes: {CityTransportType.bus},
+    supportedTransportTypes: {
+      CityTransportType.bus,
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
     aliases: ['HsinchuCity'],
   );
 
@@ -122,6 +145,10 @@ class TaiwanCity {
     sortOrder: 6,
     tdxCityName: 'HsinchuCounty',
     authorityCode: 'HSQ',
+    supportedTransportTypes: {
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
   );
 
   static const miaoliCounty = TaiwanCity(
@@ -131,6 +158,10 @@ class TaiwanCity {
     sortOrder: 7,
     tdxCityName: 'MiaoliCounty',
     authorityCode: 'MIA',
+    supportedTransportTypes: {
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
     aliases: ['Miaoli'],
   );
 
@@ -141,7 +172,12 @@ class TaiwanCity {
     sortOrder: 8,
     tdxCityName: 'Taichung',
     authorityCode: 'TXG',
-    supportedTransportTypes: {CityTransportType.bus, CityTransportType.metro, CityTransportType.parking, CityTransportType.evCharging},
+    supportedTransportTypes: {
+      CityTransportType.bus,
+      CityTransportType.metro,
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
   );
 
   static const changhuaCounty = TaiwanCity(
@@ -151,6 +187,10 @@ class TaiwanCity {
     sortOrder: 9,
     tdxCityName: 'ChanghuaCounty',
     authorityCode: 'CHA',
+    supportedTransportTypes: {
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
     aliases: ['Changhua'],
   );
 
@@ -161,6 +201,10 @@ class TaiwanCity {
     sortOrder: 10,
     tdxCityName: 'NantouCounty',
     authorityCode: 'NAN',
+    supportedTransportTypes: {
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
     aliases: ['Nantou'],
   );
 
@@ -171,6 +215,10 @@ class TaiwanCity {
     sortOrder: 11,
     tdxCityName: 'YunlinCounty',
     authorityCode: 'YUN',
+    supportedTransportTypes: {
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
     aliases: ['Yunlin'],
   );
 
@@ -181,6 +229,10 @@ class TaiwanCity {
     sortOrder: 12,
     tdxCityName: 'Chiayi',
     authorityCode: 'CYI',
+    supportedTransportTypes: {
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
     aliases: ['ChiayiCity'],
   );
 
@@ -191,6 +243,10 @@ class TaiwanCity {
     sortOrder: 13,
     tdxCityName: 'ChiayiCounty',
     authorityCode: 'CYQ',
+    supportedTransportTypes: {
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
   );
 
   static const tainan = TaiwanCity(
@@ -200,7 +256,11 @@ class TaiwanCity {
     sortOrder: 14,
     tdxCityName: 'Tainan',
     authorityCode: 'TNN',
-    supportedTransportTypes: {CityTransportType.bus},
+    supportedTransportTypes: {
+      CityTransportType.bus,
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
   );
 
   static const kaohsiung = TaiwanCity(
@@ -210,7 +270,12 @@ class TaiwanCity {
     sortOrder: 15,
     tdxCityName: 'Kaohsiung',
     authorityCode: 'KHH',
-    supportedTransportTypes: {CityTransportType.bus, CityTransportType.metro},
+    supportedTransportTypes: {
+      CityTransportType.bus,
+      CityTransportType.metro,
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
   );
 
   static const pingtungCounty = TaiwanCity(
@@ -220,6 +285,10 @@ class TaiwanCity {
     sortOrder: 16,
     tdxCityName: 'PingtungCounty',
     authorityCode: 'PIF',
+    supportedTransportTypes: {
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
     aliases: ['Pingtung'],
   );
 
@@ -230,6 +299,10 @@ class TaiwanCity {
     sortOrder: 17,
     tdxCityName: 'YilanCounty',
     authorityCode: 'ILA',
+    supportedTransportTypes: {
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
     aliases: ['Yilan'],
   );
 
@@ -240,6 +313,10 @@ class TaiwanCity {
     sortOrder: 18,
     tdxCityName: 'HualienCounty',
     authorityCode: 'HUA',
+    supportedTransportTypes: {
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
     aliases: ['Hualien'],
   );
 
@@ -250,6 +327,10 @@ class TaiwanCity {
     sortOrder: 19,
     tdxCityName: 'TaitungCounty',
     authorityCode: 'TTT',
+    supportedTransportTypes: {
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
     aliases: ['Taitung'],
   );
 
@@ -260,6 +341,10 @@ class TaiwanCity {
     sortOrder: 20,
     tdxCityName: 'PenghuCounty',
     authorityCode: 'PEN',
+    supportedTransportTypes: {
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
     aliases: ['Penghu'],
   );
 
@@ -270,6 +355,10 @@ class TaiwanCity {
     sortOrder: 21,
     tdxCityName: 'KinmenCounty',
     authorityCode: 'KIN',
+    supportedTransportTypes: {
+      CityTransportType.parking,
+      CityTransportType.evCharging
+    },
     aliases: ['Kinmen'],
   );
 
@@ -280,6 +369,7 @@ class TaiwanCity {
     sortOrder: 22,
     tdxCityName: 'LienchiangCounty',
     authorityCode: 'LIE',
+    supportedTransportTypes: {CityTransportType.parking},
     aliases: ['Lienchiang'],
   );
 
@@ -310,16 +400,22 @@ class TaiwanCity {
   ];
 
   /// 城市選單用：啟用中的縣市（順序同 [all]）。
-  static List<TaiwanCity> get enabled => [for (final c in all) if (c.isEnabled) c];
+  static List<TaiwanCity> get enabled => [
+        for (final c in all)
+          if (c.isEnabled) c
+      ];
 
   /// 支援某交通類型的縣市（順序同 [all]）。
-  static List<TaiwanCity> supporting(CityTransportType type) =>
-      [for (final c in all) if (c.isEnabled && c.supports(type)) c];
+  static List<TaiwanCity> supporting(CityTransportType type) => [
+        for (final c in all)
+          if (c.isEnabled && c.supports(type)) c
+      ];
 
   /// 依 [all] 的固定順序排序任意縣市清單（無法辨識者排最後、保持原相對順序）。
   static List<T> sortByOrder<T>(Iterable<T> items, String Function(T) keyOf) {
     final indexed = items.toList().asMap().entries.toList();
-    int order(MapEntry<int, T> e) => tryParse(keyOf(e.value))?.sortOrder ?? 1 << 20;
+    int order(MapEntry<int, T> e) =>
+        tryParse(keyOf(e.value))?.sortOrder ?? 1 << 20;
     indexed.sort((a, b) {
       final c = order(a).compareTo(order(b));
       return c != 0 ? c : a.key.compareTo(b.key);

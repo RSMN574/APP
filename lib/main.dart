@@ -1,3 +1,8 @@
+import 'package:com.rsmn574.app/core/navigation/app_navigation.dart';
+import 'package:com.rsmn574.app/features/home_screen_widget/data/services/widget_launch_router.dart';
+import 'package:com.rsmn574.app/features/bus/data/pages/bus_stop_info_page.dart';
+import 'package:com.rsmn574.app/features/notification/data/state/alighting_reminder_controller.dart';
+import 'package:com.rsmn574.app/features/home_screen_widget/data/state/home_widgets_controller.dart';
 import 'package:com.rsmn574.app/core/widgets/app_custom_bar.dart';
 import 'dart:async';
 
@@ -60,10 +65,10 @@ import 'features/notification/data/pages/notification_page.dart';
 import 'features/railway/data/pages/commute_page.dart';
 import 'features/railway/data/pages/hsr_page.dart';
 import 'features/railway/data/pages/train_page.dart';
+import 'features/railway/data/pages/hsr_station_page.dart';
 import 'features/taxi/data/pages/taxi_page.dart';
 import 'features/taxi/data/state/taxi_provider.dart';
 import 'database/sql/schedule.dart';
-import 'database/token_manager.dart';
 import 'firebase/fcm.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
@@ -156,7 +161,8 @@ class AppInitializer {
           .timeout(const Duration(seconds: 5), onTimeout: () {})
           .then((_) => _runGuarded(
                 'app_check',
-                () => StartupMetrics.measure('app_check', AppCheckService.activate),
+                () => StartupMetrics.measure(
+                    'app_check', AppCheckService.activate),
               ));
       unawaited(_runGuarded('crashlytics_config', () async {
         final info = await PackageInfo.fromPlatform();
@@ -169,7 +175,8 @@ class AppInitializer {
         }
       }));
       // Remote Config：取得失敗時沿用 App 內預設值。
-      unawaited(appCheckReady.then((_) => _runGuarded('remote_config', AppRemoteConfig.initialize)));
+      unawaited(appCheckReady.then(
+          (_) => _runGuarded('remote_config', AppRemoteConfig.initialize)));
       // 推播設定獨立處理：離線時 FCM getToken() 會丟例外，
       // 不可因此讓到站提醒與 TDX Token 自動更新一起被略過。
       unawaited(_runGuarded('fcm', () async {
@@ -185,10 +192,8 @@ class AppInitializer {
     unawaited(
         _runGuarded('arrival_reminder', initializeArrivalReminderService));
 
-    // TDX Token：背景預先取得即可，TdxApiClient 需要時會自行取得/更新。
-    final tokenManager = TokenManager();
-    tokenManager.startAutoRefresh();
-    unawaited(_runGuarded('tdx_token_prefetch', () => tokenManager.getToken()));
+    // TDX 改由後端代理（Token 只在伺服器上）：清掉舊版存在裝置上的 TDX Token。
+    unawaited(_runGuarded('legacy_tdx_token', SecureStorage.purgeLegacyTdxToken));
 
     // 首次預載資料（bus list → SQLite）：失敗不影響 App，保留本地快取。
     unawaited(_runGuarded('bootstrap', () async {
@@ -249,7 +254,8 @@ class ProviderSetup {
       // 捷運資料層（App 層級單一實例）：捷運頁與附近站點共用同一份目錄快取、
       // 到站看板快取與請求合併，不各自建立 API 請求或解析邏輯。
       Provider<MetroDataRepository>(
-        create: (context) => MetroDataRepository(cache: context.read<ApiCache>()),
+        create: (context) =>
+            MetroDataRepository(cache: context.read<ApiCache>()),
       ),
       Provider<MetroStationBoardRepository>(
         create: (_) => TdxMetroStationBoardRepository(),
@@ -285,6 +291,58 @@ class ProviderSetup {
           return controller;
         },
       ),
+      // 桌面小工具（「收藏站牌」「附近最快」）：首頁可互動後同步一次，之後回前景、
+      // 收藏變動、取得新位置時同步。桌面上沒有小工具時不發出網路請求。
+      Provider<HomeWidgetsController>(
+        lazy: false,
+        create: (context) {
+          final location = context.read<LocationProvider>();
+          // dispose 時 context 已失效，生命週期協調器在建立時就交給 controller 保管。
+          final controller = HomeWidgetsController(
+            lifecycle: context.read<LifecycleCoordinator>(),
+            locationChanges: location,
+            readLocation: () =>
+                (latitude: location.latitude, longitude: location.longitude),
+          );
+          unawaited(StartupMetrics.homeInteractive
+              .timeout(const Duration(seconds: 5), onTimeout: () {})
+              .then((_) => controller.start()));
+          return controller;
+        },
+        dispose: (_, controller) => controller.dispose(),
+      ),
+      // 桌面小工具點擊：首頁可互動後開啟對應畫面（站牌到站詳情、附近分頁…）。
+      Provider<WidgetLaunchRouter>(
+        lazy: false,
+        create: (_) => WidgetLaunchRouter(
+          ready: StartupMetrics.homeInteractive,
+          open: WidgetLaunchRouter.defaultOpener(
+            busStopPage: (link) => BusStopInfo(link.stopName, city: link.city),
+            traStationPage: (link) {
+              final now = DateTime.now();
+              return StationPage(
+                stationName: link.stationName.isNotEmpty
+                    ? link.stationName
+                    : link.stationNameEn,
+                stationNameEn: link.stationNameEn,
+                stationID: link.stationId,
+                datetime: DateTime(now.year, now.month, now.day),
+              );
+            },
+            hsrStationPage: (link) => HsrStationPage(
+              stationId: link.stationId,
+              stationName: link.stationName.isNotEmpty
+                  ? link.stationName
+                  : link.stationNameEn,
+              stationNameEn: link.stationNameEn,
+            ),
+            metroRoute: AppRoutes.metro,
+          ),
+        )..start(),
+        dispose: (_, router) => router.dispose(),
+      ),
+      // 下車提醒（前景定位服務；同時只追蹤一個目的地）。
+      ChangeNotifierProvider(create: (_) => AlightingReminderController()),
       ChangeNotifierProvider(create: (_) => MarkerProvider()),
       ChangeNotifierProvider(create: (_) => PolylineProvider()),
       ChangeNotifierProvider.value(value: appProvider),
@@ -441,6 +499,7 @@ class _NavigationBarAppState extends State<NavigationBarApp>
           FocusManager.instance.primaryFocus?.unfocus();
         },
         child: MaterialApp(
+          navigatorKey: appNavigatorKey,
           localizationsDelegates: const [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
@@ -538,7 +597,9 @@ class _TaiwanPassState extends State<TaiwanPass>
     final isEnglish = Localizations.localeOf(context).languageCode == 'en';
     return [
       for (final city in TaiwanCity.all)
-        CityItem(name: isEnglish ? city.cityNameEn : city.cityNameZh, id: city.cityNameZh),
+        CityItem(
+            name: isEnglish ? city.cityNameEn : city.cityNameZh,
+            id: city.cityNameZh),
     ];
   }
 
@@ -549,7 +610,8 @@ class _TaiwanPassState extends State<TaiwanPass>
     if (outcome.switched) {
       unawaited(AppAnalytics.logCityChanged(
           city: outcome.detectedCity!.tdxCityName, source: 'gps'));
-      unawaited(AppErrorHandler.setContext(city: outcome.detectedCity!.tdxCityName));
+      unawaited(
+          AppErrorHandler.setContext(city: outcome.detectedCity!.tdxCityName));
     }
   }
 
@@ -573,13 +635,25 @@ class _TaiwanPassState extends State<TaiwanPass>
       }).whenComplete(StartupMetrics.markHomeInteractive));
     });
 
+    appHomeTabRequest.addListener(_onHomeTabRequest);
+
     unawaited(Future<void>(ScheduleService.instance.initDatabase).catchError(
         (Object e, StackTrace st) =>
             AppErrorHandler.recordNonFatal(e, st, feature: 'schedule_db')));
   }
 
+  /// 桌面小工具等外部入口要求切換分頁（見 [appHomeTabRequest]）。
+  void _onHomeTabRequest() {
+    final tab = appHomeTabRequest.value;
+    if (tab == null || !mounted) return;
+    appHomeTabRequest.value = null;
+    if (_pageController.hasClients) _pageController.jumpToPage(tab.index);
+    setState(() => currentPageIndex = tab.index);
+  }
+
   @override
   void dispose() {
+    appHomeTabRequest.removeListener(_onHomeTabRequest);
     _navIconController.dispose();
     _pageController.dispose();
     super.dispose();
@@ -684,7 +758,8 @@ class _TaiwanPassState extends State<TaiwanPass>
                         onChanged: (String? newValue) {
                           if (newValue == null) return;
                           unawaited(cityProvider.setCity(newValue));
-                          final code = TaiwanCity.tryParse(newValue)?.tdxCityName;
+                          final code =
+                              TaiwanCity.tryParse(newValue)?.tdxCityName;
                           if (code != null) {
                             unawaited(AppAnalytics.logCityChanged(
                                 city: code, source: 'home_selector'));

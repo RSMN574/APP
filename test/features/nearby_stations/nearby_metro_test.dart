@@ -18,44 +18,153 @@ import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/city/city_auto_detector_test.dart' show FakeLocation;
+import '../../helpers/temp_favorites_db.dart';
 import '../../helpers/test_app.dart';
 
 // 與正式後端目錄相同的形狀（營運商代碼 NTMCC／MG 與 TDX 不同）。
 final Map<String, dynamic> kCatalogJson = {
   'version': 't',
   'systems': [
-    {'code': 'TMRT', 'name': {'zh': '台中捷運'}, 'lineUids': ['TMRT-G']},
-    {'code': 'NTMCC', 'name': {'zh': '新北捷運'}, 'lineUids': ['NTMCC-LB']},
-    {'code': 'MG', 'name': {'zh': '貓空纜車'}, 'lineUids': ['MG-MK']},
+    {
+      'code': 'TMRT',
+      'name': {'zh': '台中捷運'},
+      'lineUids': ['TMRT-G']
+    },
+    {
+      'code': 'NTMCC',
+      'name': {'zh': '新北捷運'},
+      'lineUids': ['NTMCC-LB']
+    },
+    {
+      'code': 'MG',
+      'name': {'zh': '貓空纜車'},
+      'lineUids': ['MG-MK']
+    },
   ],
   'lines': [
-    {'uid': 'TMRT-G', 'operator': 'TMRT', 'id': 'G', 'name': {'zh': '綠線', 'en': 'Green Line'}, 'color': '8CC540', 'stationUids': ['TMRT-112', 'TMRT-110']},
-    {'uid': 'NTMCC-LB', 'operator': 'NTMCC', 'id': 'LB', 'name': {'zh': '三鶯線'}, 'color': '76A6D8', 'stationUids': ['NTMCC-LB01']},
-    {'uid': 'MG-MK', 'operator': 'MG', 'id': 'MK', 'name': {'zh': '貓空纜車'}, 'color': '77BC1F', 'stationUids': ['MG-MK01']},
+    {
+      'uid': 'TMRT-G',
+      'operator': 'TMRT',
+      'id': 'G',
+      'name': {'zh': '綠線', 'en': 'Green Line'},
+      'color': '8CC540',
+      'stationUids': ['TMRT-112', 'TMRT-110']
+    },
+    {
+      'uid': 'NTMCC-LB',
+      'operator': 'NTMCC',
+      'id': 'LB',
+      'name': {'zh': '三鶯線'},
+      'color': '76A6D8',
+      'stationUids': ['NTMCC-LB01']
+    },
+    {
+      'uid': 'MG-MK',
+      'operator': 'MG',
+      'id': 'MK',
+      'name': {'zh': '貓空纜車'},
+      'color': '77BC1F',
+      'stationUids': ['MG-MK01']
+    },
   ],
   'stations': [
-    {'uid': 'TMRT-112', 'operator': 'TMRT', 'code': '112', 'name': {'zh': '文心森林公園', 'en': 'Wenxin Forest Park'}, 'lat': 24.1450, 'lon': 120.6480, 'lineUids': ['TMRT-G'], 'groupId': 'g:TMRT-112'},
-    {'uid': 'TMRT-110', 'operator': 'TMRT', 'code': '110', 'name': {'zh': '文心崇德'}, 'lat': 24.1720, 'lon': 120.6850, 'lineUids': ['TMRT-G'], 'groupId': 'g:TMRT-110'},
-    {'uid': 'NTMCC-LB01', 'operator': 'NTMCC', 'code': 'LB01', 'name': {'zh': '頂埔'}, 'lat': 24.9600, 'lon': 121.4190, 'lineUids': ['NTMCC-LB'], 'groupId': 'g:NTMCC-LB01'},
-    {'uid': 'MG-MK01', 'operator': 'MG', 'code': 'MK01', 'name': {'zh': '動物園'}, 'lat': 24.9960, 'lon': 121.5790, 'lineUids': ['MG-MK'], 'groupId': 'g:MG-MK01'},
+    {
+      'uid': 'TMRT-112',
+      'operator': 'TMRT',
+      'code': '112',
+      'name': {'zh': '文心森林公園', 'en': 'Wenxin Forest Park'},
+      'lat': 24.1450,
+      'lon': 120.6480,
+      'lineUids': ['TMRT-G'],
+      'groupId': 'g:TMRT-112'
+    },
+    {
+      'uid': 'TMRT-110',
+      'operator': 'TMRT',
+      'code': '110',
+      'name': {'zh': '文心崇德'},
+      'lat': 24.1720,
+      'lon': 120.6850,
+      'lineUids': ['TMRT-G'],
+      'groupId': 'g:TMRT-110'
+    },
+    {
+      'uid': 'NTMCC-LB01',
+      'operator': 'NTMCC',
+      'code': 'LB01',
+      'name': {'zh': '頂埔'},
+      'lat': 24.9600,
+      'lon': 121.4190,
+      'lineUids': ['NTMCC-LB'],
+      'groupId': 'g:NTMCC-LB01'
+    },
+    {
+      'uid': 'MG-MK01',
+      'operator': 'MG',
+      'code': 'MK01',
+      'name': {'zh': '動物園'},
+      'lat': 24.9960,
+      'lon': 121.5790,
+      'lineUids': ['MG-MK'],
+      'groupId': 'g:MG-MK01'
+    },
   ],
   'groups': [
-    {'id': 'g:TMRT-112', 'operator': 'TMRT', 'name': {'zh': '文心森林公園', 'en': 'Wenxin Forest Park'}, 'lat': 24.1450, 'lon': 120.6480, 'stationUids': ['TMRT-112'], 'codes': ['112'], 'lineUids': ['TMRT-G']},
-    {'id': 'g:TMRT-110', 'operator': 'TMRT', 'name': {'zh': '文心崇德'}, 'lat': 24.1720, 'lon': 120.6850, 'stationUids': ['TMRT-110'], 'codes': ['110'], 'lineUids': ['TMRT-G']},
-    {'id': 'g:NTMCC-LB01', 'operator': 'NTMCC', 'name': {'zh': '頂埔'}, 'lat': 24.9600, 'lon': 121.4190, 'stationUids': ['NTMCC-LB01'], 'codes': ['LB01'], 'lineUids': ['NTMCC-LB']},
-    {'id': 'g:MG-MK01', 'operator': 'MG', 'name': {'zh': '動物園'}, 'lat': 24.9960, 'lon': 121.5790, 'stationUids': ['MG-MK01'], 'codes': ['MK01'], 'lineUids': ['MG-MK']},
+    {
+      'id': 'g:TMRT-112',
+      'operator': 'TMRT',
+      'name': {'zh': '文心森林公園', 'en': 'Wenxin Forest Park'},
+      'lat': 24.1450,
+      'lon': 120.6480,
+      'stationUids': ['TMRT-112'],
+      'codes': ['112'],
+      'lineUids': ['TMRT-G']
+    },
+    {
+      'id': 'g:TMRT-110',
+      'operator': 'TMRT',
+      'name': {'zh': '文心崇德'},
+      'lat': 24.1720,
+      'lon': 120.6850,
+      'stationUids': ['TMRT-110'],
+      'codes': ['110'],
+      'lineUids': ['TMRT-G']
+    },
+    {
+      'id': 'g:NTMCC-LB01',
+      'operator': 'NTMCC',
+      'name': {'zh': '頂埔'},
+      'lat': 24.9600,
+      'lon': 121.4190,
+      'stationUids': ['NTMCC-LB01'],
+      'codes': ['LB01'],
+      'lineUids': ['NTMCC-LB']
+    },
+    {
+      'id': 'g:MG-MK01',
+      'operator': 'MG',
+      'name': {'zh': '動物園'},
+      'lat': 24.9960,
+      'lon': 121.5790,
+      'stationUids': ['MG-MK01'],
+      'codes': ['MK01'],
+      'lineUids': ['MG-MK']
+    },
   ],
 };
 
 MetroCatalog catalog() => MetroCatalog.fromJson(kCatalogJson);
 
-MetroDataRepository repoWith(http.Client client, {DateTime Function()? clock}) => MetroDataRepository(
+MetroDataRepository repoWith(http.Client client,
+        {DateTime Function()? clock}) =>
+    MetroDataRepository(
       api: MetroApiV2(client: client, baseUrl: 'https://test'),
       cache: MemoryMetroCache(),
       clock: clock,
     );
 
-MetroLiveArrival live(String dest, int? minutes, {int status = 0, String line = 'G', String destId = ''}) =>
+MetroLiveArrival live(String dest, int? minutes,
+        {int status = 0, String line = 'G', String destId = ''}) =>
     MetroLiveArrival.fromJson({
       'LineID': line,
       'StationID': '112',
@@ -67,13 +176,17 @@ MetroLiveArrival live(String dest, int? minutes, {int status = 0, String line = 
       'UpdateTime': '2026-11-23T08:00:05+08:00',
     });
 
-MetroStationBoard board({List<MetroLiveArrival> liveList = const [], List<MetroUpcomingDeparture> scheduled = const []}) =>
+MetroStationBoard board(
+        {List<MetroLiveArrival> liveList = const [],
+        List<MetroUpcomingDeparture> scheduled = const []}) =>
     MetroStationBoard(
       system: 'TMRT',
       stationId: '112',
       source: liveList.isNotEmpty
           ? MetroArrivalSource.live
-          : (scheduled.isNotEmpty ? MetroArrivalSource.scheduled : MetroArrivalSource.none),
+          : (scheduled.isNotEmpty
+              ? MetroArrivalSource.scheduled
+              : MetroArrivalSource.none),
       fetchedAt: DateTime(2026, 11, 23, 8, 0, 10),
       live: liveList,
       scheduled: scheduled,
@@ -102,11 +215,21 @@ class FakeBoards implements MetroStationBoardRepository {
 }
 
 void main() {
+  useTempFavoritesDb();
+
   group('MetroSystemAdapter（後端目錄 → TDX RailSystem，依 OAS 列舉）', () {
     test('NTMCC → NTMC, MG → TRTCMG, others unchanged', () {
       expect(MetroSystemAdapter.tdxRailSystem('NTMCC'), 'NTMC');
       expect(MetroSystemAdapter.tdxRailSystem('MG'), 'TRTCMG');
-      for (final same in ['TRTC', 'KRTC', 'TYMC', 'TMRT', 'KLRT', 'NTDLRT', 'NTALRT']) {
+      for (final same in [
+        'TRTC',
+        'KRTC',
+        'TYMC',
+        'TMRT',
+        'KLRT',
+        'NTDLRT',
+        'NTALRT'
+      ]) {
         expect(MetroSystemAdapter.tdxRailSystem(same), same);
       }
     });
@@ -118,7 +241,11 @@ void main() {
       expect(t.single.system, 'NTMC');
       expect(t.single.stationId, 'LB01');
       expect(t.single.lineIds, {'LB'});
-      expect(MetroSystemAdapter.targetsFor(c, c.groupById['g:MG-MK01']!).single.system, 'TRTCMG');
+      expect(
+          MetroSystemAdapter.targetsFor(c, c.groupById['g:MG-MK01']!)
+              .single
+              .system,
+          'TRTCMG');
     });
   });
 
@@ -134,11 +261,14 @@ void main() {
       expect(next.first.destination.zh, '北屯總站');
     });
 
-    test('live entries without EstimateTime or with abnormal status are skipped', () {
+    test(
+        'live entries without EstimateTime or with abnormal status are skipped',
+        () {
       final next = MetroNextArrival.pick([
         board(liveList: [live('北屯總站', null), live('高鐵臺中站', 4, status: 3)])
       ], now);
-      expect(next, isEmpty, reason: 'no fabricated time when the official field is null');
+      expect(next, isEmpty,
+          reason: 'no fabricated time when the official field is null');
     });
 
     test('scheduled only when there is no live data, labelled scheduled', () {
@@ -158,8 +288,14 @@ void main() {
     });
 
     test('live data wins over scheduled; nothing → empty', () {
-      final b = board(liveList: [live('北屯總站', 2)], scheduled: [
-        MetroUpcomingDeparture(lineId: 'G', destinationName: const LocalizedText(zh: '高鐵臺中站'), at: DateTime(2026, 11, 23, 8, 1), direction: 1),
+      final b = board(liveList: [
+        live('北屯總站', 2)
+      ], scheduled: [
+        MetroUpcomingDeparture(
+            lineId: 'G',
+            destinationName: const LocalizedText(zh: '高鐵臺中站'),
+            at: DateTime(2026, 11, 23, 8, 1),
+            direction: 1),
       ]);
       expect(MetroNextArrival.pick([b], now).single.isLive, isTrue);
       expect(MetroNextArrival.pick([board()], now), isEmpty);
@@ -167,12 +303,15 @@ void main() {
   });
 
   group('MetroDataRepository catalog sharing', () {
-    test('second load within TTL is served from memory (one request for both pages)', () async {
+    test(
+        'second load within TTL is served from memory (one request for both pages)',
+        () async {
       var calls = 0;
       var t = DateTime(2026, 11, 23, 8);
       final repo = repoWith(MockClient((_) async {
         calls++;
-        return http.Response(jsonEncode(kCatalogJson), 200, headers: {'content-type': 'application/json; charset=utf-8'});
+        return http.Response(jsonEncode(kCatalogJson), 200,
+            headers: {'content-type': 'application/json; charset=utf-8'});
       }), clock: () => t);
       await Future.wait([repo.loadCatalog(), repo.loadCatalog()]);
       await repo.loadCatalog();
@@ -186,17 +325,20 @@ void main() {
   });
 
   group('NearbyMetroViewModel', () {
-    NearbyMetroViewModel vm(http.Client client) =>
-        NearbyMetroViewModel(repository: repoWith(client), location: FakeLocation());
+    NearbyMetroViewModel vm(http.Client client) => NearbyMetroViewModel(
+        repository: repoWith(client), location: FakeLocation());
 
-    test('ranks catalog stations by real distance from the page location', () async {
-      final v = vm(MockClient((_) async => http.Response(jsonEncode(kCatalogJson), 200,
+    test('ranks catalog stations by real distance from the page location',
+        () async {
+      final v = vm(MockClient((_) async => http.Response(
+          jsonEncode(kCatalogJson), 200,
           headers: {'content-type': 'application/json; charset=utf-8'})));
       await v.update(24.1460, 120.6490); // 文心森林公園旁
       final list = v.state.data!;
       expect(list.first.group.id, 'g:TMRT-112');
       expect(list.first.distanceMeters, lessThan(200));
-      expect(list.map((s) => s.group.id), isNot(contains('g:NTMCC-LB01')), reason: '20 km limit');
+      expect(list.map((s) => s.group.id), isNot(contains('g:NTMCC-LB01')),
+          reason: '20 km limit');
       expect(v.markerResults.first.id, 'g:TMRT-112');
     });
 
@@ -211,11 +353,14 @@ void main() {
       expect(calls, 0);
     });
 
-    test('catalog failure is surfaced as an error (not an empty list) and can retry', () async {
+    test(
+        'catalog failure is surfaced as an error (not an empty list) and can retry',
+        () async {
       var fail = true;
       final v = vm(MockClient((_) async => fail
           ? http.Response('oops', 503)
-          : http.Response(jsonEncode(kCatalogJson), 200, headers: {'content-type': 'application/json; charset=utf-8'})));
+          : http.Response(jsonEncode(kCatalogJson), 200,
+              headers: {'content-type': 'application/json; charset=utf-8'})));
       await v.update(24.1460, 120.6490);
       expect(v.state.status, ViewState.error);
       expect(v.catalogError, isNotNull);
@@ -227,22 +372,28 @@ void main() {
 
   group('NearbyMetroList widget', () {
     Future<NearbyMetroViewModel> pump(WidgetTester tester, FakeBoards boards,
-        {ThemeMode mode = ThemeMode.light, Locale locale = zhTW, bool fail = false}) async {
+        {ThemeMode mode = ThemeMode.light,
+        Locale locale = zhTW,
+        bool fail = false}) async {
       final v = NearbyMetroViewModel(
         repository: repoWith(MockClient((_) async => fail
             ? http.Response('oops', 500)
-            : http.Response(jsonEncode(kCatalogJson), 200, headers: {'content-type': 'application/json; charset=utf-8'}))),
+            : http.Response(jsonEncode(kCatalogJson), 200,
+                headers: {'content-type': 'application/json; charset=utf-8'}))),
         location: FakeLocation(),
       );
       await tester.pumpWidget(MultiProvider(
         providers: [
           Provider<MetroStationBoardRepository>.value(value: boards),
-          Provider<LifecycleCoordinator>(create: (_) => LifecycleCoordinator(listen: false), dispose: (_, c) => c.dispose()),
+          Provider<LifecycleCoordinator>(
+              create: (_) => LifecycleCoordinator(listen: false),
+              dispose: (_, c) => c.dispose()),
         ],
         child: buildTestApp(
           Scaffold(
             body: SingleChildScrollView(
-              child: NearbyMetroList(viewModel: v, onStationTap: (_, __) {}, onRetry: () {}),
+              child: NearbyMetroList(
+                  viewModel: v, onStationTap: (_, __) {}, onRetry: () {}),
             ),
           ),
           themeMode: mode,
@@ -257,8 +408,11 @@ void main() {
     }
 
     for (final mode in [ThemeMode.light, ThemeMode.dark]) {
-      testWidgets('live arrival card: name, code, line, distance, live tag, minutes, update time ($mode)', (tester) async {
-        final boards = FakeBoards((s, id) => board(liveList: [live('北屯總站', 3)]));
+      testWidgets(
+          'live arrival card: name, code, line, distance, live tag, minutes, update time ($mode)',
+          (tester) async {
+        final boards =
+            FakeBoards((s, id) => board(liveList: [live('北屯總站', 3)]));
         final v = await pump(tester, boards, mode: mode);
         expect(find.text('文心森林公園'), findsOneWidget);
         expect(find.text('112'), findsOneWidget);
@@ -268,20 +422,24 @@ void main() {
         expect(find.textContaining('往 北屯總站'), findsWidgets);
         expect(find.textContaining('3 分鐘'), findsWidgets);
         expect(find.textContaining('即時資訊更新於'), findsWidgets);
-        expect(boards.arrivalsOnlyFlags, everyElement(isTrue), reason: 'cards only fetch arrival data');
+        expect(boards.arrivalsOnlyFlags, everyElement(isTrue),
+            reason: 'cards only fetch arrival data');
         expect(tester.takeException(), isNull);
         v.dispose();
       });
     }
 
-    testWidgets('no live and no timetable → 暫無即時資訊, never a fabricated time', (tester) async {
+    testWidgets('no live and no timetable → 暫無即時資訊, never a fabricated time',
+        (tester) async {
       final v = await pump(tester, FakeBoards((s, id) => board()));
       expect(find.text('暫無即時資訊'), findsWidgets);
       expect(find.textContaining('分鐘'), findsNothing);
       v.dispose();
     });
 
-    testWidgets('Taichung (no LiveBoard / StationTimeTable in OAS) → 暫無即時資訊 + official headway', (tester) async {
+    testWidgets(
+        'Taichung (no LiveBoard / StationTimeTable in OAS) → 暫無即時資訊 + official headway',
+        (tester) async {
       final v = await pump(
         tester,
         FakeBoards((s, id) => MetroStationBoard(
@@ -289,7 +447,12 @@ void main() {
               stationId: '112',
               source: MetroArrivalSource.none,
               fetchedAt: DateTime(2026, 11, 23, 8),
-              headway: const MetroHeadway(start: '06:00', end: '24:00', minMinutes: 6, maxMinutes: 10, peak: '0'),
+              headway: const MetroHeadway(
+                  start: '06:00',
+                  end: '24:00',
+                  minMinutes: 6,
+                  maxMinutes: 10,
+                  peak: '0'),
             )),
       );
       expect(find.text('暫無即時資訊'), findsWidgets);
@@ -298,7 +461,9 @@ void main() {
       v.dispose();
     });
 
-    testWidgets('equal min/max headway shows a single value, not "20–20" (device regression)', (tester) async {
+    testWidgets(
+        'equal min/max headway shows a single value, not "20–20" (device regression)',
+        (tester) async {
       final v = await pump(
         tester,
         FakeBoards((s, id) => MetroStationBoard(
@@ -306,7 +471,12 @@ void main() {
               stationId: '112',
               source: MetroArrivalSource.none,
               fetchedAt: DateTime(2026, 11, 23, 23),
-              headway: const MetroHeadway(start: '00:00', end: '23:59', minMinutes: 20, maxMinutes: 20, peak: '0'),
+              headway: const MetroHeadway(
+                  start: '00:00',
+                  end: '23:59',
+                  minMinutes: 20,
+                  maxMinutes: 20,
+                  peak: '0'),
             )),
       );
       expect(find.text('預估等候 20 分鐘（依預定班距）'), findsWidgets);
@@ -332,14 +502,17 @@ void main() {
       v.dispose();
     });
 
-    testWidgets('catalog failure shows an error with retry (English)', (tester) async {
-      final v = await pump(tester, FakeBoards((s, id) => board()), fail: true, locale: en);
+    testWidgets('catalog failure shows an error with retry (English)',
+        (tester) async {
+      final v = await pump(tester, FakeBoards((s, id) => board()),
+          fail: true, locale: en);
       expect(find.text("Couldn't load metro stations"), findsOneWidget);
       expect(find.text('Retry'), findsOneWidget);
       v.dispose();
     });
 
-    testWidgets('large text scale on a small phone does not overflow', (tester) async {
+    testWidgets('large text scale on a small phone does not overflow',
+        (tester) async {
       tester.view.physicalSize = const Size(320 * 2, 568 * 2);
       tester.view.devicePixelRatio = 2;
       tester.platformDispatcher.textScaleFactorTestValue = 1.6;
@@ -348,11 +521,16 @@ void main() {
         tester.view.resetDevicePixelRatio();
         tester.platformDispatcher.clearTextScaleFactorTestValue();
       });
-      final v = await pump(tester, FakeBoards((s, id) => board(liveList: [live('北屯總站', 3), live('高鐵臺中站', 12)])));
+      final v = await pump(
+          tester,
+          FakeBoards((s, id) =>
+              board(liveList: [live('北屯總站', 3), live('高鐵臺中站', 12)])));
       expect(tester.takeException(), isNull);
       v.dispose();
     });
-      testWidgets('station detail: AppCustomBar shows the station name and X calls onClose', (tester) async {
+    testWidgets(
+        'station detail: AppCustomBar shows the station name and X calls onClose',
+        (tester) async {
       final boards = FakeBoards((s, id) => board(liveList: [live('北屯總站', 3)]));
       final v = await pump(tester, boards);
       final catalog = v.catalog!;
@@ -361,17 +539,24 @@ void main() {
       await tester.pumpWidget(MultiProvider(
         providers: [
           Provider<MetroStationBoardRepository>.value(value: boards),
-          Provider<LifecycleCoordinator>(create: (_) => LifecycleCoordinator(listen: false), dispose: (_, c) => c.dispose()),
+          Provider<LifecycleCoordinator>(
+              create: (_) => LifecycleCoordinator(listen: false),
+              dispose: (_, c) => c.dispose()),
         ],
         child: buildTestApp(
-          Scaffold(body: NearbyMetroStationDetail(catalog: catalog, station: station, onClose: () => closed++)),
+          Scaffold(
+              body: NearbyMetroStationDetail(
+                  catalog: catalog, station: station, onClose: () => closed++)),
           locale: zhTW,
         ),
       ));
       for (var i = 0; i < 5; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.descendant(of: find.byType(AppBar), matching: find.text('文心森林公園')), findsOneWidget);
+      expect(
+          find.descendant(
+              of: find.byType(AppBar), matching: find.text('文心森林公園')),
+          findsOneWidget);
       await tester.tap(find.byIcon(Icons.close_rounded));
       expect(closed, 1);
       expect(tester.takeException(), isNull);

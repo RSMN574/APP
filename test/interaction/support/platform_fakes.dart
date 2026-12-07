@@ -21,7 +21,8 @@ import 'dart:io' show Platform;
 import 'package:sqflite/sqflite.dart' show databaseFactorySqflitePlugin;
 import 'memory_sqflite.dart';
 // ignore: implementation_imports
-import 'package:sqflite_common/src/sqflite_database_factory.dart' as sqflite_global;
+import 'package:sqflite_common/src/sqflite_database_factory.dart'
+    as sqflite_global;
 
 /// 外部動作紀錄。
 class PlatformCall {
@@ -39,7 +40,8 @@ class PlatformLog {
   static final Set<String> unmockedChannels = {};
 
   static int get length => calls.length;
-  static List<PlatformCall> since(int mark) => calls.sublist(mark.clamp(0, calls.length));
+  static List<PlatformCall> since(int mark) =>
+      calls.sublist(mark.clamp(0, calls.length));
 
   /// 依通道分類的外部動作摘要（用於「預期行為」驗證）。
   static List<String> describe(Iterable<PlatformCall> list) {
@@ -51,15 +53,19 @@ class PlatformLog {
         out.add('開啟分享面板');
       } else if (c.channel.contains('fluttertoast')) {
         out.add('顯示 Toast');
-      } else if (c.channel.contains('local_notifications') && c.method == 'show') {
+      } else if (c.channel.contains('local_notifications') &&
+          c.method == 'show') {
         out.add('發送本地通知');
       } else if (c.channel.contains('alarm_manager')) {
         out.add('排程鬧鐘');
-      } else if (c.channel == 'flutter/platform' && c.method == 'Clipboard.setData') {
+      } else if (c.channel == 'flutter/platform' &&
+          c.method == 'Clipboard.setData') {
         out.add('複製到剪貼簿');
-      } else if (c.channel.contains('geolocator') && c.method.contains('Settings')) {
+      } else if (c.channel.contains('geolocator') &&
+          c.method.contains('Settings')) {
         out.add('開啟定位設定');
-      } else if (c.channel.contains('image_picker') || c.channel.contains('mobile_scanner')) {
+      } else if (c.channel.contains('image_picker') ||
+          c.channel.contains('mobile_scanner')) {
         out.add('開啟相機／相簿');
       }
     }
@@ -124,17 +130,15 @@ class PlatformFakes {
       buildSignature: 'test',
     );
 
-    // 預先放入有效的 TDX Token，讓 TdxApiClient 不需呼叫 Token 服務即可打到 fixtures。
-    secureStorage
-      ..clear()
-      ..['server_token'] = 'test-token'
-      ..['token_expire'] = DateTime.now().add(const Duration(days: 365)).toIso8601String();
+    // TDX 改由後端代理，App 不再保存 TDX Token。
+    secureStorage.clear();
 
     GoogleMapsFlutterPlatform.instance = FakeGoogleMapsPlatform.instance;
     // sqflite：主機端使用真正的 SQLite（FFI 記憶體資料庫，整次執行共用），
     // 讓收藏、歷史、公車路線快取等依本地資料庫的畫面能被測到；
     // 實機為避免讀寫手機上真實 App 的資料庫，改用下方的空結果假通道。
-    if (binding is! LiveTestWidgetsFlutterBinding && (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
+    if (binding is! LiveTestWidgetsFlutterBinding &&
+        (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
       _memoryDb ??= createMemorySqfliteFactory();
       sqflite_global.databaseFactoryOrNull = _memoryDb! as dynamic;
       usingRealSqlite = true;
@@ -147,7 +151,8 @@ class PlatformFakes {
     const realPlugins = bool.fromEnvironment('CRAWL_REAL_PLUGINS');
     if (realPlugins && binding is LiveTestWidgetsFlutterBinding) return;
 
-    messenger.allMessagesHandler = (String channel, MessageHandler? handler, ByteData? message) {
+    messenger.allMessagesHandler =
+        (String channel, MessageHandler? handler, ByteData? message) {
       // 框架通道（以及 flutter_test 已註冊的 mock）交回原處理。
       if (handler != null) {
         if (channel == 'flutter/platform') _logFrameworkPlatform(message);
@@ -160,7 +165,8 @@ class PlatformFakes {
         }
         // 資源檔（圖片、AssetManifest.bin）：主機上由 flutter_test 註冊的處理者回應（走上面 handler 分支）；
         // 實機上沒有該處理者，必須交給真正的引擎讀 APK 內的資源，否則所有 asset 都會讀不到。
-        if (channel == 'flutter/assets') return messenger.delegate.send(channel, message);
+        if (channel == 'flutter/assets')
+          return messenger.delegate.send(channel, message);
         return null;
       }
       if (channel.startsWith('dev.flutter.pigeon.')) {
@@ -169,24 +175,29 @@ class PlatformFakes {
         // 實機的 url_launcher_android 走 pigeon（主機走 plugins.flutter.io/url_launcher），
         // 回傳型別是非 null 的 bool；回 null 會讓 launchUrl 丟 PlatformException(null-error)。
         if (channel.contains('.url_launcher_android.UrlLauncherApi.')) {
-          return Future.value(const StandardMessageCodec().encodeMessage(<Object?>[true]));
+          return Future.value(
+              const StandardMessageCodec().encodeMessage(<Object?>[true]));
         }
         PlatformLog.unmockedChannels.add(channel);
-        return Future.value(const StandardMessageCodec().encodeMessage(<Object?>[null]));
+        return Future.value(
+            const StandardMessageCodec().encodeMessage(<Object?>[null]));
       }
       return _handleMethodChannel(channel, message);
     };
   }
 
   static void uninstall() {
-    TestWidgetsFlutterBinding.instance.defaultBinaryMessenger.allMessagesHandler = null;
+    TestWidgetsFlutterBinding
+        .instance.defaultBinaryMessenger.allMessagesHandler = null;
   }
 
   static void _logFrameworkPlatform(ByteData? message) {
     try {
       final call = const JSONMethodCodec().decodeMethodCall(message);
-      if (call.method == 'Clipboard.setData' || call.method == 'SystemNavigator.pop') {
-        PlatformLog.calls.add(PlatformCall('flutter/platform', call.method, call.arguments));
+      if (call.method == 'Clipboard.setData' ||
+          call.method == 'SystemNavigator.pop') {
+        PlatformLog.calls
+            .add(PlatformCall('flutter/platform', call.method, call.arguments));
       }
     } catch (_) {}
   }
@@ -205,7 +216,8 @@ class PlatformFakes {
     return codec.encodeSuccessEnvelope(null);
   }
 
-  static Future<ByteData?> _handleMethodChannel(String channel, ByteData? message) async {
+  static Future<ByteData?> _handleMethodChannel(
+      String channel, ByteData? message) async {
     const codec = StandardMethodCodec();
     MethodCall call;
     try {
@@ -228,6 +240,17 @@ class PlatformFakes {
     switch (channel) {
       case 'plugins.flutter.io/path_provider':
         return '/tmp/taiwan_pass_test';
+      case 'home_widget':
+        // 測試環境桌面上沒有小工具：不會觸發收藏站牌的網路請求。
+        switch (call.method) {
+          case 'getInstalledWidgets':
+            return const <Object?>[];
+          case 'getWidgetData':
+          case 'initiallyLaunchedFromHomeWidget':
+          case 'initiallyLaunchedFromHomeWidgetConfigure':
+            return null;
+        }
+        return true;
       case 'plugins.it_nomads.com/flutter_secure_storage':
         final key = args is Map ? args['key'] as String? : null;
         switch (call.method) {
@@ -317,7 +340,8 @@ class PlatformFakes {
       case 'com.tekartik.sqflite':
         return _sqflite(call);
       case 'plugins.flutter.io/firebase_messaging':
-        if (call.method == 'Messaging#getToken') return {'token': 'test-fcm-token'};
+        if (call.method == 'Messaging#getToken')
+          return {'token': 'test-fcm-token'};
         if (call.method == 'Messaging#requestPermission') {
           return {'authorizationStatus': 1};
         }
@@ -359,7 +383,8 @@ class PlatformFakes {
       case 'delete':
         return 0;
       case 'batch':
-        final ops = (call.arguments as Map?)?['operations'] as List? ?? const [];
+        final ops =
+            (call.arguments as Map?)?['operations'] as List? ?? const [];
         final noResult = (call.arguments as Map?)?['noResult'] == true;
         if (noResult) return null;
         return [
@@ -397,14 +422,19 @@ class FakeGoogleMapsPlatform extends GoogleMapsFlutterPlatform {
   FakeGoogleMapsPlatform._();
   static final FakeGoogleMapsPlatform instance = FakeGoogleMapsPlatform._();
 
-  final StreamController<MapEvent<Object?>> _events = StreamController.broadcast();
+  final StreamController<MapEvent<Object?>> _events =
+      StreamController.broadcast();
   final Map<int, Set<Marker>> markersByMap = {};
   final Set<int> liveMaps = {};
 
-  Stream<T> _of<T extends MapEvent<Object?>>(int mapId) =>
-      _events.stream.where((e) => e.mapId == mapId).cast<MapEvent<Object?>>().where((e) => e is T).cast<T>();
+  Stream<T> _of<T extends MapEvent<Object?>>(int mapId) => _events.stream
+      .where((e) => e.mapId == mapId)
+      .cast<MapEvent<Object?>>()
+      .where((e) => e is T)
+      .cast<T>();
 
-  void tapMarker(int mapId, MarkerId id) => _events.add(MarkerTapEvent(mapId, id));
+  void tapMarker(int mapId, MarkerId id) =>
+      _events.add(MarkerTapEvent(mapId, id));
   void tapMap(int mapId, LatLng p) => _events.add(MapTapEvent(mapId, p));
   void simulateCameraMove(int mapId, CameraPosition pos) {
     _events
@@ -416,67 +446,94 @@ class FakeGoogleMapsPlatform extends GoogleMapsFlutterPlatform {
   @override
   Future<void> init(int mapId) async => liveMaps.add(mapId);
   @override
-  Future<void> updateMapConfiguration(MapConfiguration configuration, {required int mapId}) async {}
+  Future<void> updateMapConfiguration(MapConfiguration configuration,
+      {required int mapId}) async {}
   @override
-  Future<void> updateMapOptions(Map<String, dynamic> optionsUpdate, {required int mapId}) async {}
+  Future<void> updateMapOptions(Map<String, dynamic> optionsUpdate,
+      {required int mapId}) async {}
   @override
-  Future<void> updateMarkers(MarkerUpdates markerUpdates, {required int mapId}) async {
+  Future<void> updateMarkers(MarkerUpdates markerUpdates,
+      {required int mapId}) async {
     final set = markersByMap.putIfAbsent(mapId, () => {});
-    set.removeWhere((m) => markerUpdates.markerIdsToRemove.contains(m.markerId));
-    for (final m in [...markerUpdates.markersToAdd, ...markerUpdates.markersToChange]) {
+    set.removeWhere(
+        (m) => markerUpdates.markerIdsToRemove.contains(m.markerId));
+    for (final m in [
+      ...markerUpdates.markersToAdd,
+      ...markerUpdates.markersToChange
+    ]) {
       set.removeWhere((x) => x.markerId == m.markerId);
       set.add(m);
     }
   }
 
   @override
-  Future<void> updatePolygons(PolygonUpdates polygonUpdates, {required int mapId}) async {}
-  @override
-  Future<void> updatePolylines(PolylineUpdates polylineUpdates, {required int mapId}) async {}
-  @override
-  Future<void> updateCircles(CircleUpdates circleUpdates, {required int mapId}) async {}
-  @override
-  Future<void> updateHeatmaps(HeatmapUpdates heatmapUpdates, {required int mapId}) async {}
-  @override
-  Future<void> updateTileOverlays({required Set<TileOverlay> newTileOverlays, required int mapId}) async {}
-  @override
-  Future<void> updateClusterManagers(ClusterManagerUpdates clusterManagerUpdates, {required int mapId}) async {}
-  @override
-  Future<void> updateGroundOverlays(GroundOverlayUpdates groundOverlayUpdates, {required int mapId}) async {}
-  @override
-  Future<void> clearTileCache(TileOverlayId tileOverlayId, {required int mapId}) async {}
-  @override
-  Future<void> animateCamera(CameraUpdate cameraUpdate, {required int mapId}) async {}
-  @override
-  Future<void> animateCameraWithConfiguration(CameraUpdate cameraUpdate, CameraUpdateAnimationConfiguration configuration,
+  Future<void> updatePolygons(PolygonUpdates polygonUpdates,
       {required int mapId}) async {}
   @override
-  Future<void> moveCamera(CameraUpdate cameraUpdate, {required int mapId}) async {}
+  Future<void> updatePolylines(PolylineUpdates polylineUpdates,
+      {required int mapId}) async {}
+  @override
+  Future<void> updateCircles(CircleUpdates circleUpdates,
+      {required int mapId}) async {}
+  @override
+  Future<void> updateHeatmaps(HeatmapUpdates heatmapUpdates,
+      {required int mapId}) async {}
+  @override
+  Future<void> updateTileOverlays(
+      {required Set<TileOverlay> newTileOverlays, required int mapId}) async {}
+  @override
+  Future<void> updateClusterManagers(
+      ClusterManagerUpdates clusterManagerUpdates,
+      {required int mapId}) async {}
+  @override
+  Future<void> updateGroundOverlays(GroundOverlayUpdates groundOverlayUpdates,
+      {required int mapId}) async {}
+  @override
+  Future<void> clearTileCache(TileOverlayId tileOverlayId,
+      {required int mapId}) async {}
+  @override
+  Future<void> animateCamera(CameraUpdate cameraUpdate,
+      {required int mapId}) async {}
+  @override
+  Future<void> animateCameraWithConfiguration(CameraUpdate cameraUpdate,
+      CameraUpdateAnimationConfiguration configuration,
+      {required int mapId}) async {}
+  @override
+  Future<void> moveCamera(CameraUpdate cameraUpdate,
+      {required int mapId}) async {}
   @override
   Future<void> setMapStyle(String? mapStyle, {required int mapId}) async {}
   @override
-  Future<LatLngBounds> getVisibleRegion({required int mapId}) async => LatLngBounds(
+  Future<LatLngBounds> getVisibleRegion({required int mapId}) async =>
+      LatLngBounds(
         southwest: const LatLng(kFakeLat - 0.02, kFakeLng - 0.02),
         northeast: const LatLng(kFakeLat + 0.02, kFakeLng + 0.02),
       );
   @override
-  Future<ScreenCoordinate> getScreenCoordinate(LatLng latLng, {required int mapId}) async =>
+  Future<ScreenCoordinate> getScreenCoordinate(LatLng latLng,
+          {required int mapId}) async =>
       const ScreenCoordinate(x: 100, y: 100);
   @override
-  Future<LatLng> getLatLng(ScreenCoordinate screenCoordinate, {required int mapId}) async =>
+  Future<LatLng> getLatLng(ScreenCoordinate screenCoordinate,
+          {required int mapId}) async =>
       const LatLng(kFakeLat, kFakeLng);
   @override
-  Future<void> showMarkerInfoWindow(MarkerId markerId, {required int mapId}) async {}
+  Future<void> showMarkerInfoWindow(MarkerId markerId,
+      {required int mapId}) async {}
   @override
-  Future<void> hideMarkerInfoWindow(MarkerId markerId, {required int mapId}) async {}
+  Future<void> hideMarkerInfoWindow(MarkerId markerId,
+      {required int mapId}) async {}
   @override
-  Future<bool> isMarkerInfoWindowShown(MarkerId markerId, {required int mapId}) async => false;
+  Future<bool> isMarkerInfoWindowShown(MarkerId markerId,
+          {required int mapId}) async =>
+      false;
   @override
   Future<double> getZoomLevel({required int mapId}) async => 15;
   @override
   Future<Uint8List?> takeSnapshot({required int mapId}) async => null;
   @override
-  Stream<CameraMoveStartedEvent> onCameraMoveStarted({required int mapId}) => _of(mapId);
+  Stream<CameraMoveStartedEvent> onCameraMoveStarted({required int mapId}) =>
+      _of(mapId);
   @override
   Stream<CameraMoveEvent> onCameraMove({required int mapId}) => _of(mapId);
   @override
@@ -484,13 +541,16 @@ class FakeGoogleMapsPlatform extends GoogleMapsFlutterPlatform {
   @override
   Stream<MarkerTapEvent> onMarkerTap({required int mapId}) => _of(mapId);
   @override
-  Stream<InfoWindowTapEvent> onInfoWindowTap({required int mapId}) => _of(mapId);
+  Stream<InfoWindowTapEvent> onInfoWindowTap({required int mapId}) =>
+      _of(mapId);
   @override
-  Stream<MarkerDragStartEvent> onMarkerDragStart({required int mapId}) => _of(mapId);
+  Stream<MarkerDragStartEvent> onMarkerDragStart({required int mapId}) =>
+      _of(mapId);
   @override
   Stream<MarkerDragEvent> onMarkerDrag({required int mapId}) => _of(mapId);
   @override
-  Stream<MarkerDragEndEvent> onMarkerDragEnd({required int mapId}) => _of(mapId);
+  Stream<MarkerDragEndEvent> onMarkerDragEnd({required int mapId}) =>
+      _of(mapId);
   @override
   Stream<PolylineTapEvent> onPolylineTap({required int mapId}) => _of(mapId);
   @override
@@ -504,9 +564,11 @@ class FakeGoogleMapsPlatform extends GoogleMapsFlutterPlatform {
   @override
   Stream<ClusterTapEvent> onClusterTap({required int mapId}) => _of(mapId);
   @override
-  Stream<GroundOverlayTapEvent> onGroundOverlayTap({required int mapId}) => _of(mapId);
+  Stream<GroundOverlayTapEvent> onGroundOverlayTap({required int mapId}) =>
+      _of(mapId);
   @override
-  Stream<PointOfInterestTapEvent> onPointOfInterestTap({required int mapId}) => _of(mapId);
+  Stream<PointOfInterestTapEvent> onPointOfInterestTap({required int mapId}) =>
+      _of(mapId);
   @override
   void dispose({required int mapId}) {
     liveMaps.remove(mapId);
@@ -548,7 +610,8 @@ class _FakeMapViewState extends State<_FakeMapView> {
   @override
   Widget build(BuildContext context) => Semantics(
         label: 'fake-google-map-${widget.id}',
-        child: const ColoredBox(color: Color(0xFFE0E8D8), child: SizedBox.expand()),
+        child: const ColoredBox(
+            color: Color(0xFFE0E8D8), child: SizedBox.expand()),
       );
 }
 

@@ -69,7 +69,7 @@ class NearbyFastestSection extends StatelessWidget {
           child: ListView(
             controller: scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
+            padding: const EdgeInsets.only(bottom: kNearbyFabClearance),
             children: [
               _Header(updatedAt: state.updatedAt ?? data?.fetchedAt),
               body,

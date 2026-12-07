@@ -5407,4 +5407,185 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nearbyFastestHint => '已扣除步行時間；只列出走過去還來得及的班次';
+
+  @override
+  String get homeWidgetTitle => '收藏站牌';
+
+  @override
+  String homeWidgetUpdated(String time) {
+    return '更新 $time';
+  }
+
+  @override
+  String get homeWidgetEmpty => '在 App 中收藏公車站牌後，這裡會顯示到站時間';
+
+  @override
+  String get homeWidgetStale => '暫時無法更新，顯示上次資料';
+
+  @override
+  String get homeWidgetFailed => '無法取得到站資料，請點更新重試';
+
+  @override
+  String get homeWidgetNoDeparture => '目前沒有班次';
+
+  @override
+  String get homeWidgetStopFailed => '這站暫時無法取得';
+
+  @override
+  String get busReminderLeadTitle => '要在到站前幾分鐘提醒？';
+
+  @override
+  String busReminderLeadOption(int minutes) {
+    return '到站前 $minutes 分鐘';
+  }
+
+  @override
+  String busReminderSetLead(String stop, int minutes) {
+    return '已設定：$stop，到站前 $minutes 分鐘提醒';
+  }
+
+  @override
+  String get alightingOptionTitle => '下車提醒';
+
+  @override
+  String get alightingOptionSubtitle => '坐車時用定位，接近這站時提醒你下車';
+
+  @override
+  String get alightingCancelOptionTitle => '取消下車提醒';
+
+  @override
+  String alightingCancelOptionSubtitle(String stop) {
+    return '目前提醒：$stop';
+  }
+
+  @override
+  String alightingStarted(String stop) {
+    return '已開始下車提醒：$stop';
+  }
+
+  @override
+  String get alightingCancel => '取消';
+
+  @override
+  String get alightingCancelled => '已取消下車提醒';
+
+  @override
+  String get alightingPermissionDenied => '需要定位權限才能使用下車提醒';
+
+  @override
+  String get alightingNoPosition => '這個站牌沒有座標，無法使用下車提醒';
+
+  @override
+  String get alightingFailed => '無法開始下車提醒，請稍後再試';
+
+  @override
+  String get alightingServiceTitle => '下車提醒進行中';
+
+  @override
+  String alightingServiceText(String stop) {
+    return '目的地：$stop（接近時會提醒你）';
+  }
+
+  @override
+  String get alightingChannelName => '下車提醒';
+
+  @override
+  String get alightingTitle => '準備下車';
+
+  @override
+  String alightingBody(String stop) {
+    return '快到 $stop 了，請準備下車。';
+  }
+
+  @override
+  String get homeWidgetApprox => '約';
+
+  @override
+  String get homeWidgetNearbyTitle => '附近最快';
+
+  @override
+  String homeWidgetNearbyLocation(String time) {
+    return '位置 $time';
+  }
+
+  @override
+  String get homeWidgetNearbyNoLocation => '打開 App 取得位置後，這裡會顯示附近最快能搭上的車';
+
+  @override
+  String get homeWidgetNearbyEmpty => '步行可到的範圍內，90 分鐘內沒有能搭上的班次';
+
+  @override
+  String get favoriteStationAdd => '加入收藏';
+
+  @override
+  String get favoriteStationRemove => '取消收藏';
+
+  @override
+  String favoriteStationAdded(String name) {
+    return '已加入收藏：$name（桌面小工具「收藏站牌」會顯示）';
+  }
+
+  @override
+  String favoriteStationRemoved(String name) {
+    return '已取消收藏：$name';
+  }
+
+  @override
+  String get favoriteStationFailed => '收藏失敗，請稍後再試';
+
+  @override
+  String hsrStationTitle(String station) {
+    return '高鐵$station站';
+  }
+
+  @override
+  String get hsrStationEmpty => '今天這一站已經沒有班次了';
+
+  @override
+  String get hsrStationFootnote => '依高鐵當日時刻表，實際以車站公告為準';
+
+  @override
+  String hsrStationTrainNo(String trainNo) {
+    return '車次 $trainNo';
+  }
+
+  @override
+  String hsrStationMinutes(int minutes) {
+    return '$minutes 分';
+  }
+
+  @override
+  String get hsrDirectionSouth => '南下';
+
+  @override
+  String get hsrDirectionNorth => '北上';
+
+  @override
+  String get hsrStationOpen => '查看本站時刻';
+
+  @override
+  String get nearbyHsrEmpty => '附近 60 公里內沒有高鐵站';
+
+  @override
+  String get parkingLiveUnavailable => '即時剩餘車位暫時無法取得，先顯示停車場資料';
+
+  @override
+  String evAvailableCount(int available, int total) {
+    return '空槍 $available／$total';
+  }
+
+  @override
+  String get evAllBusy => '全部使用中';
+
+  @override
+  String get evAllOffline => '暫停服務';
+
+  @override
+  String get evNoLive => '無即時資訊';
+
+  @override
+  String get evOnlyAvailable => '只看有空槍';
+
+  @override
+  String get evAvailabilityUnavailable => '即時空槍資訊暫時無法取得，先顯示充電站資料';
 }

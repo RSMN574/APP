@@ -43,6 +43,18 @@ abstract final class BusDepartureAdapter {
     return result;
   }
 
+  /// 後端路線資料（`DepartureStopNameZh`／`DestinationStopNameZh`…）→ 某方向的終點站。
+  /// 去程（0）往終點站、返程（1）往起點站；查不到時回傳 null。
+  static (String, String)? headsignFromRoute(
+      Map<String, dynamic>? route, int? direction) {
+    if (route == null || direction == null) return null;
+    final prefix = direction == 1 ? 'DepartureStopName' : 'DestinationStopName';
+    final zh = '${route['${prefix}Zh'] ?? ''}';
+    final en = '${route['${prefix}En'] ?? ''}';
+    if (zh.isEmpty && en.isEmpty) return null;
+    return (zh, en);
+  }
+
   /// TDX `RouteName` 欄位的中文名稱（查詢路線終點站用）。
   static String routeNameZh(dynamic raw) => _localized(raw).$1;
 

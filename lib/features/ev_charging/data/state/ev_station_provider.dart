@@ -5,30 +5,44 @@ import 'package:flutter/foundation.dart';
 class EvStationProvider extends ChangeNotifier {
   EvStationProvider({
     EvStationRepository? repository,
-    Duration cacheTtl = const Duration(seconds: 30),
+    Duration liveTtl = const Duration(seconds: 30),
+    Duration staticTtl = const Duration(hours: 6),
   })  : _repository = repository ?? const EvStationRepository(),
-        _cache = RequestCache(ttl: cacheTtl);
+        _live = RequestCache(ttl: liveTtl),
+        _static = RequestCache(ttl: staticTtl, maxEntries: 50);
 
   final EvStationRepository _repository;
-  final RequestCache _cache;
+  final RequestCache _live;
 
-  Future<List<dynamic>> connectorLiveStatus(String stationId,
+  /// 充電站與充電槍資料一天內幾乎不變：長 TTL。
+  final RequestCache _static;
+
+  Future<List<dynamic>> connectorLiveStatus(String tdxCity, String stationId,
           {bool force = false}) =>
-      _cache.get('connector:$stationId',
-          () => _repository.connectorLiveStatus(stationId),
+      _live.get('connector:$tdxCity:$stationId',
+          () => _repository.connectorLiveStatus(tdxCity, stationId),
           force: force);
 
-  Future<List<Map<String, dynamic>>> stations({bool force = false}) =>
-      _cache.get('stations', _repository.stations, force: force);
-
-  Future<List<Map<String, dynamic>>> chargingPoints(String stationId,
+  /// 整個縣市各站空槍數（與單站槍況同為 30 秒即時快取）。
+  Future<Map<String, EvAvailability>> cityAvailability(String tdxCity,
           {bool force = false}) =>
-      _cache.get(
-          'points:$stationId', () => _repository.chargingPoints(stationId),
+      _live.get(
+          'availability:$tdxCity', () => _repository.cityAvailability(tdxCity),
+          force: force);
+
+  Future<List<Map<String, dynamic>>> stations(String tdxCity,
+          {bool force = false}) =>
+      _static.get('stations:$tdxCity', () => _repository.stations(tdxCity),
+          force: force);
+
+  Future<List<Map<String, dynamic>>> chargingPoints(
+          String tdxCity, String stationId, {bool force = false}) =>
+      _static.get('points:$tdxCity:$stationId',
+          () => _repository.chargingPoints(tdxCity, stationId),
           force: force);
 
   void refresh() {
-    _cache.invalidate();
+    _live.invalidate();
     notifyListeners();
   }
 }

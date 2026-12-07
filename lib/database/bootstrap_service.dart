@@ -7,7 +7,9 @@ import 'package:http/http.dart' as http;
 
 import '../core/config/app_config.dart';
 import 'package:com.rsmn574.app/models/bus_route.dart';
+import '../core/error/app_error_handler.dart';
 import 'meta_db.dart';
+import 'rail_station_store.dart';
 
 class BootstrapService {
   BootstrapService._();
@@ -21,7 +23,28 @@ class BootstrapService {
   final ValueNotifier<int> dbVersion = ValueNotifier<int>(0);
 
   /// App 啟動時呼叫；city 預設 all（全量）。
+  ///
+  /// 同時下載公車路線與臺鐵／高鐵車站到 SQLite（都帶 ETag，未變更時伺服器回 304）。
+  /// 啟動預載的失敗只記錄、不拋出：畫面讀不到本地資料時會自行即時下載並顯示錯誤。
   Future<void> ensureLoaded({String city = 'all'}) async {
+    await Future.wait([
+      _loadBusRoutes(city),
+      for (final operator in RailStationStore.operators)
+        _syncRailStations(operator),
+    ]);
+  }
+
+  Future<void> _syncRailStations(String operator) async {
+    try {
+      final changed = await RailStationStore.instance.sync(operator);
+      debugPrint('[bootstrap] rail $operator ${changed ? '已更新' : '未變更'}');
+    } on Exception catch (e) {
+      debugPrint('[bootstrap] rail $operator 失敗: '
+          '${AppErrorHandler.sanitize('$e')}');
+    }
+  }
+
+  Future<void> _loadBusRoutes(String city) async {
     print('[bootstrap] 開始 city=$city');
     try {
       final etag = await MetaDb.instance.get(_etagKey);

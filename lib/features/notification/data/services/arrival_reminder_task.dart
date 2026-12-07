@@ -3,18 +3,24 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:android_alarm_manager_plus/android_alarm_manager_plus.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:home_widget/home_widget.dart';
 
-import 'package:com.rsmn574.app/database/tdx_api_client.dart';
 import 'package:com.rsmn574.app/core/localization/background_l10n.dart';
+import 'package:com.rsmn574.app/database/tdx_api_client.dart';
 import 'package:com.rsmn574.app/l10n/app_localizations.dart';
 
-const String _tasksKey = 'reminderTasks';
+import '../model/boarding_reminder.dart';
+import 'boarding_reminder_planner.dart';
+import 'boarding_reminder_store.dart';
+
+export '../model/boarding_reminder.dart' show BoardingReminder;
+
+/// 背景檢查用的鬧鐘 ID（與舊版相同：新的單次鬧鐘會取代舊版每分鐘一次的週期鬧鐘）。
 const int _alarmId = 9999;
 const String _channelId = 'arrival_alerts_channel';
-// 通知頻道名稱與內容依使用者語言產生（見 _arrivalDetails）。
+const String _alightingChannelId = 'alighting_alerts_channel';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
@@ -22,6 +28,8 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
 const InitializationSettings _notificationSettings = InitializationSettings(
   android: AndroidInitializationSettings('@mipmap/ic_launcher'),
 );
+
+const _store = BoardingReminderStore();
 
 NotificationDetails _arrivalDetails(AppLocalizations l10n) =>
     NotificationDetails(
@@ -36,6 +44,20 @@ NotificationDetails _arrivalDetails(AppLocalizations l10n) =>
       ),
     );
 
+NotificationDetails _alightingDetails(AppLocalizations l10n) =>
+    NotificationDetails(
+      android: AndroidNotificationDetails(
+        _alightingChannelId,
+        l10n.alightingChannelName,
+        channelDescription: l10n.alightingTitle,
+        importance: Importance.max,
+        priority: Priority.high,
+        playSound: true,
+        enableVibration: true,
+        category: AndroidNotificationCategory.reminder,
+      ),
+    );
+
 /// 在 main() 的 runApp() 之前呼叫。
 Future<void> initializeArrivalReminderService() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,20 +65,21 @@ Future<void> initializeArrivalReminderService() async {
   final initialized = await AndroidAlarmManager.initialize();
   debugPrint('[ArrivalReminder] AlarmManager initialized: $initialized');
 
-  await flutterLocalNotificationsPlugin.initialize(
-    _notificationSettings,
-  );
+  await flutterLocalNotificationsPlugin.initialize(_notificationSettings);
 
   final androidPlugin =
       flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin>();
-
   final permissionGranted =
       await androidPlugin?.requestNotificationsPermission();
+  debugPrint('[ArrivalReminder] Notification permission: $permissionGranted');
 
-  debugPrint(
-    '[ArrivalReminder] Notification permission: $permissionGranted',
-  );
+  // App 啟動時依清單重建下一次檢查（清單是唯一來源，鬧鐘可能因強制停止等原因遺失）。
+  try {
+    await _reconcile(await _store.load(now: DateTime.now()), DateTime.now());
+  } on Exception catch (e) {
+    debugPrint('[ArrivalReminder] reconcile failed: $e');
+  }
 }
 
 /// 查詢 TDX 公車預估到站資料。
@@ -83,154 +106,159 @@ Future<List<dynamic>> fetchBusTimeByTask(
   );
 
   if (response.statusCode != 200) {
-    throw HttpException(
-      'TDX HTTP ${response.statusCode}',
-      uri: uri,
-    );
+    throw HttpException('TDX HTTP ${response.statusCode}', uri: uri);
   }
 
   final decoded = jsonDecode(response.body);
-
   if (decoded is! List) {
     throw const FormatException('TDX 回傳格式不是清單');
   }
-
   return decoded;
 }
 
 /// 穩定的通知 ID。
 int _notificationId(String key) {
   var hash = 0;
-
   for (final unit in key.codeUnits) {
     hash = (hash * 31 + unit) & 0x7fffffff;
   }
-
   return hash == 0 ? 1 : hash;
 }
 
-String _taskKey({
-  required String transportType,
-  required String routeID,
-  required String city,
-  required String stopID,
-}) {
-  return '$transportType|$city|$routeID|$stopID';
+/// 從預估資料取出指定路線、站牌的 EstimateTime（秒）；沒有即時預估時回傳 null。
+int? _estimateSeconds(List<dynamic> data, BoardingReminder r) {
+  int? best;
+  for (final item in data) {
+    if (item is! Map) continue;
+    if ('${item['RouteID']}' != r.routeId || '${item['StopID']}' != r.stopId) {
+      continue;
+    }
+    final estimate = item['EstimateTime'];
+    final seconds =
+        estimate is num ? estimate.round() : int.tryParse('${estimate ?? ''}');
+    if (seconds != null && seconds >= 0 && (best == null || seconds < best)) {
+      best = seconds;
+    }
+  }
+  return best;
 }
 
-/// 背景工作入口必須是頂層函式。
+/// 背景檢查入口（AlarmManager 回呼，必須是頂層函式）。
+///
+/// 依清單逐筆查詢預估到站 → 依 [BoardingReminderPlanner] 決定通知／下次檢查／移除
+/// → 寫回清單 → 只排一個「最早需要檢查」的單次鬧鐘；清單沒有待檢查的提醒時取消鬧鐘。
 @pragma('vm:entry-point')
 Future<void> backgroundTask() async {
   try {
     DartPluginRegistrant.ensureInitialized();
+    await flutterLocalNotificationsPlugin.initialize(_notificationSettings);
 
-    await flutterLocalNotificationsPlugin.initialize(
-      _notificationSettings,
-    );
-
-    final prefs = await SharedPreferences.getInstance();
-    final storedTasks = prefs.getStringList(_tasksKey) ?? [];
-
-    if (storedTasks.isEmpty) return;
-
-    final updatedTasks = <String>[];
-
-    for (final raw in storedTasks) {
-      Map<String, dynamic> task;
-
-      try {
-        final decoded = jsonDecode(raw);
-        if (decoded is! Map) continue;
-        task = Map<String, dynamic>.from(decoded);
-      } catch (error) {
-        debugPrint('[ArrivalReminder] 無效任務資料：$error');
-        continue;
-      }
-
-      if (task['notified'] == true || task['transportType'] != 'bus') {
-        updatedTasks.add(jsonEncode(task));
-        continue;
-      }
-
-      final routeName = task['routeName']?.toString() ?? '';
-      final routeID = task['routeID']?.toString() ?? '';
-      final city = task['city']?.toString() ?? '';
-      final stopID = task['stopID']?.toString() ?? '';
-      final stopName = task['UserDestinationStopName']?.toString() ?? '';
-
-      if (routeName.isEmpty ||
-          routeID.isEmpty ||
-          city.isEmpty ||
-          stopID.isEmpty ||
-          stopName.isEmpty) {
-        debugPrint('[ArrivalReminder] 任務缺少必要欄位：$task');
-        updatedTasks.add(jsonEncode(task));
-        continue;
-      }
-
-      try {
-        final data = await fetchBusTimeByTask(
-          routeName,
-          routeID,
-          city,
-          stopID,
-        );
-
-        var shouldNotify = false;
-
-        for (final item in data) {
-          if (item is! Map) continue;
-
-          if (item['RouteID']?.toString() != routeID ||
-              item['StopID']?.toString() != stopID) {
-            continue;
-          }
-
-          final estimate = item['EstimateTime'];
-
-          if (estimate is num && estimate >= 0 && estimate < 300) {
-            shouldNotify = true;
-            break;
-          }
-        }
-
-        if (shouldNotify) {
-          final key = task['taskKey']?.toString() ??
-              _taskKey(
-                transportType: 'bus',
-                routeID: routeID,
-                city: city,
-                stopID: stopID,
-              );
-
-          final l10n = await loadBackgroundL10n();
-          await flutterLocalNotificationsPlugin.show(
-            _notificationId(key),
-            l10n.busReminderTitle,
-            l10n.busReminderBody(routeName, stopName),
-            _arrivalDetails(l10n),
-          );
-
-          task['notified'] = true;
-          debugPrint('[ArrivalReminder] 已通知：$routeName / $stopName');
-        }
-      } catch (error, stackTrace) {
-        // API 失敗時保留任務，下一輪仍可重試。
-        debugPrint('[ArrivalReminder] 提醒任務執行失敗：$error');
-        debugPrintStack(stackTrace: stackTrace);
-      }
-
-      updatedTasks.add(jsonEncode(task));
+    final now = DateTime.now();
+    final reminders = await _store.load(now: now);
+    if (reminders.isEmpty) {
+      await AndroidAlarmManager.cancel(_alarmId);
+      return;
     }
 
-    await prefs.setStringList(_tasksKey, updatedTasks);
-  } catch (error, stackTrace) {
+    AppLocalizations? l10n;
+    final kept = <BoardingReminder>[];
+    DateTime? nextCheck;
+    for (final r in reminders) {
+      if (!BoardingReminderPlanner.needsWakeUp(r)) {
+        if (BoardingReminderPlanner.evaluate(r, now: now) is! Drop) kept.add(r);
+        continue;
+      }
+      int? seconds;
+      var failed = false;
+      try {
+        seconds = _estimateSeconds(
+          await fetchBusTimeByTask(r.routeName, r.routeId, r.city, r.stopId),
+          r,
+        );
+      } on Exception catch (e) {
+        // 查詢失敗：保留提醒，1 分鐘後重試。
+        debugPrint('[ArrivalReminder] fetch failed: $e');
+        failed = true;
+      }
+      final decision = BoardingReminderPlanner.evaluate(
+        r,
+        now: now,
+        estimateSeconds: seconds,
+        fetchFailed: failed,
+      );
+      switch (decision) {
+        case NotifyNow():
+          l10n ??= await loadBackgroundL10n();
+          await flutterLocalNotificationsPlugin.show(
+            _notificationId(r.key),
+            l10n.busReminderTitle,
+            l10n.busReminderBody(r.routeName, r.stopName),
+            _arrivalDetails(l10n),
+          );
+          kept.add(r.markNotified(now));
+        case CheckAt(:final at):
+          kept.add(r);
+          if (nextCheck == null || at.isBefore(nextCheck)) nextCheck = at;
+        case Drop():
+          break;
+      }
+    }
+
+    await _store.save(kept);
+    await _reconcile(kept, now, at: nextCheck);
+  } on Exception catch (error, stackTrace) {
     debugPrint('[ArrivalReminder] 背景工作失敗：$error');
     debugPrintStack(stackTrace: stackTrace);
   }
 }
 
-/// 建立公車到站提醒。
+/// 依清單排下一次檢查（只排一個單次鬧鐘）。
+///
+/// 有精準鬧鐘權限時用精準鬧鐘；沒有時改用非精準（`android_alarm_manager_plus` 在權限
+/// 被撤銷時排精準鬧鐘只會記錄錯誤、不會排程，提醒會靜默失效）。
+///
+/// [at] 為背景檢查依預估時間算出的最早下次檢查時間；新增提醒、App 啟動時不傳，
+/// 1 分鐘後檢查（之後再由背景檢查依預估時間拉長間隔）。
+Future<void> _reconcile(
+  List<BoardingReminder> reminders,
+  DateTime now, {
+  DateTime? at,
+}) async {
+  final pending = reminders.where(BoardingReminderPlanner.needsWakeUp).toList();
+  if (pending.isEmpty) {
+    await AndroidAlarmManager.cancel(_alarmId);
+    return;
+  }
+  final earliest = now.add(BoardingReminderPlanner.minInterval);
+  final when = at == null || at.isBefore(earliest) ? earliest : at;
+  final exact = await _canScheduleExact();
+  final scheduled = await AndroidAlarmManager.oneShotAt(
+    when,
+    _alarmId,
+    backgroundTask,
+    exact: exact,
+    allowWhileIdle: true,
+    wakeup: true,
+    rescheduleOnReboot: true,
+  );
+  if (!scheduled) {
+    throw const BoardingReminderScheduleException();
+  }
+}
+
+Future<bool> _canScheduleExact() async {
+  try {
+    // home_widget 直接轉呼叫 AlarmManager.canScheduleExactAlarms()（背景 isolate 也可用）。
+    return await HomeWidget.canScheduleExactWidgetUpdates() ?? false;
+  } on Exception {
+    return false;
+  }
+}
+
+/// 建立公車上車提醒：預估到站小於 [leadMinutes] 分鐘時通知一次。
+///
+/// 目前只支援公車（[transportType] 為 `bus`）；其他類型丟出 [ArgumentError]。
+/// 同一路線同一站已有提醒（含今天已通知過）時不重複建立。
 Future<void> startReminder({
   required String transportType,
   required String routeName,
@@ -239,13 +267,13 @@ Future<void> startReminder({
   String? stopID,
   required String UserStartingStopName,
   required String UserDestinationStopName,
+  int leadMinutes = BoardingReminder.defaultLeadMinutes,
 }) async {
   final normalizedStopID = stopID?.trim() ?? '';
 
   if (transportType != 'bus') {
     throw ArgumentError('目前只支援公車到站提醒');
   }
-
   if (routeName.trim().isEmpty ||
       routeID.trim().isEmpty ||
       city.trim().isEmpty ||
@@ -253,168 +281,68 @@ Future<void> startReminder({
     throw ArgumentError('路線名稱、路線 ID、城市及站牌 ID 不可為空');
   }
 
-  try {
-    final prefs = await SharedPreferences.getInstance();
-    final originalTasks = prefs.getStringList(_tasksKey) ?? [];
-    final tasks = <Map<String, dynamic>>[];
-
-    for (final raw in originalTasks) {
-      try {
-        final decoded = jsonDecode(raw);
-        if (decoded is Map) {
-          tasks.add(Map<String, dynamic>.from(decoded));
-        }
-      } catch (_) {
-        // 忽略損壞的舊任務資料。
-      }
-    }
-
-    final key = _taskKey(
-      transportType: 'bus',
-      routeID: routeID.trim(),
-      city: city.trim(),
-      stopID: normalizedStopID,
-    );
-
-    final existingIndex = tasks.indexWhere((task) {
-      if (task['taskKey'] == key) return true;
-
-      return task['transportType'] == 'bus' &&
-          task['city']?.toString() == city.trim() &&
-          task['routeID']?.toString() == routeID.trim() &&
-          task['stopID']?.toString() == normalizedStopID;
-    });
-
-    if (existingIndex == -1) {
-      tasks.add({
-        'taskKey': key,
-        'transportType': 'bus',
-        'routeName': routeName.trim(),
-        'routeID': routeID.trim(),
-        'city': city.trim(),
-        'stopID': normalizedStopID,
-        'UserStartingStopName': UserStartingStopName,
-        'UserDestinationStopName': UserDestinationStopName,
-        'notified': false,
-        'createdAt': DateTime.now().toIso8601String(),
-      });
-    }
-
-    final saved = await prefs.setStringList(
-      _tasksKey,
-      tasks.map(jsonEncode).toList(),
-    );
-
-    if (!saved) {
-      throw StateError('無法儲存提醒任務');
-    }
-
-    // 先確認 AlarmManager 已初始化，再建立週期排程。
-    final scheduled = await AndroidAlarmManager.periodic(
-      const Duration(minutes: 1),
-      _alarmId,
-      backgroundTask,
-      wakeup: true,
-      rescheduleOnReboot: true,
-      exact: false,
-    );
-
-    if (!scheduled) {
-      // 回復儲存前的任務清單。
-      await prefs.setStringList(_tasksKey, originalTasks);
-      throw StateError('AndroidAlarmManager 無法建立背景排程');
-    }
-
-    debugPrint('[ArrivalReminder] 提醒建立成功：$key');
-  } catch (error, stackTrace) {
-    debugPrint('[ArrivalReminder] 新增提醒失敗：$error');
-    debugPrintStack(stackTrace: stackTrace);
-    rethrow;
+  final now = DateTime.now();
+  final reminders = await _store.load(now: now);
+  final reminder = BoardingReminder(
+    routeName: routeName.trim(),
+    routeId: routeID.trim(),
+    city: city.trim(),
+    stopId: normalizedStopID,
+    stopName: UserDestinationStopName,
+    leadMinutes: leadMinutes,
+    createdAt: now,
+  );
+  final index = reminders.indexWhere((r) => r.key == reminder.key);
+  if (index == -1) {
+    reminders.add(reminder);
+  } else if (!reminders[index].isNotified) {
+    // 尚未通知：以新的設定（例如提前分鐘數）取代。
+    reminders[index] = reminder;
   }
+  await _store.save(reminders);
+  await _reconcile(reminders, now);
+  debugPrint('[ArrivalReminder] 提醒建立成功：${reminder.key}');
 }
 
 /// 移除指定路線的所有提醒。
-Future<void> removeReminder(String routeID) async {
-  final prefs = await SharedPreferences.getInstance();
-  final tasks = prefs.getStringList(_tasksKey) ?? [];
-  final remaining = <String>[];
-
-  for (final raw in tasks) {
-    try {
-      final decoded = jsonDecode(raw);
-      if (decoded is! Map) continue;
-
-      final task = Map<String, dynamic>.from(decoded);
-
-      if (task['routeID']?.toString() == routeID) {
-        final key = task['taskKey']?.toString();
-        if (key != null) {
-          await flutterLocalNotificationsPlugin.cancel(
-            _notificationId(key),
-          );
-        }
-      } else {
-        remaining.add(raw);
-      }
-    } catch (_) {
-      remaining.add(raw);
-    }
-  }
-
-  await prefs.setStringList(_tasksKey, remaining);
-
-  if (remaining.isEmpty) {
-    await AndroidAlarmManager.cancel(_alarmId);
-  }
-
-  debugPrint('[ArrivalReminder] 已移除路線提醒：$routeID');
-}
+Future<void> removeReminder(String routeID) =>
+    _removeWhere((r) => r.routeId == routeID);
 
 /// 移除指定站牌的提醒。
 Future<void> removeReminderByStop({
   required String routeID,
   required String city,
   required String stopID,
-}) async {
-  final prefs = await SharedPreferences.getInstance();
-  final tasks = prefs.getStringList(_tasksKey) ?? [];
+}) =>
+    _removeWhere(
+        (r) => r.routeId == routeID && r.city == city && r.stopId == stopID);
 
-  final key = _taskKey(
-    transportType: 'bus',
-    routeID: routeID,
-    city: city,
-    stopID: stopID,
-  );
-
-  final remaining = <String>[];
-
-  for (final raw in tasks) {
-    try {
-      final decoded = jsonDecode(raw);
-      if (decoded is! Map) {
-        remaining.add(raw);
-        continue;
-      }
-
-      final task = Map<String, dynamic>.from(decoded);
-
-      if (task['taskKey'] == key) {
-        await flutterLocalNotificationsPlugin.cancel(
-          _notificationId(key),
-        );
-      } else {
-        remaining.add(raw);
-      }
-    } catch (_) {
-      remaining.add(raw);
+Future<void> _removeWhere(bool Function(BoardingReminder) test) async {
+  final now = DateTime.now();
+  final reminders = await _store.load(now: now);
+  final remaining = <BoardingReminder>[];
+  for (final r in reminders) {
+    if (test(r)) {
+      await flutterLocalNotificationsPlugin.cancel(_notificationId(r.key));
+    } else {
+      remaining.add(r);
     }
   }
+  await _store.save(remaining);
+  await _reconcile(remaining, now);
+}
 
-  await prefs.setStringList(_tasksKey, remaining);
-
-  if (remaining.isEmpty) {
-    await AndroidAlarmManager.cancel(_alarmId);
-  }
+/// 下車提醒的通知（由 `AlightingReminderController` 呼叫）。
+Future<void> showAlightingNotification({
+  required String stopName,
+  required AppLocalizations l10n,
+}) {
+  return flutterLocalNotificationsPlugin.show(
+    _notificationId('alighting|$stopName'),
+    l10n.alightingTitle,
+    l10n.alightingBody(stopName),
+    _alightingDetails(l10n),
+  );
 }
 
 /// 手動測試本機通知。
@@ -426,4 +354,12 @@ Future<void> testTask() async {
     l10n.busReminderTestBody,
     _arrivalDetails(l10n),
   );
+}
+
+/// 系統拒絕建立背景檢查鬧鐘。
+class BoardingReminderScheduleException implements Exception {
+  const BoardingReminderScheduleException();
+
+  @override
+  String toString() => 'BoardingReminderScheduleException';
 }

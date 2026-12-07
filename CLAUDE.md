@@ -21,7 +21,7 @@ powershell -ExecutionPolicy Bypass -File scripts\qa_check.ps1 [-Build] [-Device 
 ```
 
 - CI（`.github/workflows/flutter_ci.yml`）只對**本次變更的** Dart 檔做 `dart format` 檢查；不要整檔或全專案 format 既有檔案（會產生大量無關差異）。
-- `dart_defines.json` 含正式憑證：不可印出內容、不可 commit。缺少 `TOKEN_SERVICE_URL` 等必要設定時 `AppConfig._require` 會丟 `StateError`（測試環境下屬預期）。
+- `dart_defines.json` 含正式憑證：不可印出內容、不可 commit。App 只讀 `SERVICE_URL`、天氣與 Places 金鑰（`AppConfig`）；不再有 TDX Token 或 Token 服務金鑰。
 
 ## 必守規則（歷史事故）
 
@@ -59,7 +59,8 @@ powershell -ExecutionPolicy Bypass -File scripts\qa_check.ps1 [-Build] [-Device 
 
 ### 資料來源（兩種）
 
-1. **TDX**：`database/tdx_api_client.dart`（`getRaw`／`get`）。Token 由 `TokenManager` 向後端 `POST /tokens` 換取。
+1. **TDX**：`database/tdx_api_client.dart`（`getRaw`／`get`）。呼叫端照舊傳 TDX 網址，client 改寫成後端代理 `{SERVICE_URL}/api/tdx/{basic|advanced|historical}/...`（查詢字串原樣保留），**不帶 Authorization**；Token、快取（依資料類型 TTL：即時 20 秒、時刻表 10 分、靜態 6 小時…）與請求合併都在後端（server `services/tdxProxyService.js`、`routes/tdx.js`）。`TokenManager` 已移除，不要再讓 App 持有 TDX Token。新增 TDX 路徑若不在後端白名單／TTL 規則內，要同步改後端。
+   - 臺鐵／高鐵車站：`BootstrapService` 啟動時以 ETag 下載 `/api/rail/{tra|hsr}/stations` 存進 SQLite（`database/rail_station_store.dart`，表 `rail_station`）；`fetchTraStationRows()`、`ThsrStationService.fetchStations()` 讀本地，本地沒有資料才即時下載（失敗拋出）。
 2. **後端**（`AppConfig.serviceUrl`）：`/bootstrap`、`/api/metro/v2/*`、`/api/airports`、`/api/train`、`/api/predict`，以及取代 MySQL 直連的唯讀端點 `/api/bus/*`、`/api/rail/*`、`/api/bike/stations`、`/api/parking/offstreet`、`/api/ev/*`。
 
 - **App 不直連 MySQL**（2026-12-01 第二期完成，已移除 `mysql_client`／`mysql1`／`DATABASE_*`）。不要再加回資料庫連線；需要新的資料庫查詢時，先在後端（另一個資料夾 `C:\Users\趙瑋凱\Documents\server`，Node/Express，**不是本 repo**，規格見該處 `docs/phase1_mysql_endpoints.md`）新增參數化端點。

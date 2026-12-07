@@ -8,6 +8,8 @@ import '../../../../core/location/distance_format.dart';
 import '../../../../core/state/load_state.dart';
 import '../../../../core/widgets/app_custom_bar.dart';
 import '../../../../core/widgets/app_loading.dart';
+import '../../../../core/widgets/favorite_station_button.dart';
+import '../../../../core/transit/favorite_station_mode.dart';
 import '../../../metro/data/model/metro_board_models.dart';
 import '../../../metro/data/model/metro_models.dart';
 import '../../../metro/data/repositories/metro_station_board_repository.dart';
@@ -176,6 +178,7 @@ class _CardBody extends StatelessWidget {
       title: name,
       subtitle: group.codes.join(' · '),
       distance: formatDistance(context, station.distanceMeters),
+      trailing: _favoriteButton(group),
       onTap: onTap,
       footer: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -381,6 +384,7 @@ class NearbyMetroStationDetail extends StatelessWidget {
                         MaterialLocalizations.of(context).closeButtonTooltip,
                     onPressed: onClose,
                   ),
+            actions: [_favoriteButton(group)],
           ),
           Expanded(
             child: ListView(
@@ -424,3 +428,11 @@ class NearbyMetroStationDetail extends StatelessWidget {
 
 String _hhmm(DateTime t) =>
     '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+
+/// 捷運實體站的收藏按鈕（與捷運站資訊頁相同）。
+Widget _favoriteButton(MetroStationGroup group) => FavoriteStationButton(
+      mode: FavoriteStationMode.metro,
+      stationId: group.id,
+      nameZh: group.name.zh ?? group.name.en ?? '',
+      nameEn: group.name.en,
+    );

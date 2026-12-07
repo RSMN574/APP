@@ -1,5 +1,6 @@
 import 'package:provider/provider.dart';
 import 'package:com.rsmn574.app/features/railway/data/state/railway_provider.dart';
+import 'package:com.rsmn574.app/features/railway/data/services/tra/tra_live_position.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -247,7 +248,9 @@ class _TrainSchedulePageState extends State<TrainSchedulePage> {
 
   /// 車次資料是否完整（查詢失敗時 TDX 服務回傳空 Map）。
   static bool isValidTrain(Map<String, dynamic> d) =>
-      d['DailyTrainInfo'] is Map && d['StopTimes'] is List && (d['StopTimes'] as List).isNotEmpty;
+      d['DailyTrainInfo'] is Map &&
+      d['StopTimes'] is List &&
+      (d['StopTimes'] as List).isNotEmpty;
 
   @override
   void initState() {
@@ -256,7 +259,8 @@ class _TrainSchedulePageState extends State<TrainSchedulePage> {
     trainData = {};
     _fetchTrain();
 
-    _lifecycle = context.read<LifecycleCoordinator>()..register(_liveBoardRefresher);
+    _lifecycle = context.read<LifecycleCoordinator>()
+      ..register(_liveBoardRefresher);
     _liveBoardRefresher.start();
   }
 
@@ -269,7 +273,8 @@ class _TrainSchedulePageState extends State<TrainSchedulePage> {
           );
       trainData = result is Map<String, dynamic> ? result : <String, dynamic>{};
       // 服務回傳 null＝當天沒有此車次（不可重試）；與連線失敗區分。
-      if (result == null) error = const AppException(ErrorCode.notFound, feature: 'tra_schedule');
+      if (result == null)
+        error = const AppException(ErrorCode.notFound, feature: 'tra_schedule');
     } catch (e) {
       error = e;
       trainData = {};
@@ -391,32 +396,6 @@ class _TrainSchedulePageState extends State<TrainSchedulePage> {
     return a.year == b.year && a.month == b.month && a.day == b.day;
   }
 
-  bool _isPlausibleLive(String? stationId, int delayMinutes) {
-    if (stationId == null || stationId.isEmpty) return false;
-
-    final stopTimes = trainData['StopTimes'] as List<dynamic>?;
-    if (stopTimes == null || stopTimes.isEmpty) return false;
-
-    final idx = stopTimes.indexWhere((s) => s['StationID'] == stationId);
-    if (idx == -1) return false;
-
-    if (delayMinutes < -5 || delayMinutes > 180) return false;
-
-    final dep = stopTimes[idx]['DepartureTime'] as String?;
-    if (dep != null && dep != '--:--') {
-      final parts = dep.split(':');
-      if (parts.length == 2) {
-        final depMin = int.parse(parts[0]) * 60 + int.parse(parts[1]);
-        final now = DateTime.now();
-        final nowMin = now.hour * 60 + now.minute;
-        final rawDiff = nowMin - depMin;
-        final diff = rawDiff < 0 ? rawDiff + 24 * 60 : rawDiff;
-        if (diff > 120) return false;
-      }
-    }
-    return true;
-  }
-
   Future<void> loadLiveBoardIfToday() async {
     if (!mounted || _isFetchingLive) return;
     _isFetchingLive = true;
@@ -461,7 +440,13 @@ class _TrainSchedulePageState extends State<TrainSchedulePage> {
       final stationId = live['StationID'] as String?;
       final delay = (live['DelayTime'] is int) ? live['DelayTime'] as int : 0;
 
-      if (!_isPlausibleLive(stationId, delay)) {
+      final position = checkTraLivePosition(
+        stopTimes: (trainData['StopTimes'] as List<dynamic>?) ?? const [],
+        stationId: stationId,
+        delayMinutes: delay,
+        now: DateTime.now(),
+      );
+      if (position == TraLivePosition.stale) {
         setState(() {
           _liveDataStatus = 'stale';
           _currentStationId = null;
@@ -470,10 +455,14 @@ class _TrainSchedulePageState extends State<TrainSchedulePage> {
         return;
       }
 
-      final bool shouldScroll = _currentStationId != stationId;
+      // 通過不停靠的車站時誤點仍可信，但時刻表上沒有該站可標示
+      final currentStationId =
+          position == TraLivePosition.atStop ? stationId : null;
+      final bool shouldScroll =
+          currentStationId != null && _currentStationId != currentStationId;
 
       setState(() {
-        _currentStationId = stationId;
+        _currentStationId = currentStationId;
         _liveDelayMinutes = delay;
         _liveDataStatus = 'ok';
         _liveDataFetchedAt = DateTime.now();
@@ -665,12 +654,16 @@ class _TrainSchedulePageState extends State<TrainSchedulePage> {
     // 載入中或查詢失敗：顯示統一的載入／錯誤畫面，不進入需要完整資料的版面。
     if (!isValidTrain(trainData)) {
       return Scaffold(
-        appBar: AppCustomBar(title: context.l10n.railTrainNumber('${widget.trainNo}')),
+        appBar: AppCustomBar(
+            title: context.l10n.railTrainNumber('${widget.trainNo}')),
         body: _loadingTrain
             ? const AppPageLoading()
             : AppErrorView(
-                error: _trainError ?? const AppException(ErrorCode.unknown, feature: 'tra_schedule'),
-                message: _trainError == null ? context.l10n.commonLoadFailed : null,
+                error: _trainError ??
+                    const AppException(ErrorCode.unknown,
+                        feature: 'tra_schedule'),
+                message:
+                    _trainError == null ? context.l10n.commonLoadFailed : null,
                 onRetry: _retryTrain,
               ),
       );

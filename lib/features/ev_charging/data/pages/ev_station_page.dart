@@ -1,5 +1,6 @@
 import 'package:com.rsmn574.app/core/widgets/app_custom_bar.dart';
 import 'package:com.rsmn574.app/core/city/taiwan_city.dart';
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -8,8 +9,10 @@ import 'package:provider/provider.dart';
 
 import 'package:com.rsmn574.app/const/regular_class.dart';
 
-
 import 'package:com.rsmn574.app/features/ev_charging/data/state/ev_station_provider.dart';
+import 'package:com.rsmn574.app/features/ev_charging/data/repositories/ev_station_repository.dart';
+import 'package:com.rsmn574.app/core/widgets/app_error_view.dart';
+import 'package:com.rsmn574.app/core/error/app_error_handler.dart';
 import 'package:com.rsmn574.app/l10n/app_localizations.dart';
 import 'package:com.rsmn574.app/core/utils/convert.dart';
 
@@ -28,18 +31,35 @@ class EVStation extends StatefulWidget {
 }
 
 class _EVStationState extends State<EVStation> {
-  // 充電站資料提供的縣市（目前只有臺中市）來自 TaiwanCity；名稱依語系產生（QA C4）。
+  // 充電站資料提供的縣市來自 TaiwanCity（TDX 有資料的 21 縣市）；名稱依語系產生（QA C4）。
+  late final List<TaiwanCity> _cities =
+      TaiwanCity.supporting(CityTransportType.evCharging).toList();
   late final List<String> regions = [
-    for (final city in TaiwanCity.supporting(CityTransportType.evCharging))
+    for (final city in _cities)
       city.displayName(Localizations.localeOf(context).languageCode),
   ];
-  late String selectedCity = regions.first;
+
+  /// 預設為全 App 目前城市；不支援時用臺中市（原本唯一的縣市）。
+  late TaiwanCity _city = () {
+    final current = TaiwanCity.tryParse(context.read<CityProvider>().city);
+    return _cities.contains(current) ? current! : TaiwanCity.taichung;
+  }();
+  String get selectedCity => regions[_cities.indexOf(_city)];
+  Object? _loadError;
   GoogleMapController? _mapController;
+
+  /// 載入後最近的充電站；地圖在載入完成後才建立，以此作為初始鏡頭位置
+  /// （先前在地圖建立前呼叫 animateCamera，切換縣市時鏡頭停在原城市）。
+  LatLng? _cameraTarget;
   TextEditingController _searchController = TextEditingController();
   List<dynamic> _filteredStations = [];
   List<dynamic>? allEV = [];
   bool _isLoading = true;
   final FocusNode _searchFocusNode = FocusNode();
+
+  /// 各站目前空槍數（整個縣市一次取得）；取不到時為空，畫面只是不顯示空槍資訊。
+  Map<String, EvAvailability> _availability = const {};
+  bool _onlyAvailable = false;
 
   // App 層級的 MarkerProvider：在 initState 取得一次，dispose 時不再經由 context 查找
   // （先前在 dispose 查找已移除的祖先，會拋 "Looking up a deactivated widget's ancestor"）。
@@ -71,17 +91,27 @@ class _EVStationState extends State<EVStation> {
 
   Future<void> _fetchData() async {
     final locationProvider =
-    Provider.of<LocationProvider>(context, listen: false);
+        Provider.of<LocationProvider>(context, listen: false);
     try {
+      if (!_isLoading) {
+        setState(() {
+          _isLoading = true;
+          // 載入中地圖會被移除；舊控制器已失效。
+          _mapController = null;
+          _cameraTarget = null;
+        });
+      }
+      final city = _city;
       List<Map<String, dynamic>> data =
-          await context.read<EvStationProvider>().stations();
+          await context.read<EvStationProvider>().stations(city.tdxCityName);
+      if (!mounted || city != _city) return;
 
       List<Map<String, dynamic>> findNearestStations(
-          List<dynamic> stations,
-          double userLat,
-          double userLon, {
-            int count = 5,
-          }) {
+        List<dynamic> stations,
+        double userLat,
+        double userLon, {
+        int count = 5,
+      }) {
         List<Map<String, dynamic>> sortedStations = List.from(stations)
           ..sort((a, b) {
             double distanceA = calculateApproxDistance(
@@ -113,15 +143,60 @@ class _EVStationState extends State<EVStation> {
         allEV = nearestStations;
         _filteredStations = List.from(nearestStations);
         _isLoading = false;
+        _loadError = null;
       });
       _loadMarkers();
-    } catch (e) {
+      _fetchAvailability(city);
+      if (nearestStations.isNotEmpty) {
+        final first = nearestStations.first;
+        final target = LatLng(double.parse(first['PositionLat']),
+            double.parse(first['PositionLon']));
+        _cameraTarget = target;
+        _mapController?.animateCamera(CameraUpdate.newLatLngZoom(target, 14));
+      }
+    } on Exception catch (e) {
+      if (!mounted) return;
+      // 失敗時顯示錯誤與重試，不偽裝成「沒有充電站」。
       setState(() {
         allEV = [];
         _filteredStations = [];
         _isLoading = false;
+        _loadError = e;
       });
+      _loadMarkers();
     }
+  }
+
+  /// 即時空槍：失敗不影響站點列表，記錄非致命錯誤並提示（不偽裝成「全部沒空槍」）。
+  Future<void> _fetchAvailability(TaiwanCity city, {bool force = false}) async {
+    try {
+      final availability = await context
+          .read<EvStationProvider>()
+          .cityAvailability(city.tdxCityName, force: force);
+      if (!mounted || city != _city) return;
+      setState(() => _availability = availability);
+    } on Exception catch (e, st) {
+      unawaited(AppErrorHandler.recordNonFatal(e, st,
+          feature: 'ev_charging', reason: 'city_availability'));
+      if (!mounted || city != _city) return;
+      setState(() {
+        _availability = const {};
+        _onlyAvailable = false;
+      });
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+          content:
+              Text(AppLocalizations.of(context)!.evAvailabilityUnavailable)));
+    }
+    _filterStations(_searchController.text);
+  }
+
+  /// 標記顏色：有空槍綠、全部使用中橘、全部故障紅、無即時資料藍。
+  double _markerHue(String stationId) {
+    final a = _availability[stationId];
+    if (a == null) return BitmapDescriptor.hueAzure;
+    if (a.available > 0) return BitmapDescriptor.hueGreen;
+    if (a.allOffline) return BitmapDescriptor.hueRed;
+    return BitmapDescriptor.hueOrange;
   }
 
   Future<void> _loadMarkers() async {
@@ -134,9 +209,10 @@ class _EVStationState extends State<EVStation> {
           double.parse(i["PositionLat"]),
           double.parse(i["PositionLon"]),
         ),
+        icon: BitmapDescriptor.defaultMarkerWithHue(_markerHue(i["StationID"])),
         infoWindow: InfoWindow(
           title: i["StationNameZh_tw"],
-          snippet: i["StationID"],
+          snippet: _availabilityLabel(i["StationID"]),
         ),
         onTap: () {
           setState(() {
@@ -161,6 +237,10 @@ class _EVStationState extends State<EVStation> {
       final name = station['StationNameZh_tw']?.toString().toLowerCase() ?? '';
       final address =
           station['LocationCityRoadRoad']?.toString().toLowerCase() ?? '';
+      if (_onlyAvailable &&
+          (_availability[station['StationID']]?.available ?? 0) == 0) {
+        return false;
+      }
       return name.contains(query) || address.contains(query);
     }).toList();
 
@@ -266,9 +346,12 @@ class _EVStationState extends State<EVStation> {
                               city,
                               style: TextStyle(
                                 fontSize: 15,
-                                fontWeight:
-                                isSelected ? FontWeight.w600 : FontWeight.w500,
-                                color: isSelected ? colors.info : colors.textPrimary,
+                                fontWeight: isSelected
+                                    ? FontWeight.w600
+                                    : FontWeight.w500,
+                                color: isSelected
+                                    ? colors.info
+                                    : colors.textPrimary,
                               ),
                             ),
                           ),
@@ -278,9 +361,15 @@ class _EVStationState extends State<EVStation> {
                   }).toList(),
                   onChanged: (value) {
                     if (value == null) return;
+                    final index = regions.indexOf(value);
+                    if (index < 0 || _cities[index] == _city) return;
                     setState(() {
-                      selectedCity = value;
+                      _city = _cities[index];
+                      _searchController.clear();
+                      _availability = const {};
+                      _onlyAvailable = false;
                     });
+                    _fetchData();
                   },
                 ),
               ),
@@ -290,100 +379,135 @@ class _EVStationState extends State<EVStation> {
         body: _isLoading
             ? const AppLoadingIndicator()
             : Stack(
-          children: [
-            map(onMapCreated: (GoogleMapController controller) {
-              _mapController = controller;
-            }),
-            // 面板最小高度至少容納拖曳條＋搜尋框（約 150 邏輯像素）；
-            // 橫向時 30% 螢幕高度不夠，改依實際高度計算。
-            DraggableScrollableSheet(
-              initialChildSize: (150 / MediaQuery.sizeOf(context).height).clamp(0.3, 0.6),
-              minChildSize: (150 / MediaQuery.sizeOf(context).height).clamp(0.3, 0.6),
-              maxChildSize: 0.8,
-              builder: (BuildContext context,
-                  ScrollController scrollController) {
-                return Container(
-                  decoration: SurfaceDecoration.dialog(context),
-                  child: Column(
-                    children: [
-                      // 拖曳指示器
-                      Center(
-                        child: Container(
-                          margin:
-                          const EdgeInsets.symmetric(vertical: 12),
-                          width: 40,
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: colors.textHint,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                      ),
-                      // 搜尋輸入框
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 8),
-                        child: Container(
-                          decoration: SurfaceDecoration.outlined(
-                            context,
-                            radius: 16,
-                          ),
-                          child: TextField(
-                            controller: _searchController,
-                            focusNode: _searchFocusNode,
-                            style: TextStyle(color: colors.textPrimary),
-                            decoration: InputDecoration(
-                              hintText: l10n.text_139,
-                              hintStyle: TextStyle(
-                                color: colors.textHint,
-                              ),
-                              border: InputBorder.none,
-                              contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 14),
-                              prefixIcon: Padding(
-                                padding: const EdgeInsets.all(12),
-                                child: Icon(
-                                  Icons.search_rounded,
-                                  color: colors.info,
-                                  size: 20,
-                                ),
-                              ),
-                              suffixIcon:
-                              _searchController.text.isNotEmpty
-                                  ? IconButton(
-                                icon: Icon(
-                                  Icons.clear_rounded,
-                                  color: colors.textHint,
-                                ),
-                                onPressed: () {
-                                  _searchController.clear();
-                                  _filterStations('');
-                                },
-                              )
-                                  : null,
-                            ),
-                            onChanged: _filterStations,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      // 站點列表
-                      Expanded(
-                        child: _buildStationList(
-                            _filteredStations, scrollController),
-                      ),
-                    ],
+                children: [
+                  map(
+                    key: ValueKey(_city),
+                    initialCameraPosition: _cameraTarget == null
+                        ? null
+                        : CameraPosition(target: _cameraTarget!, zoom: 14),
+                    followUserOnStart: _cameraTarget == null,
+                    onMapCreated: (GoogleMapController controller) {
+                      _mapController = controller;
+                    },
                   ),
-                );
-              },
-            ),
-          ],
-        ),
+                  // 面板最小高度至少容納拖曳條＋搜尋框（約 150 邏輯像素）；
+                  // 橫向時 30% 螢幕高度不夠，改依實際高度計算。
+                  DraggableScrollableSheet(
+                    initialChildSize: (150 / MediaQuery.sizeOf(context).height)
+                        .clamp(0.3, 0.6),
+                    minChildSize: (150 / MediaQuery.sizeOf(context).height)
+                        .clamp(0.3, 0.6),
+                    maxChildSize: 0.8,
+                    builder: (BuildContext context,
+                        ScrollController scrollController) {
+                      return Container(
+                        decoration: SurfaceDecoration.dialog(context),
+                        child: Column(
+                          children: [
+                            // 拖曳指示器
+                            Center(
+                              child: Container(
+                                margin:
+                                    const EdgeInsets.symmetric(vertical: 12),
+                                width: 40,
+                                height: 4,
+                                decoration: BoxDecoration(
+                                  color: colors.textHint,
+                                  borderRadius: BorderRadius.circular(2),
+                                ),
+                              ),
+                            ),
+                            // 搜尋輸入框
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 20, vertical: 8),
+                              child: Container(
+                                decoration: SurfaceDecoration.outlined(
+                                  context,
+                                  radius: 16,
+                                ),
+                                child: TextField(
+                                  controller: _searchController,
+                                  focusNode: _searchFocusNode,
+                                  style: TextStyle(color: colors.textPrimary),
+                                  decoration: InputDecoration(
+                                    hintText: l10n.text_139,
+                                    hintStyle: TextStyle(
+                                      color: colors.textHint,
+                                    ),
+                                    border: InputBorder.none,
+                                    contentPadding: const EdgeInsets.symmetric(
+                                        horizontal: 16, vertical: 14),
+                                    prefixIcon: Padding(
+                                      padding: const EdgeInsets.all(12),
+                                      child: Icon(
+                                        Icons.search_rounded,
+                                        color: colors.info,
+                                        size: 20,
+                                      ),
+                                    ),
+                                    suffixIcon:
+                                        _searchController.text.isNotEmpty
+                                            ? IconButton(
+                                                icon: Icon(
+                                                  Icons.clear_rounded,
+                                                  color: colors.textHint,
+                                                ),
+                                                onPressed: () {
+                                                  _searchController.clear();
+                                                  _filterStations('');
+                                                },
+                                              )
+                                            : null,
+                                  ),
+                                  onChanged: _filterStations,
+                                ),
+                              ),
+                            ),
+                            if (_availability.isNotEmpty)
+                              Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 20),
+                                child: Align(
+                                  alignment: AlignmentDirectional.centerStart,
+                                  child: FilterChip(
+                                    avatar: Icon(Icons.bolt_rounded,
+                                        size: 18, color: colors.success),
+                                    label: Text(l10n.evOnlyAvailable),
+                                    selected: _onlyAvailable,
+                                    onSelected: (v) {
+                                      setState(() => _onlyAvailable = v);
+                                      _filterStations(_searchController.text);
+                                    },
+                                  ),
+                                ),
+                              ),
+                            const SizedBox(height: 8),
+                            // 站點列表
+                            Expanded(
+                              child: _buildStationList(
+                                  _filteredStations, scrollController),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
       ),
     );
   }
 
   Widget _buildStationList(List<dynamic> nearestStations, scrollController) {
+    final error = _loadError;
+    if (error != null && (allEV?.isEmpty ?? true)) {
+      return SingleChildScrollView(
+        controller: scrollController,
+        padding: const EdgeInsets.all(20),
+        child: AppErrorView(error: error, onRetry: _fetchData),
+      );
+    }
     if (nearestStations.isEmpty) {
       return _buildEmptySearchState();
     }
@@ -397,6 +521,41 @@ class _EVStationState extends State<EVStation> {
         final station = nearestStations[index];
         return _buildModernStationCard(station);
       },
+    );
+  }
+
+  String _availabilityLabel(String stationId) {
+    final l10n = AppLocalizations.of(context)!;
+    final a = _availability[stationId];
+    if (a == null) return l10n.evNoLive;
+    if (a.available > 0) return l10n.evAvailableCount(a.available, a.total);
+    return a.allOffline ? l10n.evAllOffline : l10n.evAllBusy;
+  }
+
+  Widget _buildAvailabilityBadge(String stationId) {
+    final colors = context.appColors;
+    final a = _availability[stationId];
+    final color = a == null
+        ? colors.textHint
+        : a.available > 0
+            ? colors.success
+            : a.allOffline
+                ? colors.danger
+                : colors.warning;
+    return Row(
+      children: [
+        Icon(Icons.circle, size: 8, color: color),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(
+            _availabilityLabel(stationId),
+            style: TextStyle(
+                fontSize: 12, fontWeight: FontWeight.w600, color: color),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
     );
   }
 
@@ -453,8 +612,7 @@ class _EVStationState extends State<EVStation> {
     final l10n = AppLocalizations.of(context)!;
 
     return Container(
-      margin:
-      const EdgeInsets.only(bottom: 16, left: 4, right: 4),
+      margin: const EdgeInsets.only(bottom: 16, left: 4, right: 4),
       decoration: SurfaceDecoration.cardShadow(context, radius: 20),
       child: Material(
         color: Colors.transparent,
@@ -513,6 +671,10 @@ class _EVStationState extends State<EVStation> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
+                          if (_availability.isNotEmpty) ...[
+                            const SizedBox(height: 4),
+                            _buildAvailabilityBadge(station['StationID']),
+                          ],
                         ],
                       ),
                     ),
@@ -528,7 +690,7 @@ class _EVStationState extends State<EVStation> {
                 // 資訊網格
                 Container(
                   padding:
-                  const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+                      const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
                   decoration: SurfaceDecoration.muted(context, radius: 12),
                   child: Row(
                     children: [
@@ -580,14 +742,12 @@ class _EVStationState extends State<EVStation> {
                       color: colors.success,
                       onTap: () {
                         double lat = double.tryParse(
-                            station['PositionLat'].toString()) ??
+                                station['PositionLat'].toString()) ??
                             0.0;
                         double lng = double.tryParse(
-                            station['PositionLon'].toString()) ??
+                                station['PositionLon'].toString()) ??
                             0.0;
-                        StationActions.openNavigation(
-                            lat,
-                            lng,
+                        StationActions.openNavigation(lat, lng,
                             station['StationNameZh_tw'] ?? l10n.text_380);
                       },
                     ),
@@ -709,6 +869,11 @@ class StationDetailPage extends StatefulWidget {
 class _StationDetailPageState extends State<StationDetailPage> {
   List<MergedConnector> _mergedConnectors = [];
 
+  /// 充電站所屬縣市（列表資料帶入；舊資料沒有時視為臺中市）。
+  String get _tdxCity =>
+      widget.station[EvStationRepository.cityKey]?.toString() ??
+      TaiwanCity.taichung.tdxCityName;
+
   @override
   void initState() {
     super.initState();
@@ -741,7 +906,7 @@ class _StationDetailPageState extends State<StationDetailPage> {
         final quantity = c['Quantity'] ?? 0;
 
         final key =
-        [type, point['ChargingRate'] ?? "", point['Floor'] ?? ""].join('|');
+            [type, point['ChargingRate'] ?? "", point['Floor'] ?? ""].join('|');
 
         final connector = MergedConnector(
           type: type,
@@ -766,7 +931,9 @@ class _StationDetailPageState extends State<StationDetailPage> {
     final stationId = widget.station["StationID"]?.toString();
     if (stationId != null && stationId.isNotEmpty) {
       try {
-        connectorLiveStatus = await context.read<EvStationProvider>().connectorLiveStatus(stationId);
+        connectorLiveStatus = await context
+            .read<EvStationProvider>()
+            .connectorLiveStatus(_tdxCity, stationId);
       } on Exception catch (e) {
         debugPrint('EV connector live status unavailable: $e');
       }
@@ -778,19 +945,19 @@ class _StationDetailPageState extends State<StationDetailPage> {
       final matchedItem = connectorMap.entries
           .firstWhere(
             (entry) => entry.key.startsWith("$connectorType|"),
-        orElse: () => MapEntry(
-          "",
-          MergedConnector(
-            type: connectorType,
-            power: connectorType,
-            rate: "",
-            floor: "",
-            quantity: 0,
-            points: [],
-            ConnectorStatus: (status["ConnectorStatus"] ?? 0).toString(),
-          ),
-        ),
-      )
+            orElse: () => MapEntry(
+              "",
+              MergedConnector(
+                type: connectorType,
+                power: connectorType,
+                rate: "",
+                floor: "",
+                quantity: 0,
+                points: [],
+                ConnectorStatus: (status["ConnectorStatus"] ?? 0).toString(),
+              ),
+            ),
+          )
           .value;
 
       return MergedConnector(
@@ -815,7 +982,7 @@ class _StationDetailPageState extends State<StationDetailPage> {
     try {
       return await context
           .read<EvStationProvider>()
-          .chargingPoints(widget.station["StationID"].toString());
+          .chargingPoints(_tdxCity, widget.station["StationID"].toString());
     } catch (e) {
       return [];
     }
@@ -835,19 +1002,19 @@ class _StationDetailPageState extends State<StationDetailPage> {
       body: _mergedConnectors.isEmpty
           ? _buildEmptyState()
           : CustomScrollView(
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.all(20),
-            sliver: SliverList(
-              delegate: SliverChildBuilderDelegate(
-                    (context, index) =>
-                    _buildModernConnectorCard(_mergedConnectors[index]),
-                childCount: _mergedConnectors.length,
-              ),
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.all(20),
+                  sliver: SliverList(
+                    delegate: SliverChildBuilderDelegate(
+                      (context, index) =>
+                          _buildModernConnectorCard(_mergedConnectors[index]),
+                      childCount: _mergedConnectors.length,
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
     );
   }
 
@@ -896,7 +1063,7 @@ class _StationDetailPageState extends State<StationDetailPage> {
               const SizedBox(width: 12),
               Container(
                 padding:
-                const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: status['color'].withOpacity(0.1),
                   borderRadius: BorderRadius.circular(20),
@@ -933,7 +1100,7 @@ class _StationDetailPageState extends State<StationDetailPage> {
               children: [
                 Container(
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: colors.infoContainer,
                     borderRadius: BorderRadius.circular(20),
@@ -961,7 +1128,7 @@ class _StationDetailPageState extends State<StationDetailPage> {
                 const SizedBox(width: 8),
                 Container(
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: colors.successContainer,
                     borderRadius: BorderRadius.circular(20),
@@ -1009,8 +1176,7 @@ class _StationDetailPageState extends State<StationDetailPage> {
                 children: [
                   Container(
                     padding: const EdgeInsets.all(16),
-                    decoration:
-                    SurfaceDecoration.muted(context, radius: 16),
+                    decoration: SurfaceDecoration.muted(context, radius: 16),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
@@ -1045,8 +1211,7 @@ class _StationDetailPageState extends State<StationDetailPage> {
                   const SizedBox(height: 16),
                   Container(
                     padding: const EdgeInsets.all(16),
-                    decoration:
-                    SurfaceDecoration.muted(context, radius: 16),
+                    decoration: SurfaceDecoration.muted(context, radius: 16),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -1060,35 +1225,35 @@ class _StationDetailPageState extends State<StationDetailPage> {
                         ),
                         const SizedBox(height: 12),
                         ...connector.points.map((point) => Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(4),
-                                decoration: BoxDecoration(
-                                  color: colors.infoContainer,
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: Icon(
-                                  Icons.location_on_rounded,
-                                  size: 14,
-                                  color: colors.info,
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  l10n.evChargingPointId(point),
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    color: colors.textSecondary,
-                                    fontWeight: FontWeight.w500,
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(4),
+                                    decoration: BoxDecoration(
+                                      color: colors.infoContainer,
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
+                                    child: Icon(
+                                      Icons.location_on_rounded,
+                                      size: 14,
+                                      color: colors.info,
+                                    ),
                                   ),
-                                ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text(
+                                      l10n.evChargingPointId(point),
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        color: colors.textSecondary,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
-                        )),
+                            )),
                       ],
                     ),
                   ),

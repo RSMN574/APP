@@ -1,3 +1,5 @@
+import 'package:com.rsmn574.app/core/widgets/favorite_station_button.dart';
+import 'package:com.rsmn574.app/core/transit/favorite_station_mode.dart';
 import 'package:com.rsmn574.app/core/utils/external_link.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -29,7 +31,8 @@ Future<void> showMetroGroupSheet(BuildContext context, String groupId) {
     isScrollControlled: true,
     showDragHandle: true,
     backgroundColor: cs.surface,
-    constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.88),
+    constraints:
+        BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.88),
     builder: (_) => MultiProvider(
       providers: [
         ChangeNotifierProvider<MetroProvider>.value(value: provider),
@@ -38,9 +41,12 @@ Future<void> showMetroGroupSheet(BuildContext context, String groupId) {
           create: (_) {
             final catalog = provider.catalog;
             final group = catalog?.groupById[groupId];
-            final targets =
-                catalog == null || group == null ? const <MetroBoardTarget>[] : MetroSystemAdapter.targetsFor(catalog, group);
-            return MetroStationBoardViewModel(repository: boards, targets: targets, lifecycle: lifecycle)..load();
+            final targets = catalog == null || group == null
+                ? const <MetroBoardTarget>[]
+                : MetroSystemAdapter.targetsFor(catalog, group);
+            return MetroStationBoardViewModel(
+                repository: boards, targets: targets, lifecycle: lifecycle)
+              ..load();
           },
         ),
       ],
@@ -84,9 +90,16 @@ class _MetroGroupSheetState extends State<MetroGroupSheet> {
     final locale = metroLocale(context);
     final cs = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final members = group.stationUids.map((u) => catalog.stationByUid[u]).whereType<MetroStation>().toList(growable: false);
-    final systemName = catalog.systemByCode[group.operator]?.name.resolve(locale) ?? group.operator;
-    final address = members.map((m) => m.address).firstWhere((a) => a != null, orElse: () => null);
+    final members = group.stationUids
+        .map((u) => catalog.stationByUid[u])
+        .whereType<MetroStation>()
+        .toList(growable: false);
+    final systemName =
+        catalog.systemByCode[group.operator]?.name.resolve(locale) ??
+            group.operator;
+    final address = members
+        .map((m) => m.address)
+        .firstWhere((a) => a != null, orElse: () => null);
 
     // 轉乘：排除「同一實體站內部」的連結（那就是本站自己）
     final memberSet = group.stationUids.toSet();
@@ -111,10 +124,14 @@ class _MetroGroupSheetState extends State<MetroGroupSheet> {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: [cs.primary, cs.primary.withValues(alpha: 0.8)]),
+                    gradient: LinearGradient(colors: [
+                      cs.primary,
+                      cs.primary.withValues(alpha: 0.8)
+                    ]),
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: Icon(Icons.subway_rounded, color: cs.onPrimary, size: 26),
+                  child:
+                      Icon(Icons.subway_rounded, color: cs.onPrimary, size: 26),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -127,6 +144,13 @@ class _MetroGroupSheetState extends State<MetroGroupSheet> {
                     ],
                   ),
                 ),
+                // 收藏後桌面小工具「收藏站牌」會顯示這站的下一班。
+                FavoriteStationButton(
+                  mode: FavoriteStationMode.metro,
+                  stationId: widget.groupId,
+                  nameZh: group.name.zh ?? group.name.en ?? '',
+                  nameEn: group.name.en,
+                ),
               ],
             ),
             const SizedBox(height: 12),
@@ -137,14 +161,18 @@ class _MetroGroupSheetState extends State<MetroGroupSheet> {
               children: [
                 for (final m in members)
                   MetroTag(
-                    text: '${m.code}  ${m.lineUids.isEmpty ? '' : metroLineName(catalog.lineByUid[m.lineUids.first], locale)}',
-                    color: metroLineColor(m.lineUids.isEmpty ? null : catalog.lineByUid[m.lineUids.first]),
+                    text:
+                        '${m.code}  ${m.lineUids.isEmpty ? '' : metroLineName(catalog.lineByUid[m.lineUids.first], locale)}',
+                    color: metroLineColor(m.lineUids.isEmpty
+                        ? null
+                        : catalog.lineByUid[m.lineUids.first]),
                   ),
               ],
             ),
             if (members.length > 1) ...[
               const SizedBox(height: 8),
-              Text(s.mergedNote(group.codes), style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+              Text(s.mergedNote(group.codes),
+                  style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
             ],
             if (address != null) ...[
               const SizedBox(height: 12),
@@ -153,7 +181,9 @@ class _MetroGroupSheetState extends State<MetroGroupSheet> {
             if (group.lat != null && group.lon != null) ...[
               const SizedBox(height: 4),
               Text(
-                context.l10n.metroStationCoordinates(group.lat!.toStringAsFixed(5), group.lon!.toStringAsFixed(5)),
+                context.l10n.metroStationCoordinates(
+                    group.lat!.toStringAsFixed(5),
+                    group.lon!.toStringAsFixed(5)),
                 style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant),
               ),
             ],
@@ -165,7 +195,9 @@ class _MetroGroupSheetState extends State<MetroGroupSheet> {
                 child: Row(children: [
                   Icon(Icons.near_me_rounded, size: 16, color: cs.primary),
                   const SizedBox(width: 4),
-                  Text(context.l10n.metroDistanceFromYou(formatDistance(context, d)),
+                  Text(
+                      context.l10n
+                          .metroDistanceFromYou(formatDistance(context, d)),
                       style: text.bodyMedium?.copyWith(color: cs.primary)),
                 ]),
               );
@@ -210,19 +242,35 @@ class _MetroGroupSheetState extends State<MetroGroupSheet> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text(
-                  s.interchangeLines(group.lineUids.map((u) => metroLineName(catalog.lineByUid[u], locale)).toList()),
+                  s.interchangeLines(group.lineUids
+                      .map((u) => metroLineName(catalog.lineByUid[u], locale))
+                      .toList()),
                   style: text.bodyMedium,
                 ),
               ),
-            if (links.isEmpty && candidates.isEmpty && group.stationUids.length <= 1)
-              Text(s.noTransferLinks, style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
-            for (final l in links) _LinkTile(link: l, selfUids: memberSet, catalog: catalog, candidate: false),
-            for (final l in candidates) _LinkTile(link: l, selfUids: memberSet, catalog: catalog, candidate: true),
+            if (links.isEmpty &&
+                candidates.isEmpty &&
+                group.stationUids.length <= 1)
+              Text(s.noTransferLinks,
+                  style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+            for (final l in links)
+              _LinkTile(
+                  link: l,
+                  selfUids: memberSet,
+                  catalog: catalog,
+                  candidate: false),
+            for (final l in candidates)
+              _LinkTile(
+                  link: l,
+                  selfUids: memberSet,
+                  catalog: catalog,
+                  candidate: true),
 
             // 設施與接駁
             _SectionTitle(s.facilities),
             Selector<MetroProvider, List<MetroDetailState>>(
-              selector: (_, p) => group.stationUids.map(p.detailOf).toList(growable: false),
+              selector: (_, p) =>
+                  group.stationUids.map(p.detailOf).toList(growable: false),
               shouldRebuild: (a, b) {
                 if (a.length != b.length) return true;
                 for (var i = 0; i < a.length; i++) {
@@ -231,8 +279,12 @@ class _MetroGroupSheetState extends State<MetroGroupSheet> {
                 return false;
               },
               builder: (context, states, _) {
-                if (states.any((x) => x.state == MetroAsyncState.idle || x.state == MetroAsyncState.loading)) {
-                  return const Padding(padding: EdgeInsets.symmetric(vertical: 16), child: Center(child: AppInlineLoading()));
+                if (states.any((x) =>
+                    x.state == MetroAsyncState.idle ||
+                    x.state == MetroAsyncState.loading)) {
+                  return const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 16),
+                      child: Center(child: AppInlineLoading()));
                 }
                 if (states.every((x) => x.state == MetroAsyncState.error)) {
                   return SizedBox(
@@ -262,7 +314,8 @@ class _MetroGroupSheetState extends State<MetroGroupSheet> {
     );
   }
 
-  List<Widget> _directionRows(BuildContext context, MetroCatalog catalog, List<MetroStation> members, Locale locale, MetroStrings s) {
+  List<Widget> _directionRows(BuildContext context, MetroCatalog catalog,
+      List<MetroStation> members, Locale locale, MetroStrings s) {
     final text = Theme.of(context).textTheme;
     final rows = <Widget>[];
     for (final m in members) {
@@ -271,7 +324,8 @@ class _MetroGroupSheetState extends State<MetroGroupSheet> {
         for (final r in catalog.routesOfLine(lineUid)) {
           final i = r.stationUids.indexOf(m.uid);
           if (i < 0 || i == r.stationUids.length - 1) continue; // 不在此交路，或本站就是終點
-          final t = catalog.stationByUid[r.terminalUid]?.name.resolve(locale) ?? '';
+          final t =
+              catalog.stationByUid[r.terminalUid]?.name.resolve(locale) ?? '';
           if (t.isNotEmpty && !terminals.contains(t)) terminals.add(t);
         }
         if (terminals.isEmpty) continue;
@@ -281,16 +335,22 @@ class _MetroGroupSheetState extends State<MetroGroupSheet> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              MetroTag(text: metroLineName(line, locale), color: metroLineColor(line)),
+              MetroTag(
+                  text: metroLineName(line, locale),
+                  color: metroLineColor(line)),
               const SizedBox(width: 10),
-              Expanded(child: Text(terminals.map(s.towards).join('  ·  '), style: text.bodyMedium)),
+              Expanded(
+                  child: Text(terminals.map(s.towards).join('  ·  '),
+                      style: text.bodyMedium)),
             ],
           ),
         ));
       }
     }
     if (rows.isEmpty) {
-      rows.add(Text(s.noneListed, style: text.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)));
+      rows.add(Text(s.noneListed,
+          style: text.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant)));
     }
     return rows;
   }
@@ -307,7 +367,11 @@ class _SectionTitle extends StatelessWidget {
 }
 
 class _LinkTile extends StatelessWidget {
-  const _LinkTile({required this.link, required this.selfUids, required this.catalog, required this.candidate});
+  const _LinkTile(
+      {required this.link,
+      required this.selfUids,
+      required this.catalog,
+      required this.candidate});
   final StationLink link;
   final Set<String> selfUids;
   final MetroCatalog catalog;
@@ -321,9 +385,13 @@ class _LinkTile extends StatelessWidget {
     final selfUid = selfUids.contains(link.a) ? link.a : link.b;
     final other = catalog.stationByUid[link.other(selfUid)];
     if (other == null) return const SizedBox.shrink();
-    final sys = catalog.systemByCode[other.operator]?.name.resolve(locale) ?? other.operator;
+    final sys = catalog.systemByCode[other.operator]?.name.resolve(locale) ??
+        other.operator;
     final notes = <String>[
-      if (candidate) s.candidateLink else link.isCrossSystem ? s.crossSystemTransfer : s.sameSystemTransfer,
+      if (candidate)
+        s.candidateLink
+      else
+        link.isCrossSystem ? s.crossSystemTransfer : s.sameSystemTransfer,
       if (!candidate) (link.isDerived ? s.derivedLink : s.sqlLink),
       if (link.distanceM != null) s.distanceM(link.distanceM!),
       if (link.isOnSite == true) s.onSite,
@@ -335,19 +403,26 @@ class _LinkTile extends StatelessWidget {
       color: candidate ? cs.surfaceContainerLowest : cs.surfaceContainerLow,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: candidate ? BorderSide(color: cs.outlineVariant) : BorderSide.none,
+        side:
+            candidate ? BorderSide(color: cs.outlineVariant) : BorderSide.none,
       ),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('${other.name.resolve(locale)}  ${other.code} · $sys', style: Theme.of(context).textTheme.titleSmall),
+            Text('${other.name.resolve(locale)}  ${other.code} · $sys',
+                style: Theme.of(context).textTheme.titleSmall),
             const SizedBox(height: 4),
-            Text(notes.join(' · '), style: Theme.of(context).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+            Text(notes.join(' · '),
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall
+                    ?.copyWith(color: cs.onSurfaceVariant)),
             if (link.description != null) ...[
               const SizedBox(height: 6),
-              Text(link.description!, style: Theme.of(context).textTheme.bodySmall),
+              Text(link.description!,
+                  style: Theme.of(context).textTheme.bodySmall),
             ],
           ],
         ),
@@ -361,8 +436,15 @@ class _DetailBody extends StatelessWidget {
   final List<MapEntry<MetroStation, StationDetail>> entries;
 
   static String _sig(StationFacilities f) {
-    String e(List<FacilityEntry> l) => l.map((x) => '${x.floor}|${x.description}').join(';');
-    return [e(f.elevators), e(f.infoSpots), e(f.drinkingFountains), e(f.toilets), f.maps.map((m) => m.url).join(';')].join('#');
+    String e(List<FacilityEntry> l) =>
+        l.map((x) => '${x.floor}|${x.description}').join(';');
+    return [
+      e(f.elevators),
+      e(f.infoSpots),
+      e(f.drinkingFountains),
+      e(f.toilets),
+      f.maps.map((m) => m.url).join(';')
+    ].join('#');
   }
 
   @override
@@ -394,32 +476,40 @@ class _DetailBody extends StatelessWidget {
       }
       a.byMode.forEach((mode, list) {
         for (final x in list) {
-          final key = '$mode|${x.operatorCode}|${x.stationName.zh}|${x.description}|${x.floor}';
+          final key =
+              '$mode|${x.operatorCode}|${x.stationName.zh}|${x.description}|${x.floor}';
           if (seen.add(key)) access.putIfAbsent(mode, () => []).add(x);
         }
       });
     }
-    final modeEntries = access.entries.where((e) => e.value.isNotEmpty).toList(growable: false);
+    final modeEntries =
+        access.entries.where((e) => e.value.isNotEmpty).toList(growable: false);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (facilitySets.isEmpty)
-          Text(s.noFacilityData, style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))
+          Text(s.noFacilityData,
+              style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))
         else
           for (final set in facilitySets.values) ...[
             if (facilitySets.length > 1)
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
-                child: Text(set.codes.join(' / '), style: text.labelLarge?.copyWith(color: cs.primary)),
+                child: Text(set.codes.join(' / '),
+                    style: text.labelLarge?.copyWith(color: cs.primary)),
               ),
             _FacilityGroup(label: s.elevators, entries: set.value.elevators),
             _FacilityGroup(label: s.infoSpots, entries: set.value.infoSpots),
-            _FacilityGroup(label: s.drinkingFountains, entries: set.value.drinkingFountains),
+            _FacilityGroup(
+                label: s.drinkingFountains,
+                entries: set.value.drinkingFountains),
             _FacilityGroup(label: s.toilets, entries: set.value.toilets),
-            if (set.value.maps.isNotEmpty) _MapLinks(label: s.stationMaps, maps: set.value.maps),
+            if (set.value.maps.isNotEmpty)
+              _MapLinks(label: s.stationMaps, maps: set.value.maps),
           ],
-        if (interiorMaps.isNotEmpty) _MapLinks(label: s.interiorMaps, maps: interiorMaps),
+        if (interiorMaps.isNotEmpty)
+          _MapLinks(label: s.interiorMaps, maps: interiorMaps),
         if (modeEntries.isNotEmpty) ...[
           Padding(
             padding: const EdgeInsets.only(top: 20, bottom: 4),
@@ -427,11 +517,13 @@ class _DetailBody extends StatelessWidget {
           ),
           for (final e in modeEntries)
             Theme(
-              data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+              data:
+                  Theme.of(context).copyWith(dividerColor: Colors.transparent),
               child: ExpansionTile(
                 tilePadding: EdgeInsets.zero,
                 childrenPadding: const EdgeInsets.only(bottom: 8),
-                title: Text('${s.modeLabel(e.key)} (${e.value.length})', style: text.titleSmall),
+                title: Text('${s.modeLabel(e.key)} (${e.value.length})',
+                    style: text.titleSmall),
                 children: [
                   for (final x in e.value)
                     Align(
@@ -443,7 +535,9 @@ class _DetailBody extends StatelessWidget {
                             x.operatorName.resolve(locale),
                             x.stationName.resolve(locale),
                             if (x.floor != null) s.floor(x.floor!),
-                            if (x.description != null && !x.description!.startsWith('http')) x.description!,
+                            if (x.description != null &&
+                                !x.description!.startsWith('http'))
+                              x.description!,
                           ].where((t) => t.isNotEmpty).join(' · '),
                           style: text.bodySmall,
                         ),
@@ -479,13 +573,20 @@ class _FacilityGroup extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(entries.isEmpty ? label : '$label (${entries.length})', style: text.titleSmall),
+          Text(entries.isEmpty ? label : '$label (${entries.length})',
+              style: text.titleSmall),
           const SizedBox(height: 4),
           if (entries.isEmpty)
-            Text(s.noneListed, style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant))
+            Text(s.noneListed,
+                style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant))
           else
             for (final e in entries)
-              Text([if (e.floor != null) e.floor!, if (e.description != null) e.description!].join('  '), style: text.bodySmall),
+              Text(
+                  [
+                    if (e.floor != null) e.floor!,
+                    if (e.description != null) e.description!
+                  ].join('  '),
+                  style: text.bodySmall),
         ],
       ),
     );
@@ -508,10 +609,15 @@ class _MapLinks extends StatelessWidget {
           Text(label, style: Theme.of(context).textTheme.titleSmall),
           for (final m in maps)
             TextButton.icon(
-              style: TextButton.styleFrom(alignment: Alignment.centerLeft, padding: EdgeInsets.zero),
+              style: TextButton.styleFrom(
+                  alignment: Alignment.centerLeft, padding: EdgeInsets.zero),
               onPressed: () => openExternalLink(context, Uri.parse(m.url)),
               icon: const Icon(Icons.map_outlined, size: 18),
-              label: Text(m.name.resolve(locale).isEmpty ? m.url : m.name.resolve(locale), overflow: TextOverflow.ellipsis),
+              label: Text(
+                  m.name.resolve(locale).isEmpty
+                      ? m.url
+                      : m.name.resolve(locale),
+                  overflow: TextOverflow.ellipsis),
             ),
         ],
       ),

@@ -1,3 +1,6 @@
+import 'package:com.rsmn574.app/core/widgets/favorite_station_button.dart';
+import 'package:com.rsmn574.app/core/transit/favorite_station_mode.dart';
+import '../widgets/nearby_hsr_section.dart';
 import 'package:com.rsmn574.app/core/error/app_error_handler.dart';
 import 'package:com.rsmn574.app/core/widgets/app_error_view.dart';
 import 'package:com.rsmn574.app/core/widgets/app_custom_bar.dart';
@@ -241,9 +244,12 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
       if (mounted && _tabSelect.value == "metro") {
         _loadMarkers(_metro.markerResults);
       }
-    } else if (_tabSelect.value == "train") {
-      final stations = await _nearby
-          .loadMarkerStations(NearbyStationType.train, lat, lon, force: force);
+    } else if (_tabSelect.value == "train" || _tabSelect.value == "HSR") {
+      final type = _tabSelect.value == "train"
+          ? NearbyStationType.train
+          : NearbyStationType.hsr;
+      final stations =
+          await _nearby.loadMarkerStations(type, lat, lon, force: force);
       if (mounted && stations != null) {
         _loadMarkers(stations);
       }
@@ -532,40 +538,47 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
               maxChildSize: 0.96,
               builder:
                   (BuildContext context, ScrollController scrollController) {
-                return Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Positioned(
-                      top: -10,
-                      left: MediaQuery.of(context).size.width / 2 - 20,
-                      child: GestureDetector(
-                        onPanUpdate: (details) {
-                          double delta = details.primaryDelta! /
-                              MediaQuery.of(context).size.height;
-                          final currentSize = _scrollController.isAttached
-                              ? _scrollController.size
-                              : 0.43;
-                          double newSize =
-                              (currentSize - delta).clamp(0.1, 0.96);
-                          _scrollController.animateTo(
-                            newSize,
-                            duration: const Duration(milliseconds: 50),
-                            curve: Curves.easeInOut,
-                          );
-                        },
-                        child: Container(
-                          width: 40,
-                          height: 5,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .outline
-                                .withOpacity(0.5),
-                            borderRadius: BorderRadius.circular(2.5),
-                          ),
+                // 拖曳把手放在面板內最上方、整條寬度可拖：原本位於面板外（top: -10），
+                // Stack 不會對自身範圍外的子元件做點擊判定，把手看得到卻拖不動；
+                // 橫向時清單區被底部導覽列蓋住，面板因此完全無法拉高。
+                final handle = Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: 24,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onVerticalDragUpdate: (details) {
+                      double delta = details.primaryDelta! /
+                          MediaQuery.of(context).size.height;
+                      final currentSize = _scrollController.isAttached
+                          ? _scrollController.size
+                          : 0.43;
+                      // 與 minChildSize／maxChildSize 一致；拖曳時直接跟手（jumpTo），
+                      // 每個事件都 animateTo 會互相取消，實機上面板幾乎不動。
+                      double newSize = (currentSize - delta).clamp(0.3, 0.96);
+                      if (_scrollController.isAttached) {
+                        _scrollController.jumpTo(newSize);
+                      }
+                    },
+                    child: Center(
+                      child: Container(
+                        width: 40,
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .outline
+                              .withValues(alpha: 0.5),
+                          borderRadius: BorderRadius.circular(2.5),
                         ),
                       ),
                     ),
+                  ),
+                );
+                return Stack(
+                  clipBehavior: Clip.none,
+                  children: [
                     Container(
                       height: 800,
                       decoration: BoxDecoration(
@@ -612,8 +625,7 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                                         case -1:
                                           WidgetsBinding.instance
                                               .addPostFrameCallback((_) {
-                                            if (_tabSelect.value !=
-                                                'fastest') {
+                                            if (_tabSelect.value != 'fastest') {
                                               _tabSelect.value = 'fastest';
                                             }
                                           });
@@ -631,6 +643,8 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                                           });
                                           return SingleChildScrollView(
                                             controller: scrollController,
+                                            padding: const EdgeInsets.only(
+                                                bottom: kNearbyFabClearance),
                                             child: FutureBuilder<
                                                 List<BusStationInfo>>(
                                               future: _futureNearStations,
@@ -826,6 +840,8 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                                           });
                                           return SingleChildScrollView(
                                             controller: scrollController,
+                                            padding: const EdgeInsets.only(
+                                                bottom: kNearbyFabClearance),
                                             child: NearbyMetroList(
                                               viewModel: _metro,
                                               onStationTap: _openMetroStation,
@@ -843,6 +859,8 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                                           });
                                           return SingleChildScrollView(
                                             controller: scrollController,
+                                            padding: const EdgeInsets.only(
+                                                bottom: kNearbyFabClearance),
                                             child: FutureBuilder<List<dynamic>>(
                                               future: _nearby.trainStations(
                                                 locationProvider.latitude,
@@ -965,6 +983,29 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                                                                     distanceKm *
                                                                         1000)
                                                                 : null,
+                                                            trailing:
+                                                                FavoriteStationButton(
+                                                              mode:
+                                                                  FavoriteStationMode
+                                                                      .tra,
+                                                              stationId: station[
+                                                                      "StationID"]
+                                                                  .toString(),
+                                                              nameZh: nameMap
+                                                                      is Map
+                                                                  ? (nameMap['Zh_tw'] ??
+                                                                          '')
+                                                                      .toString()
+                                                                  : _localizedName(
+                                                                      context,
+                                                                      nameMap),
+                                                              nameEn: nameMap
+                                                                      is Map
+                                                                  ? nameMap[
+                                                                          'En']
+                                                                      ?.toString()
+                                                                  : null,
+                                                            ),
                                                             onTap: () {
                                                               DateTime today =
                                                                   DateTime
@@ -1033,10 +1074,13 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                                               _tabSelect.value = "HSR";
                                             }
                                           });
-                                          return Center(
-                                            child: Text(
-                                                AppLocalizations.of(context)!
-                                                    .text_421),
+                                          return NearbyHsrList(
+                                            controller: scrollController,
+                                            stations: _nearby.hsrStations(
+                                              locationProvider.latitude,
+                                              locationProvider.longitude,
+                                            ),
+                                            onRetry: () => setState(() {}),
                                           );
                                         default:
                                           return Center(
@@ -1056,49 +1100,56 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                         },
                       ),
                     ),
+                    handle,
                   ],
                 );
               },
             ),
 
-            // 重載按鈕
+            // 重載按鈕：只在第一頁（站點清單）顯示；站牌詳情的標頭已有自己的重新整理，
+            // 浮動鈕在那裡只會蓋住路線列右側（車牌與箭頭）。
             Positioned(
               bottom: 20,
               right: 20,
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  onTap: () {
-                    _handleTabSelectChange(force: true);
-                  },
-                  borderRadius: BorderRadius.circular(50),
-                  splashColor:
-                      Theme.of(context).colorScheme.primary.withOpacity(0.2),
-                  highlightColor:
-                      Theme.of(context).colorScheme.primaryContainer,
-                  child: Container(
-                    width: 56,
-                    height: 56,
-                    padding: const EdgeInsets.all(14.0),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.surface,
-                      borderRadius: BorderRadius.circular(50),
-                      boxShadow: [
-                        BoxShadow(
-                          color: context.appColors.shadow,
-                          blurRadius: 12.0,
-                          offset: const Offset(0, 4),
+              child: ValueListenableBuilder<int>(
+                valueListenable: _indexNotifier,
+                builder: (context, pageIndex, fab) =>
+                    pageIndex == 0 ? fab! : const SizedBox.shrink(),
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: () {
+                      _handleTabSelectChange(force: true);
+                    },
+                    borderRadius: BorderRadius.circular(50),
+                    splashColor:
+                        Theme.of(context).colorScheme.primary.withOpacity(0.2),
+                    highlightColor:
+                        Theme.of(context).colorScheme.primaryContainer,
+                    child: Container(
+                      width: 56,
+                      height: 56,
+                      padding: const EdgeInsets.all(14.0),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.surface,
+                        borderRadius: BorderRadius.circular(50),
+                        boxShadow: [
+                          BoxShadow(
+                            color: context.appColors.shadow,
+                            blurRadius: 12.0,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                        border: Border.all(
+                          color: Theme.of(context).colorScheme.primaryContainer,
+                          width: 1,
                         ),
-                      ],
-                      border: Border.all(
-                        color: Theme.of(context).colorScheme.primaryContainer,
-                        width: 1,
                       ),
-                    ),
-                    child: Icon(
-                      Icons.refresh_rounded,
-                      color: Theme.of(context).colorScheme.primary,
-                      size: 24,
+                      child: Icon(
+                        Icons.refresh_rounded,
+                        color: Theme.of(context).colorScheme.primary,
+                        size: 24,
+                      ),
                     ),
                   ),
                 ),
@@ -1199,7 +1250,8 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
 
   Widget _buildDraggableScrollableSheetPageTwo(
       ScrollController scrollController) {
-    if (_tabSelect.value == "bus") {
+    // 「最快」分頁點公車班次也開站牌到站詳情（_openFastestDeparture）。
+    if (_tabSelect.value == "bus" || _tabSelect.value == "fastest") {
       return Container(
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface,
@@ -1503,13 +1555,16 @@ class _BusStopListState extends State<BusStopList>
           return const SizedBox();
         }
 
-        return Column(
+        final tabBarHeight = _stopTabBarHeight(context);
+        final headerHeight = kToolbarHeight + tabBarHeight;
+
+        final page = Column(
           children: [
             PreferredSize(
-              preferredSize: const Size.fromHeight(kToolbarHeight + 60),
+              preferredSize: Size.fromHeight(headerHeight),
               child: Container(
-                // 高度 = 工具列 + 站位分頁列（原本固定 120，比實際需要的 136 小，內容被擠壓）。
-                height: kToolbarHeight + 60,
+                // 高度 = 工具列 + 站位分頁列（分頁列高度隨系統字級增加）。
+                height: headerHeight,
                 decoration: BoxDecoration(
                   borderRadius:
                       const BorderRadius.vertical(top: Radius.circular(16)),
@@ -1722,18 +1777,45 @@ class _BusStopListState extends State<BusStopList>
             ),
           ],
         );
+
+        // 橫向或面板拉得很低時，可用高度可能比標頭還矮：保留完整版面、超出部分裁切，
+        // 使用者把面板往上拉就會看到（不會出現溢出錯誤）。
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            final minHeight = headerHeight + AppSizes.listItemHeight;
+            if (!constraints.hasBoundedHeight ||
+                constraints.maxHeight >= minHeight) {
+              return page;
+            }
+            return ClipRect(
+              child: OverflowBox(
+                alignment: Alignment.topCenter,
+                minHeight: minHeight,
+                maxHeight: minHeight,
+                child: page,
+              ),
+            );
+          },
+        );
       },
     );
+  }
+
+  /// 站位分頁列（A／B…）高度：基準 60，系統字級放大時跟著增加，避免兩行文字被擠出。
+  double _stopTabBarHeight(BuildContext context) {
+    final scaled = MediaQuery.textScalerOf(context).scale(12);
+    return 60 + (scaled - 12).clamp(0, 40) * 2.4;
   }
 
   PreferredSize _buildTabBar(
       List<Map<String, dynamic>> station, TabController tabController) {
     final cs = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final barHeight = _stopTabBarHeight(context);
     return PreferredSize(
-      preferredSize: const Size.fromHeight(60),
+      preferredSize: Size.fromHeight(barHeight),
       child: Container(
-        height: 60,
+        height: barHeight,
         padding: const EdgeInsets.fromLTRB(
             AppSpacing.lg, AppSpacing.xs, AppSpacing.lg, AppSpacing.sm),
         color: cs.surface,
@@ -1855,6 +1937,8 @@ class _BusStopListState extends State<BusStopList>
         itemBuilder: (context, animation, stop, index) {
           final plateNumb = stop["PlateNumb"];
           final cs = Theme.of(context).colorScheme;
+          // 系統字級 ≥ 1.5 時，時間膠囊與車牌都變寬：車牌移到文字欄下方。
+          final largeText = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
           final localizations = AppLocalizations.of(context)!;
 
           final ArrivalStatus status =
@@ -1931,36 +2015,46 @@ class _BusStopListState extends State<BusStopList>
                                   ),
                                 ),
                                 const SizedBox(height: 2),
-                                Row(
-                                  children: [
-                                    Icon(Icons.arrow_forward_rounded,
-                                        size: 13, color: cs.onSurfaceVariant),
-                                    const SizedBox(width: 2),
-                                    Expanded(
-                                      child: Text(
-                                        localizations.nearStopTo(
-                                            Localizations.localeOf(context)
-                                                            .languageCode ==
-                                                        'en' &&
-                                                    stop["toEn"] != null
-                                                ? stop["toEn"]
-                                                : (stop["to"] ??
-                                                    localizations.text_323)),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontFamily: 'MiSans-normal',
-                                          fontSize: 13,
-                                          color: cs.onSurfaceVariant,
-                                        ),
+                                // 用 Text.rich 而非 Row：欄位再窄也只會省略文字，不會溢出。
+                                Text.rich(
+                                  TextSpan(children: [
+                                    WidgetSpan(
+                                      alignment: PlaceholderAlignment.middle,
+                                      child: Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 2),
+                                        child: Icon(Icons.arrow_forward_rounded,
+                                            size: 13,
+                                            color: cs.onSurfaceVariant),
                                       ),
                                     ),
-                                  ],
+                                    TextSpan(
+                                      text: localizations.nearStopTo(
+                                          Localizations.localeOf(context)
+                                                          .languageCode ==
+                                                      'en' &&
+                                                  stop["toEn"] != null
+                                              ? stop["toEn"]
+                                              : (stop["to"] ??
+                                                  localizations.text_323)),
+                                    ),
+                                  ]),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontFamily: 'MiSans-normal',
+                                    fontSize: 13,
+                                    color: cs.onSurfaceVariant,
+                                  ),
                                 ),
+                                if (plateNumb != null && largeText) ...[
+                                  const SizedBox(height: AppSpacing.xs),
+                                  bubble(plateNum: plateNumb),
+                                ],
                               ],
                             ),
                           ),
-                          if (plateNumb != null) ...[
+                          if (plateNumb != null && !largeText) ...[
                             const SizedBox(width: AppSpacing.sm),
                             bubble(plateNum: plateNumb),
                           ],

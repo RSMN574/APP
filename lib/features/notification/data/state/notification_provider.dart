@@ -37,7 +37,8 @@ class NotificationProvider extends ChangeNotifier {
           items.isEmpty ? const LoadState.empty() : LoadState.success(items));
     } catch (error) {
       if (requestId != _requestId) return;
-      _setState(LoadState.error(error));
+      // 保留上次成功的列表：重新讀取失敗不應讓已顯示的通知消失。
+      _setState(LoadState.error(error, previous: _state.data));
     }
   }
 

@@ -138,6 +138,54 @@ void main() {
       expect(result[1].lineNameZh, 'XX');
       expect(result[1].headsignZh, '頂埔');
     });
+
+    MetroStationBoard board({
+      List<MetroUpcomingDeparture> scheduled = const [],
+      MetroHeadway? headway,
+    }) =>
+        MetroStationBoard(
+          system: 'TMRT',
+          stationId: 'G10',
+          source: scheduled.isEmpty
+              ? MetroArrivalSource.none
+              : MetroArrivalSource.scheduled,
+          fetchedAt: now,
+          scheduled: scheduled,
+          headway: headway,
+        );
+    const headway = MetroHeadway(
+        start: '17:00', end: '20:00', minMinutes: 6, maxMinutes: 9, peak: '1');
+
+    test('沒有即時與時刻表、只有班距（台中捷運）→ 每條路線一筆「現在＋最長班距」', () {
+      final result = MetroDepartureAdapter.fromBoards([board(headway: headway)],
+          group: group, catalog: catalog, now: now);
+      expect(result, hasLength(1));
+      expect(result.single.lineId, 'BL');
+      expect(result.single.lineNameZh, '板南線');
+      expect(result.single.source, DepartureSource.scheduled);
+      expect(result.single.departAt, now.add(const Duration(minutes: 9)));
+      expect(result.single.headsignZh, '');
+    });
+
+    test('有時刻表時不使用班距；非營運時段（無班距）→ 空', () {
+      final withTimetable = MetroDepartureAdapter.fromBoards([
+        board(headway: headway, scheduled: [
+          MetroUpcomingDeparture(
+            lineId: 'BL',
+            direction: 0,
+            destinationName: const LocalizedText(zh: '頂埔'),
+            at: now.add(const Duration(minutes: 3)),
+          ),
+        ]),
+      ], group: group, catalog: catalog, now: now);
+      expect(
+          withTimetable.single.departAt, now.add(const Duration(minutes: 3)));
+
+      expect(
+          MetroDepartureAdapter.fromBoards([board()],
+              group: group, catalog: catalog, now: now),
+          isEmpty);
+    });
   });
 
   group('RailDepartureAdapter', () {

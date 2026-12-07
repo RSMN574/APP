@@ -1,4 +1,8 @@
 import 'package:com.rsmn574.app/core/widgets/app_custom_bar.dart';
+import 'package:com.rsmn574.app/core/transit/favorite_station_mode.dart';
+import 'package:com.rsmn574.app/core/widgets/favorite_station_button.dart';
+import 'hsr_station_page.dart';
+import 'package:com.rsmn574.app/const/app_design_tokens.dart';
 import 'dart:async';
 
 import 'package:provider/provider.dart';
@@ -737,6 +741,30 @@ class _StationSearchPageState extends State<StationSearchPage> {
     }
   }
 
+  String? get _selectedId {
+    final id = selectedStation?['StationID']?.toString().trim() ?? '';
+    return id.isEmpty ? null : id;
+  }
+
+  String _selectedName(String key) {
+    final names = selectedStation?['StationName'];
+    return names is Map ? (names[key]?.toString() ?? '') : '';
+  }
+
+  void _openStationPage() {
+    final id = _selectedId;
+    if (id == null) return;
+    final zh = _selectedName('Zh_tw');
+    final en = _selectedName('En');
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => HsrStationPage(
+        stationId: id,
+        stationName: zh.isNotEmpty ? zh : en,
+        stationNameEn: en,
+      ),
+    ));
+  }
+
   Future<void> _pickStation() async {
     final l10n = AppLocalizations.of(context)!;
     final selected = await StationDialog.showStationDialog(context);
@@ -788,6 +816,28 @@ class _StationSearchPageState extends State<StationSearchPage> {
                           ? () => openURL(selectedStation?["URL"], context)
                           : null,
                     ),
+                    if (_selectedId != null) ...[
+                      const SizedBox(height: AppSpacing.md),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: _openStationPage,
+                              icon: const Icon(Icons.schedule_rounded),
+                              label: Text(context.l10n.hsrStationOpen),
+                            ),
+                          ),
+                          FavoriteStationButton(
+                            mode: FavoriteStationMode.thsr,
+                            stationId: _selectedId!,
+                            nameZh: _selectedName('Zh_tw'),
+                            nameEn: _selectedName('En').isEmpty
+                                ? null
+                                : _selectedName('En'),
+                          ),
+                        ],
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -828,6 +878,9 @@ class _StationSearchPageState extends State<StationSearchPage> {
                                 name,
                                 onTap: () {
                                   setState(() {
+                                    // 快速選擇只有站名，沒有車站 ID：清掉先前選的車站，
+                                    // 避免收藏或開啟到別站。
+                                    selectedStation = null;
                                     _controller.text = name;
                                     _isStationSelected = true;
                                   });
@@ -1029,8 +1082,7 @@ class _RoutePageState extends State<RoutePage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const AppInlineLoading(
-                color: hsrBrandColor, strokeWidth: 3),
+            const AppInlineLoading(color: hsrBrandColor, strokeWidth: 3),
             const SizedBox(height: 16),
             Text(
               l10n.text_204,

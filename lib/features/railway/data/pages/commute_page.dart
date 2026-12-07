@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:async';
+
+import 'package:com.rsmn574.app/core/error/app_error_handler.dart';
 
 import 'package:com.rsmn574.app/features/railway/data/pages/hsr_schedule_page.dart';
 import 'package:com.rsmn574.app/features/bus/data/pages/bus_time_page.dart';
@@ -57,36 +60,23 @@ class _CommuteState extends State<Commute> {
 
     for (final item in todayItems) {
       final type = item['type'] as String;
-      if (type == 'train') {
-        final routeName = item['Route'].toString();
-        final routeID = item['routeID']?.toString() ?? '';
-        final city = item['city']?.toString() ?? '';
-        final UserStartingStopName = item['UserStartingStopName'] ?? '';
-        final UserDestinationStopName = item['UserDestinationStopName'] ?? '';
-        final other = item['other'];
+      // 上車提醒目前只支援公車：先前火車行程也呼叫 startReminder，丟出 ArgumentError
+      // 後整個迴圈中斷，後面的公車行程也排不進去。
+      if (type != 'bus') continue;
+      final routeName = item['Route'].toString();
+      final routeID = item['routeID']?.toString() ?? '';
+      final city = item['city']?.toString() ?? '';
+      final other = item['other'];
+      final stopID =
+          other?['StopID']?.toString() ?? item['StopID']?.toString() ?? '';
+      final UserStartingStopName = item['UserStartingStopName'] ?? '';
+      final UserDestinationStopName = item['UserDestinationStopName'] ?? '';
+      if (stopID.isEmpty) {
+        debugPrint("第 ${item['id']} 筆缺少 stopID，跳過");
+        continue;
+      }
 
-        await startReminder(
-          transportType: type,
-          routeName: routeName,
-          routeID: routeID,
-          city: city,
-          UserStartingStopName: UserStartingStopName,
-          UserDestinationStopName: UserDestinationStopName,
-        );
-      } else if (type == 'bus') {
-        final routeName = item['Route'].toString();
-        final routeID = item['routeID']?.toString() ?? '';
-        final city = item['city']?.toString() ?? '';
-        final other = item['other'];
-        final stopID =
-            other?['StopID']?.toString() ?? item['StopID']?.toString() ?? '';
-        final UserStartingStopName = item['UserStartingStopName'] ?? '';
-        final UserDestinationStopName = item['UserDestinationStopName'] ?? '';
-        if (stopID.isEmpty) {
-          print("第 ${item['id']} 筆缺少 stopID，跳過");
-          continue;
-        }
-
+      try {
         await startReminder(
           transportType: type,
           routeName: routeName,
@@ -96,6 +86,10 @@ class _CommuteState extends State<Commute> {
           UserStartingStopName: UserStartingStopName,
           UserDestinationStopName: UserDestinationStopName,
         );
+      } on Exception catch (e, st) {
+        // 單筆失敗不影響其他行程。
+        unawaited(AppErrorHandler.recordNonFatal(e, st,
+            feature: 'commute', reason: 'reminder'));
       }
     }
   }

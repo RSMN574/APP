@@ -412,9 +412,8 @@ List<Map<String, Object?>> metroFrequency(http.BaseRequest r) => [
 String kFakeDistrictCity = 'Taichung';
 
 List<FixtureRule> kFixtureRules = [
-  // Token 服務（任何 POST 到非 TDX 主機的 token 端點）
+  // 其他 POST 到 token 端點的請求（App 已不再向 Token 服務換 TDX Token，保留以免外掛請求落空）
   FixtureRule('token', RegExp(r'token', caseSensitive: false), (_) => {'token': 'test-token'}, method: 'POST'),
-  FixtureRule('tdx-auth', 'tdx.transportdata.tw/auth', (_) => {'access_token': 'test-token', 'expires_in': 86400}),
 
   // 自家後端：取代 MySQL 直連的唯讀端點（第二期）。回應形狀與 mysql2 相同：
   // JSON 欄位是物件、int 是數字；HSR_Station 的名稱／座標是 text 欄位（字串）。
@@ -640,6 +639,6 @@ List<FixtureRule> kFixtureRules = [
   FixtureRule('google-maps-api', 'maps.googleapis.com', (_) => {'results': <Object?>[], 'status': 'ZERO_RESULTS'}),
 
   // 其餘 TDX：v2/v3 預設空陣列／空物件（空資料情境）
-  FixtureRule('tdx-v3-default', RegExp(r'tdx\.transportdata\.tw/api/\w+/v3/'), (_) => <String, Object?>{}),
-  FixtureRule('tdx-default', 'tdx.transportdata.tw', (_) => <Object?>[]),
+  FixtureRule('tdx-v3-default', RegExp(r'api/tdx/\w+/v3/'), (_) => <String, Object?>{}),
+  FixtureRule('tdx-default', 'api/tdx/', (_) => <Object?>[]),
 ];

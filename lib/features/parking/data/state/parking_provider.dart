@@ -5,26 +5,31 @@ import 'package:flutter/foundation.dart';
 class ParkingProvider extends ChangeNotifier {
   ParkingProvider({
     ParkingRepository? repository,
-    Duration cacheTtl = const Duration(seconds: 30),
+    Duration liveTtl = const Duration(seconds: 30),
+    Duration staticTtl = const Duration(hours: 6),
   })  : _repository = repository ?? const ParkingRepository(),
-        _cache = RequestCache(ttl: cacheTtl);
+        _live = RequestCache(ttl: liveTtl),
+        _static = RequestCache(ttl: staticTtl, maxEntries: 8);
 
   final ParkingRepository _repository;
-  final RequestCache _cache;
+  final RequestCache _live;
 
-  Future<List<dynamic>> liveStatus(String city, {bool force = false}) =>
-      _cache.get('live:$city', () => _repository.liveStatus(city),
+  /// 停車場基本資料一天內幾乎不變：長 TTL，切換縣市再回來不必重抓上千筆。
+  final RequestCache _static;
+
+  Future<List<dynamic>> liveStatus(String tdxCity, {bool force = false}) =>
+      _live.get('live:$tdxCity', () => _repository.liveStatus(tdxCity),
           force: force);
 
-  /// 靜態停車場資料；同縣市在快取期間內重複進入頁面不再重查 4 次 MySQL。
-  Future<List<dynamic>> offStreetCarParks(String cityCode,
+  Future<List<dynamic>> offStreetCarParks(String tdxCity,
           {bool force = false}) =>
-      _cache.get('static:$cityCode',
-          () => _repository.offStreetCarParks(cityCode),
+      _static.get(
+          'static:$tdxCity', () => _repository.offStreetCarParks(tdxCity),
           force: force);
 
+  /// 重新整理：只清即時車位（基本資料維持快取）。
   void refresh() {
-    _cache.invalidate();
+    _live.invalidate();
     notifyListeners();
   }
 }

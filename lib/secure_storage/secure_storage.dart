@@ -31,4 +31,10 @@ class SecureStorage {
   }
 
   static const _legacyFirstLaunchKey = 'isFirstLaunch';
+
+  /// 舊版 TokenManager 存在 secure storage 的 TDX Token（App 已改由後端代理 TDX）。
+  static Future<void> purgeLegacyTdxToken() async {
+    await _storage.delete(key: 'server_token');
+    await _storage.delete(key: 'token_expire');
+  }
 }

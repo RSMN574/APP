@@ -47,8 +47,16 @@ class NearbyStationFilterService {
   }
 
   /// 臺鐵站（資料庫列，名稱與座標為 JSON 字串）→ 地圖用結果。
-  List<NearbyStationResult> trainResults(List<dynamic> rows) {
-    return _build(NearbyStationType.train, rows, (raw) {
+  List<NearbyStationResult> trainResults(List<dynamic> rows) =>
+      _railResults(NearbyStationType.train, rows);
+
+  /// 高鐵站（格式與臺鐵站相同：StationID、StationName、StationPosition）。
+  List<NearbyStationResult> hsrResults(List<dynamic> rows) =>
+      _railResults(NearbyStationType.hsr, rows);
+
+  List<NearbyStationResult> _railResults(
+      NearbyStationType type, List<dynamic> rows) {
+    return _build(type, rows, (raw) {
       if (raw is! Map) return null;
       final name = _asMap(raw['StationName']);
       final pos = _asMap(raw['StationPosition']);

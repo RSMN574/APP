@@ -52,6 +52,15 @@ class NearbyStationsRepository {
     return _stations.fetchNearbyTrainStations(latitude, longitude);
   }
 
+  /// 附近高鐵站（原始資料列，供列表卡片使用）。
+  Future<List<Map<String, dynamic>>> fetchNearbyHsrStations({
+    required double latitude,
+    required double longitude,
+  }) async {
+    if (!isValidLocation(latitude, longitude)) return const [];
+    return _stations.fetchNearbyHsrStations(latitude, longitude);
+  }
+
   /// 依交通類型取得整理完成的附近站點（地圖 Marker 用）。
   Future<List<NearbyStationResult>> fetchNearbyStations({
     required double latitude,
@@ -66,9 +75,15 @@ class NearbyStationsRepository {
         ));
       case NearbyStationType.metro:
         // 捷運改由 NearbyMetroViewModel 透過捷運功能的共用資料層取得（見 nearby_metro_view_model.dart）。
-        throw UnsupportedError('Nearby metro stations come from NearbyMetroViewModel');
+        throw UnsupportedError(
+            'Nearby metro stations come from NearbyMetroViewModel');
       case NearbyStationType.train:
         return _filter.trainResults(await fetchNearbyTrainStations(
+          latitude: latitude,
+          longitude: longitude,
+        ));
+      case NearbyStationType.hsr:
+        return _filter.hsrResults(await fetchNearbyHsrStations(
           latitude: latitude,
           longitude: longitude,
         ));
@@ -78,6 +93,9 @@ class NearbyStationsRepository {
   /// 將已取得的臺鐵站原始資料轉為地圖用結果（不重新請求）。
   List<NearbyStationResult> trainResultsOf(List<dynamic> rows) =>
       _filter.trainResults(rows);
+
+  List<NearbyStationResult> hsrResultsOf(List<dynamic> rows) =>
+      _filter.hsrResults(rows);
 
   List<NearbyStationResult> busResultsOf(List<BusStationInfo> stations) =>
       _filter.busResults(stations);
@@ -100,9 +118,9 @@ class NearbyStationsRepository {
 
   Future<Map<String, Map<String, dynamic>>> fetchRoutesByNames(
     Iterable<String> routeNames,
-    String city ,
+    String city,
   ) {
-    return _stations.fetchRoutesByNames(routeNames,  city);
+    return _stations.fetchRoutesByNames(routeNames, city);
   }
 
   Future<BusRoute> fetchRouteById({

@@ -20,6 +20,7 @@ import '../interaction/support/app_harness.dart';
 import '../interaction/support/crawl_suite.dart';
 import '../interaction/support/crawler.dart';
 import '../interaction/support/network_isolation.dart';
+import 'package:com.rsmn574.app/features/nearby_stations/data/widgets/nearby_station_card.dart';
 
 const kViewports = [
   // 小螢幕舊機（iPhone SE 1 代等級），無手勢列。
@@ -37,6 +38,78 @@ const kViewports = [
   // 平板直向。
   TestViewport('tablet', Size(800, 1280),
       dpr: 2, padding: EdgeInsets.only(top: 24, bottom: 24)),
+  // 橫向且頂端保留狀態列（MIUI 等系統橫向仍顯示狀態列；對應 MI 9 2340x1080 實機）。
+  TestViewport('landscape_statusbar', Size(851, 393),
+      dpr: 2.75, padding: EdgeInsets.only(top: 24, bottom: 16)),
+];
+
+/// 只供版面掃描的額外狀態：底部分頁起點只看得到預設畫面，
+/// 附近站點頁的其他分頁與站牌詳情需要點進去才會出現。
+Future<void> Function(WidgetTester, RouteTracker, Crawler) _nearbySheetTab(
+        String label) =>
+    (tester, tracker, crawler) async {
+      await tab(2)(tester, tracker, crawler);
+      await _closeNearbyDetailIfOpen(tester, crawler);
+      await _tapSheetTab(tester, crawler, label);
+    };
+
+/// 附近站點頁把選取的站牌存在檔案層級的 ValueNotifier（App 內只有一份），
+/// 測試之間會殘留：先像使用者一樣按 X 回到第一頁。
+Future<void> _closeNearbyDetailIfOpen(
+    WidgetTester tester, Crawler crawler) async {
+  final close = find.byWidgetPredicate((w) =>
+      w is IconButton &&
+      w.icon is Icon &&
+      (w.icon as Icon).icon == Icons.close_rounded);
+  final hit = close.hitTestable();
+  if (hit.evaluate().isNotEmpty) {
+    await tester.tap(hit.first, warnIfMissed: false);
+    await crawler.settle();
+  }
+}
+
+/// 底部面板的分頁列是水平 ListView：窄螢幕上後面的分頁尚未建立，需先捲到可見。
+Future<void> _tapSheetTab(
+    WidgetTester tester, Crawler crawler, String label) async {
+  final target = find.text(label);
+  if (target.evaluate().isEmpty) {
+    // 以第一個分頁「最快」所在的水平捲動區為準，避免抓到其他頁面（例如首頁）的水平清單。
+    final strip = find.ancestor(
+        of: find.text('最快').first,
+        matching: find.byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.right));
+    if (strip.evaluate().isNotEmpty) {
+      await tester.scrollUntilVisible(target, 120,
+          scrollable: strip.first, maxScrolls: 10);
+    }
+  }
+  if (target.evaluate().isEmpty) {
+    throw StateError('nearby sheet tab "$label" not found');
+  }
+  await tester.tap(target.first, warnIfMissed: false);
+  await crawler.settle();
+}
+
+Future<void> _nearbyBusStopDetail(
+    WidgetTester tester, RouteTracker tracker, Crawler crawler) async {
+  await tab(2)(tester, tracker, crawler);
+  await _closeNearbyDetailIfOpen(tester, crawler);
+  await _tapSheetTab(tester, crawler, '公車站');
+  await crawler.settle(const Duration(seconds: 2));
+  final card = find.byType(NearbyStationCard);
+  if (card.evaluate().isEmpty) {
+    throw StateError('no nearby bus stop card (fixtures should provide one)');
+  }
+  await tester.tap(card.first, warnIfMissed: false);
+  await crawler.settle();
+}
+
+final _extraStarts = <CrawlStart>[
+  CrawlStart('tab2_nearby_bus', _nearbySheetTab('公車站')),
+  CrawlStart('tab2_nearby_metro', _nearbySheetTab('捷運站')),
+  CrawlStart('tab2_nearby_train', _nearbySheetTab('火車站')),
+  CrawlStart('tab2_nearby_hsr', _nearbySheetTab('高鐵站')),
+  CrawlStart('tab2_nearby_bus_stop', _nearbyBusStopDetail),
 ];
 
 const _skipStarts = {
@@ -139,7 +212,7 @@ void _scanInsets(WidgetTester tester, String page, TestViewport v) {
 void main() {
   const only = String.fromEnvironment('RESPONSIVE_ONLY');
   const vpOnly = String.fromEnvironment('RESPONSIVE_VIEWPORTS');
-  final starts = kCrawlStarts.where((s) =>
+  final starts = [...kCrawlStarts, ..._extraStarts].where((s) =>
       !_skipStarts.contains(s.name) &&
       (only.isEmpty || only.split(',').contains(s.name)));
   final viewports = kViewports
@@ -169,8 +242,13 @@ void main() {
                     ?.group(1) ??
                 '';
             _issues.add(Issue(start.name, v.name, kind, '$msg $loc'.trim()));
-            if (kind == 'error' && const bool.fromEnvironment('RESPONSIVE_STACKS')) {
-              final frames = d.stack.toString().split('\n').where((l) => l.contains('package:com.rsmn574')).take(6);
+            if (kind == 'error' &&
+                const bool.fromEnvironment('RESPONSIVE_STACKS')) {
+              final frames = d.stack
+                  .toString()
+                  .split('\n')
+                  .where((l) => l.contains('package:com.rsmn574'))
+                  .take(6);
               debugPrint('STACK ${start.name}: $msg\n${frames.join('\n')}');
             }
           };
@@ -182,7 +260,11 @@ void main() {
               await start.enter(tester, tracker, crawler);
               await crawler.settle(const Duration(seconds: 3));
               _scanInsets(tester, start.name, v);
-            } catch (e) {
+            } catch (e, st) {
+              if (const bool.fromEnvironment('RESPONSIVE_STACKS')) {
+                debugPrint('STACK ${start.name}: $e\n'
+                    '${st.toString().split('\n').take(12).join('\n')}');
+              }
               _issues.add(
                   Issue(start.name, v.name, 'error', '$e'.split('\n').first));
             } finally {

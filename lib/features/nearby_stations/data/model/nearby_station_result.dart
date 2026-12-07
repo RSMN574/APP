@@ -1,5 +1,5 @@
 /// 附近站點的交通類型。
-enum NearbyStationType { bus, metro, train }
+enum NearbyStationType { bus, metro, train, hsr }
 
 /// 整理完成、可直接用於地圖 Marker 的附近站點資料。
 ///

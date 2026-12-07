@@ -1,3 +1,5 @@
+import 'package:com.rsmn574.app/features/notification/data/state/alighting_reminder_controller.dart';
+import 'package:com.rsmn574.app/features/notification/data/services/alighting_tracker.dart';
 import 'package:com.rsmn574.app/core/utils/external_link.dart';
 import 'package:com.rsmn574.app/features/bus/data/pages/bus_history_page.dart';
 import 'package:com.rsmn574.app/features/bus/data/state/bus_route_view_model.dart';
@@ -110,7 +112,8 @@ class BusTime extends StatefulWidget {
 }
 
 class _BusTimeState extends State<BusTime>
-    with SingleTickerProviderStateMixin implements LifecycleAware {
+    with SingleTickerProviderStateMixin
+    implements LifecycleAware {
   // ✅ P0：抽出站牌列表高度常數，供滾動與 UI 共用，避免硬編碼耦合。
   static const double _stopItemHeight = 54.5;
   static const double _stopSeparatorHeight = 9.0;
@@ -872,7 +875,8 @@ class _BusTimeState extends State<BusTime>
                   ),
                   child: Linkify(
                     // 先前開啟失敗時直接 throw（未處理例外）；改為提示。
-                    onOpen: (link) => openExternalLink(context, Uri.parse(link.url)),
+                    onOpen: (link) =>
+                        openExternalLink(context, Uri.parse(link.url)),
                     text: widget.routeMapImageUrl,
                     style: TextStyle(
                       fontSize: AppTypography.bodyMedium,
@@ -1455,8 +1459,9 @@ class _BusTimeState extends State<BusTime>
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     height: 1.0,
-                    color:
-                        isSelected ? colorScheme.primary : colorScheme.onSurface,
+                    color: isSelected
+                        ? colorScheme.primary
+                        : colorScheme.onSurface,
                   ),
                 ),
                 SizedBox(
@@ -1712,6 +1717,25 @@ class _BusTimeState extends State<BusTime>
           data: stop,
         ),
         const SizedBox(height: AppSpacing.md),
+        // 下車提醒：已有進行中的提醒時改為「取消」。
+        Consumer<AlightingReminderController>(
+          builder: (context, alighting, _) => _buildDialogOption(
+            context: context,
+            icon: alighting.isActive
+                ? Icons.notifications_off_outlined
+                : Icons.directions_walk_rounded,
+            title: alighting.isActive
+                ? context.l10n.alightingCancelOptionTitle
+                : context.l10n.alightingOptionTitle,
+            subtitle: alighting.isActive
+                ? context.l10n
+                    .alightingCancelOptionSubtitle(alighting.active!.stopName)
+                : context.l10n.alightingOptionSubtitle,
+            type: "alighting",
+            data: Map<String, dynamic>.from(stop as Map),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
         _buildDialogOption(
           context: context,
           icon: Icons.favorite_outline,
@@ -1846,6 +1870,9 @@ class _BusTimeState extends State<BusTime>
       case "notification":
         _setupArrivalNotification(context, data);
         break;
+      case "alighting":
+        _toggleAlightingReminder(context, data);
+        break;
       case "favorite":
         _addToFavorites(context, data['id']);
         break;
@@ -1952,6 +1979,62 @@ class _BusTimeState extends State<BusTime>
                 )));
   }
 
+  /// 下車提醒：沒有進行中的提醒時以這個站牌為目的地開始追蹤；有則取消。
+  Future<void> _toggleAlightingReminder(
+    BuildContext sheetContext,
+    Map<String, dynamic> stop,
+  ) async {
+    // 選單對話框關閉後它的 context 就失效：其餘一律使用頁面本身的 context。
+    final controller = context.read<AlightingReminderController>();
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    Navigator.of(sheetContext).pop();
+
+    if (controller.isActive) {
+      await controller.cancel();
+      messenger.showSnackBar(SnackBar(content: Text(l10n.alightingCancelled)));
+      return;
+    }
+
+    final position = stop['StopPosition'];
+    final lat = position is Map ? _numberFrom(position['PositionLat']) : null;
+    final lon = position is Map ? _numberFrom(position['PositionLon']) : null;
+    final stopName =
+        (stop['displayStopName'] ?? stop['stopName'] ?? '').toString();
+    if (lat == null || lon == null || stopName.isEmpty) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.alightingNoPosition)));
+      return;
+    }
+
+    final result = await controller.start(
+      AlightingTarget(
+        stopName: stopName,
+        latitude: lat,
+        longitude: lon,
+        routeName: widget.routeName.toString(),
+      ),
+      serviceTitle: l10n.alightingServiceTitle,
+      serviceText: l10n.alightingServiceText(stopName),
+      channelName: l10n.alightingChannelName,
+    );
+    switch (result) {
+      case AlightingStartResult.started:
+        messenger.showSnackBar(SnackBar(
+          content: Text(l10n.alightingStarted(stopName)),
+          duration: const Duration(seconds: 5),
+          action: SnackBarAction(
+            label: l10n.alightingCancel,
+            onPressed: () => unawaited(controller.cancel()),
+          ),
+        ));
+      case AlightingStartResult.permissionDenied:
+        messenger.showSnackBar(
+            SnackBar(content: Text(l10n.alightingPermissionDenied)));
+      case AlightingStartResult.failed:
+        messenger.showSnackBar(SnackBar(content: Text(l10n.alightingFailed)));
+    }
+  }
+
   Future<void> _setupArrivalNotification(
     BuildContext context,
     dynamic stop,
@@ -1979,6 +2062,26 @@ class _BusTimeState extends State<BusTime>
     // await 之後不再讀取 context：先取得目前語言的字串。
     final l10n = context.l10n;
 
+    // 選單對話框已關閉，它的 context 不能再用來開新對話框：改用頁面本身的 context。
+    if (!mounted) return;
+    final leadMinutes = await showDialog<int>(
+      context: this.context,
+      builder: (dialogContext) => SimpleDialog(
+        title: Text(l10n.busReminderLeadTitle),
+        children: [
+          for (final minutes in BoardingReminder.leadChoices)
+            SimpleDialogOption(
+              onPressed: () => Navigator.of(dialogContext).pop(minutes),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+                child: Text(l10n.busReminderLeadOption(minutes)),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (leadMinutes == null) return;
+
     try {
       await startReminder(
         transportType: 'bus',
@@ -1991,11 +2094,12 @@ class _BusTimeState extends State<BusTime>
         stopID: stopId,
         UserStartingStopName: '',
         UserDestinationStopName: stopName,
+        leadMinutes: leadMinutes,
       );
 
       messenger.showSnackBar(
         SnackBar(
-          content: Text(l10n.busReminderSet(stopName)),
+          content: Text(l10n.busReminderSetLead(stopName, leadMinutes)),
           duration: const Duration(seconds: 3),
         ),
       );

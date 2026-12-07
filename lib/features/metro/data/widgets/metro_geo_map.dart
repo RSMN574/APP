@@ -30,10 +30,13 @@ class MetroGeoMap extends StatefulWidget {
   State<MetroGeoMap> createState() => _MetroGeoMapState();
 }
 
-class _MetroGeoMapState extends State<MetroGeoMap> with TickerProviderStateMixin, AutomaticKeepAliveClientMixin {
+class _MetroGeoMapState extends State<MetroGeoMap>
+    with TickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   final TransformationController _tc = TransformationController();
-  late final AnimationController _glow = AnimationController(vsync: this, duration: const Duration(milliseconds: 1500));
-  late final AnimationController _cam = AnimationController(vsync: this, duration: const Duration(milliseconds: 320));
+  late final AnimationController _glow = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 1500));
+  late final AnimationController _cam = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 320));
   Matrix4Tween? _camTween;
   final _LabelCache _labels = _LabelCache();
 
@@ -51,7 +54,8 @@ class _MetroGeoMapState extends State<MetroGeoMap> with TickerProviderStateMixin
     super.initState();
     _cam.addListener(() {
       final t = _camTween;
-      if (t != null) _tc.value = t.transform(Curves.easeOutCubic.transform(_cam.value));
+      if (t != null)
+        _tc.value = t.transform(Curves.easeOutCubic.transform(_cam.value));
     });
   }
 
@@ -91,7 +95,8 @@ class _MetroGeoMapState extends State<MetroGeoMap> with TickerProviderStateMixin
   Matrix4 _fitRect(Rect r, {double pad = 56, double maxScale = 14}) {
     final w = math.max(r.width, 1.0);
     final h = math.max(r.height, 1.0);
-    final s = math.min((_viewport.width - 2 * pad) / w, (_viewport.height - 2 * pad) / h);
+    final s = math.min(
+        (_viewport.width - 2 * pad) / w, (_viewport.height - 2 * pad) / h);
     return _matrixFor(r.center, math.min(s, maxScale));
   }
 
@@ -142,7 +147,10 @@ class _MetroGeoMapState extends State<MetroGeoMap> with TickerProviderStateMixin
   }
 
   Rect _bounds(List<Offset> pts) {
-    var minX = pts.first.dx, maxX = pts.first.dx, minY = pts.first.dy, maxY = pts.first.dy;
+    var minX = pts.first.dx,
+        maxX = pts.first.dx,
+        minY = pts.first.dy,
+        maxY = pts.first.dy;
     for (final o in pts) {
       minX = math.min(minX, o.dx);
       maxX = math.max(maxX, o.dx);
@@ -195,8 +203,11 @@ class _MetroGeoMapState extends State<MetroGeoMap> with TickerProviderStateMixin
     final locale = metroLocale(context);
     if (catalog == null || code == null) return const SizedBox.shrink();
 
-    final hasGroups = catalog.groups.any((g) => g.operator == code && g.hasPosition);
-    if (!hasGroups) return MetroEmptyView(message: s.stationsNoPosition, icon: Icons.map_outlined);
+    final hasGroups =
+        catalog.groups.any((g) => g.operator == code && g.hasPosition);
+    if (!hasGroups)
+      return MetroEmptyView(
+          message: s.stationsNoPosition, icon: Icons.map_outlined);
 
     final shapesState = p.shapesOf(code);
     final plan = p.plan;
@@ -208,7 +219,8 @@ class _MetroGeoMapState extends State<MetroGeoMap> with TickerProviderStateMixin
         _viewport = viewport;
 
         // 世界座標只在資料或系統改變時重算，不受鍵盤或視窗大小影響
-        final key = Object.hash(identityHashCode(catalog), code, identityHashCode(shapesState.shapes), shapesState.state);
+        final key = Object.hash(identityHashCode(catalog), code,
+            identityHashCode(shapesState.shapes), shapesState.state);
         if (_layoutKey != key || _layout == null) {
           final systemChanged = _layoutCode != code;
           _layoutKey = key;
@@ -216,9 +228,12 @@ class _MetroGeoMapState extends State<MetroGeoMap> with TickerProviderStateMixin
           _layout = _MapLayout.build(
             catalog: catalog,
             operatorCode: code,
-            shapes: shapesState.state == MetroAsyncState.ready ? shapesState.shapes : const [],
+            shapes: shapesState.state == MetroAsyncState.ready
+                ? shapesState.shapes
+                : const [],
             // 同系統內只因 Shape 載入而重算時沿用原世界大小，避免畫面跳動
-            world: (!systemChanged && _layout != null) ? _layout!.world : viewport,
+            world:
+                (!systemChanged && _layout != null) ? _layout!.world : viewport,
           );
           _labels.clear();
           if (systemChanged) {
@@ -228,12 +243,15 @@ class _MetroGeoMapState extends State<MetroGeoMap> with TickerProviderStateMixin
           }
         }
         final layout = _layout!;
-        _labels.configure(locale: locale, textColor: cs.onSurface, haloColor: cs.surface);
+        _labels.configure(
+            locale: locale, textColor: cs.onSurface, haloColor: cs.surface);
 
         final highlight = p.highlightGroupIds;
         final planIds = p.planGroupIds;
-        final routePath = _routePath(plan == null ? null : plan.stationUids, catalog, layout);
-        final geometryNotice = shapesState.state == MetroAsyncState.loading || shapesState.state == MetroAsyncState.error;
+        final routePath =
+            _routePath(plan == null ? null : plan.stationUids, catalog, layout);
+        final geometryNotice = shapesState.state == MetroAsyncState.loading ||
+            shapesState.state == MetroAsyncState.error;
 
         return Stack(
           children: [
@@ -274,17 +292,29 @@ class _MetroGeoMapState extends State<MetroGeoMap> with TickerProviderStateMixin
                 ),
               ),
             ),
-            // 縮放控制
+            // 縮放控制：地圖高度不足以直排三顆按鈕時（例如橫向）改為橫排，避免按鈕超出地圖、落到系統手勢列下方。
             Positioned(
               right: 12,
               top: 8,
-              child: Column(
+              child: Flex(
+                direction:
+                    viewport.height < 176 ? Axis.horizontal : Axis.vertical,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  IconButton.filledTonal(tooltip: s.zoomIn, icon: const Icon(Icons.add), onPressed: () => _zoomBy(2)),
-                  const SizedBox(height: 6),
-                  IconButton.filledTonal(tooltip: s.zoomOut, icon: const Icon(Icons.remove), onPressed: () => _zoomBy(0.5)),
-                  const SizedBox(height: 6),
-                  IconButton.filledTonal(tooltip: s.resetView, icon: const Icon(Icons.center_focus_strong), onPressed: _fitAll),
+                  IconButton.filledTonal(
+                      tooltip: s.zoomIn,
+                      icon: const Icon(Icons.add),
+                      onPressed: () => _zoomBy(2)),
+                  const SizedBox(width: 6, height: 6),
+                  IconButton.filledTonal(
+                      tooltip: s.zoomOut,
+                      icon: const Icon(Icons.remove),
+                      onPressed: () => _zoomBy(0.5)),
+                  const SizedBox(width: 6, height: 6),
+                  IconButton.filledTonal(
+                      tooltip: s.resetView,
+                      icon: const Icon(Icons.center_focus_strong),
+                      onPressed: _fitAll),
                 ],
               ),
             ),
@@ -302,10 +332,18 @@ class _MetroGeoMapState extends State<MetroGeoMap> with TickerProviderStateMixin
                 right: 0,
                 bottom: 0,
                 child: MetroNoticeBar(
-                  icon: shapesState.state == MetroAsyncState.loading ? Icons.hourglass_empty_rounded : Icons.warning_amber_rounded,
-                  message: shapesState.state == MetroAsyncState.loading ? s.geometryLoading : s.geometryFallback,
-                  actionLabel: shapesState.state == MetroAsyncState.error ? s.retry : null,
-                  onAction: shapesState.state == MetroAsyncState.error ? () => p.ensureShapes(code, retry: true) : null,
+                  icon: shapesState.state == MetroAsyncState.loading
+                      ? Icons.hourglass_empty_rounded
+                      : Icons.warning_amber_rounded,
+                  message: shapesState.state == MetroAsyncState.loading
+                      ? s.geometryLoading
+                      : s.geometryFallback,
+                  actionLabel: shapesState.state == MetroAsyncState.error
+                      ? s.retry
+                      : null,
+                  onAction: shapesState.state == MetroAsyncState.error
+                      ? () => p.ensureShapes(code, retry: true)
+                      : null,
                 ),
               ),
           ],
@@ -314,7 +352,8 @@ class _MetroGeoMapState extends State<MetroGeoMap> with TickerProviderStateMixin
     );
   }
 
-  Path? _routePath(List<String>? stationUids, MetroCatalog catalog, _MapLayout layout) {
+  Path? _routePath(
+      List<String>? stationUids, MetroCatalog catalog, _MapLayout layout) {
     if (stationUids == null) return null;
     final path = Path();
     var started = false;
@@ -360,7 +399,9 @@ class _PlanChip extends StatelessWidget {
     final end = p.endGroup?.name.resolve(locale);
     final plan = p.plan;
     final text = '${start ?? s.pickStart} → ${end ?? s.pickEnd}';
-    final sub = plan != null ? s.routeSummary(plan.rideStops, plan.transferCount) : (p.noRoute ? s.noRoute : s.openPlanHint);
+    final sub = plan != null
+        ? s.routeSummary(plan.rideStops, plan.transferCount)
+        : (p.noRoute ? s.noRoute : s.openPlanHint);
 
     return Material(
       color: cs.surface,
@@ -376,12 +417,16 @@ class _PlanChip extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleSmall),
+              Text(text,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleSmall),
               Text(
                 sub,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: p.noRoute ? cs.error : cs.onSurfaceVariant),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: p.noRoute ? cs.error : cs.onSurfaceVariant),
               ),
             ],
           ),
@@ -396,7 +441,8 @@ class _PlanChip extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _MapLayout {
-  _MapLayout(this.world, this.groups, this.groupPos, this.linePaths, this.lineColors);
+  _MapLayout(
+      this.world, this.groups, this.groupPos, this.linePaths, this.lineColors);
   final Size world;
   final List<MetroStationGroup> groups;
   final Map<String, Offset> groupPos;
@@ -409,12 +455,19 @@ class _MapLayout {
     required List<LineShape> shapes,
     required Size world,
   }) {
-    final groups = catalog.groups.where((g) => g.operator == operatorCode && g.hasPosition).toList(growable: false);
-    final lines = catalog.lines.where((l) => l.operator == operatorCode).toList(growable: false);
+    final groups = catalog.groups
+        .where((g) => g.operator == operatorCode && g.hasPosition)
+        .toList(growable: false);
+    final lines = catalog.lines
+        .where((l) => l.operator == operatorCode)
+        .toList(growable: false);
     final shapeByLine = {for (final s in shapes) s.lineUid: s};
 
     // 範圍只看車站座標，Shape 載入前後位置不變
-    var minLat = double.infinity, maxLat = -double.infinity, minLon = double.infinity, maxLon = -double.infinity;
+    var minLat = double.infinity,
+        maxLat = -double.infinity,
+        minLon = double.infinity,
+        maxLon = -double.infinity;
     for (final g in groups) {
       minLat = math.min(minLat, g.lat!);
       maxLat = math.max(maxLat, g.lat!);
@@ -425,10 +478,14 @@ class _MapLayout {
     final kx = math.cos(((minLat + maxLat) / 2) * math.pi / 180);
     final wDeg = math.max((maxLon - minLon) * kx, 1e-6);
     final hDeg = math.max(maxLat - minLat, 1e-6);
-    final scale = math.max(1.0, math.min((world.width - 2 * pad) / wDeg, (world.height - 2 * pad) / hDeg));
+    final scale = math.max(
+        1.0,
+        math.min(
+            (world.width - 2 * pad) / wDeg, (world.height - 2 * pad) / hDeg));
     final ox = (world.width - wDeg * scale) / 2;
     final oy = (world.height - hDeg * scale) / 2;
-    Offset project(double lat, double lon) => Offset(ox + (lon - minLon) * kx * scale, oy + (maxLat - lat) * scale);
+    Offset project(double lat, double lon) =>
+        Offset(ox + (lon - minLon) * kx * scale, oy + (maxLat - lat) * scale);
 
     final pos = {for (final g in groups) g.id: project(g.lat!, g.lon!)};
     final paths = <String, Path>{};
@@ -476,7 +533,10 @@ class _LabelCache {
   Color? _text;
   Color? _halo;
 
-  void configure({required Locale locale, required Color textColor, required Color haloColor}) {
+  void configure(
+      {required Locale locale,
+      required Color textColor,
+      required Color haloColor}) {
     if (_locale != locale || _text != textColor || _halo != haloColor) {
       _locale = locale;
       _text = textColor;
@@ -490,8 +550,11 @@ class _LabelCache {
   _LabelPair get(MetroStationGroup g) {
     return _m.putIfAbsent(g.id, () {
       final label = g.name.resolve(_locale ?? const Locale('zh'));
-      TextPainter make(TextStyle style) =>
-          TextPainter(text: TextSpan(text: label, style: style), textDirection: TextDirection.ltr, maxLines: 1)..layout();
+      TextPainter make(TextStyle style) => TextPainter(
+          text: TextSpan(text: label, style: style),
+          textDirection: TextDirection.ltr,
+          maxLines: 1)
+        ..layout();
       const base = TextStyle(fontSize: 11, fontWeight: FontWeight.w600);
       return _LabelPair(
         make(base.copyWith(
@@ -559,11 +622,13 @@ class _MetroMapPainter extends CustomPainter {
 
     // 路線
     layout.linePaths.forEach((uid, path) {
-      final dim = hasRoute || (selectedLineUid != null && selectedLineUid != uid);
+      final dim =
+          hasRoute || (selectedLineUid != null && selectedLineUid != uid);
       canvas.drawPath(
         path,
         Paint()
-          ..color = (layout.lineColors[uid] ?? primary).withValues(alpha: dim ? 0.25 : 0.9)
+          ..color = (layout.lineColors[uid] ?? primary)
+              .withValues(alpha: dim ? 0.25 : 0.9)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 4 / k
           ..strokeCap = StrokeCap.round
@@ -597,7 +662,8 @@ class _MetroMapPainter extends CustomPainter {
     final inv = Matrix4.tryInvert(m);
     final view = inv == null
         ? Offset.zero & size
-        : MatrixUtils.transformRect(inv, Offset.zero & viewport).inflate(48 / zoom);
+        : MatrixUtils.transformRect(inv, Offset.zero & viewport)
+            .inflate(48 / zoom);
 
     final items = <_Drawn>[];
     for (final g in layout.groups) {
@@ -609,7 +675,9 @@ class _MetroMapPainter extends CustomPainter {
       final alpha = matched ? 1.0 : 0.2;
       final base = g.isInterchange ? 5.5 : 3.8;
       final r = ((isStart || isEnd) ? base * 1.7 : base) / k;
-      final fill = isStart ? startColor : (isEnd ? endColor : (inRoute ? primary : surface));
+      final fill = isStart
+          ? startColor
+          : (isEnd ? endColor : (inRoute ? primary : surface));
       canvas.drawCircle(o, r, Paint()..color = fill.withValues(alpha: alpha));
       canvas.drawCircle(
         o,
@@ -617,7 +685,8 @@ class _MetroMapPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = (g.isInterchange ? 2.2 : 1.5) / k
-          ..color = (isStart || isEnd || inRoute ? primary : outline).withValues(alpha: alpha),
+          ..color = (isStart || isEnd || inRoute ? primary : outline)
+              .withValues(alpha: alpha),
       );
       final emphasized = isStart || isEnd || inRoute || (filtering && matched);
       if (matched) items.add(_Drawn(g, o, r, emphasized));
@@ -631,14 +700,17 @@ class _MetroMapPainter extends CustomPainter {
     final placed = <Rect>[];
     final screenBounds = Offset.zero & viewport;
     for (final it in items) {
-      final eligible = it.emphasized || (it.group.isInterchange && zoom >= 1.0) || zoom >= 1.8;
+      final eligible = it.emphasized ||
+          (it.group.isInterchange && zoom >= 1.0) ||
+          zoom >= 1.8;
       if (!eligible) continue;
       final pair = labels.get(it.group);
       final w = pair.fill.width, h = pair.fill.height;
       final sp = MatrixUtils.transformPoint(m, it.pos);
       final rScreen = it.radius * zoom;
       final rect = Rect.fromLTWH(sp.dx - w / 2, sp.dy + rScreen + 3, w, h);
-      if (!screenBounds.contains(rect.topLeft) || !screenBounds.contains(rect.bottomRight)) continue;
+      if (!screenBounds.contains(rect.topLeft) ||
+          !screenBounds.contains(rect.bottomRight)) continue;
       final box = rect.inflate(2);
       if (placed.any(box.overlaps)) continue;
       placed.add(box);

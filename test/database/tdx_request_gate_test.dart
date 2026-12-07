@@ -9,7 +9,12 @@ import 'package:http/testing.dart';
 import 'package:com.rsmn574.app/database/tdx_api_client.dart';
 import 'package:com.rsmn574.app/database/tdx_request_gate.dart';
 
-Uri _uri(String path) => Uri.https('tdx.transportdata.tw', path);
+/// TDX 網址；測試用的短路徑補上 `/api/basic/v2` 前綴（TdxApiClient 只接受 TDX API 網址）。
+Uri _uri(String path) => Uri.https('tdx.transportdata.tw',
+    path.startsWith('/api/') ? path : '/api/basic/v2$path');
+
+/// 經後端代理後的路徑最後一段（`api/tdx/basic/v2/first` → `/first`）。
+String _tail(Uri url) => '/${url.pathSegments.last}';
 
 void main() {
   group('TdxRequestGate', () {
@@ -82,7 +87,6 @@ void main() {
       await Future.wait([
         for (var i = 0; i < 10; i++)
           TdxApiClient(
-            loadToken: () async => 't',
             clientFactory: factory,
             gate: gate,
           ).getRaw(
@@ -96,7 +100,6 @@ void main() {
     test('slot is released when the request fails', () async {
       final gate = TdxRequestGate(maxConcurrent: 1);
       final api = TdxApiClient(
-        loadToken: () async => 't',
         clientFactory: () =>
             MockClient((_) async => http.Response('boom', 500)),
         gate: gate,
@@ -114,7 +117,6 @@ void main() {
     }) {
       var i = 0;
       return TdxApiClient(
-        loadToken: () async => 't',
         clientFactory: () => MockClient((_) async {
           calls.add(DateTime.now());
           return responses[i++];
@@ -186,16 +188,16 @@ void main() {
       final times = <String, DateTime>{};
       var limited = false;
       http.Client factory() => MockClient((req) async {
-            calls.add(req.url.path);
-            times[req.url.path] ??= DateTime.now();
-            if (req.url.path == '/first' && !limited) {
+            final path = _tail(req.url);
+            calls.add(path);
+            times[path] ??= DateTime.now();
+            if (path == '/first' && !limited) {
               limited = true;
               return http.Response('', 429);
             }
             return http.Response('[]', 200);
           });
       TdxApiClient api() => TdxApiClient(
-            loadToken: () async => 't',
             clientFactory: factory,
             gate: gate,
             rateLimitBackoff: const Duration(milliseconds: 80),

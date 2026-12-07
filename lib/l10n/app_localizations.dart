@@ -10244,6 +10244,312 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'已扣除步行時間；只列出走過去還來得及的班次'**
   String get nearbyFastestHint;
+
+  /// No description provided for @homeWidgetTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'收藏站牌'**
+  String get homeWidgetTitle;
+
+  /// 小工具資料更新時間（HH:mm）
+  ///
+  /// In zh, this message translates to:
+  /// **'更新 {time}'**
+  String homeWidgetUpdated(String time);
+
+  /// No description provided for @homeWidgetEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'在 App 中收藏公車站牌後，這裡會顯示到站時間'**
+  String get homeWidgetEmpty;
+
+  /// No description provided for @homeWidgetStale.
+  ///
+  /// In zh, this message translates to:
+  /// **'暫時無法更新，顯示上次資料'**
+  String get homeWidgetStale;
+
+  /// No description provided for @homeWidgetFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法取得到站資料，請點更新重試'**
+  String get homeWidgetFailed;
+
+  /// No description provided for @homeWidgetNoDeparture.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前沒有班次'**
+  String get homeWidgetNoDeparture;
+
+  /// No description provided for @homeWidgetStopFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'這站暫時無法取得'**
+  String get homeWidgetStopFailed;
+
+  /// No description provided for @busReminderLeadTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'要在到站前幾分鐘提醒？'**
+  String get busReminderLeadTitle;
+
+  /// 上車提醒的提前時間選項
+  ///
+  /// In zh, this message translates to:
+  /// **'到站前 {minutes} 分鐘'**
+  String busReminderLeadOption(int minutes);
+
+  /// 上車提醒設定成功
+  ///
+  /// In zh, this message translates to:
+  /// **'已設定：{stop}，到站前 {minutes} 分鐘提醒'**
+  String busReminderSetLead(String stop, int minutes);
+
+  /// No description provided for @alightingOptionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'下車提醒'**
+  String get alightingOptionTitle;
+
+  /// No description provided for @alightingOptionSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'坐車時用定位，接近這站時提醒你下車'**
+  String get alightingOptionSubtitle;
+
+  /// No description provided for @alightingCancelOptionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消下車提醒'**
+  String get alightingCancelOptionTitle;
+
+  /// 進行中的下車提醒目的地
+  ///
+  /// In zh, this message translates to:
+  /// **'目前提醒：{stop}'**
+  String alightingCancelOptionSubtitle(String stop);
+
+  /// 下車提醒開始
+  ///
+  /// In zh, this message translates to:
+  /// **'已開始下車提醒：{stop}'**
+  String alightingStarted(String stop);
+
+  /// No description provided for @alightingCancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get alightingCancel;
+
+  /// No description provided for @alightingCancelled.
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消下車提醒'**
+  String get alightingCancelled;
+
+  /// No description provided for @alightingPermissionDenied.
+  ///
+  /// In zh, this message translates to:
+  /// **'需要定位權限才能使用下車提醒'**
+  String get alightingPermissionDenied;
+
+  /// No description provided for @alightingNoPosition.
+  ///
+  /// In zh, this message translates to:
+  /// **'這個站牌沒有座標，無法使用下車提醒'**
+  String get alightingNoPosition;
+
+  /// No description provided for @alightingFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法開始下車提醒，請稍後再試'**
+  String get alightingFailed;
+
+  /// No description provided for @alightingServiceTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'下車提醒進行中'**
+  String get alightingServiceTitle;
+
+  /// 下車提醒前景服務通知內容
+  ///
+  /// In zh, this message translates to:
+  /// **'目的地：{stop}（接近時會提醒你）'**
+  String alightingServiceText(String stop);
+
+  /// No description provided for @alightingChannelName.
+  ///
+  /// In zh, this message translates to:
+  /// **'下車提醒'**
+  String get alightingChannelName;
+
+  /// No description provided for @alightingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'準備下車'**
+  String get alightingTitle;
+
+  /// 下車提醒通知內容
+  ///
+  /// In zh, this message translates to:
+  /// **'快到 {stop} 了，請準備下車。'**
+  String alightingBody(String stop);
+
+  /// No description provided for @homeWidgetApprox.
+  ///
+  /// In zh, this message translates to:
+  /// **'約'**
+  String get homeWidgetApprox;
+
+  /// No description provided for @homeWidgetNearbyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'附近最快'**
+  String get homeWidgetNearbyTitle;
+
+  /// 小工具使用的位置取得時間（{time} 由原生端填入）
+  ///
+  /// In zh, this message translates to:
+  /// **'位置 {time}'**
+  String homeWidgetNearbyLocation(String time);
+
+  /// No description provided for @homeWidgetNearbyNoLocation.
+  ///
+  /// In zh, this message translates to:
+  /// **'打開 App 取得位置後，這裡會顯示附近最快能搭上的車'**
+  String get homeWidgetNearbyNoLocation;
+
+  /// No description provided for @homeWidgetNearbyEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'步行可到的範圍內，90 分鐘內沒有能搭上的班次'**
+  String get homeWidgetNearbyEmpty;
+
+  /// No description provided for @favoriteStationAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'加入收藏'**
+  String get favoriteStationAdd;
+
+  /// No description provided for @favoriteStationRemove.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消收藏'**
+  String get favoriteStationRemove;
+
+  /// 收藏車站成功
+  ///
+  /// In zh, this message translates to:
+  /// **'已加入收藏：{name}（桌面小工具「收藏站牌」會顯示）'**
+  String favoriteStationAdded(String name);
+
+  /// 取消收藏車站
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消收藏：{name}'**
+  String favoriteStationRemoved(String name);
+
+  /// No description provided for @favoriteStationFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'收藏失敗，請稍後再試'**
+  String get favoriteStationFailed;
+
+  /// No description provided for @hsrStationTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'高鐵{station}站'**
+  String hsrStationTitle(String station);
+
+  /// No description provided for @hsrStationEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天這一站已經沒有班次了'**
+  String get hsrStationEmpty;
+
+  /// No description provided for @hsrStationFootnote.
+  ///
+  /// In zh, this message translates to:
+  /// **'依高鐵當日時刻表，實際以車站公告為準'**
+  String get hsrStationFootnote;
+
+  /// No description provided for @hsrStationTrainNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'車次 {trainNo}'**
+  String hsrStationTrainNo(String trainNo);
+
+  /// 距離發車的分鐘數
+  ///
+  /// In zh, this message translates to:
+  /// **'{minutes} 分'**
+  String hsrStationMinutes(int minutes);
+
+  /// No description provided for @hsrDirectionSouth.
+  ///
+  /// In zh, this message translates to:
+  /// **'南下'**
+  String get hsrDirectionSouth;
+
+  /// No description provided for @hsrDirectionNorth.
+  ///
+  /// In zh, this message translates to:
+  /// **'北上'**
+  String get hsrDirectionNorth;
+
+  /// No description provided for @hsrStationOpen.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看本站時刻'**
+  String get hsrStationOpen;
+
+  /// No description provided for @nearbyHsrEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'附近 60 公里內沒有高鐵站'**
+  String get nearbyHsrEmpty;
+
+  /// No description provided for @parkingLiveUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'即時剩餘車位暫時無法取得，先顯示停車場資料'**
+  String get parkingLiveUnavailable;
+
+  /// 充電站目前空閒的充電槍數／有即時資料的總槍數
+  ///
+  /// In zh, this message translates to:
+  /// **'空槍 {available}／{total}'**
+  String evAvailableCount(int available, int total);
+
+  /// No description provided for @evAllBusy.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部使用中'**
+  String get evAllBusy;
+
+  /// No description provided for @evAllOffline.
+  ///
+  /// In zh, this message translates to:
+  /// **'暫停服務'**
+  String get evAllOffline;
+
+  /// No description provided for @evNoLive.
+  ///
+  /// In zh, this message translates to:
+  /// **'無即時資訊'**
+  String get evNoLive;
+
+  /// No description provided for @evOnlyAvailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'只看有空槍'**
+  String get evOnlyAvailable;
+
+  /// No description provided for @evAvailabilityUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'即時空槍資訊暫時無法取得，先顯示充電站資料'**
+  String get evAvailabilityUnavailable;
 }
 
 class _AppLocalizationsDelegate

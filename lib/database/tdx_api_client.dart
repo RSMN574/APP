@@ -1,14 +1,12 @@
+import '../core/config/app_config.dart';
 import '../core/error/app_exception.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:com.rsmn574.app/database/tdx_request_gate.dart';
-import 'package:com.rsmn574.app/database/token_manager.dart';
 import 'package:http/http.dart' as http;
 
-typedef TdxTokenLoader = Future<String?> Function();
-typedef TdxTokenRefresher = Future<String?> Function();
 typedef TdxClientFactory = http.Client Function();
 
 class TdxRequestCancelledException implements CodedException {
@@ -21,31 +19,31 @@ class TdxRequestCancelledException implements CodedException {
   String toString() => 'TDX request was cancelled';
 }
 
+/// TDX 請求一律經由自家後端代理（`GET {SERVICE_URL}/api/tdx/...`）。
+///
+/// 呼叫端照舊傳入 TDX 的網址（`https://tdx.transportdata.tw/api/basic/v2/...`），
+/// 這裡改寫成後端網址、查詢字串原樣保留。後端負責 TDX Token、快取與請求合併
+/// （Request Deduplication，見 server `services/tdxProxyService.js`），
+/// App 不再持有 TDX Token 或 Token 服務金鑰。
 class TdxApiClient {
-  static const String _baseUrl = 'tdx.transportdata.tw';
+  static const String _tdxHost = 'tdx.transportdata.tw';
 
   TdxApiClient({
-    TokenManager? tokenManager,
-    TdxTokenLoader? loadToken,
-    TdxTokenRefresher? refreshToken,
     TdxClientFactory? clientFactory,
+    String? baseUrl,
     Duration timeout = const Duration(seconds: 20),
     TdxRequestGate? gate,
     Duration rateLimitBackoff = const Duration(seconds: 1),
     Duration maxRetryAfter = const Duration(seconds: 5),
-  })  : _tokenManager = tokenManager ?? TokenManager(),
-        _loadToken = loadToken,
-        _refreshToken = refreshToken,
-        _clientFactory = clientFactory ?? http.Client.new,
+  })  : _clientFactory = clientFactory ?? http.Client.new,
+        _baseUrl = baseUrl ?? AppConfig.serviceUrl,
         _timeout = timeout,
         _gate = gate,
         _rateLimitBackoff = rateLimitBackoff,
         _maxRetryAfter = maxRetryAfter;
 
-  final TokenManager _tokenManager;
-  final TdxTokenLoader? _loadToken;
-  final TdxTokenRefresher? _refreshToken;
   final TdxClientFactory _clientFactory;
+  final String _baseUrl;
   final Duration _timeout;
 
   /// null 時使用全 App 共用的 [TdxRequestGate.shared]（各 service 多半即建即用）。
@@ -62,9 +60,9 @@ class TdxApiClient {
     Map<String, String>? queryParams,
     Future<void>? abortTrigger,
   }) async {
-    final uri = Uri.https(_baseUrl, path, queryParams);
+    final uri = Uri.https(_tdxHost, path, queryParams);
     final response = await getResponse(uri, abortTrigger: abortTrigger);
-    return jsonDecode(response.body);
+    return jsonDecode(utf8.decode(response.bodyBytes));
   }
 
   Future<http.Response> getResponse(
@@ -74,33 +72,41 @@ class TdxApiClient {
     return getRaw(uri, abortTrigger: abortTrigger);
   }
 
+  /// TDX 網址 → 後端代理網址：`/api/basic/v2/Bus/...?q` → `{base}/api/tdx/basic/v2/Bus/...?q`。
+  /// 路徑與查詢字串都保留原本的百分比編碼，後端原樣轉送給 TDX。
+  Uri proxyUri(Uri tdxUri) {
+    if (tdxUri.scheme != 'https' ||
+        tdxUri.host != _tdxHost ||
+        !tdxUri.path.startsWith('/api/')) {
+      throw ArgumentError.value(tdxUri, 'uri', 'A TDX API URI is required');
+    }
+    var base = _baseUrl;
+    while (base.endsWith('/')) {
+      base = base.substring(0, base.length - 1);
+    }
+    final rest = tdxUri.path.substring('/api/'.length);
+    final prefix = base.isEmpty ? 'api/tdx' : '$base/api/tdx';
+    return Uri.parse(
+        tdxUri.hasQuery ? '$prefix/$rest?${tdxUri.query}' : '$prefix/$rest');
+  }
+
   Future<http.Response> getRaw(
     Uri uri, {
     Map<String, String>? headers,
     Future<void>? abortTrigger,
   }) async {
-    if (uri.scheme != 'https' || uri.host != _baseUrl) {
-      throw ArgumentError.value(uri, 'uri', 'A secure TDX API URI is required');
-    }
-
+    final target = proxyUri(uri);
     final gate = _gate ?? TdxRequestGate.shared;
-    var token = await (_loadToken?.call() ?? _tokenManager.getToken());
-    var authRetried = false;
     var rateLimitRetried = false;
 
     while (true) {
-      if (token == null || token.isEmpty) {
-        throw const HttpException('TDX token is unavailable');
-      }
-
-      final request = http.Request('GET', uri)
+      final request = http.Request('GET', target)
         ..headers.addAll({
           if (headers != null)
             for (final entry in headers.entries)
               if (entry.key.toLowerCase() != 'authorization' &&
                   entry.key.toLowerCase() != 'accept')
                 entry.key: entry.value,
-          HttpHeaders.authorizationHeader: 'Bearer $token',
           'accept': 'application/json',
         });
 
@@ -128,12 +134,6 @@ class TdxApiClient {
         return response;
       }
 
-      if (response.statusCode == 401 && !authRetried) {
-        authRetried = true;
-        token = await (_refreshToken?.call() ?? _tokenManager.refreshToken());
-        continue;
-      }
-
       // 只重試一次；重試同樣經過閘門，會排在冷卻結束之後。
       if (response.statusCode == 429 &&
           !rateLimitRetried &&
@@ -143,9 +143,8 @@ class TdxApiClient {
       }
 
       // 失敗一律拋出（訊息格式供 AppErrorHandler 解析狀態碼，例如 429 → rateLimited）。
-      throw HttpException(
-        'TDX API error: ${response.statusCode} - ${response.body}',
-      );
+      // 不帶回應內容與網址，避免出現在日誌或畫面。
+      throw HttpException('TDX API error: ${response.statusCode}');
     }
   }
 

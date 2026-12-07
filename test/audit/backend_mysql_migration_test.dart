@@ -6,6 +6,7 @@
 import 'package:com.rsmn574.app/core/error/app_error_handler.dart';
 import 'package:com.rsmn574.app/core/error/error_mapper.dart';
 import 'package:com.rsmn574.app/database/get_data.dart';
+import 'package:com.rsmn574.app/database/rail_station_store.dart';
 import 'package:com.rsmn574.app/features/bus/data/services/bus_route_service.dart';
 import 'package:com.rsmn574.app/features/bus/data/services/bus_station_service.dart';
 import 'package:com.rsmn574.app/features/ev_charging/data/repositories/ev_station_repository.dart';
@@ -32,7 +33,11 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     await PlatformFakes.install(onboardingCompleted: true, prefs: const {});
   });
-  setUp(() => NetworkLog.blockedSockets.clear());
+  setUp(() async {
+    NetworkLog.blockedSockets.clear();
+    // 臺鐵／高鐵車站會寫入 SQLite；清空後才會走網路（測試失敗時的錯誤傳遞）。
+    await RailStationStore.instance.clear();
+  });
   tearDown(() {
     NetworkLog.offline = false;
     NetworkLog.serverError = false;
@@ -145,7 +150,7 @@ void main() {
         'parking',
         () => const ParkingRepository().offStreetCarParks('Taichung')
       ),
-      ('EV stations', () => const EvStationRepository().stations()),
+      ('EV stations', () => const EvStationRepository().stations('Taichung')),
     ]) {
       test('$name: offline throws a network error instead of []', () async {
         NetworkLog.offline = true;

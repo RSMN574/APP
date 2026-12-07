@@ -195,7 +195,8 @@ class NearbyDepartureService {
               stationNameEn: info.$1.stationNameEn,
               now: now,
               headsignOf: (route, direction) =>
-                  _busHeadsign(routes[route], direction),
+                  BusDepartureAdapter.headsignFromRoute(
+                      routes[route], direction),
             ));
           }
         }
@@ -226,8 +227,8 @@ class NearbyDepartureService {
           if (boards.isEmpty) continue;
           anyBoard = true;
           distances[key(TransitMode.metro, group.id)] = distance;
-          departures.addAll(MetroDepartureAdapter.fromArrivals(
-            MetroNextArrival.pick(boards, now, maxDirections: 8),
+          departures.addAll(MetroDepartureAdapter.fromBoards(
+            boards,
             group: group,
             catalog: catalog,
             now: now,
@@ -311,16 +312,5 @@ class NearbyDepartureService {
     }
     result.sort((a, b) => a.$2.compareTo(b.$2));
     return result.take(railStationLimit).toList();
-  }
-
-  /// 去程（0）往終點站、返程（1）往起點站。
-  static (String, String)? _busHeadsign(
-      Map<String, dynamic>? route, int? direction) {
-    if (route == null || direction == null) return null;
-    final prefix = direction == 1 ? 'DepartureStopName' : 'DestinationStopName';
-    final zh = '${route['${prefix}Zh'] ?? ''}';
-    final en = '${route['${prefix}En'] ?? ''}';
-    if (zh.isEmpty && en.isEmpty) return null;
-    return (zh, en);
   }
 }

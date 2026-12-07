@@ -339,6 +339,44 @@
 | 浮動重新整理鈕蓋住內容 | ✅ | 站牌詳情（第二頁）標頭已有重新整理，浮動鈕在第二頁隱藏，不再蓋住路線列右側的車牌與箭頭；第一頁各分頁清單（最快、公車、捷運、火車、高鐵）底部留 `kNearbyFabClearance`（88）空白，最後一項可捲到按鈕上方 | `nearby_stations_page.dart`、`nearby_station_card.dart`、`nearby_hsr_section.dart`、`nearby_fastest_section.dart`、`nearby_sheet_handle_test.dart` |
 | 驗證（最終） | ✅ | 主機測試 794 項全部通過；響應式掃描 0 問題；`flutter analyze` 0 error；手機方向與常亮設定已還原。浮動鈕修正未再上實機（主機測試驗證） | — |
 
+### 第二十六批（2026-12-03）：停車、充電擴及 21 縣市；充電站即時空槍地圖；未來功能清單
+
+| 項目 | 狀態 | 內容 | 證據 |
+|---|---|---|---|
+| 資料涵蓋實測 | ✅ | 以 App Token 查 TDX（2026-12-03）：路外停車場靜態資料 21 縣市（新北 0 筆），即時車位約 13 縣市；臺鐵、高鐵車站停車場為全國清單、含 `City` 欄位；充電站與即時槍況 21 縣市（連江回 400）。`TaiwanCity` 的 `parking`／`evCharging` 依此更新 | 本機探針（不含憑證）、`test/core/city_test.dart`、`city_menus_test.dart` |
+| 停車改用 TDX | ✅ | 新增 `ParkingTdxService`：縣市停車場＋位於該縣市的臺鐵／高鐵車站停車場（以 CarParkID 去重）；縣市資料失敗拋出，車站資料失敗略過。即時車位三個來源都失敗才拋出；畫面上即時失敗時記錄非致命錯誤並提示 `parkingLiveUnavailable`，停車場仍顯示。Provider 分即時（30 秒）與靜態（6 小時）快取。移除舊的 `get_park.dart` | `test/features/parking_ev/parking_ev_tdx_test.dart` |
+| 充電改用 TDX | ✅ | `EvStationRepository` 依縣市取充電站、充電槍、即時槍況（`StationID` 篩選，單引號跳脫）。站點轉成既有畫面欄位（`flatten`），並記錄所屬縣市供詳情頁使用；沒有 ID 或座標的資料略過。充電頁加縣市選單（預設為目前城市）、錯誤改用 `AppErrorView` 並可重試 | 同上 |
+| 新功能：即時空槍地圖 | ✅ | `cityAvailability`：一次請求取得整個縣市各站空閒／充電中／故障槍數（實測臺北 1,606 槍、349 站有即時資料，約八成站點）。地圖標記依狀態著色（綠有空槍、橘全部使用中、紅暫停服務、藍無即時資訊），卡片顯示「空槍 2／4」，新增「只看有空槍」篩選；即時資料失敗時仍顯示站點並提示，不偽裝成全部沒空槍 | 同上（`EvAvailability` 2 項） |
+| 未來功能清單 | ✅ | 依難度排序的 12 項（全運具即時轉乘規劃、公車到站自我修正、自動通勤偵測、擁擠度、離線找路、停車空位預測、充電行程規劃、AR 站內導引等），每項列出卡關點與建議順序 | `taiwan_transit_architecture_and_strategy.md` 第 15 節 |
+| 驗證 | ✅ | 全部主機測試 802 項通過；`flutter analyze` 0 error。依使用者決定，工作區所有變更與新增的 Dart 檔（78 檔，含第 19～25 批留下的）整檔 `dart format`，實際改動 18 檔；`dart format --set-exit-if-changed` 對這些檔為 0 變更，CI 格式檢查應可通過；格式化後測試仍全數通過 | — |
+| 修正：切換縣市後地圖停在原城市（實機發現） | ✅ | 充電、停車頁載入時以載入畫面取代地圖，地圖在載入後重建；原本在新地圖建立前呼叫 `animateCamera`（舊控制器已失效），停車頁則從未移動鏡頭。改為以最近的站點／停車場作為地圖初始位置、地圖依縣市重建；共用 `map` 新增 `followUserOnStart`（預設 true，其他頁不變），頁面自訂初始位置時不被定位結果拉回使用者所在城市，定位按鈕照常可用 | `ev_station_page.dart`、`parking_page.dart`、`core/widgets/map.dart` |
+| 實機（MI 9，profile） | ✅ | 充電：臺中標記依空槍著色（綠／藍）、卡片「空槍 3／4」；切到臺南後地圖移到最近站、「只看有空槍」生效（「空槍 2／2」）、點進詳情 2 支 CCS2 皆「可用」與清單一致。停車：切到高雄後地圖移到杉林區最近停車場，清單有即時車位（例：59% 充足、32% 普通），無即時資料者顯示「無車位資訊」。release 版因簽章與已安裝版本不同無法覆蓋安裝，改裝 profile 版（未解除安裝，保留使用者資料）；常亮設定已還原 | `docs/qa_evidence/parking_ev_cities_2026-12-03/01`～`06` |
+
+### 第二十七批（2026-12-07）：TDX 全部改由後端代理（快取＋請求合併）；臺鐵／高鐵車站存 SQLite
+
+| 項目 | 狀態 | 內容 | 證據 |
+|---|---|---|---|
+| 盤點 | ✅ | App 所有 TDX 請求都經 `TdxApiClient`（`get`／`getRaw`／`getResponse`），路徑前綴只有 `basic`／`advanced`／`historical` | — |
+| 後端 TDX 代理 | ✅ | server 新增 `GET /api/tdx/*`（`routes/tdx.js`、`services/tdxProxyService.js`）：路徑白名單、查詢字串原樣轉送；**Request Deduplication**：同一 URL 在 TTL 內回快取（即時 20 秒、座位／公告 60 秒、METAR 5 分、時刻表與歷史 10 分、靜態 6 小時、行政區定位 24 小時、其他 30 秒），快取過期時同時進來的相同請求共用一次上游請求；只快取 200（失敗不快取）；LRU（2,000 筆／64 MB，單筆 > 8 MB 不快取）；上游並行 8＋429 冷卻重試一次；401 先重讀 Token 檔、再向 TDX 換新；ETag／304、`X-Cache`；獨立限流（預設每 IP 每分鐘 600 次，`TDX_RATE_LIMIT_PER_MINUTE`）；`/api/tdx/_stats` 只有計數 | server `test/tdx_proxy.test.js`（18 項） |
+| App 改走代理 | ✅ | `TdxApiClient` 把 TDX 網址改寫成 `{SERVICE_URL}/api/tdx/...`，不帶 Authorization（呼叫端傳入也會被濾掉），非 TDX 網址直接拒絕；錯誤訊息只含狀態碼。保留 App 端 `TdxRequestGate` 與 429 重試。移除 `TokenManager`、`AppConfig.tokenService*`；啟動時刪除舊版存在 secure storage 的 TDX Token（`purgeLegacyTdxToken`） | `test/database/tdx_api_client_test.dart`（5 項）、`tdx_request_gate_test.dart` |
+| 臺鐵／高鐵車站存 SQLite | ✅ | 新增 `RailStationStore`（表 `rail_station`，DB 版本 3→4，只新增表、不重建公車路線）：`BootstrapService.ensureLoaded` 與公車路線並行，以 ETag 條件式下載 `/api/rail/{tra,hsr}/stations`（`BackendClient.getIfChanged`，304 沿用本地），整批替換；伺服器回空清單不覆蓋。`fetchTraStationRows()`、`ThsrStationService.fetchStations()` 改讀 SQLite，本地沒有資料才即時下載，失敗拋出（不回 []）；Bootstrap 與畫面同時要資料只下載一次；資料形狀與原本 `getRows`（legacyRow）相同 | `test/database/rail_station_store_test.dart`（7 項）、`backend_mysql_migration_test.dart` |
+| 測試基礎設施 | ✅ | fixtures 的 TDX 規則改比對 `api/tdx/`，移除 `tdx-auth`；`PlatformFakes` 不再預放 TDX Token；整合測試 `app_flow_test` 的離線模擬改由 clientFactory 拋 `SocketException` | — |
+| 本機後端實測 | ✅ | 同時 10 個相同請求 → 1 MISS＋9 COALESCED；TTL 內 HIT、ETag 304、過期 Token 自動換新、中文路徑、白名單 400；Dart client 實打：TRA `$filter`、車站 ETag 304（244／12 站）。實測抓到 3 個後端問題並修正（Token 檔不存在回 500、冷卻計時器 `unref` 讓排隊請求卡住、不完整 `%` 編碼回 500） | `docs/qa_evidence/tdx_backend_proxy_2026-12-07/` |
+| 驗證 | ✅ | App 主機測試 817 項全部通過；`flutter analyze` 0 error；server `npm test` 63／65（2 項既有失敗） | — |
+| 部署 | ⏳ 待外部驗證 | **必須先部署後端再發版 App**（新版 App 不再直連 TDX）。舊版 APK 仍用 `/tokens`，Token 服務要保留到舊版退場 | `docs/release/backend_migration_deploy_checklist.md` F 節 |
+| 實機 | ⏳ 待外部驗證 | 未上 MI 9 | — |
+
+### 第二十八批（2026-12-07）：訊息頁（通知中心）推播顯示調查
+
+| 項目 | 狀態 | 內容 | 證據 |
+|---|---|---|---|
+| 路徑追蹤 | ✅ | 前景 `onMessage`、背景／關閉 `firebaseMessagingBackgroundHandler` 都經 `notificationRecordFor` 寫入 `notifications.db`；訊息頁開啟、同 isolate 寫入事件、回前景時重新讀取。sqflite Android 原生端共用 single-instance 連線，背景 isolate 的寫入主 isolate 讀得到 | `docs/qa_evidence/fcm_inbox_2026-12-07/README.md` |
+| 實機現況 | ✅ | MI 9 資料庫有 6 筆 12-01 寫入的推播（前景、背景、關閉三種情境都有）；目前安裝版本打開訊息頁 6 筆全部顯示 → 讀取與顯示正常。07:47–18:32 的 logcat 沒有任何推播送達本 App，無法重現「收到但沒寫入」 | 同上（`db_on_device.txt`、`inbox_current_build.png`） |
+| 讀取失敗被當成「沒有通知」 | ✅ | 訊息頁讀取失敗時顯示「暫無新通知」，與真的沒有通知無法區分；Provider 錯誤時丟掉已載入的列表。改為：沒有資料 → `AppErrorView`（重試）；已有資料 → 保留列表並在上方顯示精簡錯誤；`LoadState.error(previous:)` | `test/features/notification/notification_page_test.dart`（4 項；錯誤相關 2 項在修正前失敗） |
+| 非程式碼因素 | 📝 | 會讓推播「沒進訊息頁」的環境情況：`flutter run`／帶 debugger 啟動時 FCM 背景引擎 `--start-paused`；MIUI 未允許自啟動且行程已被滑掉時，FCM 廣播被系統擋下（log 中其他 App 有 `not permitted to auto start` → `CANCELLED`）；安裝新 APK 後未開過 App | `logcat_miui_autostart_sample.txt` |
+| 驗證 | ✅ | App 主機測試 817 項全部通過（JSON reporter 確認新測試已納入）；`flutter analyze` 0 error | — |
+| 實機推播 | ⏳ 待外部驗證 | 以桌面圖示啟動目前版本後，由 Firebase Console 送前景／背景／滑掉各一則測試推播，確認寫入與顯示（本次未送出推播） | — |
+
 ## 短期（1～2 週）：止血與低風險高收益
 
 | 週 | 項目 | 優先級 | 產出 | 驗證 | 風險 |

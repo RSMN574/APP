@@ -34,8 +34,6 @@ BusScheduleRepository _repo(http.Response Function() responder,
   return BusScheduleRepository(
     remote: BusScheduleRemoteDataSource(
       client: TdxApiClient(
-        loadToken: () async => 't',
-        refreshToken: () async => 't',
         clientFactory: () => MockClient((_) async {
           if (gate != null) await gate.future;
           return responder();

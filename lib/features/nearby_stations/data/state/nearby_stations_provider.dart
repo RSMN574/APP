@@ -21,11 +21,13 @@ class NearbyStationsProvider extends ChangeNotifier {
     Duration stationsTtl = const Duration(seconds: 60),
   })  : _repository = repository ?? const NearbyStationsRepository(),
         _bus = TtlFutureCache(ttl: stationsTtl, maxEntries: 8),
-        _train = TtlFutureCache(ttl: stationsTtl, maxEntries: 8);
+        _train = TtlFutureCache(ttl: stationsTtl, maxEntries: 8),
+        _hsr = TtlFutureCache(ttl: stationsTtl, maxEntries: 8);
 
   final NearbyStationsRepository _repository;
   final TtlFutureCache<List<BusStationInfo>> _bus;
   final TtlFutureCache<List<dynamic>> _train;
+  final TtlFutureCache<List<Map<String, dynamic>>> _hsr;
 
   // 站牌群組資料：5 分鐘、最多 10 筆（沿用原 BusStopCache / StopInfoCache）。
   final TtlFutureCache<List<Map<String, dynamic>>> _stopGroups =
@@ -87,6 +89,22 @@ class NearbyStationsProvider extends ChangeNotifier {
     ));
   }
 
+  Future<List<Map<String, dynamic>>> hsrStations(
+    double latitude,
+    double longitude, {
+    bool force = false,
+  }) {
+    if (!_accept(latitude, longitude)) return Future.value(const []);
+    return _track(_hsr.get(
+      _key(latitude, longitude),
+      () => _repository.fetchNearbyHsrStations(
+        latitude: latitude,
+        longitude: longitude,
+      ),
+      force: force,
+    ));
+  }
+
   // ── 附近站點（地圖用）────────────────────────────────
 
   /// 載入公車站牌供地圖使用。若期間有更新的請求，回傳 null（結果已過期）。
@@ -116,6 +134,11 @@ class NearbyStationsProvider extends ChangeNotifier {
       case NearbyStationType.train:
         results = _repository.trainResultsOf(
           await trainStations(latitude, longitude, force: force),
+        );
+        break;
+      case NearbyStationType.hsr:
+        results = _repository.hsrResultsOf(
+          await hsrStations(latitude, longitude, force: force),
         );
         break;
       case NearbyStationType.bus:
@@ -151,12 +174,12 @@ class NearbyStationsProvider extends ChangeNotifier {
 
   Future<Map<String, Map<String, dynamic>>> routeInfoByNames(
     Iterable<String> routeNames,
-    String city ,
+    String city,
   ) {
     final names = routeNames.toList()..sort();
     return _routeInfo.get(
       '$city|${names.join('|')}',
-      () => _repository.fetchRoutesByNames(names,  city),
+      () => _repository.fetchRoutesByNames(names, city),
     );
   }
 

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
@@ -9,6 +10,9 @@ class FavoriteService {
   factory FavoriteService() => _instance;
 
   FavoriteService._internal();
+
+  /// 收藏站牌或收藏車站（捷運／臺鐵）有新增或移除時遞增（桌面小工具據此重新整理）。
+  static final ValueNotifier<int> stopChanges = ValueNotifier<int>(0);
 
   Database? _database;
 
@@ -24,8 +28,9 @@ class FavoriteService {
 
     return await openDatabase(
       path,
-      version: 4,
+      version: 5,
       onCreate: (db, version) async {
+        await _createStationTable(db);
         print('Creating FavoritesRoute table');
         await db.execute('''
           CREATE TABLE IF NOT EXISTS FavoritesRoute (
@@ -72,6 +77,8 @@ class FavoriteService {
         ''');
       },
       onUpgrade: (db, oldVersion, newVersion) async {
+        // v5：捷運／臺鐵收藏車站（桌面小工具「收藏站牌」也會顯示）。
+        if (oldVersion < 5) await _createStationTable(db);
         if (oldVersion < 4) {
           // 添加新欄位
           try {
@@ -300,6 +307,7 @@ class FavoriteService {
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
 
+      stopChanges.value++;
       return 100; // 成功
     } catch (e) {
       print('添加收藏站牌失敗: $e');
@@ -318,6 +326,7 @@ class FavoriteService {
         whereArgs: [stopName, city],
       );
 
+      if (rowsAffected > 0) stopChanges.value++;
       return rowsAffected > 0 ? 100 : 200;
     } catch (e) {
       print('移除收藏站牌失敗: $e');
@@ -360,6 +369,8 @@ class FavoriteService {
     final db = await database;
     await db.delete('FavoritesRoute');
     await db.delete('FavoritesStop');
+    await db.delete('FavoritesStation');
+    stopChanges.value++;
   }
 
   /// 獲取收藏數量
@@ -372,6 +383,73 @@ class FavoriteService {
             await db.rawQuery('SELECT COUNT(*) FROM FavoritesStop')) ??
         0;
     return routeCount + stopCount;
+  }
+
+  // ============ 捷運／臺鐵車站收藏 ============
+
+  static Future<void> _createStationTable(DatabaseExecutor db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS FavoritesStation (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        mode TEXT NOT NULL,
+        stationId TEXT NOT NULL,
+        nameZh TEXT NOT NULL,
+        nameEn TEXT,
+        created_at INTEGER DEFAULT (strftime('%s', 'now')),
+        UNIQUE(mode, stationId)
+      )
+    ''');
+  }
+
+  /// 收藏的捷運／臺鐵車站，依收藏時間新到舊。
+  ///
+  /// [mode] 為 `metro`（stationId 是捷運實體站群組 ID）或 `tra`（臺鐵 StationID）。
+  Future<List<Map<String, dynamic>>> getFavoriteStations() async {
+    final db = await database;
+    return db.query('FavoritesStation', orderBy: 'created_at DESC, id DESC');
+  }
+
+  Future<bool> isStationFavorite(String mode, String stationId) async {
+    final db = await database;
+    final rows = await db.query(
+      'FavoritesStation',
+      where: 'mode = ? AND stationId = ?',
+      whereArgs: [mode, stationId],
+      limit: 1,
+    );
+    return rows.isNotEmpty;
+  }
+
+  /// 加入收藏；已存在時不重複加入。失敗時拋出例外（由呼叫端顯示錯誤）。
+  Future<void> addFavoriteStation({
+    required String mode,
+    required String stationId,
+    required String nameZh,
+    String? nameEn,
+  }) async {
+    final db = await database;
+    await db.insert(
+      'FavoritesStation',
+      {
+        'mode': mode,
+        'stationId': stationId,
+        'nameZh': nameZh,
+        'nameEn': nameEn,
+        'created_at': DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      },
+      conflictAlgorithm: ConflictAlgorithm.ignore,
+    );
+    stopChanges.value++;
+  }
+
+  Future<void> removeFavoriteStation(String mode, String stationId) async {
+    final db = await database;
+    final rows = await db.delete(
+      'FavoritesStation',
+      where: 'mode = ? AND stationId = ?',
+      whereArgs: [mode, stationId],
+    );
+    if (rows > 0) stopChanges.value++;
   }
 
   /// 關閉數據庫

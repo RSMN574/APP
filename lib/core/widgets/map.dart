@@ -33,6 +33,11 @@ class map extends StatefulWidget {
   /// 是否顯示右上角的定位按鈕。
   final bool showLocateButton;
 
+  /// 地圖建立後是否自動把鏡頭移到使用者位置。頁面自己決定初始位置時
+  /// （例如充電站頁切換到其他縣市）設為 false，避免定位完成後被拉回原地；
+  /// 定位按鈕不受影響。
+  final bool followUserOnStart;
+
   const map({
     Key? key,
     this.markers,
@@ -50,6 +55,7 @@ class map extends StatefulWidget {
     this.onCameraIdle,
     this.onLocated,
     this.showLocateButton = true,
+    this.followUserOnStart = true,
   }) : super(key: key);
 
   @override
@@ -73,7 +79,7 @@ class _MapWidgetState extends State<map>
   );
 
   LatLng _currentPosition = _defaultPosition;
-  bool _hasAnimatedToCurrent = false;
+  late bool _hasAnimatedToCurrent = !widget.followUserOnStart;
 
   // 防抖用的 Timer
   Timer? _cameraMoveTimer;
@@ -162,7 +168,8 @@ class _MapWidgetState extends State<map>
     _currentPosition = LatLng(fix.latitude, fix.longitude);
     context.read<LocationProvider>().setLocation(fix.latitude, fix.longitude);
     if (_mapController != null && !_hasAnimatedToCurrent && _isMapReady) {
-      await _mapController!.animateCamera(CameraUpdate.newLatLngZoom(_currentPosition, 15));
+      await _mapController!
+          .animateCamera(CameraUpdate.newLatLngZoom(_currentPosition, 15));
       _hasAnimatedToCurrent = true;
     }
   }
@@ -170,12 +177,14 @@ class _MapWidgetState extends State<map>
   /// 定位按鈕：移動相機（保留使用者已放大的倍率）並通知頁面。
   Future<void> _onLocated(LocationFix fix) async {
     _currentPosition = LatLng(fix.latitude, fix.longitude);
-    if (!_locationPermissionGranted) setState(() => _locationPermissionGranted = true);
+    if (!_locationPermissionGranted)
+      setState(() => _locationPermissionGranted = true);
     context.read<LocationProvider>().setLocation(fix.latitude, fix.longitude);
     final controller = _mapController;
     if (controller != null && _isMapReady) {
       final zoom = await controller.getZoomLevel();
-      await controller.animateCamera(CameraUpdate.newLatLngZoom(_currentPosition, zoom < 15 ? 16 : zoom));
+      await controller.animateCamera(
+          CameraUpdate.newLatLngZoom(_currentPosition, zoom < 15 ? 16 : zoom));
     }
     await widget.onLocated?.call(fix);
   }
@@ -268,7 +277,8 @@ class _MapWidgetState extends State<map>
         Positioned(
           top: 12,
           right: 12,
-          child: SafeArea(child: MapLocateButton(heroTag: this, onLocated: _onLocated)),
+          child: SafeArea(
+              child: MapLocateButton(heroTag: this, onLocated: _onLocated)),
         ),
       ],
     );
