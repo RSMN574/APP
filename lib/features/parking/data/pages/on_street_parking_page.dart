@@ -222,7 +222,7 @@ class _OnStreetParkingPageState extends State<OnStreetParkingPage> {
               else if (liveTime != null)
                 Text(
                     l10n.parkingOnStreetUpdated(
-                        TransitFormat.time(liveTime.toLocal())),
+                        TransitFormat.time(TaiwanTime.from(liveTime))),
                     style: secondary),
               if (hasHere) Text(l10n.parkingOnStreetNearest, style: secondary),
             ],

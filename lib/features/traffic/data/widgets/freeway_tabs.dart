@@ -237,7 +237,7 @@ class _FreewaySpeedTabState extends State<FreewaySpeedTab>
                     l10n.trafficCongestionLegend,
                     if (latest != null)
                       l10n.trafficDataTime(
-                          TransitFormat.time(latest.toLocal())),
+                          TransitFormat.time(TaiwanTime.from(latest))),
                   ].join('\n'),
                   style: Theme.of(context)
                       .textTheme
@@ -362,7 +362,7 @@ class _FreewayEventMapTabState extends State<FreewayEventMapTab>
               const SizedBox(height: AppSpacing.sm),
               Text(
                 l10n.trafficPublishedAt(
-                    TransitFormat.dateTime(sheet, published.toLocal())),
+                    TransitFormat.dateTime(sheet, TaiwanTime.from(published))),
                 style: Theme.of(sheet)
                     .textTheme
                     .bodySmall

@@ -1,3 +1,4 @@
+import 'package:com.rsmn574.app/core/localization/transit_formatters.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -273,7 +274,8 @@ class _NextArrivals extends StatelessWidget {
 
     final locale = metroLocale(context);
     final first = next.first;
-    final updatedAt = first.updatedAt?.toLocal();
+    final updatedAt =
+        (first.updatedAt == null ? null : TaiwanTime.from(first.updatedAt!));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

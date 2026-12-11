@@ -10,6 +10,10 @@ void main() {
   final now = DateTime(2026, 12, 1, 8, 0);
 
   group('BusDepartureAdapter', () {
+    // 公車資料的時間帶時區（+08:00），以時間點比較；`now` 也要是同一個
+    // 台灣時間點，否則在 UTC 的 CI 上 08:00 會變成台灣 16:00。
+    final now = DateTime.parse('2026-12-01T08:00:00+08:00');
+
     List<NextDeparture> convert(List<Map<String, dynamic>> rows) =>
         BusDepartureAdapter.fromEstimates(
           rows,

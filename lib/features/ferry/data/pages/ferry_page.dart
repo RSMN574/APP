@@ -461,8 +461,9 @@ class _NewsCard extends StatelessWidget {
     final theme = Theme.of(context);
     final period = [
       if (news.start != null)
-        TransitFormat.date(context, news.start!.toLocal()),
-      if (news.end != null) TransitFormat.date(context, news.end!.toLocal()),
+        TransitFormat.date(context, TaiwanTime.from(news.start!)),
+      if (news.end != null)
+        TransitFormat.date(context, TaiwanTime.from(news.end!)),
     ].join(' – ');
     final meta = [
       if (news.department != null) news.department!,
