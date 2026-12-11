@@ -3,8 +3,12 @@ import 'package:com.rsmn574.app/features/railway/data/state/railway_provider.dar
 import 'package:com.rsmn574.app/features/railway/data/services/tra/tra_live_position.dart';
 import 'dart:async';
 
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
+
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:com.rsmn574.app/design_system/components/app_feedback.dart';
+import 'package:com.rsmn574.app/design_system/foundations/app_tone.dart';
+import 'package:taiwantong_maps/taiwantong_maps.dart';
 import 'package:intl/intl.dart';
 
 import 'package:com.rsmn574.app/database/sql/schedule.dart';
@@ -255,6 +259,7 @@ class _TrainSchedulePageState extends State<TrainSchedulePage> {
   @override
   void initState() {
     super.initState();
+    unawaited(AnalyticsService.instance.logTimetableView(transportType: 'tra'));
     // trainData 是檔案層級變數：先清空，避免顯示上一個車次的舊資料。
     trainData = {};
     _fetchTrain();
@@ -764,41 +769,17 @@ class _TrainSchedulePageState extends State<TrainSchedulePage> {
                           if (!context.mounted) return;
 
                           if (output == -1) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                    AppLocalizations.of(context)!.text_395),
-                                backgroundColor: colors.warning,
-                                behavior: SnackBarBehavior.floating,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                              ),
-                            );
+                            showAppSnackBar(context,
+                                message: AppLocalizations.of(context)!.text_395,
+                                tone: AppTone.warning);
                           } else if (output == 100) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                    AppLocalizations.of(context)!.text_396),
-                                backgroundColor: colors.success,
-                                behavior: SnackBarBehavior.floating,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                              ),
-                            );
+                            showAppSnackBar(context,
+                                message: AppLocalizations.of(context)!.text_396,
+                                tone: AppTone.success);
                           } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                    AppLocalizations.of(context)!.text_397),
-                                backgroundColor: colors.danger,
-                                behavior: SnackBarBehavior.floating,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                              ),
-                            );
+                            showAppSnackBar(context,
+                                message: AppLocalizations.of(context)!.text_397,
+                                tone: AppTone.danger);
                           }
                         }
                       },

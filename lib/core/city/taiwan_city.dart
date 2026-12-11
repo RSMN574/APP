@@ -1,7 +1,8 @@
 /// 城市層級可提供的交通資料類型（僅列出 App 內「依縣市切換」的功能）。
 ///
 /// 來源（不臆測）：
-/// - [bus]：公車頁原有的可選縣市清單；
+/// - [bus]：TDX `Bus/Route/City/{City}` 有資料的縣市（2026-12-08 實測 22 縣市皆有；
+///   後端 `/api/bus/*` 同步全部縣市）；
 /// - [metro]：TDX OAS `/v2/Rail/Metro` 的 RailSystem 所在縣市
 ///   （TRTC／TRTCMG 臺北、NTMC／NTDLRT／NTALRT 新北、TYMC 桃園、TMRT 臺中、KRTC／KLRT 高雄）；
 /// - [parking]：TDX `Parking/OffStreet/CarPark/City/{City}` 有資料的縣市（2026-12-03 實測：新北為 0 筆）；
@@ -146,6 +147,7 @@ class TaiwanCity {
     tdxCityName: 'HsinchuCounty',
     authorityCode: 'HSQ',
     supportedTransportTypes: {
+      CityTransportType.bus,
       CityTransportType.parking,
       CityTransportType.evCharging
     },
@@ -159,6 +161,7 @@ class TaiwanCity {
     tdxCityName: 'MiaoliCounty',
     authorityCode: 'MIA',
     supportedTransportTypes: {
+      CityTransportType.bus,
       CityTransportType.parking,
       CityTransportType.evCharging
     },
@@ -188,6 +191,7 @@ class TaiwanCity {
     tdxCityName: 'ChanghuaCounty',
     authorityCode: 'CHA',
     supportedTransportTypes: {
+      CityTransportType.bus,
       CityTransportType.parking,
       CityTransportType.evCharging
     },
@@ -202,6 +206,7 @@ class TaiwanCity {
     tdxCityName: 'NantouCounty',
     authorityCode: 'NAN',
     supportedTransportTypes: {
+      CityTransportType.bus,
       CityTransportType.parking,
       CityTransportType.evCharging
     },
@@ -216,6 +221,7 @@ class TaiwanCity {
     tdxCityName: 'YunlinCounty',
     authorityCode: 'YUN',
     supportedTransportTypes: {
+      CityTransportType.bus,
       CityTransportType.parking,
       CityTransportType.evCharging
     },
@@ -230,6 +236,7 @@ class TaiwanCity {
     tdxCityName: 'Chiayi',
     authorityCode: 'CYI',
     supportedTransportTypes: {
+      CityTransportType.bus,
       CityTransportType.parking,
       CityTransportType.evCharging
     },
@@ -244,6 +251,7 @@ class TaiwanCity {
     tdxCityName: 'ChiayiCounty',
     authorityCode: 'CYQ',
     supportedTransportTypes: {
+      CityTransportType.bus,
       CityTransportType.parking,
       CityTransportType.evCharging
     },
@@ -286,6 +294,7 @@ class TaiwanCity {
     tdxCityName: 'PingtungCounty',
     authorityCode: 'PIF',
     supportedTransportTypes: {
+      CityTransportType.bus,
       CityTransportType.parking,
       CityTransportType.evCharging
     },
@@ -300,6 +309,7 @@ class TaiwanCity {
     tdxCityName: 'YilanCounty',
     authorityCode: 'ILA',
     supportedTransportTypes: {
+      CityTransportType.bus,
       CityTransportType.parking,
       CityTransportType.evCharging
     },
@@ -314,6 +324,7 @@ class TaiwanCity {
     tdxCityName: 'HualienCounty',
     authorityCode: 'HUA',
     supportedTransportTypes: {
+      CityTransportType.bus,
       CityTransportType.parking,
       CityTransportType.evCharging
     },
@@ -328,6 +339,7 @@ class TaiwanCity {
     tdxCityName: 'TaitungCounty',
     authorityCode: 'TTT',
     supportedTransportTypes: {
+      CityTransportType.bus,
       CityTransportType.parking,
       CityTransportType.evCharging
     },
@@ -342,6 +354,7 @@ class TaiwanCity {
     tdxCityName: 'PenghuCounty',
     authorityCode: 'PEN',
     supportedTransportTypes: {
+      CityTransportType.bus,
       CityTransportType.parking,
       CityTransportType.evCharging
     },
@@ -356,6 +369,7 @@ class TaiwanCity {
     tdxCityName: 'KinmenCounty',
     authorityCode: 'KIN',
     supportedTransportTypes: {
+      CityTransportType.bus,
       CityTransportType.parking,
       CityTransportType.evCharging
     },
@@ -369,7 +383,7 @@ class TaiwanCity {
     sortOrder: 22,
     tdxCityName: 'LienchiangCounty',
     authorityCode: 'LIE',
-    supportedTransportTypes: {CityTransportType.parking},
+    supportedTransportTypes: {CityTransportType.bus, CityTransportType.parking},
     aliases: ['Lienchiang'],
   );
 

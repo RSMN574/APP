@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../firebase/analytics_service.dart';
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import '../../../../core/widgets/app_custom_bar.dart';
 import '../model/metro_models.dart';
 import '../widgets/metro_strings.dart';
@@ -42,7 +42,7 @@ class _MetroState extends State<Metro> with SingleTickerProviderStateMixin {
   void initState() {
     super.initState();
     _tabs = TabController(length: 4, vsync: this);
-    unawaited(AppAnalytics.logFeatureOpened('metro'));
+    unawaited(AnalyticsService.instance.logFeatureUsage('metro'));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final p = context.read<MetroProvider>();

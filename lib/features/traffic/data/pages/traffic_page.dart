@@ -12,6 +12,12 @@ import 'package:com.rsmn574.app/core/localization/l10n.dart';
 import 'package:flutter/foundation.dart';
 import 'package:com.rsmn574.app/core/widgets/app_loading.dart';
 import 'package:com.rsmn574.app/core/lifecycle/lifecycle_coordinator.dart';
+import 'package:com.rsmn574.app/core/localization/transit_formatters.dart';
+import 'package:com.rsmn574.app/core/utils/convert.dart'
+    show calculateApproxDistance;
+import 'package:com.rsmn574.app/design_system/components/app_navigation.dart';
+import 'package:com.rsmn574.app/features/traffic/data/model/freeway_models.dart';
+import 'package:com.rsmn574.app/features/traffic/data/widgets/freeway_tabs.dart';
 
 class Traffic extends StatefulWidget {
   const Traffic({super.key});
@@ -30,7 +36,12 @@ class Traffic extends StatefulWidget {
 /// 「圓山交流道 1.2 km」、CMS 文字，並每 5 秒在時速 < 75 時跳出紅色事故警示），
 /// 會誤導駕駛。現在只顯示真實資料：GPS（位置、精度、方向、速度）與 TDX 國道即時事件；
 /// 沒有資料來源的「最近交流道」「CMS」已移除，也不推算「前方 3 公里」事件。
-class _TrafficState extends State<Traffic> implements LifecycleAware {
+class _TrafficState extends State<Traffic>
+    with SingleTickerProviderStateMixin
+    implements LifecycleAware {
+  /// 總覽／路段車速／事件地圖／資訊看板。地圖可拖曳，分頁不用左右滑動切換。
+  late final TabController _tabs = TabController(length: 4, vsync: this);
+
   late String gps = AppLocalizations.of(context)!.text_621;
   String direction = "—";
   double? vdSpeed; // km/h；尚未取得 GPS 速度時為 null（顯示「—」，不模擬）
@@ -38,7 +49,8 @@ class _TrafficState extends State<Traffic> implements LifecycleAware {
   bool _locationGranted = false;
 
   /// TDX 國道即時事件（與「高速公路道路事件資訊」頁共用 TrafficProvider 快取）。
-  late Future<List<dynamic>> _events = context.read<TrafficProvider>().freewayRoadEvents();
+  late Future<List<dynamic>> _events =
+      context.read<TrafficProvider>().freewayRoadEvents();
   LifecycleCoordinator? _lifecycle;
 
   // -------- GPS stream & smoothing ----------
@@ -58,6 +70,7 @@ class _TrafficState extends State<Traffic> implements LifecycleAware {
   void dispose() {
     _lifecycle?.unregister(this);
     _positionStreamSub?.cancel();
+    _tabs.dispose();
     super.dispose();
   }
 
@@ -76,7 +89,8 @@ class _TrafficState extends State<Traffic> implements LifecycleAware {
   }
 
   Future<void> _reloadEvents({bool force = false}) async {
-    final future = context.read<TrafficProvider>().freewayRoadEvents(force: force);
+    final future =
+        context.read<TrafficProvider>().freewayRoadEvents(force: force);
     setState(() {
       _events = future;
     });
@@ -214,6 +228,36 @@ class _TrafficState extends State<Traffic> implements LifecycleAware {
     return AppLocalizations.of(context)!.text_635;
   }
 
+  /// 目前位置：本頁 GPS 串流優先，其次為 App 的 LocationProvider。
+  ({double lat, double lng})? _here(BuildContext context) {
+    final p = _lastPosition;
+    if (p != null) return (lat: p.latitude, lng: p.longitude);
+    return currentUserPosition(context);
+  }
+
+  /// 事件依距離排序（有位置時）；沒有座標的事件排在最後、距離為 null。
+  List<(FreewayEvent, double?)> _nearestEvents(
+      List<dynamic> raw, ({double lat, double lng})? here) {
+    final events = [
+      for (final e in raw)
+        if (e is Map) FreewayEvent.fromJson(Map<String, dynamic>.from(e)),
+    ];
+    final rows = [
+      for (final e in events)
+        (
+          e,
+          here != null && e.hasPosition
+              ? calculateApproxDistance(here.lat, here.lng, e.lat!, e.lng!)
+              : null,
+        ),
+    ];
+    if (here != null) {
+      rows.sort((a, b) =>
+          (a.$2 ?? double.infinity).compareTo(b.$2 ?? double.infinity));
+    }
+    return rows;
+  }
+
   // -----------------------------
   // UI 主體（保持你原本 UI）
   // -----------------------------
@@ -225,11 +269,12 @@ class _TrafficState extends State<Traffic> implements LifecycleAware {
       backgroundColor: colorScheme.surface,
       appBar: AppCustomBar(
         centerTitle: true,
-        title: AppLocalizations.of(context)!.text_636,
+        title: context.l10n.trafficPageTitle,
         actions: [
           Container(
             margin: const EdgeInsets.only(right: 8),
             child: IconButton(
+              tooltip: context.l10n.commonMoreOptions,
               icon: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
@@ -247,104 +292,158 @@ class _TrafficState extends State<Traffic> implements LifecycleAware {
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: () => _reloadEvents(force: true),
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              _buildCard(
-                AppLocalizations.of(context)!.text_637,
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text("GPS：$gps", style: const TextStyle(fontSize: 16)),
-                    Text(
-                        context.l10n
-                            .trafficGpsAccuracy(gpsAccuracy.toStringAsFixed(1)),
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: colorScheme.onSurfaceVariant,
-                        )),
-                    Text(context.l10n.trafficHeading(direction),
-                        style: const TextStyle(fontSize: 16)),
-                  ],
-                ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AppTabBar(
+            controller: _tabs,
+            // 四個分頁要一眼看全（內容頁不能左右滑）；「圖示＋四字」在約 393 dp 寬的
+            // 實機會被截成「路段…」，所以只放文字。
+            tabs: [
+              AppTabItem(label: context.l10n.trafficTabOverview),
+              AppTabItem(label: context.l10n.trafficTabSpeed),
+              AppTabItem(label: context.l10n.trafficTabEventMap),
+              AppTabItem(label: context.l10n.trafficTabCms),
+            ],
+          ),
+          Expanded(
+            child: TabBarView(
+              controller: _tabs,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                _buildOverview(context),
+                const FreewaySpeedTab(),
+                const FreewayEventMapTab(),
+                const FreewayCmsTab(),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildOverview(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return RefreshIndicator(
+      onRefresh: () => _reloadEvents(force: true),
+      child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            _buildCard(
+              AppLocalizations.of(context)!.text_637,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("GPS：$gps", style: const TextStyle(fontSize: 16)),
+                  Text(
+                      context.l10n
+                          .trafficGpsAccuracy(gpsAccuracy.toStringAsFixed(1)),
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: colorScheme.onSurfaceVariant,
+                      )),
+                  Text(context.l10n.trafficHeading(direction),
+                      style: const TextStyle(fontSize: 16)),
+                ],
               ),
-              const SizedBox(height: 16),
-              _buildCard(
-                context.l10n.trafficLiveSpeed,
-                Text(
-                  vdSpeed?.toStringAsFixed(1) ?? '—',
-                  style: const TextStyle(
-                      fontSize: 34, fontWeight: FontWeight.bold),
-                ),
+            ),
+            const SizedBox(height: 16),
+            _buildCard(
+              context.l10n.trafficLiveSpeed,
+              Text(
+                vdSpeed?.toStringAsFixed(1) ?? '—',
+                style:
+                    const TextStyle(fontSize: 34, fontWeight: FontWeight.bold),
               ),
-              const SizedBox(height: 16),
-              _buildCard(
-                context.l10n.trafficFreewayLiveEvents,
-                FutureBuilder<List<dynamic>>(
-                  future: _events,
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.waiting) {
-                      return const Center(child: AppLoadingIndicator());
-                    }
-                    if (snapshot.hasError) {
-                      return AppErrorView(
-                        error: snapshot.error!,
-                        compact: true,
-                        onRetry: () => _reloadEvents(force: true),
-                      );
-                    }
-                    final events = snapshot.data ?? const [];
-                    if (events.isEmpty) {
-                      return Text(AppLocalizations.of(context)!.text_645,
-                          style: const TextStyle(fontSize: 16));
-                    }
-                    final fallback = AppLocalizations.of(context)!.text_646;
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        for (final event in events.take(3))
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
-                            child: Text(
-                              '• ${event is Map ? (event['EventTitle'] ?? fallback) : fallback}',
-                              style: const TextStyle(fontSize: 16),
-                            ),
-                          ),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: TextButton(
-                            onPressed: () => Navigator.push(
-                              context,
-                              MaterialPageRoute<void>(builder: (_) => const FreeWayInfoPage()),
-                            ),
-                            child: Text(context.l10n.commonViewAllCount(events.length)),
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(height: 30),
+            ),
+            const SizedBox(height: 16),
+            _buildCard(
+              context.l10n.trafficFreewayLiveEvents,
               FutureBuilder<List<dynamic>>(
                 future: _events,
                 builder: (context, snapshot) {
-                  final busy = snapshot.connectionState == ConnectionState.waiting;
-                  return CupertinoButton.filled(
-                    // 載入中停用，避免重複送出。
-                    onPressed: busy ? null : () => _reloadEvents(force: true),
-                    child: busy
-                        ? CupertinoActivityIndicator(color: colorScheme.onPrimary)
-                        : Text(context.l10n.commonRefresh),
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Center(child: AppLoadingIndicator());
+                  }
+                  if (snapshot.hasError) {
+                    return AppErrorView(
+                      error: snapshot.error!,
+                      compact: true,
+                      onRetry: () => _reloadEvents(force: true),
+                    );
+                  }
+                  final events = snapshot.data ?? const [];
+                  if (events.isEmpty) {
+                    return Text(AppLocalizations.of(context)!.text_645,
+                        style: const TextStyle(fontSize: 16));
+                  }
+                  final fallback = AppLocalizations.of(context)!.text_646;
+                  final here = _here(context);
+                  final nearby = _nearestEvents(events, here);
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Text(
+                          here != null
+                              ? context.l10n.trafficNearbyEvents
+                              : context.l10n.trafficNearbyNeedsLocation,
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(color: colorScheme.onSurfaceVariant),
+                        ),
+                      ),
+                      for (final (event, meters) in nearby.take(3))
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Text(
+                            [
+                              '• ${event.title.isEmpty ? fallback : event.title}',
+                              if (meters != null)
+                                context.l10n.trafficEventDistance(
+                                    TransitFormat.distance(context, meters)),
+                            ].join(' · '),
+                            style: const TextStyle(fontSize: 16),
+                          ),
+                        ),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                                builder: (_) => const FreeWayInfoPage()),
+                          ),
+                          child: Text(
+                              context.l10n.commonViewAllCount(events.length)),
+                        ),
+                      ),
+                    ],
                   );
                 },
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 30),
+            FutureBuilder<List<dynamic>>(
+              future: _events,
+              builder: (context, snapshot) {
+                final busy =
+                    snapshot.connectionState == ConnectionState.waiting;
+                return CupertinoButton.filled(
+                  // 載入中停用，避免重複送出。
+                  onPressed: busy ? null : () => _reloadEvents(force: true),
+                  child: busy
+                      ? CupertinoActivityIndicator(color: colorScheme.onPrimary)
+                      : Text(context.l10n.commonRefresh),
+                );
+              },
+            ),
+          ],
         ),
       ),
     );

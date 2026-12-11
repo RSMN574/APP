@@ -1,4 +1,6 @@
 import 'package:com.rsmn574.app/features/startup/data/pages/onboarding_page.dart';
+import 'package:com.rsmn574.app/features/settings/data/pages/legal_page.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/test_app.dart';
@@ -16,7 +18,7 @@ void main() {
 
     await tester.tap(find.text('下一步'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('即時掌握'), findsOneWidget);
+    expect(find.textContaining('先看最新動態'), findsOneWidget);
   });
 
   testWidgets('onboarding is fully translated in English', (tester) async {
@@ -33,6 +35,24 @@ void main() {
 
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('REAL TIME'), findsOneWidget);
+    expect(find.textContaining('Check live updates'), findsOneWidget);
+  });
+
+  testWidgets('onboarding links to privacy policy and terms', (tester) async {
+    await tester.pumpWidget(
+      buildTestApp(OnboardingPage(onCompleted: () async {})),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(TextButton, '隱私權政策'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LegalPage), findsOneWidget);
+    expect(find.byType(OnboardingPage, skipOffstage: true), findsNothing);
+
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, '服務條款'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LegalPage), findsOneWidget);
   });
 }

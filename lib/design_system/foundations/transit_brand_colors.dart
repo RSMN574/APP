@@ -26,6 +26,12 @@ class TransitBrandColors {
   static const Color onBrand = Colors.white;
 
   // ── 交通業者官方識別色 ──────────────────────────────────────
+  /// 公車預設色（沒有官方路線色時使用；與品牌主色 #1A73E8 一致）
+  static const Color bus = Color(0xFF1A73E8);
+
+  /// 捷運預設色（沒有官方路線色時使用）
+  static const Color metro = Color(0xFF0070BD);
+
   /// 台灣高鐵標準橘
   static const Color thsr = Color(0xFFDC5321);
 
@@ -64,6 +70,21 @@ class TransitBrandColors {
     }
     return color;
   }
+
+  /// 識別色當「放文字的色塊」（票頭、橫幅）時使用：原色上黑或白字已達
+  /// 4.5:1 就用原色；否則把色塊加深到白字 ≥ 4.5:1。
+  /// 例：高鐵橘 #DC5321 上白字 3.9:1、近黑字 4.3:1，都未達 AA。
+  /// 前景色請搭配 `AppColors.onColor(legibleSurface(brand))`。
+  static Color legibleSurface(Color brand) {
+    final best = _contrast(brand, onBrand) > _contrast(brand, _nearBlack)
+        ? _contrast(brand, onBrand)
+        : _contrast(brand, _nearBlack);
+    if (best >= 4.5) return brand;
+    return readableOn(brand, onBrand);
+  }
+
+  /// 與 `AppColors.onColor` 的深色前景一致。
+  static const Color _nearBlack = Color(0xFF1C1C1E);
 
   static double _contrast(Color a, Color b) {
     final la = a.computeLuminance();

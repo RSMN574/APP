@@ -1,0 +1,9 @@
+12-11 18:12:16.127 15993 16068 I FA      : App measurement disabled via the manifest
+12-11 18:12:16.337 15993 16068 D FA      : Setting app measurement enabled (FE): true
+12-11 18:12:16.562 24160 16111 V FA-SVC  : Logging event: origin=auto,name=first_open(_f),params=Bundle[{ga_conversion(_c)=1, _r=1, engagement_time_msec(_et)=1, ga_screen_class(_sc)=MainActivity, ga_screen_id=…, deferred_analytics_collection(_dac)=1, _elt=1796983936554, previous_first_open_count(_pfo)=30, system_app(_sys)=0, update_with_analytics(_uwa)=0, system_app_update(_sysu)=0}]
+12-11 18:12:16.663 24160 16111 V FA-SVC  : Logging event: origin=auto,name=session_start(_s),params=Bundle[{ga_event_origin(_o)=auto, ga_screen_class(_sc)=MainActivity, ga_screen_id=…, ga_session_id=…}]
+12-11 18:12:16.672 24160 16111 V FA-SVC  : Logging event: origin=app,name=screen_view(_vs),params=Bundle[{ga_event_origin(_o)=app, ga_screen_class(_sc)=home, ga_screen_id=…, ga_screen(_sn)=home, manual_tracking(_mst)=1}]
+12-11 18:12:16.679 24160 16111 V FA-SVC  : Logging event: origin=app,name=app_open,params=Bundle[{ga_event_origin(_o)=app, ga_screen_class(_sc)=home, ga_screen_id=…, ga_screen(_sn)=home}]
+12-11 18:12:21.374 24160 16111 V FA-SVC  : Logging event: origin=app,name=permission_result,params=Bundle[{permission_type=notification, result=granted, ga_event_origin(_o)=app, ga_screen_class(_sc)=home, ga_screen_id=…, ga_screen(_sn)=home}]
+12-11 18:12:44.825 24160 16111 V FA-SVC  : Logging event: origin=app,name=location_request,params=Bundle[{result=permissiondenied, ga_event_origin(_o)=app, ga_screen_class(_sc)=home, ga_screen_id=…, ga_screen(_sn)=home}]
+12-11 18:12:46.838 24160 16111 V FA-SVC  : Logging event: origin=auto,name=user_engagement(_e),params=Bundle[{ga_event_origin(_o)=auto, engagement_time_msec(_et)=28577, ga_screen_class(_sc)=home, ga_screen_id=…, ga_screen(_sn)=home}]

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:taiwantong_maps/taiwantong_maps.dart';
 
 /// One GPS sample from the vehicle data source.
 class BusGpsSample {
@@ -130,11 +130,13 @@ class BusPositionEstimator {
       );
     }
 
-    final extrapolationSeconds =
-    (age.inMilliseconds / 1000).clamp(0.0, maxExtrapolation.inMilliseconds / 1000).toDouble();
+    final extrapolationSeconds = (age.inMilliseconds / 1000)
+        .clamp(0.0, maxExtrapolation.inMilliseconds / 1000)
+        .toDouble();
     final travelMeters = speed / 3.6 * extrapolationSeconds;
     final targetDistance = (projection.distanceAlongMeters + travelMeters)
-        .clamp(0.0, projection.totalRouteMeters).toDouble();
+        .clamp(0.0, projection.totalRouteMeters)
+        .toDouble();
     final predicted = _pointAtDistance(routePoints, targetDistance);
 
     if (predicted == null || !_validCoordinate(predicted)) {
@@ -160,10 +162,10 @@ class BusPositionEstimator {
   }
 
   _RouteProjection? _projectOntoRoute(
-      LatLng gps,
-      List<LatLng> points,
-      double? heading,
-      ) {
+    LatLng gps,
+    List<LatLng> points,
+    double? heading,
+  ) {
     final cumulative = <double>[0];
     for (var i = 1; i < points.length; i++) {
       cumulative.add(
@@ -183,27 +185,26 @@ class BusPositionEstimator {
       final projected = _projectPointToSegment(gps, a, b);
       final segmentDistance = _distanceMeters(gps, projected.point);
       final segmentBearing = _bearingDegrees(a, b);
-      final headingDifference = heading == null
-          ? 0.0
-          : _angularDifference(heading, segmentBearing);
+      final headingDifference =
+          heading == null ? 0.0 : _angularDifference(heading, segmentBearing);
       final score = segmentDistance +
-          (heading == null ? 0 : headingDifference / 180 * headingPenaltyMeters);
+          (heading == null
+              ? 0
+              : headingDifference / 180 * headingPenaltyMeters);
 
       if (score < bestScore) {
         final segmentLength = _distanceMeters(a, b);
         bestScore = score;
         best = _RouteProjection(
           point: projected.point,
-          distanceAlongMeters:
-          cumulative[i] + segmentLength * projected.t,
+          distanceAlongMeters: cumulative[i] + segmentLength * projected.t,
           totalRouteMeters: total,
         );
       }
     }
 
     // If GPS is far away from the route shape, don't snap it onto a distant road.
-    if (best == null ||
-        _distanceMeters(gps, best.point) > 150) {
+    if (best == null || _distanceMeters(gps, best.point) > 150) {
       return null;
     }
     return best;
@@ -233,10 +234,10 @@ class BusPositionEstimator {
   }
 
   _SegmentProjection _projectPointToSegment(
-      LatLng point,
-      LatLng start,
-      LatLng end,
-      ) {
+    LatLng point,
+    LatLng start,
+    LatLng end,
+  ) {
     // Local equirectangular projection; suitable for short city bus segments.
     final meanLat = (start.latitude + end.latitude + point.latitude) / 3;
     final cosLat = math.cos(meanLat * math.pi / 180);
@@ -265,11 +266,11 @@ class BusPositionEstimator {
 
   bool _validCoordinate(LatLng point) =>
       point.latitude.isFinite &&
-          point.longitude.isFinite &&
-          point.latitude >= -90 &&
-          point.latitude <= 90 &&
-          point.longitude >= -180 &&
-          point.longitude <= 180;
+      point.longitude.isFinite &&
+      point.latitude >= -90 &&
+      point.latitude <= 90 &&
+      point.longitude >= -180 &&
+      point.longitude <= 180;
 
   double _distanceMeters(LatLng a, LatLng b) {
     const earthRadius = 6371000.0;

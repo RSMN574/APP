@@ -1308,7 +1308,7 @@
   },
   "transitAlertLoading": "載入公告中...",
   "transitAlertEmptyTitle": "暫無公告",
-  "transitAlertEmptyMessage": "目前尚無可顯示的交通公告；公告來源尚未串接",
+  "transitAlertEmptyMessage": "目前沒有交通公告",
   "transitAlertPartialSourceError": "部分公告來源暫時無法取得，將保留可用資料",
   "transitAlertLastUpdated": "資料更新 {time}",
   "@transitAlertLastUpdated": {
@@ -1692,13 +1692,13 @@
     }
   },
   "legalPrivacyDataTitle": "我們蒐集的資料",
-  "legalPrivacyDataBody": "台灣通可能處理帳號資訊、裝置與應用程式診斷資訊、定位資料、交通查詢與收藏內容。定位僅在提供附近站點、路線規劃或導航功能時使用；通知僅用於交通提醒與服務通知。",
-  "legalPrivacyUseTitle": "資料用途與第三方服務",
-  "legalPrivacyUseBody": "資料用於提供交通查詢、同步收藏、推播通知、錯誤診斷與改善服務。部分功能使用 Firebase、Google Maps、交通資料服務及天氣服務；各服務依其隱私政策處理資料。",
+  "legalPrivacyDataBody": "• 帳號資料（只在你選擇註冊或登入時）：電子郵件、暱稱、大頭照。\n• 你建立的內容：收藏的路線與站牌、通勤行程、航班與臺鐵里程紀錄。未登入時只存在裝置上；登入後同步到雲端。\n• 位置資料：精確與概略位置，詳見「位置資料」。\n• 相機：只在你掃描 QR Code 時開啟，影像在裝置上即時辨識，不會上傳或保存。\n• 相片：只在你更換大頭照時讀取你選取的那一張，上傳後作為大頭照。\n• 診斷與使用資料：當機紀錄、效能數據、功能使用事件（例如開啟的功能、查詢的縣市），以及 Firebase 產生的裝置識別碼。功能使用事件只含功能與縣市代碼，不含搜尋文字、站名、座標或帳號；可在「設定 › 傳送使用統計」關閉，關閉後不再傳送。\n• 推播識別碼：用來傳送交通提醒與服務通知。",
+  "legalPrivacyUseTitle": "資料用途",
+  "legalPrivacyUseBody": "我們使用資料來：提供交通查詢與提醒、同步你的收藏與紀錄、修正錯誤與改善效能、了解功能使用情形以改進服務，以及維護服務安全（例如防止濫用）。我們不販售你的個人資料、不投放廣告，也不會把資料用於跨 App 追蹤。",
   "legalPrivacyRetentionTitle": "保存與刪除",
-  "legalPrivacyRetentionBody": "本機偏好與快取保存在裝置上。登入者可在個人資料頁申請刪除帳號；刪除後，與帳號相關的資料將依服務保存政策處理。你也可以在系統設定中撤銷定位、相機與通知權限。",
+  "legalPrivacyRetentionBody": "• 裝置上的設定、收藏與快取：在你清除 App 資料或解除安裝時刪除。\n• 雲端資料：在「個人資料」頁刪除帳號時，會一併刪除帳號、個人檔案、大頭照、通勤行程、里程紀錄與足跡等雲端資料。\n• 診斷與分析資料：依 Firebase 的保存設定到期後自動刪除，不包含你的帳號資料。\n• 你可以隨時在系統設定撤銷定位、相機、相片與通知權限，或在 Android 設定中重設或刪除廣告 ID。",
   "legalPrivacyContactTitle": "聯絡方式",
-  "legalPrivacyContactBody": "若對資料處理有疑問，請透過應用程式內的問題回報管道聯絡服務維護者。",
+  "legalPrivacyContactBody": "對本政策或你的資料有任何問題或請求，請在「設定 › 問題回報」開啟 GitHub Issues 與服務維護者聯絡（https://github.com/RSMN574/APP/issues）。",
   "legalTermsServiceTitle": "服務內容",
   "legalTermsServiceBody": "台灣通提供公車、捷運、鐵路、航空、公共自行車與其他交通資訊查詢。資料來自第三方資料服務，可能因來源更新、網路或系統狀態而延遲或暫時無法使用。",
   "legalTermsSafetyTitle": "安全與責任",
@@ -3058,5 +3058,891 @@
   "evAllOffline": "暫停服務",
   "evNoLive": "無即時資訊",
   "evOnlyAvailable": "只看有空槍",
-  "evAvailabilityUnavailable": "即時空槍資訊暫時無法取得，先顯示充電站資料"
+  "evAvailabilityUnavailable": "即時空槍資訊暫時無法取得，先顯示充電站資料",
+  "dsFavoriteAdd": "加入收藏",
+  "@dsFavoriteAdd": {
+    "description": "AppFavoriteButton：尚未收藏時的按鈕說明"
+  },
+  "dsFavoriteRemove": "取消收藏",
+  "@dsFavoriteRemove": {
+    "description": "AppFavoriteButton：已收藏時的按鈕說明"
+  },
+  "dsStepperIncrease": "增加",
+  "@dsStepperIncrease": {
+    "description": "AppQuantityStepper：加一"
+  },
+  "dsStepperDecrease": "減少",
+  "@dsStepperDecrease": {
+    "description": "AppQuantityStepper：減一"
+  },
+  "dsStepProgress": "第 {current} 步，共 {total} 步",
+  "@dsStepProgress": {
+    "description": "AppProgressSteps：目前步驟（螢幕閱讀器）",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dsStepDone": "已完成",
+  "@dsStepDone": {
+    "description": "AppProgressSteps：已完成步驟（螢幕閱讀器）"
+  },
+  "dsDurationMinutes": "{minutes} 分鐘",
+  "@dsDurationMinutes": {
+    "description": "行程時間（分鐘）",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "dsDurationHoursMinutes": "{hours} 小時 {minutes} 分",
+  "@dsDurationHoursMinutes": {
+    "description": "行程時間（小時＋分鐘）",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "dsTransferCount": "{count, plural, =0{直達} other{轉乘 {count} 次}}",
+  "@dsTransferCount": {
+    "description": "AppTripSummary：轉乘次數",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dsOnTime": "準點",
+  "@dsOnTime": {
+    "description": "AppDepartureRow：準點"
+  },
+  "dsDelayMinutes": "晚 {minutes} 分",
+  "@dsDelayMinutes": {
+    "description": "AppDepartureRow：誤點分鐘",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "dsCancelled": "停駛",
+  "@dsCancelled": {
+    "description": "AppDepartureRow：班次取消"
+  },
+  "dsPlatform": "{platform} 月台",
+  "@dsPlatform": {
+    "description": "AppDepartureRow／AppTicketCard：月台",
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "dsTicketCar": "{car} 車",
+  "@dsTicketCar": {
+    "description": "AppTicketCard：車廂",
+    "placeholders": {
+      "car": {
+        "type": "String"
+      }
+    }
+  },
+  "dsTicketSeat": "{seat} 座位",
+  "@dsTicketSeat": {
+    "description": "AppTicketCard：座位",
+    "placeholders": {
+      "seat": {
+        "type": "String"
+      }
+    }
+  },
+  "dsDepartAt": "出發",
+  "@dsDepartAt": {
+    "description": "AppDateTimeBar：以出發時間查詢"
+  },
+  "dsArriveBy": "抵達",
+  "@dsArriveBy": {
+    "description": "AppDateTimeBar：以抵達時間查詢"
+  },
+  "dsNow": "現在",
+  "@dsNow": {
+    "description": "AppDateTimeBar：回到現在"
+  },
+  "dsPreviousDay": "前一天",
+  "@dsPreviousDay": {
+    "description": "AppDateTimeBar：前一天"
+  },
+  "dsNextDay": "後一天",
+  "@dsNextDay": {
+    "description": "AppDateTimeBar：後一天"
+  },
+  "dsShowPassword": "顯示密碼",
+  "@dsShowPassword": {
+    "description": "AppTextField：顯示密碼"
+  },
+  "dsHidePassword": "隱藏密碼",
+  "@dsHidePassword": {
+    "description": "AppTextField：隱藏密碼"
+  },
+  "dsYouBikeRentReturn": "可借 {bikes}，可還 {docks}",
+  "@dsYouBikeRentReturn": {
+    "description": "AppYouBikeStationCard：螢幕閱讀器摘要",
+    "placeholders": {
+      "bikes": {
+        "type": "int"
+      },
+      "docks": {
+        "type": "int"
+      }
+    }
+  },
+  "dsElectricBikes": "電輔車 {count}",
+  "@dsElectricBikes": {
+    "description": "AppYouBikeStationCard：YouBike 2.0E 電輔車數量",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsDataSourceMap": "• 地圖：台灣通地圖（© OpenStreetMap 貢獻者）",
+  "@settingsDataSourceMap": {
+    "description": "設定頁資料來源說明：地圖（取代已移除的 Google Maps API）"
+  },
+  "dsLabeledStatus": "{label}：{status}",
+  "@dsLabeledStatus": {
+    "description": "AppBadge 朗讀用：項目名稱＋狀態（例如「標準座艙：有座」）",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "busEstimateText": "預估時間：{time}",
+  "@busEstimateText": {
+    "description": "車輛清單的預估到站時間（time 已含單位，滿 60 分顯示小時）",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "busFareSelectCity": "請先選擇縣市，即可查看該縣市的公車計費方式。",
+  "busFarePricingTitle": "計費方式",
+  "busFarePricingSection": "段次計費：依路線分段收費，跨越分段點需再付一段票。上車或下車收費請依車上標示。",
+  "busFarePricingMileage": "里程計費：上車先扣基本里程票價，下車再依實際搭乘距離補扣。使用電子票證時上下車都要刷卡。",
+  "busFarePricingStage": "區間計費：依上、下車站所在的票價區間收費。使用電子票證時上下車都要刷卡。",
+  "busFarePricingOther": "本縣市路線的計費方式不一，請以各路線公告為準。",
+  "busFarePricingNameSection": "段次",
+  "busFarePricingNameMileage": "里程",
+  "busFarePricingNameStage": "區間",
+  "busFarePricingCount": "{name} {count} 條",
+  "@busFarePricingCount": {
+    "description": "計費方式路線數",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "busFarePricingMixed": "各計費方式路線數：{list}",
+  "@busFarePricingMixed": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "busFareListSeparator": "、",
+  "busFareSectionTitle": "一段票票價",
+  "busFareCashAdult": "全票（現金）",
+  "busFareETicketAdult": "全票（電子票證）",
+  "busFareETicketStudent": "學生（電子票證）",
+  "busFareETicketSenior": "敬老（電子票證）",
+  "busFareYuan": "{price} 元",
+  "@busFareYuan": {
+    "description": "票價金額",
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "busFareFreeTitle": "免費路線",
+  "busFareFreeRoutes": "本縣市有 {count} 條免費公車路線。",
+  "@busFareFreeRoutes": {
+    "description": "免費路線數",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "busFareLocalTitle": "{city}市民優惠",
+  "@busFareLocalTitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "busFareETicketTitle": "電子票證",
+  "busFareETicketBody": "可使用悠遊卡（EasyCard）、一卡通（iPASS）、愛金卡（icash 2.0）等電子票證；部分縣市刷卡有轉乘或票價優惠，實際以各縣市公告為準。",
+  "busFareNoData": "交通部 TDX 目前沒有提供{city}的公車票價資料，請以業者或站牌公告為準。",
+  "@busFareNoData": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "busFareInterCityBody": "公路客運多依搭乘里程或起訖站計價，不同業者與路線票價不同。請在路線頁查看該路線的票價說明，或以業者公告為準。",
+  "busFareSource": "資料來源：交通部 TDX 運輸資料流通服務（{count} 條路線彙整）。",
+  "@busFareSource": {
+    "description": "票價資料來源",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "busFareDisclaimer": "票價可能調整，實際票價以業者與站牌公告為準。",
+  "transferNearbyTitle": "附近轉乘",
+  "transferNoBikeNearby": "{meters} 公尺內沒有 YouBike 站。",
+  "@transferNoBikeNearby": {
+    "description": "附近沒有 YouBike",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "transferBikeNoLiveData": "暫無即時車位",
+  "transferRefresh": "重新整理",
+  "transferWalkHere": "步行導航到這裡",
+  "transferNearbyBusTitle": "附近公車站",
+  "transferNoBusNearby": "附近 400 公尺內沒有公車站。",
+  "transferBusRoutes": "路線 {routes}",
+  "@transferBusRoutes": {
+    "placeholders": {
+      "routes": {
+        "type": "String"
+      }
+    }
+  },
+  "transferBikesAvailable": "可借 {count}",
+  "@transferBikesAvailable": {
+    "description": "附近 YouBike 可借數",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transferTapToRetry": "點此查看",
+  "transferLoading": "查詢中…",
+  "taiwanTripTitle": "台灣好行",
+  "taiwanTripSearchHint": "搜尋路線、景點或業者",
+  "taiwanTripHighwayGroup": "跨縣市（公路局）",
+  "taiwanTripGroupCount": "{group}（{count} 條）",
+  "@taiwanTripGroupCount": {
+    "description": "台灣好行縣市分組標題",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taiwanTripEmpty": "目前沒有台灣好行路線資料。",
+  "taiwanTripNoMatch": "找不到符合「{query}」的路線。",
+  "@taiwanTripNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "taiwanTripSource": "資料來源：交通部 TDX 觀光公車（台灣好行）。班次與票價以台灣好行官網及業者公告為準。",
+  "taiwanTripNoStops": "這條路線目前沒有站序資料。",
+  "taiwanTripRouteMap": "官方路線圖",
+  "taiwanTripToward": "往 {stop}",
+  "@taiwanTripToward": {
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "taiwanTripUpdatedAt": "{time} 更新",
+  "@taiwanTripUpdatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "intercitySearchHint": "搜尋路線編號或起訖站",
+  "footprintTitle": "我的足跡",
+  "footprintEntry": "我的足跡",
+  "footprintTabCities": "縣市",
+  "footprintTabCheckIns": "打卡",
+  "footprintTabAchievements": "成就",
+  "footprintStatDistricts": "行政區",
+  "footprintStatCities": "縣市",
+  "footprintStatAchievements": "成就",
+  "footprintCityProgress": "{visited}/{total} 區・{percent}%",
+  "@footprintCityProgress": {
+    "description": "縣市打卡進度：已打卡區數／總區數・百分比",
+    "placeholders": {
+      "visited": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "footprintEmptyTitle": "還沒有足跡",
+  "footprintEmptyMessage": "允許定位並開啟 App 時，每到一個新的鄉鎮市區就會自動打卡。",
+  "footprintCheckInSubtitle": "{city}・首次 {date}・{count} 次",
+  "@footprintCheckInSubtitle": {
+    "description": "打卡清單副標：縣市、首次到達日期、到達次數",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "footprintVisitedTowns": "已打卡",
+  "footprintUnvisitedTowns": "尚未到訪",
+  "footprintCityComplete": "已走遍",
+  "footprintSettings": "足跡設定",
+  "footprintAutoCheckIn": "自動打卡",
+  "footprintAutoCheckInHint": "只在 App 開啟且允許定位時記錄行政區，不使用背景定位、不保存座標",
+  "footprintCloudSync": "同步到雲端",
+  "footprintCloudSyncHint": "把足跡備份到你的帳號，換手機也看得到",
+  "footprintCloudSyncLoginHint": "登入後才能同步",
+  "footprintSyncNow": "立即同步",
+  "footprintSyncing": "同步中…",
+  "footprintSyncFailed": "足跡同步失敗",
+  "footprintLastSynced": "上次同步：{time}",
+  "@footprintLastSynced": {
+    "description": "足跡上次雲端同步時間",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "footprintClear": "清除足跡",
+  "footprintClearConfirmTitle": "清除所有足跡？",
+  "footprintClearConfirmMessage": "會刪除這台裝置上的打卡紀錄與成就；已開啟雲端同步時，雲端副本也會一併刪除。刪除後無法復原。",
+  "footprintCleared": "已清除足跡",
+  "footprintClearFailed": "本機足跡已清除，但雲端副本刪除失敗，請稍後再試",
+  "footprintNewDistrict": "打卡成功：{city}{town}",
+  "@footprintNewDistrict": {
+    "description": "到達新行政區的提示",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "town": {
+        "type": "String"
+      }
+    }
+  },
+  "footprintAchievementUnlocked": "解鎖成就：{title}",
+  "@footprintAchievementUnlocked": {
+    "description": "成就解鎖提示",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "footprintView": "查看",
+  "footprintAchievementUnlockedOn": "{date} 解鎖",
+  "@footprintAchievementUnlockedOn": {
+    "description": "成就解鎖日期",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "footprintAchievementsUnlocked": "已解鎖",
+  "footprintAchievementsInProgress": "進行中",
+  "footprintAchievementClosestCity": "最接近：{city}",
+  "@footprintAchievementClosestCity": {
+    "description": "「走遍縣市」成就目前進度最高的縣市",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "footprintAchievementProgressLabel": "進度",
+  "achievementFirstCheckInTitle": "初來乍到",
+  "achievementFirstCheckInDesc": "完成第一次打卡",
+  "achievementDistricts10Title": "小小旅人",
+  "achievementDistricts10Desc": "累計打卡 10 個鄉鎮市區",
+  "achievementDistricts50Title": "走透透",
+  "achievementDistricts50Desc": "累計打卡 50 個鄉鎮市區",
+  "achievementDistricts100Title": "百區達人",
+  "achievementDistricts100Desc": "累計打卡 100 個鄉鎮市區",
+  "achievementCityDistricts5Title": "在地深耕",
+  "achievementCityDistricts5Desc": "在同一個縣市打卡 5 個鄉鎮市區",
+  "achievementCityCompleteTitle": "縣市制霸",
+  "achievementCityCompleteDesc": "走遍任一縣市的所有鄉鎮市區",
+  "achievementCities5Title": "跨縣市旅人",
+  "achievementCities5Desc": "到訪 5 個縣市",
+  "achievementCities11Title": "半個臺灣",
+  "achievementCities11Desc": "到訪 11 個縣市",
+  "achievementAllCitiesTitle": "全臺制霸",
+  "achievementAllCitiesDesc": "到訪全部 22 個縣市",
+  "achievementIslandFirstTitle": "跳島啟程",
+  "achievementIslandFirstDesc": "到訪澎湖、金門或連江任一離島縣",
+  "achievementIslandAllTitle": "離島三冠",
+  "achievementIslandAllDesc": "到訪澎湖、金門、連江三個離島縣",
+  "achievementStreak3Title": "三天打卡",
+  "achievementStreak3Desc": "連續 3 天打卡",
+  "achievementStreak7Title": "一週不間斷",
+  "achievementStreak7Desc": "連續 7 天打卡",
+  "achievementStreak30Title": "月月在路上",
+  "achievementStreak30Desc": "連續 30 天打卡",
+  "legalPrivacyFootprintTitle": "我的足跡（城市打卡）",
+  "legalPrivacyFootprintBody": "開啟「自動打卡」（預設開啟，可在「我的足跡」設定關閉）時，App 只在前景且你已允許「使用 App 時」定位的情況下，把目前座標送到台灣通伺服器查詢所在鄉鎮市區；結果只保存行政區名稱、首次與最近到達時間、到達次數、有打卡的日期與成就，不保存座標或移動軌跡，也不使用背景定位。未登入時，這些資料只存在你的裝置上；登入後，「同步到雲端」預設開啟，足跡會備份到你帳號下的 Firebase Cloud Firestore（新的打卡會即時上傳），只有你本人可以讀取。你可以在「我的足跡」設定關閉同步，關閉後只保存在裝置上。你可以隨時在「我的足跡」清除全部足跡（含雲端副本）；刪除帳號時，雲端足跡也會一併刪除。",
+  "mapOsmAttribution": "© OpenStreetMap contributors",
+  "legalPrivacyIntroTitle": "適用範圍",
+  "legalPrivacyIntroBody": "本政策說明「台灣通」App（以下稱本 App）如何蒐集、使用、分享與保存你的資料。本 App 由個人開發者維護，提供公車、捷運、鐵路、航空、YouBike、停車、路況與天氣等交通資訊。使用本 App 即表示你已閱讀並了解本政策。",
+  "legalPrivacyLocationTitle": "位置資料",
+  "legalPrivacyLocationBody": "• 用途：顯示附近站點與 YouBike、地圖上的目前位置、路線規劃與下車提醒。\n• 只在你授予「使用 App 時」的定位權限後使用；本 App 不要求背景定位權限。\n• 開啟下車提醒時，會以前景服務持續定位並在通知列顯示，提醒結束或你關閉後立即停止。\n• 查詢附近站點時，座標會送到台灣通伺服器，再轉送交通部 TDX 取得資料。這些請求不帶有你的帳號資訊；伺服器日誌可能短暫記錄請求內容以供維運與除錯。",
+  "legalPrivacyThirdPartyTitle": "第三方服務",
+  "legalPrivacyThirdPartyBody": "本 App 使用下列服務，各服務依其隱私政策處理資料：\n• Google Firebase（Authentication、Cloud Firestore、Cloud Storage、Analytics、Crashlytics、Performance Monitoring、Cloud Messaging、Remote Config、App Check）：帳號、雲端同步、診斷、推播與服務安全。\n• 台灣通伺服器：代理交通部 TDX 運輸資料流通服務，並提供站點資料與地圖服務。\n• OpenStreetMap：地圖圖資（© OpenStreetMap contributors，經台灣通地圖服務提供）。\n• 交通部中央氣象署開放資料：天氣資訊。\n• Shorebird：檢查與下載 App 更新修補。\n• 你點選導航或外部連結時，會開啟 Google 地圖或瀏覽器，之後由該服務處理。\nFirebase 套件可能取得 Android 廣告 ID 以統計使用情形；本 App 不使用它投放廣告。",
+  "legalPrivacyRightsTitle": "你的權利",
+  "legalPrivacyRightsBody": "依個人資料保護法，你可以查詢、閱覽、更正或刪除你的個人資料，或要求停止蒐集、處理及利用。大多數操作可以直接在 App 內完成（編輯個人檔案、刪除紀錄、刪除帳號）；其他請求請透過下方聯絡方式提出。",
+  "legalPrivacyChildrenTitle": "兒童隱私",
+  "legalPrivacyChildrenBody": "本 App 並非專為 13 歲以下兒童設計，也不會在知情的情況下蒐集兒童的個人資料。若你發現兒童提供了個人資料，請與我們聯絡以便刪除。",
+  "legalPrivacySecurityTitle": "資料安全",
+  "legalPrivacySecurityBody": "App 與伺服器、Firebase 之間的連線一律以 HTTPS 加密；雲端資料以 Firebase 安全規則限制只有你本人能讀寫。即使如此，任何系統都無法保證絕對安全。",
+  "legalPrivacyChangesTitle": "政策更新",
+  "legalPrivacyChangesBody": "本政策更新時，會在 App 內與政策網頁公布新版本並更新「最後更新」日期；重大變更會另以 App 內通知說明。",
+  "mileageHistoryTitle": "歷史查詢",
+  "mileageHistoryOpen": "查詢歷史紀錄",
+  "mileageHistoryRecent": "最近紀錄",
+  "mileageHistoryViewAll": "查看全部 {count} 筆",
+  "@mileageHistoryViewAll": {
+    "description": "里程頁最近紀錄下方的連結：開啟歷史查詢",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mileageHistoryRangeLast30Days": "近 30 天",
+  "mileageHistoryRangeThisYear": "今年",
+  "mileageHistoryRangeAll": "全部",
+  "mileageHistoryRangeCustom": "自訂日期",
+  "mileageHistoryKindAll": "全部類型",
+  "mileageHistoryDateRange": "{start} – {end}",
+  "@mileageHistoryDateRange": {
+    "description": "自訂查詢日期範圍",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "mileageHistorySummary": "共 {count} 筆・{distance}",
+  "@mileageHistorySummary": {
+    "description": "歷史查詢結果統計：筆數與總里程",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "mileageHistoryEmptyTitle": "這段期間沒有紀錄",
+  "mileageHistoryEmptyMessage": "換個日期範圍或交通類型再查詢看看。",
+  "mileageHistoryClear": "清除查詢結果",
+  "mileageHistoryClearTitle": "清除 {count} 筆紀錄？",
+  "@mileageHistoryClearTitle": {
+    "description": "清除歷史紀錄確認對話框標題",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mileageHistoryClearMessage": "會刪除目前查詢條件下的所有紀錄，刪除後無法復原。",
+  "mileageHistoryClearCloudNote": "你已登入，雲端上的這些紀錄也會一併刪除。",
+  "mileageHistoryCleared": "已清除 {count} 筆紀錄",
+  "@mileageHistoryCleared": {
+    "description": "清除歷史紀錄完成提示",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mileageHistoryDelete": "刪除這筆紀錄",
+  "mileageHistoryDeleteTitle": "刪除這筆紀錄？",
+  "mileageHistoryDeleteMessage": "刪除後無法復原。",
+  "mileageHistoryDeleted": "已刪除紀錄",
+  "mileageHistoryDeleteFailed": "刪除失敗，請稍後再試",
+  "mileageHistoryCloudDeleteFailed": "已從裝置刪除，但雲端同步失敗",
+  "mileageHistoryCloudPullFailed": "無法取得雲端紀錄，先顯示裝置上的紀錄",
+  "mileageHistoryKind": "類型",
+  "mileageHistoryRoute": "路線",
+  "mileageHistoryDistance": "里程",
+  "mileageHistoryNote": "備註",
+  "mileageSaveFailed": "紀錄儲存失敗，請稍後再試",
+  "busStopCityLabel": "所在城市：{city}",
+  "@busStopCityLabel": {
+    "description": "公車站牌資訊對話框：站牌所在城市（取代寫死的中文字串）",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "commuteAddTripSheetTitle": "從哪裡加入行程",
+  "@commuteAddTripSheetTitle": {
+    "description": "通勤頁「新增行程」選擇來源的底部面板標題"
+  },
+  "commuteAddTripSheetHint": "查詢班次後，在車次上按「加入行程」即可加到這裡。",
+  "@commuteAddTripSheetHint": {
+    "description": "通勤頁「新增行程」面板說明"
+  },
+  "commuteAddTripFromTra": "臺鐵時刻查詢",
+  "@commuteAddTripFromTra": {
+    "description": "通勤頁新增行程：前往臺鐵查詢"
+  },
+  "commuteAddTripFromThsr": "高鐵時刻查詢",
+  "@commuteAddTripFromThsr": {
+    "description": "通勤頁新增行程：前往高鐵查詢"
+  },
+  "taxiIntro": "設定上車地點與目的地後，會開啟 Uber App，車資與叫車都在 Uber 中確認。",
+  "@taxiIntro": {
+    "description": "計程車頁說明（取代開發中的車資預估文字）"
+  },
+  "trafficTabOverview": "總覽",
+  "trafficTabSpeed": "路段車速",
+  "trafficTabEventMap": "事件地圖",
+  "trafficTabCms": "資訊看板",
+  "trafficDirectionNorth": "北向",
+  "trafficDirectionSouth": "南向",
+  "trafficDirectionEast": "東向",
+  "trafficDirectionWest": "西向",
+  "trafficSelectRoad": "道路",
+  "trafficSectionRange": "{start} → {end}",
+  "@trafficSectionRange": {
+    "description": "路段起訖",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficSpeedKmh": "{speed} km/h",
+  "@trafficSpeedKmh": {
+    "placeholders": {
+      "speed": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficTravelTime": "行駛約 {duration}",
+  "@trafficTravelTime": {
+    "description": "路段行駛時間",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficSpeedLimit": "速限 {limit}",
+  "@trafficSpeedLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficCongestionSmooth": "順暢",
+  "trafficCongestionHeavy": "車多",
+  "trafficCongestionCongested": "壅塞",
+  "trafficCongestionUnknown": "無資料",
+  "trafficCongestionLegend": "依車速分級：70 以上順暢、40–69 車多、未滿 40 壅塞",
+  "trafficDataTime": "資料時間 {time}",
+  "@trafficDataTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficNoSections": "這個方向沒有路段資料",
+  "trafficNearbyEvents": "離我最近的事件",
+  "trafficEventDistance": "距離 {distance}",
+  "@trafficEventDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficNearbyNeedsLocation": "開啟定位後可依距離排序事件",
+  "trafficNoEventsWithLocation": "目前沒有可在地圖上顯示的事件",
+  "trafficEventsWithoutLocation": "另有 {count} 則事件沒有座標，未顯示在地圖上",
+  "@trafficEventsWithoutLocation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficCmsEmpty": "這個方向目前沒有看板訊息",
+  "trafficCmsMile": "{mile} 公里處",
+  "@trafficCmsMile": {
+    "placeholders": {
+      "mile": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficCmsNearestFirst": "離我最近",
+  "trafficPageTitle": "高速公路行車資訊",
+  "@trafficPageTitle": {
+    "description": "行車資訊頁標題（取代含「(範例)」的 text_636）"
+  },
+  "railFareTitle": "單程票價",
+  "railFareStandard": "標準車廂",
+  "railFareBusiness": "商務車廂",
+  "railFareNonReserved": "自由座",
+  "railFareTzeChiang": "自強",
+  "railFareChuKuang": "莒光",
+  "railFareLocal": "區間／復興",
+  "railFarePrice": "{price} 元",
+  "@railFarePrice": {
+    "description": "票價金額",
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "railFareConcession": "（優待 {price} 元）",
+  "@railFareConcession": {
+    "description": "優待票（孩童、敬老、愛心）金額",
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "railFareConcessionNote": "優待票：孩童、敬老、愛心",
+  "railFareEmpty": "查無這段行程的票價",
+  "parkingOnStreetTitle": "路邊停車",
+  "parkingOnStreetEntry": "路邊停車格與即時空位",
+  "parkingOnStreetVacancyOnly": "只看有空位",
+  "parkingOnStreetVacancy": "空位 {available}／{total}",
+  "@parkingOnStreetVacancy": {
+    "description": "路段即時空位／總格數",
+    "placeholders": {
+      "available": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "parkingOnStreetFull": "已滿",
+  "parkingOnStreetNoLive": "無即時空位資料",
+  "parkingOnStreetUnsupported": "{city}沒有提供路邊停車資料",
+  "@parkingOnStreetUnsupported": {
+    "description": "縣市沒有路邊停車路段資料",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "parkingOnStreetNoLiveCity": "這個縣市只有路段與費率，沒有即時空位",
+  "parkingOnStreetNoVacancy": "目前沒有顯示空位的路段",
+  "parkingOnStreetUpdated": "空位資料時間 {time}",
+  "@parkingOnStreetUpdated": {
+    "description": "即時空位的資料時間",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parkingOnStreetNearest": "依距離排序",
+  "ferryTitle": "船運",
+  "ferryTabRoutes": "航線",
+  "ferryTabPorts": "港口地圖",
+  "ferryTabNews": "航運公告",
+  "ferrySuspended": "暫停營運",
+  "ferryNoTimetable": "開放資料沒有船班時刻，出發前請向業者確認班次",
+  "ferryOperators": "營運業者",
+  "ferryPhone": "電話 {phone}",
+  "@ferryPhone": {
+    "description": "撥打業者電話按鈕",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "ferryReservation": "訂位",
+  "ferryWebsite": "官網",
+  "ferryFare": "票價",
+  "ferryRouteMap": "航線與海象",
+  "ferryVessels": "船舶",
+  "ferryDistance": "航程 {km} 公里",
+  "@ferryDistance": {
+    "description": "航線距離",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "ferryNoNews": "目前沒有航運公告",
+  "ferrySearchHint": "搜尋航線或港口",
+  "ferryNoMatch": "找不到符合的航線",
+  "ferryPortRoutes": "{count} 條航線",
+  "@ferryPortRoutes": {
+    "description": "港口的航線數",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ferryOpenNews": "查看公告",
+  "cyclingTitle": "自行車道",
+  "cyclingEntry": "自行車道地圖",
+  "cyclingUnsupported": "{city}沒有提供自行車道資料",
+  "@cyclingUnsupported": {
+    "description": "縣市沒有自行車道資料",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "cyclingLength": "{km} 公里",
+  "@cyclingLength": {
+    "description": "自行車道長度",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "cyclingRouteCount": "共 {count} 條",
+  "@cyclingRouteCount": {
+    "description": "自行車道條數",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cyclingShowAll": "顯示全部",
+  "transferTitle": "轉乘建議",
+  "transferMetro": "捷運",
+  "transferBus": "公車",
+  "transferNoMetro": "{meters} 公尺內沒有捷運站",
+  "@transferNoMetro": {
+    "description": "附近沒有捷運站",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "transferNoBus": "{meters} 公尺內沒有公車站牌",
+  "@transferNoBus": {
+    "description": "附近沒有公車站牌",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "transferNoPosition": "找不到這個車站的位置",
+  "transferSorted": "依直線距離排序",
+  "transferMoreRoutes": "等 {count} 條路線",
+  "@transferMoreRoutes": {
+    "description": "公車站牌還有更多路線",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youbikeNoStationsInCity": "{city}沒有 YouBike 站點",
+  "@youbikeNoStationsInCity": {
+    "description": "目前縣市沒有 YouBike 站點時的空狀態（AUD-05）",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAnalyticsTitle": "傳送使用統計",
+  "settingsAnalyticsSubtitle": "以匿名功能代碼協助改善 App（Firebase Analytics）；關閉後不再傳送",
+  "onboardingLegalPrefix": "繼續使用即表示你同意台灣通的",
+  "onboardingLegalAnd": "與",
+  "onboardingDemoStopCityHall": "市政府",
+  "onboardingDemoToBanqiao": "往 板橋",
+  "onboardingDemoToSongshanAirport": "往 松山機場",
+  "onboardingDemoYoubikeStation": "捷運市政府站（3 號出口）",
+  "onboardingDemoTaipeiMain": "台北車站",
+  "onboardingDemoThsrTaichung": "高鐵台中站",
+  "onboardingDemoFengChia": "逢甲大學",
+  "onboardingDemoKaohsiung": "高雄",
+  "onboardingDemoZuoying": "左營",
+  "onboardingDemoTzeChiang": "自強"
 }

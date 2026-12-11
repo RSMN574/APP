@@ -53,6 +53,16 @@
             android:name="flutterEmbedding"
             android:value="2" />
 
+        <!-- Firebase Analytics：啟動時預設不收集，由 AnalyticsService.initialize 依使用者的
+             「使用統計」設定呼叫 setAnalyticsCollectionEnabled 開啟（關閉的使用者不會送出任何事件）。
+             畫面瀏覽由 Flutter 端 AnalyticsRouteObserver 記錄，關閉以 Activity 為單位的自動 screen_view。 -->
+        <meta-data
+            android:name="firebase_analytics_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_automatic_screen_reporting_enabled"
+            android:value="false" />
+
         <!-- Firebase Cloud Messaging 預設通知頻道 -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
@@ -67,11 +77,6 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-
-        <!-- Google Maps API Key -->
-        <meta-data
-            android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyB2rwLvaJa9EC52izD0DXJLiJK2EW-6LjI" />
         <!-- Android Alarm Manager 背景排程服務 -->
         <service
             android:name="dev.fluttercommunity.plus.androidalarmmanager.AlarmService"

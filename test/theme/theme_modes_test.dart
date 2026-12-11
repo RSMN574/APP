@@ -1,8 +1,5 @@
-import 'dart:convert';
-
 import 'package:com.rsmn574.app/const/app_colors.dart';
 import 'package:com.rsmn574.app/const/app_design_tokens.dart';
-import 'package:com.rsmn574.app/const/map_styles.dart';
 import 'package:com.rsmn574.app/const/regular_class.dart';
 import 'package:com.rsmn574.app/const/regular_const.dart';
 import 'package:com.rsmn574.app/const/transit_brand_colors.dart';
@@ -137,32 +134,6 @@ void main() {
         }
       });
     }
-  });
-
-  group('地圖', () {
-    test('淺色/深色地圖樣式是合法 JSON，深色有底色設定', () {
-      final light = jsonDecode(AppMapStyles.light) as List;
-      final dark = jsonDecode(AppMapStyles.dark) as List;
-      expect(light, isNotEmpty);
-      expect(
-          dark.any((e) =>
-              e['elementType'] == 'geometry' && e['featureType'] == null),
-          isTrue);
-      // 深色樣式保留淺色的「隱藏商家 POI」規則，Marker 才清楚
-      expect(dark.where((e) => e['featureType'] == 'poi.business'), isNotEmpty);
-    });
-
-    testWidgets('AppMapStyles.of 隨主題切換', (tester) async {
-      late BuildContext ctx;
-      await tester.pumpWidget(buildTestApp(
-        Builder(builder: (c) {
-          ctx = c;
-          return const SizedBox();
-        }),
-        themeMode: ThemeMode.dark,
-      ));
-      expect(AppMapStyles.of(ctx), AppMapStyles.dark);
-    });
   });
 
   group('Design Tokens', () {

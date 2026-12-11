@@ -68,12 +68,22 @@ class TransitFormat {
   }
 
   /// 時長：`1 小時 5 分` / `1 hr 5 min`。
-  static String duration(BuildContext context, Duration d) {
-    final l10n = context.l10n;
-    final h = d.inHours;
-    final m = d.inMinutes.remainder(60);
-    if (h == 0) return l10n.unitMinutes(m);
-    if (m == 0) return l10n.unitHours(h);
-    return l10n.unitHoursMinutes(h, m);
+  static String duration(BuildContext context, Duration d) =>
+      minutes(context.l10n, d.inMinutes);
+
+  /// 分鐘數顯示：未滿 60 分用 [short]（預設 `unitMinutes`，各頁可傳自己的
+  /// 「N 分」「N 分鐘」字串），滿 60 分進位成 `1 小時 5 分` / `1 hr 5 min`。
+  ///
+  /// 不依賴 BuildContext，service 層（例如 `BusStopTimeFormatter`）也能用。
+  static String minutes(
+    AppLocalizations l10n,
+    int totalMinutes, [
+    String Function(int minutes)? short,
+  ]) {
+    final total = totalMinutes < 0 ? 0 : totalMinutes;
+    if (total < 60) return (short ?? l10n.unitMinutes)(total);
+    final h = total ~/ 60;
+    final m = total % 60;
+    return m == 0 ? l10n.unitHours(h) : l10n.unitHoursMinutes(h, m);
   }
 }

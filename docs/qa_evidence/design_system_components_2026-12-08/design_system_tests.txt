@@ -1,0 +1,274 @@
+00:00 +0: loading C:/untitled/test/design_system/app_bar_button_contrast_test.dart
+00:00 +0: C:/untitled/test/design_system/app_bar_button_contrast_test.dart: 品牌底色頂部列的返回鍵圖示可辨識（ThemeMode.light）
+00:00 +1: C:/untitled/test/design_system/app_bar_button_contrast_test.dart: 品牌底色頂部列的返回鍵圖示可辨識（ThemeMode.light）
+00:00 +2: C:/untitled/test/design_system/app_bar_button_contrast_test.dart: 品牌底色頂部列的返回鍵圖示可辨識（ThemeMode.light）
+00:00 +3: C:/untitled/test/design_system/app_bar_button_contrast_test.dart: 品牌底色頂部列的返回鍵圖示可辨識（ThemeMode.light）
+00:00 +4: C:/untitled/test/design_system/app_bar_button_contrast_test.dart: 品牌底色頂部列的返回鍵圖示可辨識（ThemeMode.light）
+00:00 +5: C:/untitled/test/design_system/design_system_test.dart: AppCapacityBar reduced motion jumps to the final width in one frame
+00:00 +6: C:/untitled/test/design_system/design_system_test.dart: AppCapacityBar reduced motion jumps to the final width in one frame
+00:00 +7: C:/untitled/test/design_system/design_system_test.dart: AppCapacityBar reduced motion jumps to the final width in one frame
+00:00 +8: C:/untitled/test/design_system/design_system_test.dart: AppCapacityBar reduced motion jumps to the final width in one frame
+00:01 +9: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppButton 320dp zh light
+00:01 +10: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppButton 320dp zh light
+00:01 +11: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppButton 320dp zh light
+00:01 +12: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppButton 320dp zh light
+00:01 +13: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppButton 320dp zh light
+00:01 +14: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppButton 320dp zh light
+00:01 +15: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:01 +16: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:01 +17: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:01 +18: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:01 +19: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:01 +20: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:01 +21: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +22: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +23: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +24: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +25: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +26: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +27: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +28: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +29: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +30: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +31: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +32: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +33: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +34: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +35: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:02 +36: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:03 +37: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh light ×1.3 without overflow
+00:03 +38: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppTextField 360dp en dark
+00:03 +39: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +40: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +41: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +42: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +43: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +44: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +45: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +46: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +47: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +48: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +49: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +50: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +51: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +52: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +53: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +54: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +55: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +56: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +57: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +58: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +59: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp zh dark ×1.3 without overflow
+00:03 +60: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppRadioGroup 360dp zh light
+00:03 +61: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:03 +62: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:03 +63: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +64: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +65: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +66: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +67: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +68: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +69: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +70: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +71: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +72: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +73: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +74: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +75: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +76: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +77: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en light ×1.3 without overflow
+00:04 +78: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppNavigationBar 360dp zh dark
+00:04 +79: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:04 +80: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:04 +81: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:04 +82: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:04 +83: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:04 +84: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:04 +85: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:04 +86: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:04 +87: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:04 +88: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:04 +89: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:05 +90: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:05 +91: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:05 +92: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:05 +93: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 320dp en dark ×1.3 without overflow
+00:05 +94: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppTransportGrid 360dp zh light
+00:05 +95: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +96: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +97: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +98: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +99: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +100: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +101: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +102: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +103: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +104: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +105: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +106: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +107: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +108: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +109: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +110: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +111: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh light ×1.3 without overflow
+00:05 +112: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppStopCard 360dp zh dark
+00:05 +113: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:05 +114: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:05 +115: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:05 +116: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:05 +117: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:05 +118: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:06 +119: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:06 +120: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:06 +121: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:06 +122: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:06 +123: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:06 +124: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:06 +125: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:06 +126: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:06 +127: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:06 +128: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp zh dark ×1.3 without overflow
+00:06 +129: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppTripSummary 360dp zh dark
+00:06 +130: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +131: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +132: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +133: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +134: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +135: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +136: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +137: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +138: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +139: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +140: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +141: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +142: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +143: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +144: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +145: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en light ×1.3 without overflow
+00:06 +146: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppTicketCard 360dp zh dark
+00:06 +147: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:06 +148: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:06 +149: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:06 +150: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:06 +151: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:06 +152: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:07 +153: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:07 +154: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:07 +155: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:07 +156: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:07 +157: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:07 +158: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:07 +159: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:07 +160: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:07 +161: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:07 +162: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:07 +163: C:/untitled/test/design_system/design_system_test.dart: gallery renders at 360dp en dark ×1.3 without overflow
+00:07 +164: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppStationMarker 360dp en light
+00:07 +165: C:/untitled/test/design_system/design_system_test.dart: components contain no raw Color literals (guard)
+00:07 +166: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppStationMarker 360dp en dark
+00:07 +167: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppFavoriteButton 320dp zh light
+00:07 +168: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppFavoriteButton 320dp zh dark
+00:07 +169: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppFavoriteButton 320dp en light
+00:07 +170: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppFavoriteButton 320dp en dark
+00:07 +171: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppFavoriteButton 360dp zh light
+00:07 +172: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppFavoriteButton 360dp zh dark
+00:07 +173: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppFavoriteButton 360dp en light
+00:07 +174: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppFavoriteButton 360dp en dark
+00:07 +175: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppMapToast 320dp zh light
+00:07 +176: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppMapToast 320dp zh dark
+00:07 +177: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppMapToast 320dp en light
+00:07 +178: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppMapToast 320dp en dark
+00:07 +179: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppMapToast 360dp zh light
+00:07 +180: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppMapToast 360dp zh dark
+00:07 +181: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppMapToast 360dp en light
+00:07 +182: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppMapToast 360dp en dark
+00:07 +183: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppTooltip 320dp zh light
+00:07 +184: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppTooltip 320dp zh dark
+00:07 +185: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppTooltip 320dp en light
+00:07 +186: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppTooltip 320dp en dark
+00:07 +187: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppTooltip 360dp zh light
+00:07 +188: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppTooltip 360dp zh dark
+00:07 +189: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppTooltip 360dp en light
+00:07 +190: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppTooltip 360dp en dark
+00:07 +191: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDivider 320dp zh light
+00:07 +192: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDivider 320dp zh dark
+00:07 +193: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDivider 320dp en light
+00:07 +194: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDivider 320dp en dark
+00:07 +195: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDivider 360dp zh light
+00:07 +196: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDivider 360dp zh dark
+00:07 +197: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDivider 360dp en light
+00:08 +198: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDivider 360dp en dark
+00:08 +199: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppAvatar 320dp zh light
+00:08 +200: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppAvatar 320dp zh dark
+00:08 +201: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppAvatar 320dp en light
+00:08 +202: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppAvatar 320dp en dark
+00:08 +203: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppAvatar 360dp zh light
+00:08 +204: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppAvatar 360dp zh dark
+00:08 +205: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppAvatar 360dp en light
+00:08 +206: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppAvatar 360dp en dark
+00:08 +207: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppProgressSteps 320dp zh light
+00:08 +208: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppProgressSteps 320dp zh dark
+00:08 +209: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppProgressSteps 320dp en light
+00:08 +210: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppProgressSteps 320dp en dark
+00:08 +211: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppProgressSteps 360dp zh light
+00:08 +212: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppProgressSteps 360dp zh dark
+00:08 +213: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppProgressSteps 360dp en light
+00:08 +214: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppProgressSteps 360dp en dark
+00:08 +215: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppExpansionTile 320dp zh light
+00:08 +216: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppExpansionTile 320dp zh dark
+00:08 +217: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppExpansionTile 320dp en light
+00:08 +218: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppExpansionTile 320dp en dark
+00:08 +219: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppExpansionTile 360dp zh light
+00:08 +220: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppExpansionTile 360dp zh dark
+00:08 +221: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppExpansionTile 360dp en light
+00:08 +222: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppExpansionTile 360dp en dark
+00:08 +223: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDateTimeBar 320dp zh light
+00:08 +224: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDateTimeBar 320dp zh dark
+00:08 +225: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDateTimeBar 320dp en light
+00:08 +226: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDateTimeBar 320dp en dark
+00:08 +227: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDateTimeBar 360dp zh light
+00:08 +228: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDateTimeBar 360dp zh dark
+00:08 +229: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDateTimeBar 360dp en light
+00:08 +230: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppDateTimeBar 360dp en dark
+00:08 +231: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppGroupedList 320dp zh light
+00:08 +232: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppGroupedList 320dp zh dark
+00:08 +233: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppGroupedList 320dp en light
+00:08 +234: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppGroupedList 320dp en dark
+00:08 +235: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppGroupedList 360dp zh light
+00:08 +236: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppGroupedList 360dp zh dark
+00:09 +237: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppGroupedList 360dp en light
+00:09 +238: C:/untitled/test/design_system/proposal_components_test.dart: layout matrix (×1.3) AppGroupedList 360dp en dark
+00:09 +239: C:/untitled/test/design_system/proposal_components_test.dart: tokens operator default colours follow the design system
+00:09 +240: C:/untitled/test/design_system/proposal_components_test.dart: AppButton is 48dp tall with radius 12; loading disables and shows spinner
+00:09 +241: C:/untitled/test/design_system/proposal_components_test.dart: AppButton danger uses the error colour pair
+00:09 +242: C:/untitled/test/design_system/proposal_components_test.dart: AppIconButton exposes tooltip and selected state
+00:09 +243: C:/untitled/test/design_system/proposal_components_test.dart: AppTextField clear button empties the field
+00:09 +244: C:/untitled/test/design_system/proposal_components_test.dart: AppTextField password toggle uses localized tooltip
+00:09 +245: C:/untitled/test/design_system/proposal_components_test.dart: AppTextField error shows icon and text (not colour alone)
+00:09 +246: C:/untitled/test/design_system/proposal_components_test.dart: AppSwitchTile: whole row toggles; merged semantics
+00:09 +247: C:/untitled/test/design_system/proposal_components_test.dart: AppCheckboxTile toggles from the label; disabled ignores taps
+00:09 +248: C:/untitled/test/design_system/proposal_components_test.dart: AppRadioGroup selects by row tap and skips disabled options
+00:09 +249: C:/untitled/test/design_system/proposal_components_test.dart: AppQuantityStepper respects bounds and is adjustable
+00:09 +250: C:/untitled/test/design_system/proposal_components_test.dart: AppNavigationBar is 64dp, selects, caps badge at 99+
+00:09 +251: C:/untitled/test/design_system/proposal_components_test.dart: AppTabBar: 48dp tabs, preferred size, tap switches
+00:09 +252: C:/untitled/test/design_system/proposal_components_test.dart: AppTransportGrid uses 4 columns below 400dp and brand-coloured circles
+00:09 +253: C:/untitled/test/design_system/proposal_components_test.dart: AppPageIndicator announces position and jumps on tap
+00:09 +254: C:/untitled/test/design_system/proposal_components_test.dart: transit cards AppStopCard: route badge uses official line colour, else operator colour
+00:09 +255: C:/untitled/test/design_system/proposal_components_test.dart: transit cards AppRouteCard defaults to metro blue
+00:09 +256: C:/untitled/test/design_system/proposal_components_test.dart: transit cards AppTripSummary formats duration and transfers
+00:09 +257: C:/untitled/test/design_system/proposal_components_test.dart: transit cards AppDepartureRow light: status badge, readable brand text
+00:09 +258: C:/untitled/test/design_system/proposal_components_test.dart: transit cards AppDepartureRow dark: status badge, readable brand text
+00:09 +259: C:/untitled/test/design_system/proposal_components_test.dart: transit cards AppTicketCard header text is readable on every operator colour
+00:09 +260: C:/untitled/test/design_system/proposal_components_test.dart: transit cards AppYouBikeStationCard tones and screen-reader summary
+00:09 +261: C:/untitled/test/design_system/proposal_components_test.dart: transit controls AppStationMarker grows and is announced as selected
+00:09 +262: C:/untitled/test/design_system/proposal_components_test.dart: transit controls AppFavoriteButton toggles with localized tooltip
+00:09 +263: C:/untitled/test/design_system/proposal_components_test.dart: transit controls AppMapToast is a live region with action and dismiss
+00:09 +264: C:/untitled/test/design_system/proposal_components_test.dart: feedback & other AppTooltip shows on long press
+00:10 +265: C:/untitled/test/design_system/proposal_components_test.dart: feedback & other AppDivider: plain line is hidden from screen readers; label is read
+00:10 +266: C:/untitled/test/design_system/proposal_components_test.dart: feedback & other AppAvatar.initialsOf
+00:10 +267: C:/untitled/test/design_system/proposal_components_test.dart: feedback & other AppAvatar falls back to the person icon
+00:10 +268: C:/untitled/test/design_system/proposal_components_test.dart: feedback & other AppProgressSteps announces the current step
+00:10 +269: C:/untitled/test/design_system/proposal_components_test.dart: feedback & other AppExpansionTile expands; reduced motion uses zero duration
+00:10 +270: C:/untitled/test/design_system/proposal_components_test.dart: feedback & other AppDateTimeBar shifts days, respects bounds, Now uses clock
+00:10 +271: C:/untitled/test/design_system/proposal_components_test.dart: feedback & other AppGroupedList: header, footer, divider between rows only
+00:10 +272: All tests passed!

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:provider/provider.dart';
@@ -633,10 +634,10 @@ void _showDetailsDialog(BuildContext context, TransitAlert alert) {
                             mode: LaunchMode.externalApplication,
                           );
                           if (!opened && dialogContext.mounted) {
-                            ScaffoldMessenger.of(dialogContext).showSnackBar(
-                              SnackBar(
-                                content: Text(l10n.transitAlertOpenLinkFailed),
-                              ),
+                            showAppSnackBar(
+                              dialogContext,
+                              message: l10n.transitAlertOpenLinkFailed,
+                              tone: AppTone.danger,
                             );
                           }
                         },

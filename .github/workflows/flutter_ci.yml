@@ -34,7 +34,7 @@ jobs:
         # 既有程式碼尚未全面格式化；僅檢查本次變更檔案，避免一次性大量格式差異。
         run: |
           BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
-          FILES=$(git diff --name-only --diff-filter=AM "$BASE" HEAD -- '*.dart' 2>/dev/null | grep -v '^lib/l10n/' || true)
+          FILES=$(git diff --name-only --diff-filter=AM "$BASE" HEAD -- '*.dart' 2>/dev/null | grep -v -e '^lib/l10n/' -e '^packages/' || true)  # packages/：自 bus-planner 同步的套件，保留上游格式
           if [ -n "$FILES" ]; then dart format --output=none --set-exit-if-changed $FILES; fi
       - name: flutter analyze (errors fail the build)
         run: |

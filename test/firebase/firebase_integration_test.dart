@@ -1,4 +1,4 @@
-import 'package:com.rsmn574.app/firebase/analytics_service.dart';
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import 'package:com.rsmn574.app/firebase/app_check_service.dart';
 import 'package:com.rsmn574.app/firebase/fcm.dart';
 import 'package:com.rsmn574.app/firebase/remote_config_service.dart';
@@ -7,48 +7,13 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  group('Analytics privacy', () {
-    test('event names are unique, snake_case and <= 40 chars', () {
-      expect(
-          AnalyticsEvents.all.toSet(), hasLength(AnalyticsEvents.all.length));
-      for (final e in AnalyticsEvents.all) {
-        expect(e, matches(RegExp(r'^[a-z][a-z0-9_]{0,39}$')), reason: e);
-        expect(
-            e.startsWith('firebase_') ||
-                e.startsWith('google_') ||
-                e.startsWith('ga_'),
-            isFalse);
-      }
-    });
-
-    test('blocked keys, coordinates, emails, urls and doubles are dropped', () {
-      final out = AppAnalytics.sanitizeParameters({
-        'feature': 'nearby_metro',
-        'city': 'Taichung',
-        'success': 1,
-        'lat': 24.1477,
-        'Longitude': '120.6736',
-        'email': 'a@b.co',
-        'note': 'user a@b.co',
-        'where': '24.147712,120.673612',
-        'api': 'https://tdx.transportdata.tw/api/x',
-        'speed': 3.5,
-        'token': 'abc',
-      });
-      expect(
-          out, {'feature': 'nearby_metro', 'city': 'Taichung', 'success': 1});
-    });
-
-    test('long values are clipped to 100 chars', () {
-      final out = AppAnalytics.sanitizeParameters({'category': 'x' * 150});
-      expect((out['category']! as String).length, 100);
-    });
-
-    test('no-op without Firebase (tests / failed init) and never throws',
-        () async {
-      await AppAnalytics.logFeatureOpened('nearby_metro');
-      await AppAnalytics.logCityChanged(city: 'Taichung', source: 'manual');
-    });
+  // Analytics 的隱私、開關、節流測試在 test/core/analytics/analytics_service_test.dart。
+  test('analytics is a no-op without Firebase and never throws', () async {
+    final service = AnalyticsService(debugBuild: false);
+    await service.logFeatureUsage('nearby_metro');
+    await service.logCitySelection(city: 'Taichung', source: 'manual');
+    await service.logAppOpen();
+    await service.logScreenView('home');
   });
 
   group('App Check providers', () {

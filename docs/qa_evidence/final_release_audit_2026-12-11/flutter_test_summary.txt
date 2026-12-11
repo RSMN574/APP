@@ -1,0 +1,3 @@
+ECYCLE] route changed timestamp=2026-12-11T22:06:52.893620 event=0 lifecycle=resumed splash=false route=bus provider=startup_ready api=idle gps=success route=bus
+01:51 +1413: All tests passed!
+exit=0

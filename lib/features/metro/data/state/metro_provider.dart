@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
+
 import '../services/metro_api_v2.dart';
 import '../repositories/metro_data_repository.dart';
 import '../model/metro_models.dart';
@@ -42,7 +44,8 @@ class MetroMapFocus {
 /// 所有「站」的選取、搜尋、顯示都以「實體站」(MetroStationGroup) 為單位，
 /// 因此同一個轉乘站（如台北車站 R10/BL12）只會出現一次。
 class MetroProvider extends ChangeNotifier {
-  MetroProvider({MetroDataRepository? repository}) : _repo = repository ?? MetroDataRepository();
+  MetroProvider({MetroDataRepository? repository})
+      : _repo = repository ?? MetroDataRepository();
 
   final MetroDataRepository _repo;
   bool _disposed = false;
@@ -88,7 +91,10 @@ class MetroProvider extends ChangeNotifier {
     final c = _catalog;
     final s = selectedSystem;
     if (c == null || s == null) return const [];
-    return s.lineUids.map((u) => c.lineByUid[u]).whereType<MetroLine>().toList(growable: false);
+    return s.lineUids
+        .map((u) => c.lineByUid[u])
+        .whereType<MetroLine>()
+        .toList(growable: false);
   }
 
   // ---- 路徑（起訖點為實體站）----
@@ -97,8 +103,10 @@ class MetroProvider extends ChangeNotifier {
   RoutePlan? _plan;
   bool _noRoute = false;
 
-  MetroStationGroup? get startGroup => _startGroupId == null ? null : _catalog?.groupById[_startGroupId];
-  MetroStationGroup? get endGroup => _endGroupId == null ? null : _catalog?.groupById[_endGroupId];
+  MetroStationGroup? get startGroup =>
+      _startGroupId == null ? null : _catalog?.groupById[_startGroupId];
+  MetroStationGroup? get endGroup =>
+      _endGroupId == null ? null : _catalog?.groupById[_endGroupId];
   RoutePlan? get plan => _plan;
   bool get noRoute => _noRoute;
 
@@ -114,10 +122,14 @@ class MetroProvider extends ChangeNotifier {
   }
 
   // ---- 地圖指令 ----
-  final ValueNotifier<MetroMapFocus?> mapFocus = ValueNotifier<MetroMapFocus?>(null);
-  void requestFocusGroup(String groupId) => mapFocus.value = MetroMapFocus(MetroFocusKind.group, id: groupId);
-  void requestFocusLine(String lineUid) => mapFocus.value = MetroMapFocus(MetroFocusKind.line, id: lineUid);
-  void requestFitRoute() => mapFocus.value = MetroMapFocus(MetroFocusKind.route);
+  final ValueNotifier<MetroMapFocus?> mapFocus =
+      ValueNotifier<MetroMapFocus?>(null);
+  void requestFocusGroup(String groupId) =>
+      mapFocus.value = MetroMapFocus(MetroFocusKind.group, id: groupId);
+  void requestFocusLine(String lineUid) =>
+      mapFocus.value = MetroMapFocus(MetroFocusKind.line, id: lineUid);
+  void requestFitRoute() =>
+      mapFocus.value = MetroMapFocus(MetroFocusKind.route);
 
   // ---- Shape / 詳情 ----
   final Map<String, MetroShapesState> _shapes = {};
@@ -125,7 +137,8 @@ class MetroProvider extends ChangeNotifier {
 
   MetroShapesState shapesOf(String operatorCode) =>
       _shapes[operatorCode] ?? const MetroShapesState(MetroAsyncState.idle);
-  MetroDetailState detailOf(String uid) => _details[uid] ?? const MetroDetailState(MetroAsyncState.idle);
+  MetroDetailState detailOf(String uid) =>
+      _details[uid] ?? const MetroDetailState(MetroAsyncState.idle);
 
   // =========================================================
   // 載入
@@ -157,7 +170,9 @@ class MetroProvider extends ChangeNotifier {
       _error = null;
       final codes = r.catalog.systems.map((s) => s.code).toList();
       if (_systemCode == null || !codes.contains(_systemCode)) {
-        _systemCode = codes.contains('TRTC') ? 'TRTC' : (codes.isEmpty ? null : codes.first);
+        _systemCode = codes.contains('TRTC')
+            ? 'TRTC'
+            : (codes.isEmpty ? null : codes.first);
       }
       _recompute();
       _replan();
@@ -178,23 +193,31 @@ class MetroProvider extends ChangeNotifier {
 
   Future<void> ensureShapes(String operatorCode, {bool retry = false}) async {
     final cur = _shapes[operatorCode];
-    if (cur != null && !retry && (cur.state == MetroAsyncState.loading || cur.state == MetroAsyncState.ready)) {
+    if (cur != null &&
+        !retry &&
+        (cur.state == MetroAsyncState.loading ||
+            cur.state == MetroAsyncState.ready)) {
       return;
     }
     _shapes[operatorCode] = const MetroShapesState(MetroAsyncState.loading);
     _notify();
     try {
       final shapes = await _repo.loadShapes(operatorCode);
-      _shapes[operatorCode] = MetroShapesState(MetroAsyncState.ready, shapes: shapes);
+      _shapes[operatorCode] =
+          MetroShapesState(MetroAsyncState.ready, shapes: shapes);
     } on MetroApiException catch (e) {
-      _shapes[operatorCode] = MetroShapesState(MetroAsyncState.error, error: e.kind);
+      _shapes[operatorCode] =
+          MetroShapesState(MetroAsyncState.error, error: e.kind);
     }
     _notify();
   }
 
   Future<void> loadDetail(String uid, {bool retry = false}) async {
     final cur = _details[uid];
-    if (cur != null && !retry && (cur.state == MetroAsyncState.loading || cur.state == MetroAsyncState.ready)) {
+    if (cur != null &&
+        !retry &&
+        (cur.state == MetroAsyncState.loading ||
+            cur.state == MetroAsyncState.ready)) {
       return;
     }
     _details[uid] = const MetroDetailState(MetroAsyncState.loading);
@@ -240,7 +263,8 @@ class MetroProvider extends ChangeNotifier {
 
   /// 搜尋實體站：站名（臺/台視為相同）、英文名、任一站碼。結果依相符程度排序，每個實體站只出現一次。
   /// systemCode 為 null 時搜尋所有系統（起訖點選擇器使用）。
-  List<MetroStationGroup> searchGroups(String raw, {String? systemCode, String? lineUid, int limit = 40}) {
+  List<MetroStationGroup> searchGroups(String raw,
+      {String? systemCode, String? lineUid, int limit = 40}) {
     final c = _catalog;
     final q = _norm(raw);
     if (c == null || q.isEmpty) return const [];
@@ -270,7 +294,9 @@ class MetroProvider extends ChangeNotifier {
     }
     hits.sort((a, b) {
       final d = a.score - b.score;
-      return d != 0 ? d : (a.group.name.zh ?? '').compareTo(b.group.name.zh ?? '');
+      return d != 0
+          ? d
+          : (a.group.name.zh ?? '').compareTo(b.group.name.zh ?? '');
     });
     return hits.take(limit).map((h) => h.group).toList(growable: false);
   }
@@ -280,7 +306,8 @@ class MetroProvider extends ChangeNotifier {
     final c = _catalog;
     if (c == null) return const [];
     return c.groups
-        .where((g) => g.isInterchange && (systemCode == null || g.operator == systemCode))
+        .where((g) =>
+            g.isInterchange && (systemCode == null || g.operator == systemCode))
         .toList(growable: false);
   }
 
@@ -293,7 +320,8 @@ class MetroProvider extends ChangeNotifier {
       return;
     }
     if (_query.trim().isNotEmpty) {
-      final all = searchGroups(_query, systemCode: code, lineUid: _lineUid, limit: 100000);
+      final all = searchGroups(_query,
+          systemCode: code, lineUid: _lineUid, limit: 100000);
       _searchResults = all.take(40).toList(growable: false);
       _highlightGroupIds = {for (final g in all) g.id};
     } else {
@@ -350,6 +378,10 @@ class MetroProvider extends ChangeNotifier {
     }
     _plan = _planner!.planBetween(s.stationUids, e.stationUids);
     _noRoute = _plan == null;
+    // 城市代碼取自捷運目錄的系統 cityCodes（例如 TRTC → TPE）；不記錄站名。
+    final cityCodes = selectedSystem?.cityCodes ?? const <String>[];
+    unawaited(AnalyticsService.instance
+        .logMrtSearch(city: cityCodes.isEmpty ? null : cityCodes.first));
   }
 
   void _notify() {

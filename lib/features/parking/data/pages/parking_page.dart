@@ -1,3 +1,4 @@
+import 'package:com.rsmn574.app/core/widgets/map/app_map_view.dart';
 import 'package:com.rsmn574.app/core/widgets/app_custom_bar.dart';
 import 'package:com.rsmn574.app/core/city/taiwan_city.dart';
 import 'package:com.rsmn574.app/features/parking/data/state/parking_provider.dart';
@@ -6,7 +7,8 @@ import 'dart:convert';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart';
+import 'package:taiwantong_maps/taiwantong_maps.dart';
 import 'package:provider/provider.dart';
 
 import 'package:com.rsmn574.app/const/regular_class.dart';
@@ -18,10 +20,11 @@ import 'package:com.rsmn574.app/core/widgets/map.dart';
 import '../../../../const/app_colors.dart';
 import '../../../../const/surface_decoration.dart';
 import '../../../../core/utils/share.dart';
-import '../../../../firebase/analytics_service.dart';
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import 'package:com.rsmn574.app/core/widgets/app_loading.dart';
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
 import 'package:com.rsmn574.app/core/error/app_error_handler.dart';
+import 'package:com.rsmn574.app/features/parking/data/pages/on_street_parking_page.dart';
 
 /// 🟢 強型別停車場資料模型
 /// 目的：將原本散落各處且反覆 json.decode 的資料在網絡層一次性解析完畢
@@ -226,7 +229,10 @@ class _ParkingState extends State<Parking> {
   String _selectedCity = "臺中市";
 
   // 地圖與搜尋控制
-  GoogleMapController? _mapController;
+  TaiwantongMapController? _mapController;
+
+  /// 停車場 Marker：交給地圖聚合顯示（臺中等縣市有數百筆，不聚合會整片重疊）。
+  Set<Marker> _parkingMarkers = const <Marker>{};
 
   /// 最近的停車場；地圖在載入完成後才建立，以此作為初始鏡頭位置，
   /// 切換到其他縣市時地圖才會移過去（原本停在使用者所在城市）。
@@ -269,7 +275,7 @@ class _ParkingState extends State<Parking> {
   void initState() {
     super.initState();
     unawaited(
-      AppAnalytics.logFeatureOpened('parking'),
+      AnalyticsService.instance.logFeatureUsage('parking'),
     );
     // 預設使用全 App 目前城市；停車資料不支援時回退到臺中市（維持既有預設，
     // 不因選單改為固定順序而變成桃園市）。
@@ -389,8 +395,11 @@ class _ParkingState extends State<Parking> {
       /// 5. 更新地圖標記
       _loadMarkers();
       if (liveFailed) {
-        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-            SnackBar(content: Text(context.l10n.parkingLiveUnavailable)));
+        showAppSnackBar(
+          context,
+          message: context.l10n.parkingLiveUnavailable,
+          tone: AppTone.warning,
+        );
       }
     } catch (e) {
       debugPrint("Fetch data error: $e");
@@ -404,7 +413,7 @@ class _ParkingState extends State<Parking> {
     }
   }
 
-  /// 批量地圖標記生成
+  /// 批量地圖標記生成（以 [map.clusteredMarkers] 聚合顯示）
   void _loadMarkers() {
     final Set<Marker> markerCache = _filteredStations.map((station) {
       final name = station.localizedName(
@@ -421,15 +430,8 @@ class _ParkingState extends State<Parking> {
       );
     }).toSet();
 
-    // 延後執行確保 Context 安全，並防止 build 過程觸發 notifyListeners
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        Provider.of<MarkerProvider>(
-          context,
-          listen: false,
-        ).setMarkers(markerCache);
-      }
-    });
+    if (!mounted) return;
+    setState(() => _parkingMarkers = markerCache);
   }
 
   /// 搜尋輸入變動事件處理 (帶 250ms 防抖)
@@ -468,7 +470,7 @@ class _ParkingState extends State<Parking> {
     if (filtered.length == 1) {
       final station = filtered.first;
       if (station.lat != 0.0 && station.lng != 0.0) {
-        _mapController?.animateCamera(
+        _mapController?.tryAnimateCamera(
           CameraUpdate.newCameraPosition(
             CameraPosition(
               target: LatLng(station.lat, station.lng),
@@ -490,8 +492,6 @@ class _ParkingState extends State<Parking> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     // 🚀 使用最新 Flutter 官方推薦 PopScope 替換已廢棄的 WillPopScope
     return PopScope(
       canPop: true,
@@ -535,7 +535,9 @@ class _ParkingState extends State<Parking> {
                         ? null
                         : CameraPosition(target: _cameraTarget!, zoom: 14),
                     followUserOnStart: _cameraTarget == null,
-                    onMapCreated: (GoogleMapController controller) {
+                    markers: const <Marker>{},
+                    clusteredMarkers: _parkingMarkers,
+                    onMapCreated: (TaiwantongMapController controller) {
                       _mapController = controller;
                     },
                   ),
@@ -640,9 +642,6 @@ class _ParkingState extends State<Parking> {
   }
 
   Widget _buildDraggableSheet(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
     return DraggableScrollableSheet(
       initialChildSize: 0.35,
       minChildSize: 0.25,
@@ -652,8 +651,8 @@ class _ParkingState extends State<Parking> {
           decoration: BoxDecoration(
             color: context.appColors.cardBackground,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-            boxShadow: const [
-              BoxShadow(blurRadius: 10, color: Colors.black26),
+            boxShadow: [
+              BoxShadow(blurRadius: 10, color: context.appColors.shadow),
             ],
           ),
           child: Column(
@@ -674,55 +673,28 @@ class _ParkingState extends State<Parking> {
                 ),
               ),
 
-              // 搜尋輸入框區域
+              // 搜尋輸入框區域（右側：路邊停車另一頁；不另佔一列，橫向時表單才放得下）
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
                   vertical: 8,
                 ),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? context.appColors.mutedBackground
-                        : context.appColors.mutedBackground,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: TextField(
-                    controller: _searchController,
-                    focusNode: _searchFocusNode,
-                    style: TextStyle(color: theme.colorScheme.onSurface),
-                    decoration: InputDecoration(
-                      hintText: AppLocalizations.of(context)!.text_139,
-                      hintStyle: TextStyle(
-                        color: context.appColors.textSecondary,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
+                child: Row(
+                  children: [
+                    Expanded(child: _buildSearchField(context)),
+                    const SizedBox(width: AppSpacing.sm),
+                    IconButton.filledTonal(
+                      tooltip: context.l10n.parkingOnStreetEntry,
+                      icon: const Icon(Icons.local_parking_rounded),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => OnStreetParkingPage(
+                            tdxCity: _correspondingIDNotifier.value,
+                          ),
+                        ),
                       ),
-                      prefixIcon: Icon(
-                        Icons.search_rounded,
-                        color: context.appColors.textSecondary,
-                        size: 20,
-                      ),
-                      suffixIcon: _searchController.text.isNotEmpty
-                          ? IconButton(
-                              icon: Icon(
-                                Icons.clear_rounded,
-                                size: 18,
-                                color: context.appColors.textSecondary,
-                              ),
-                              onPressed: () {
-                                _searchController.clear();
-                                _filterStations('');
-                              },
-                            )
-                          : null,
-                      contentPadding: const EdgeInsets.symmetric(
-                        vertical: 12,
-                        horizontal: 16,
-                      ),
-                      border: InputBorder.none,
                     ),
-                  ),
+                  ],
                 ),
               ),
 
@@ -745,6 +717,55 @@ class _ParkingState extends State<Parking> {
           ),
         );
       },
+    );
+  }
+
+  Widget _buildSearchField(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark
+            ? context.appColors.mutedBackground
+            : context.appColors.mutedBackground,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: TextField(
+        controller: _searchController,
+        focusNode: _searchFocusNode,
+        style: TextStyle(color: theme.colorScheme.onSurface),
+        decoration: InputDecoration(
+          hintText: AppLocalizations.of(context)!.text_139,
+          hintStyle: TextStyle(
+            color: context.appColors.textSecondary,
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+          ),
+          prefixIcon: Icon(
+            Icons.search_rounded,
+            color: context.appColors.textSecondary,
+            size: 20,
+          ),
+          suffixIcon: _searchController.text.isNotEmpty
+              ? IconButton(
+                  icon: Icon(
+                    Icons.clear_rounded,
+                    size: 18,
+                    color: context.appColors.textSecondary,
+                  ),
+                  onPressed: () {
+                    _searchController.clear();
+                    _filterStations('');
+                  },
+                )
+              : null,
+          contentPadding: const EdgeInsets.symmetric(
+            vertical: 12,
+            horizontal: 16,
+          ),
+          border: InputBorder.none,
+        ),
+      ),
     );
   }
 
@@ -1293,9 +1314,12 @@ class StationDetailPage extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppThemes.getCardColor(context),
         borderRadius: BorderRadius.circular(20),
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
-              color: Colors.black12, blurRadius: 10, offset: Offset(0, 4)),
+            color: context.appColors.shadow,
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
         ],
       ),
       child: Column(

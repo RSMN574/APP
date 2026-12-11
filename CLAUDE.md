@@ -10,13 +10,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```powershell
 flutter run --dart-define-from-file=dart_defines.json          # 後端／DB／Token／天氣金鑰皆由 dart-define 提供
-flutter analyze                                                # CI 只讓 error 失敗；warning 目前約 24 個為既有
+flutter analyze                                                # CI 只讓 error 失敗；warning 目前 45 個為既有（2026-12-11）
 flutter test                                                   # 全部主機測試（不連正式 API）
 flutter test test/features/nearby_stations/nearby_metro_test.dart          # 單一檔案
 flutter test test/audit/data_error_propagation_test.dart --plain-name "offline throws"  # 單一測試
 flutter test integration_test/app_scenarios_test.dart -d f4d57688           # 實機整合情境（MI 9，需先解鎖）
 flutter test integration_test/live_data_probe_test.dart -d f4d57688 --dart-define-from-file=dart_defines.json --dart-define=LIVE_PROBE=true   # 實機正式資料探針
-powershell -ExecutionPolicy Bypass -File scripts\qa_check.ps1 [-Build] [-Device f4d57688]
+powershell -ExecutionPolicy Bypass -File scripts\qa_check.ps1 [-Online] [-Build] [-Device f4d57688] [-FailFast]   # 上架前檢查，報告在 build\qa_reports\<時間>
+eport.md
+python scripts/design_system_gate.py [--update-baseline]      # 硬編碼顏色／字級／動畫棘輪（只能減少）
+python scripts/release_audit.py [--online]                    # 機密、ARB、Manifest、地圖 SDK、22 縣市公車探測
 ./scripts/run_interactive_tests.ps1 [-Device f4d57688]         # 互動元件盤點 → 爬蟲 → 合併報告
 ```
 
@@ -46,7 +49,7 @@ powershell -ExecutionPolicy Bypass -File scripts\qa_check.ps1 [-Build] [-Device 
 - **state/**：`ChangeNotifier` 的 Provider／ViewModel。
 - **pages、widgets**：畫面。
 
-`lib/core/` 放跨 feature 的基礎設施。`lib/const/` 放設計 Token：
+`lib/core/` 放跨 feature 的基礎設施。設計 Token 在 `lib/design_system/foundations/`（共用元件在 `lib/design_system/components/`，新程式 import `design_system/design_system.dart`）；`lib/const/` 同名檔只是轉出的相容層：
 
 - `app_design_tokens.dart`：`AppSpacing`、`AppRadius`、`AppSizes`、`AppMotion`、`AppTypography`；
 - `app_colors.dart`：`context.appColors`；
@@ -91,6 +94,13 @@ powershell -ExecutionPolicy Bypass -File scripts\qa_check.ps1 [-Build] [-Device 
   - 實作 `LifecycleAware` 並註冊到 `LifecycleCoordinator`；
   - 或使用 `PeriodicRefresher`，背景時暫停，回前景超過 `staleAfter` 就立即更新。
 
+### 地圖（台灣通地圖 SDK）
+
+- 一律用 `taiwantong_maps`（`packages/taiwantong_maps`，自 `Documents/bus-planner/flutter/taiwantong_maps` 同步；修改要回寫上游）。**不要再加回 `google_maps_flutter` 或 Maps API 金鑰**（`release_audit.py`、`design_system_gate.py` 會擋）。
+- 畫面只用 `core/widgets/map/app_map_view.dart` 的 `AppMapView`（或舊包裝 `core/widgets/map.dart` 的 `map`）：負責深淺色、目前位置藍點（由 `LocationProvider` 呼叫 `setMyLocation`）、地圖頁載入失敗的 `AppErrorView`、外部連結、Marker 聚合（`clusteredMarkers`，取代 ClusterManager）。
+- 地圖頁是 WebView 載入 `{AppConfig.mapServerUrl}/sdk/v1/embed.html`（預設 `SERVICE_URL/bus-planner`，可用 `MAP_SERVER_URL` 覆寫）。主機測試用 `test/interaction/support/fake_map_platform.dart` 模擬地圖頁。
+- SDK 不支援：地圖 padding、Marker rotation／anchor 比例、衛星圖；自訂圖示用 `BitmapDescriptor.bytes`（可給像素 anchor）。
+
 ### UI 慣例
 
 - 頂部列一律用 `core/widgets/app_custom_bar.dart` 的 `AppCustomBar`／`AppCustomSliverBar`；返回鍵只在可以返回時才顯示。不要直接用 `AppBar`。
@@ -122,7 +132,7 @@ powershell -ExecutionPolicy Bypass -File scripts\qa_check.ps1 [-Build] [-Device 
 | 除錯、根因分析 | `superpowers:systematic-debugging`、`mattpocock-skills:diagnosing-bugs`、`engineering:debug`、`dart-fix-runtime-errors` |
 | 宣稱完成前驗證 | `superpowers:verification-before-completion`（配合上方「不可宣稱未執行的測試已通過」） |
 | 靜態分析、lint | `dart-run-static-analysis`、`flutter:lint-and-style-config`（只參考規則說明；本專案用 `flutter_lints`，不要換成 very_good_analysis） |
-| 非同步安全 | `flutter:async-safety`：`mounted` 檢查、`unawaited`、Timer 和 Subscription 的釋放，對應 `flutter analyze` 目前 54 處 `use_build_context_synchronously` |
+| 非同步安全 | `flutter:async-safety`：`mounted` 檢查、`unawaited`、Timer 和 Subscription 的釋放，對應 `flutter analyze` 目前 27 處（2026-12-11 稽核後） `use_build_context_synchronously` |
 | 錯誤與載入狀態 UI | `flutter:ui-states-and-feedback`（對照 `LoadState`、`AppErrorView`） |
 | 寫測試 | `dart-add-unit-test`、`flutter-add-widget-test`、`flutter-add-integration-test`、`flutter:testing-strategy`、`superpowers:test-driven-development`。`dart-generate-test-mocks` 只參考注入方式：本專案用手寫 fake 與 fixtures，不加 mockito |
 | Golden、無障礙測試 | `flutter:widget-golden-and-a11y-testing`（`test/goldens/` 已存在） |
@@ -139,7 +149,7 @@ powershell -ExecutionPolicy Bypass -File scripts\qa_check.ps1 [-Build] [-Device 
 | Dart 語法 | `dart-use-pattern-matching`、`flutter:dart3-idioms-and-coding-standards` |
 | 命名、文件 | `flutter:naming-conventions`、`flutter:dartdoc-conventions`、`dart-write-documentation` |
 | l10n | `flutter-setup-localization`、`flutter:i18n-rtl-l10n`（仍須遵守上方 l10n 規則：用 `l10n_merge.py`，不要動 `l10n.yaml` 的範本設定） |
-| 設計系統、Token | `flutter:design-system-structure`（對照 `lib/const/` 的 Token 與 `AppColors`） |
+| 設計系統、Token | `flutter:design-system-structure`（對照 `lib/design_system/foundations/` 的 Token 與 `AppColors`） |
 | UI 美化、設計審查 | `ui-ux-pro-max`、`ui-design-review:review`、`ui-design-review:polish`、`ui-design-review:compare`、`design:design-critique` |
 | 文案、無障礙 | `design:ux-copy`、`design:accessibility-review`、`flutter:accessibility-as-code` |
 | 動畫、觸覺回饋 | `flutter:motion-and-haptics`（遵守 `AppMotion.of` 的減少動態設定） |

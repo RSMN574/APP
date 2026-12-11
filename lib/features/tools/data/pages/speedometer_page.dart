@@ -3,10 +3,14 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:taiwantong_maps/taiwantong_maps.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
+import 'package:com.rsmn574.app/design_system/components/app_components.dart'
+    show showAppDialog;
+import 'package:com.rsmn574.app/design_system/components/app_feedback.dart';
+import 'package:com.rsmn574.app/design_system/foundations/app_tone.dart';
 
 class Speedometer extends StatefulWidget {
   const Speedometer({Key? key}) : super(key: key);
@@ -283,13 +287,10 @@ class _SpeedometerPageState extends State<Speedometer> {
       double factor = referenceSpeed / _currentSpeed.value;
       _calibrationFactor.value = factor;
       _saveSettings();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-              context.l10n.speedometerCalibrated(factor.toStringAsFixed(3))),
-          backgroundColor: Colors.green,
-        ),
-      );
+      showAppSnackBar(context,
+          message:
+              context.l10n.speedometerCalibrated(factor.toStringAsFixed(3)),
+          tone: AppTone.success);
     }
   }
 
@@ -329,35 +330,40 @@ class _SpeedometerPageState extends State<Speedometer> {
       backgroundColor: Colors.black,
       appBar: AppCustomBar(
         backgroundColor: Colors.black,
-        titleWidget: const FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisSize: MainAxisSize.min, 
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.directions_car, color: Colors.red, size: 30),
-            SizedBox(width: 10),
-            Text(
-              'RACING DASHBOARD',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 2.0,
-                color: Colors.white,
-                shadows: [
-                  Shadow(
-                    color: Colors.red,
-                    blurRadius: 10,
+        titleWidget: const FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.directions_car, color: Colors.red, size: 30),
+                SizedBox(width: 10),
+                Text(
+                  'RACING DASHBOARD',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 2.0,
+                    color: Colors.white,
+                    shadows: [
+                      Shadow(
+                        color: Colors.red,
+                        blurRadius: 10,
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ),
-          ],
-        )),
+                ),
+              ],
+            )),
         centerTitle: true,
         actions: [
           IconButton(
+            tooltip: AppLocalizations.of(context)!.text_446,
             icon: Icon(Icons.settings, color: Colors.white),
             onPressed: _showSettingsDialog,
           ),
           IconButton(
+            tooltip: AppLocalizations.of(context)!.text_489,
             icon: Icon(Icons.history, color: Colors.white),
             onPressed: _showHistoryDialog,
           ),
@@ -446,41 +452,45 @@ class _SpeedometerPageState extends State<Speedometer> {
                                 return AnimatedOpacity(
                                   opacity: showDigital ? 1.0 : 0.0,
                                   duration: Duration(milliseconds: 300),
-                                  child: FittedBox(fit: BoxFit.scaleDown, child: Column(mainAxisSize: MainAxisSize.min, 
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        speed.toStringAsFixed(
-                                            _decimalPlaces.value),
-                                        style: TextStyle(
-                                          fontSize: 56,
-                                          fontWeight: FontWeight.w900,
-                                          fontFamily: 'Digital',
-                                          color: overSpeed
-                                              ? _getThemeColor(theme)
-                                              : Colors.white,
-                                          shadows: [
-                                            Shadow(
+                                  child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            speed.toStringAsFixed(
+                                                _decimalPlaces.value),
+                                            style: TextStyle(
+                                              fontSize: 56,
+                                              fontWeight: FontWeight.w900,
+                                              fontFamily: 'Digital',
                                               color: overSpeed
                                                   ? _getThemeColor(theme)
-                                                      .withOpacity(0.8)
-                                                  : Colors.black,
-                                              blurRadius: 30,
+                                                  : Colors.white,
+                                              shadows: [
+                                                Shadow(
+                                                  color: overSpeed
+                                                      ? _getThemeColor(theme)
+                                                          .withOpacity(0.8)
+                                                      : Colors.black,
+                                                  blurRadius: 30,
+                                                ),
+                                              ],
                                             ),
-                                          ],
-                                        ),
-                                      ),
-                                      Text(
-                                        _getUnitString(unit),
-                                        style: TextStyle(
-                                          fontSize: 18,
-                                          color: Colors.white70,
-                                          letterSpacing: 2,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ],
-                                  )),
+                                          ),
+                                          Text(
+                                            _getUnitString(unit),
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              color: Colors.white70,
+                                              letterSpacing: 2,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ],
+                                      )),
                                 );
                               },
                             ),
@@ -681,17 +691,16 @@ class _SpeedometerPageState extends State<Speedometer> {
                                     altitudeAccuracy: 0,
                                     headingAccuracy: 0,
                                   ));
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                      AppLocalizations.of(context)!.text_481),
-                                  backgroundColor: Colors.green,
-                                ),
-                              );
+                              showAppSnackBar(context,
+                                  message:
+                                      AppLocalizations.of(context)!.text_481,
+                                  tone: AppTone.success);
                             } else {
                               // 尚未取得 GPS 位置：先前點擊沒有任何回饋。
                               ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(context.l10n.locationLocating)),
+                                SnackBar(
+                                    content:
+                                        Text(context.l10n.locationLocating)),
                               );
                             }
                           },
@@ -728,30 +737,33 @@ class _SpeedometerPageState extends State<Speedometer> {
                       ],
                     ),
                   ),
-                  child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisSize: MainAxisSize.min, 
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.warning, color: Colors.white, size: 30),
-                      SizedBox(width: 15),
-                      Text(
-                        'OVERSPEED WARNING',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 2,
-                          shadows: [
-                            Shadow(
-                              color: Colors.black,
-                              blurRadius: 10,
+                  child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.warning, color: Colors.white, size: 30),
+                          SizedBox(width: 15),
+                          Text(
+                            'OVERSPEED WARNING',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 2,
+                              shadows: [
+                                Shadow(
+                                  color: Colors.black,
+                                  blurRadius: 10,
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(width: 15),
-                      Icon(Icons.warning, color: Colors.white, size: 30),
-                    ],
-                  )),
+                          ),
+                          SizedBox(width: 15),
+                          Icon(Icons.warning, color: Colors.white, size: 30),
+                        ],
+                      )),
                 ),
               );
             },
@@ -1092,40 +1104,21 @@ class _SpeedometerPageState extends State<Speedometer> {
     );
   }
 
-  void _showResetDialog() {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: Colors.grey[900],
-        title: Text(AppLocalizations.of(context)!.text_492,
-            style: TextStyle(color: Colors.white)),
-        content: Text(
-          AppLocalizations.of(context)!.text_493,
-          style: TextStyle(color: Colors.white70),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(AppLocalizations.of(context)!.text_36,
-                style: TextStyle(color: Colors.white)),
-          ),
-          TextButton(
-            onPressed: () {
-              _resetTrip();
-              Navigator.pop(context);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(AppLocalizations.of(context)!.text_494),
-                  backgroundColor: Colors.green,
-                ),
-              );
-            },
-            child: Text(AppLocalizations.of(context)!.text_478,
-                style: TextStyle(color: Colors.red)),
-          ),
-        ],
-      ),
+  Future<void> _showResetDialog() async {
+    final l10n = AppLocalizations.of(context)!;
+    // 設計系統破壞性確認（跟隨深淺色主題；原本寫死 grey[900] 底、紅字文字鈕）。
+    final confirmed = await showAppDialog(
+      context,
+      icon: Icons.restart_alt_rounded,
+      destructive: true,
+      title: l10n.text_492,
+      message: l10n.text_493,
+      cancelLabel: l10n.text_36,
+      confirmLabel: l10n.text_478,
     );
+    if (confirmed != true || !mounted) return;
+    _resetTrip();
+    showAppSnackBar(context, message: l10n.text_494, tone: AppTone.success);
   }
 
   void _showCalibrationDialog() {

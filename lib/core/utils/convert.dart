@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:taiwantong_maps/taiwantong_maps.dart';
 
 import '../city/taiwan_city.dart';
 

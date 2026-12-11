@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:com.rsmn574.app/features/railway/data/model/tra_station_facility.dart';
 import 'package:com.rsmn574.app/models/bus_route.dart';
 
 import '../core/network/backend_client.dart';
@@ -106,16 +107,12 @@ Future<dynamic> fetchByUrl(String url, {dynamic other}) async {
 /// 車站設施（`GET /api/rail/tra/stations/:id/facility`）。
 ///
 /// 後端分開回傳 `{facility, station}`；這裡維持原本「設施列在前、車站列在後」的單一陣列。
-Future<List<Map<String, dynamic>>> fetchTrainStationFacility(
-    String stationID) async {
+/// 臺鐵車站資訊（設施＋車站主檔）。查無此站回傳 null；載入失敗或格式不符拋出。
+Future<TraStationFacility?> fetchTrainStationFacility(String stationID) async {
   final body = await _backend.getJson(
     'api/rail/tra/stations/${Uri.encodeComponent(stationID)}/facility',
   );
-  if (body is! Map) throw const FormatException('Unexpected facility body');
-  return [
-    ...BackendClient.legacyRows(body['facility'] ?? const []),
-    ...BackendClient.legacyRows(body['station'] ?? const []),
-  ];
+  return TraStationFacility.fromBackend(body);
 }
 
 /// 臺鐵全部車站：讀 SQLite（BootstrapService 啟動時由 `GET /api/rail/tra/stations` 下載）；

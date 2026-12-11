@@ -1,5 +1,7 @@
 import 'package:com.rsmn574.app/database/tdx_api_client.dart';
 
+import '../model/on_street_parking.dart';
+
 /// 依縣市向 TDX 取得路外停車場（靜態資料與即時剩餘車位）。
 ///
 /// 資料涵蓋（2026-12-03 實測）：靜態資料 21 縣市（新北 0 筆），即時車位 13 縣市；
@@ -72,4 +74,27 @@ class ParkingTdxService {
     if (ok == 0 && error != null) Error.throwWithStackTrace(error, stack!);
     return result;
   }
+
+  static const _onStreet = '/api/basic/v1/Parking/OnStreet';
+
+  /// 路邊停車路段。縣市沒有提供時為空清單；失敗時拋出。
+  Future<List<OnStreetSegment>> onStreetSegments(String tdxCity) async => [
+        for (final e in await _list(
+          '$_onStreet/ParkingSegment/City/$tdxCity',
+          'ParkingSegments',
+        ))
+          if (OnStreetSegment.fromJson(e) case final s?) s,
+      ];
+
+  /// 路邊停車即時空位。縣市沒有即時資料時為空清單；失敗時拋出。
+  Future<List<OnStreetAvailability>> onStreetAvailability(
+    String tdxCity,
+  ) async =>
+      [
+        for (final e in await _list(
+          '$_onStreet/ParkingSegmentAvailability/City/$tdxCity',
+          'CurbParkingSegmentAvailabilities',
+        ))
+          if (OnStreetAvailability.fromJson(e) case final a?) a,
+      ];
 }

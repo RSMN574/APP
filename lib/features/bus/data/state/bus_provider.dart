@@ -1,13 +1,17 @@
+import 'dart:async';
 
+import 'package:com.rsmn574.app/core/error/app_error_handler.dart';
 import 'bus_route_view_model.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:com.rsmn574.app/l10n/app_localizations.dart';
 
-import '../../../../firebase/analytics_service.dart';
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import '../repositories/bus_repository.dart';
 import 'package:com.rsmn574.app/models/bus_route.dart';
+import '../model/bus_fare_summary.dart';
 import '../model/bus_stop_info_result.dart';
+import '../model/taiwan_trip_route.dart';
 
 class BusProvider extends ChangeNotifier implements BusRouteDataSource {
   BusProvider({
@@ -33,17 +37,16 @@ class BusProvider extends ChangeNotifier implements BusRouteDataSource {
   Object? get error => _error;
   String? get city => _city;
 
-  bool get isLoading =>
-      _city != null && _pendingRequests.containsKey(_city);
+  bool get isLoading => _city != null && _pendingRequests.containsKey(_city);
 
   // ============================================================
   // Routes
   // ============================================================
 
   Future<List<BusRoute>> loadRoutes(
-      String city, {
-        bool force = false,
-      }) {
+    String city, {
+    bool force = false,
+  }) {
     if (_disposed) {
       return Future.error(
         StateError('BusProvider has been disposed'),
@@ -91,15 +94,11 @@ class BusProvider extends ChangeNotifier implements BusRouteDataSource {
   }
 
   Future<List<BusRoute>> _loadRoutes(
-      String city,
-      int generation,
-      ) async {
+    String city,
+    int generation,
+  ) async {
     try {
       final result = await _repository.fetchRoutes(city);
-
-      _logAnalytics(
-        success: true,
-      );
 
       final routes = List<BusRoute>.unmodifiable(result);
 
@@ -117,14 +116,16 @@ class BusProvider extends ChangeNotifier implements BusRouteDataSource {
 
       return routes;
     } catch (error) {
-      _logAnalytics(
-        success: false,
-        errorType: error.runtimeType.toString(),
-      );
+      // 路線清單載入失敗：只記錄功能代碼與錯誤分類（AnalyticsService 會節流）。
+      unawaited(AnalyticsService.instance.logEvent(
+        AnalyticsEvents.dataLoadFailed,
+        {
+          AnalyticsParams.featureName: 'bus_routes',
+          AnalyticsParams.errorType: AppErrorHandler.classify(error).name,
+        },
+      ));
 
-      if (!_disposed &&
-          generation == _cacheGeneration &&
-          _city == city) {
+      if (!_disposed && generation == _cacheGeneration && _city == city) {
         _error = error;
         _routes = const [];
       }
@@ -246,6 +247,21 @@ class BusProvider extends ChangeNotifier implements BusRouteDataSource {
     return _repository.fetchTaiwanTripRouteDetail(routeName);
   }
 
+  /// 縣市市區公車票價概況（票價說明頁，隨城市切換）。
+  Future<BusFareSummary> fetchFareSummary(String city) =>
+      _repository.fetchFareSummary(city);
+
+  /// 台灣好行（客運頁）。
+  Future<List<TaiwanTripRoute>> fetchTaiwanTripRoutes() =>
+      _repository.fetchTaiwanTripRoutes();
+  Future<TaiwanTripRouteStops> fetchTaiwanTripStops(String routeUid) =>
+      _repository.fetchTaiwanTripStops(routeUid);
+  Future<List<String>> fetchTaiwanTripShapes(String routeUid) =>
+      _repository.fetchTaiwanTripShapes(routeUid);
+  Future<Map<(String, int), Map<String, dynamic>>> fetchTaiwanTripEta(
+          String routeUid) =>
+      _repository.fetchTaiwanTripEta(routeUid);
+
   // ============================================================
   // 搜尋
   // ============================================================
@@ -315,25 +331,6 @@ class BusProvider extends ChangeNotifier implements BusRouteDataSource {
   }
 
   // ============================================================
-  // Analytics
-  // ============================================================
-
-  Future<void> _logAnalytics({
-    required bool success,
-    String? errorType,
-  }) async {
-    try {
-      await AppAnalytics.logQueryResult(
-        feature: 'bus_routes',
-        success: success,
-        errorType: errorType,
-      );
-    } catch (error) {
-      debugPrint('[BusProvider] Analytics failed: $error');
-    }
-  }
-
-  // ============================================================
   // Lifecycle
   // ============================================================
 
@@ -356,9 +353,9 @@ class BusProvider extends ChangeNotifier implements BusRouteDataSource {
 
 class _CachedRoutes {
   const _CachedRoutes(
-      this.routes,
-      this.cachedAt,
-      );
+    this.routes,
+    this.cachedAt,
+  );
 
   final List<BusRoute> routes;
   final DateTime cachedAt;

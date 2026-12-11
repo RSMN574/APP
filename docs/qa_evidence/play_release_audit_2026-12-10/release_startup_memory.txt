@@ -1,0 +1,13 @@
+release APK cold start (am start -W TotalTime ms), MI 9 Android 11, 2026-12-10 22:48:27
+run1 605
+run2 440
+run3 437
+run4 439
+run5 417
+run6 434
+  Native Heap    43686    43528       56       81    44672    69664    63746     5917
+           Java Heap:     7852                          19160
+         Native Heap:    43528                          44672
+                Code:    81528                         223456
+            Graphics:   286992                         286992
+           TOTAL PSS:   523611            TOTAL RSS:   649564       TOTAL SWAP PSS:      190

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-
 import '../../../../const/app_colors.dart';
 import '../../../../const/app_design_tokens.dart';
+import '../../../../design_system/components/app_feedback.dart';
+import '../../../../design_system/foundations/app_tone.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../state/auth_provider.dart';
 import '../widgets/auth_email_field.dart';
@@ -47,7 +48,6 @@ class _RegisterPageState extends State<RegisterPage> {
     if (!_formKey.currentState!.validate()) return;
 
     final auth = context.read<AuthProvider>();
-    final colors = context.appColors;
 
     final registered = await auth.register(
       email: _emailController.text.trim(),
@@ -60,20 +60,13 @@ class _RegisterPageState extends State<RegisterPage> {
 
     if (!mounted) return;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          emailSent
-              ? AppLocalizations.of(context)!.authVerificationSent
-              : AppLocalizations.of(context)!.authVerificationSendFailed,
-        ),
-        backgroundColor: emailSent ? colors.success : colors.danger,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: AppRadius.roundedMd,
-        ),
-        duration: const Duration(seconds: 4),
-      ),
+    showAppSnackBar(
+      context,
+      message: emailSent
+          ? AppLocalizations.of(context)!.authVerificationSent
+          : AppLocalizations.of(context)!.authVerificationSendFailed,
+      tone: emailSent ? AppTone.success : AppTone.danger,
+      duration: const Duration(seconds: 4),
     );
 
     await Navigator.of(context).maybePop();
@@ -147,10 +140,10 @@ class _RegisterPageState extends State<RegisterPage> {
             onPressed: provider.isLoading
                 ? null
                 : () => Navigator.of(context).pushReplacement(
-              MaterialPageRoute<void>(
-                builder: (_) => const LoginPage(),
-              ),
-            ),
+                      MaterialPageRoute<void>(
+                        builder: (_) => const LoginPage(),
+                      ),
+                    ),
             child: Text(
               l10n.authLogin,
               style: TextStyle(

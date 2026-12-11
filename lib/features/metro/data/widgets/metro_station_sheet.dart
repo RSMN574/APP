@@ -1,6 +1,7 @@
 import 'package:com.rsmn574.app/core/widgets/favorite_station_button.dart';
 import 'package:com.rsmn574.app/core/transit/favorite_station_mode.dart';
 import 'package:com.rsmn574.app/core/utils/external_link.dart';
+import 'package:com.rsmn574.app/design_system/components/app_utility_components.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -516,35 +517,30 @@ class _DetailBody extends StatelessWidget {
             child: Text(s.otherAccess, style: text.titleMedium),
           ),
           for (final e in modeEntries)
-            Theme(
-              data:
-                  Theme.of(context).copyWith(dividerColor: Colors.transparent),
-              child: ExpansionTile(
-                tilePadding: EdgeInsets.zero,
-                childrenPadding: const EdgeInsets.only(bottom: 8),
-                title: Text('${s.modeLabel(e.key)} (${e.value.length})',
-                    style: text.titleSmall),
-                children: [
-                  for (final x in e.value)
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Padding(
-                        padding: const EdgeInsets.only(bottom: 6),
-                        child: Text(
-                          [
-                            x.operatorName.resolve(locale),
-                            x.stationName.resolve(locale),
-                            if (x.floor != null) s.floor(x.floor!),
-                            if (x.description != null &&
-                                !x.description!.startsWith('http'))
-                              x.description!,
-                          ].where((t) => t.isNotEmpty).join(' · '),
-                          style: text.bodySmall,
-                        ),
+            // 設計系統 AppExpansionTile（dense：面板內巢狀展開，動畫尊重減少動態）。
+            AppExpansionTile(
+              dense: true,
+              title: '${s.modeLabel(e.key)} (${e.value.length})',
+              children: [
+                for (final x in e.value)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Text(
+                        [
+                          x.operatorName.resolve(locale),
+                          x.stationName.resolve(locale),
+                          if (x.floor != null) s.floor(x.floor!),
+                          if (x.description != null &&
+                              !x.description!.startsWith('http'))
+                            x.description!,
+                        ].where((t) => t.isNotEmpty).join(' · '),
+                        style: text.bodySmall,
                       ),
                     ),
-                ],
-              ),
+                  ),
+              ],
             ),
         ],
       ],

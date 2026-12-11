@@ -1,0 +1,22 @@
+0900 facility 1 station 1 StationName type dict has StationNameZh_tw False
+1000 facility 1 station 1 StationName type dict has StationNameZh_tw False
+3300 facility 1 station 1 StationName type dict has StationNameZh_tw False
+4400 facility 1 station 1 StationName type dict has StationNameZh_tw False
+1192 facility 1 station 1 StationName type dict has StationNameZh_tw False
+4450 facility 1 station 1 StationName type dict has StationNameZh_tw False
+7170 facility 1 station 1 StationName type dict has StationNameZh_tw False
+7060 facility 1 station 1 StationName type dict has StationNameZh_tw False
+6220 facility 1 station 1 StationName type dict has StationNameZh_tw False
+1050 facility 1 station 1 StationName type dict has StationNameZh_tw False
+2260 facility 1 station 1 StationName type dict has StationNameZh_tw False
+1170 facility 1 station 1 StationName type dict has StationNameZh_tw False
+4270 facility 1 station 1 StationName type dict has StationNameZh_tw False
+6210 facility 1 station 1 StationName type dict has StationNameZh_tw False
+4140 facility 1 station 1 StationName type dict has StationNameZh_tw False
+4190 facility 1 station 1 StationName type dict has StationNameZh_tw False
+5200 facility 1 station 1 StationName type dict has StationNameZh_tw False
+3433 facility 1 station 1 StationName type dict has StationNameZh_tw False
+7020 facility 1 station 1 StationName type dict has StationNameZh_tw False
+2140 facility 1 station 1 StationName type dict has StationNameZh_tw False
+facility keys ['DrinkingFountains', 'Elevators', 'FacilityMapURLs', 'InformationSpots', 'StationID', 'StationName', 'Toilets']
+empty [] multi []

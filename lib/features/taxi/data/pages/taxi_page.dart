@@ -1,5 +1,7 @@
 import 'package:com.rsmn574.app/core/widgets/app_custom_bar.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -9,7 +11,10 @@ import '../state/taxi_provider.dart';
 import 'package:com.rsmn574.app/core/widgets/app_loading.dart';
 
 class TaxiPage extends StatefulWidget {
-  const TaxiPage({super.key});
+  const TaxiPage({super.key, this.showDeveloperNotes = kDebugMode});
+
+  /// 未設定 Uber Client ID 時的建置說明只給開發者看（AUD-15：上架版不顯示）。
+  final bool showDeveloperNotes;
 
   @override
   State<TaxiPage> createState() => _TaxiPageState();
@@ -45,8 +50,10 @@ class _TaxiPageState extends State<TaxiPage> {
     if (uri == null) {
       final error = provider.error;
       if (error != null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(_errorMessage(l10n, error))),
+        showAppSnackBar(
+          context,
+          message: _errorMessage(l10n, error),
+          tone: AppTone.danger,
         );
       }
       return;
@@ -62,8 +69,10 @@ class _TaxiPageState extends State<TaxiPage> {
       if (!context.mounted) return;
     }
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.taxiOpenUberFailed)),
+    showAppSnackBar(
+      context,
+      message: l10n.taxiOpenUberFailed,
+      tone: AppTone.danger,
     );
   }
 
@@ -93,78 +102,78 @@ class _TaxiPageState extends State<TaxiPage> {
             ),
             const SizedBox(height: 8),
             Text(
-              l10n.taxiEstimatePending,
+              l10n.taxiIntro,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 24),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    OutlinedButton.icon(
-                      onPressed: provider.isLocating
-                          ? null
-                          : provider.useCurrentLocation,
-                      icon: provider.isLocating
-                          ? const SizedBox.square(
-                              dimension: 18,
-                              child: AppInlineLoading(
-                                strokeWidth: 2,
-                              ),
-                            )
-                          : const Icon(Icons.my_location),
-                      label: Text(
-                        provider.hasPickupLocation
-                            ? l10n.taxiPickupLocationReady
-                            : l10n.taxiUseCurrentLocation,
-                      ),
+            AppCard(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: provider.isLocating
+                        ? null
+                        : provider.useCurrentLocation,
+                    icon: provider.isLocating
+                        ? const SizedBox.square(
+                            dimension: 18,
+                            child: AppInlineLoading(
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : const Icon(Icons.my_location),
+                    label: Text(
+                      provider.hasPickupLocation
+                          ? l10n.taxiPickupLocationReady
+                          : l10n.taxiUseCurrentLocation,
                     ),
-                    if (provider.hasPickupLocation) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        '${provider.pickupLatitude!.toStringAsFixed(5)}, '
-                        '${provider.pickupLongitude!.toStringAsFixed(5)}',
-                        style: Theme.of(context).textTheme.bodySmall,
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                    const SizedBox(height: 20),
-                    TextField(
-                      controller: _destinationController,
-                      textInputAction: TextInputAction.done,
-                      decoration: InputDecoration(
-                        labelText: l10n.taxiDestinationLabel,
-                        hintText: l10n.taxiDestinationHint,
-                        prefixIcon: const Icon(Icons.place_outlined),
-                        border: const OutlineInputBorder(),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    FilledButton.icon(
-                      onPressed: provider.isPreparingRide
-                          ? null
-                          : () => _openUber(context, provider),
-                      icon: provider.isPreparingRide
-                          ? const SizedBox.square(
-                              dimension: 18,
-                              child: AppInlineLoading(
-                                strokeWidth: 2,
-                              ),
-                            )
-                          : const Icon(Icons.open_in_new),
-                      label: Text(l10n.taxiOpenUber),
+                  ),
+                  if (provider.hasPickupLocation) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      '${provider.pickupLatitude!.toStringAsFixed(5)}, '
+                      '${provider.pickupLongitude!.toStringAsFixed(5)}',
+                      style: Theme.of(context).textTheme.bodySmall,
+                      textAlign: TextAlign.center,
                     ),
                   ],
-                ),
+                  const SizedBox(height: 20),
+                  TextField(
+                    controller: _destinationController,
+                    textInputAction: TextInputAction.done,
+                    decoration: InputDecoration(
+                      labelText: l10n.taxiDestinationLabel,
+                      hintText: l10n.taxiDestinationHint,
+                      prefixIcon: const Icon(Icons.place_outlined),
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  FilledButton.icon(
+                    onPressed: provider.isPreparingRide
+                        ? null
+                        : () => _openUber(context, provider),
+                    icon: provider.isPreparingRide
+                        ? const SizedBox.square(
+                            dimension: 18,
+                            child: AppInlineLoading(
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : const Icon(Icons.open_in_new),
+                    label: Text(l10n.taxiOpenUber),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 16),
-            Text(
-              l10n.taxiUberClientIdInfo,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            if (widget.showDeveloperNotes && !provider.isUberConfigured) ...[
+              const SizedBox(height: 16),
+              Text(
+                l10n.taxiUberClientIdInfo,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
           ],
         ),
       ),

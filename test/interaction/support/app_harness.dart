@@ -12,6 +12,7 @@ import 'package:provider/provider.dart';
 
 import 'package:com.rsmn574.app/core/cache/api_cache.dart';
 import 'package:com.rsmn574.app/core/lifecycle/lifecycle_coordinator.dart';
+import 'package:com.rsmn574.app/features/footprint/data/services/footprint_settings_store.dart';
 
 import 'crawler.dart';
 import 'test_clock.dart';
@@ -26,7 +27,8 @@ const double kPhoneDpr = 2.75;
 
 /// 響應式掃描的裝置設定（尺寸與安全區皆為邏輯像素）。
 class TestViewport {
-  const TestViewport(this.name, this.size, {this.dpr = 3, this.padding = EdgeInsets.zero, this.textScale = 1});
+  const TestViewport(this.name, this.size,
+      {this.dpr = 3, this.padding = EdgeInsets.zero, this.textScale = 1});
   final String name;
   final Size size;
   final double dpr;
@@ -41,7 +43,8 @@ Future<RouteTracker> launchApp(
   bool onboardingCompleted = true,
   String city = '臺中市',
   // 預設繁中（主要使用者語系）；英文由 CRAWL_LANGUAGE=en 另跑一輪。
-  String language = const String.fromEnvironment('CRAWL_LANGUAGE', defaultValue: 'zh'),
+  String language =
+      const String.fromEnvironment('CRAWL_LANGUAGE', defaultValue: 'zh'),
   Map<String, Object> prefs = const {},
   // false：不等待啟動完成（用來觀察 Splash）。
   bool settle = true,
@@ -74,7 +77,14 @@ Future<RouteTracker> launchApp(
   TestClock.instance.reset();
   await PlatformFakes.install(
     onboardingCompleted: onboardingCompleted,
-    prefs: {CityProvider.prefsKey: city, AppProvider.languageKey: language, ...prefs},
+    prefs: {
+      CityProvider.prefsKey: city,
+      AppProvider.languageKey: language,
+      // 自動打卡的提示列會蓋住其他情境要點的按鈕；需要時由 prefs 開啟
+      // （test/features/footprint/footprint_startup_test.dart）。
+      FootprintSettingsStore.autoCheckInKey: false,
+      ...prefs,
+    },
   );
   // 種子資料：公車路線快取（正式環境由 MySQL bootstrap 寫入；測試中 MySQL 被阻擋，
   // BusRepository 會退回讀本地資料庫）。
@@ -93,7 +103,8 @@ Future<RouteTracker> launchApp(
       appProvider,
       cityProvider: cityProvider,
       firebaseInitialized: false,
-      lifecycleCoordinator: () => LifecycleCoordinator(clock: TestClock.instance.now),
+      lifecycleCoordinator: () =>
+          LifecycleCoordinator(clock: TestClock.instance.now),
       // 檔案快取的非同步 I/O 在 fake async 中不會完成，改用記憶體快取。
       apiCache: MemoryApiCache(),
     ),

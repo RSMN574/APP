@@ -1,3 +1,4 @@
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import 'dart:async';
 
 import 'package:geolocator/geolocator.dart';
@@ -31,7 +32,8 @@ abstract interface class LocationService {
 
 /// geolocator 實作。
 class GeolocatorLocationService implements LocationService {
-  const GeolocatorLocationService({DateTime Function()? clock}) : _clock = clock;
+  const GeolocatorLocationService({DateTime Function()? clock})
+      : _clock = clock;
 
   final DateTime Function()? _clock;
 
@@ -56,6 +58,23 @@ class GeolocatorLocationService implements LocationService {
     Duration timeout = const Duration(seconds: 8),
     double maxAccuracyMeters = 1500,
   }) async {
+    final result = await _current(
+      requestPermission: requestPermission,
+      allowLastKnown: allowLastKnown,
+      timeout: timeout,
+      maxAccuracyMeters: maxAccuracyMeters,
+    );
+    // 只記錄結果狀態（同一結果 5 分鐘一次），不記錄座標。
+    unawaited(AnalyticsService.instance.logLocationRequest(result.status.name));
+    return result;
+  }
+
+  Future<LocationResult> _current({
+    required bool requestPermission,
+    required Duration? allowLastKnown,
+    required Duration timeout,
+    required double maxAccuracyMeters,
+  }) async {
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
         return const LocationResult(LocationStatus.serviceDisabled);
@@ -63,6 +82,16 @@ class GeolocatorLocationService implements LocationService {
       var permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied && requestPermission) {
         permission = await Geolocator.requestPermission();
+        unawaited(AnalyticsService.instance.logPermissionResult(
+          permissionType: 'location',
+          result: switch (permission) {
+            LocationPermission.always ||
+            LocationPermission.whileInUse =>
+              'granted',
+            LocationPermission.deniedForever => 'denied_forever',
+            _ => 'denied',
+          },
+        ));
       }
       if (permission == LocationPermission.deniedForever) {
         return const LocationResult(LocationStatus.permissionDeniedForever);
@@ -104,7 +133,9 @@ class GeolocatorLocationService implements LocationService {
   @override
   Future<bool> openSettings({bool app = true}) async {
     try {
-      return app ? await Geolocator.openAppSettings() : await Geolocator.openLocationSettings();
+      return app
+          ? await Geolocator.openAppSettings()
+          : await Geolocator.openLocationSettings();
     } catch (_) {
       return false;
     }
@@ -124,9 +155,13 @@ class GeolocatorLocationService implements LocationService {
       );
 
   static LocationPermissionStatus _map(LocationPermission p) => switch (p) {
-        LocationPermission.always || LocationPermission.whileInUse => LocationPermissionStatus.granted,
+        LocationPermission.always ||
+        LocationPermission.whileInUse =>
+          LocationPermissionStatus.granted,
         LocationPermission.denied => LocationPermissionStatus.denied,
-        LocationPermission.deniedForever => LocationPermissionStatus.deniedForever,
-        LocationPermission.unableToDetermine => LocationPermissionStatus.unknown,
+        LocationPermission.deniedForever =>
+          LocationPermissionStatus.deniedForever,
+        LocationPermission.unableToDetermine =>
+          LocationPermissionStatus.unknown,
       };
 }

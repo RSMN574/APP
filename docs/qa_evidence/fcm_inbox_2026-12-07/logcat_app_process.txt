@@ -1,0 +1,4 @@
+12-07 18:25:18.409 I/ActivityManager( 1770): Killing 22562:com.rsmn574.app/u0a353 (adj 0): stop com.rsmn574.app due to from process:6182
+12-07 18:25:18.421 W/ActivityTaskManager( 1770): Force removing ActivityRecord{537804f u0 com.rsmn574.app/.MainActivity t2038 f}}: app died, no saved state
+12-07 18:25:24.828 I/ActivityManager( 1770): Start proc 6661:com.rsmn574.app/u0a353 for pre-top-activity {com.rsmn574.app/com.rsmn574.app.MainActivity} caller=com.android.shell
+12-07 18:25:34.732 I/ActivityManager( 1770): Start proc 7066:com.google.process.gapps/u0a188 for content provider {com.google.android.gsf/com.google.android.gsf.settings.GoogleSettingsProvider} caller=com.rsmn574.app

@@ -133,6 +133,12 @@ class AppMotion {
   /// Snackbar 顯示時間（不是動畫，不受減少動態影響）。
   static const Duration snackBar = Duration(seconds: 4);
 
+  /// 短提示（例如「已更新位置」這類不需要動作的確認）。
+  static const Duration snackBarShort = Duration(seconds: 2);
+
+  /// 需要使用者決定的提示（例如「更新已下載，立即重新啟動」）。
+  static const Duration snackBarLong = Duration(seconds: 10);
+
   /// 系統要求減少動畫時回傳 0。
   static Duration of(BuildContext context, Duration duration) =>
       (MediaQuery.maybeOf(context)?.disableAnimations ?? false)

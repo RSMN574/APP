@@ -1,25 +1,24 @@
-import 'package:com.rsmn574.app/core/widgets/app_custom_bar.dart';
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:com.rsmn574.app/features/auth/data/state/auth_provider.dart';
-import 'package:com.rsmn574.app/features/mileage/data/model/flight_mileage_record.dart';
-import 'package:com.rsmn574.app/features/mileage/data/model/rail_mileage_record.dart';
-import 'package:com.rsmn574.app/features/mileage/data/repositories/flight_mileage_repository.dart';
-import 'package:com.rsmn574.app/features/mileage/data/repositories/rail_mileage_repository.dart';
+import 'package:com.rsmn574.app/core/state/load_state.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart';
+import 'package:com.rsmn574.app/features/mileage/data/model/mileage_history_filter.dart';
+import 'package:com.rsmn574.app/features/mileage/data/model/mileage_trip.dart';
+import 'package:com.rsmn574.app/features/mileage/data/pages/mileage_history_page.dart';
+import 'package:com.rsmn574.app/features/mileage/data/repositories/mileage_history_repository.dart';
+import 'package:com.rsmn574.app/features/mileage/data/state/mileage_history_provider.dart';
+import 'package:com.rsmn574.app/features/mileage/data/widgets/mileage_trip_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:com.rsmn574.app/core/network/backend_client.dart';
 import 'package:com.rsmn574.app/core/error/app_error_handler.dart';
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
 import 'package:com.rsmn574.app/core/localization/transit_formatters.dart';
-import 'package:com.rsmn574.app/const/app_colors.dart';
-import 'package:com.rsmn574.app/const/transit_brand_colors.dart';
-import 'package:com.rsmn574.app/core/widgets/app_loading.dart';
 
 class MileagePage extends StatefulWidget {
   const MileagePage({super.key});
@@ -31,7 +30,9 @@ class MileagePage extends StatefulWidget {
 enum MileageTab { rail, flight }
 
 class _MileagePageState extends State<MileagePage> {
-  static const String _storageKey = 'rail_mileage_records';
+  /// 主頁「最近紀錄」顯示筆數；其餘到歷史查詢頁瀏覽。
+  static const int _recentLimit = 5;
+
   // 業者識別色（固定）；背景與文字色改由主題提供，深色模式才不會出現白底。
   static const Color _traColor = Color(0xFF2A5CAA);
   static const Color _hsrColor = TransitBrandColors.thsr;
@@ -59,36 +60,22 @@ class _MileagePageState extends State<MileagePage> {
   final TextEditingController _flightNoteController = TextEditingController();
   final TextEditingController _flightDateController = TextEditingController();
 
-  final RailMileageRepository _railRepository = RailMileageRepository();
-  final FlightMileageRepository _flightRepository = FlightMileageRepository();
-
-  List<MileageRecord> _records = [];
-  List<FlightMileageRecord> _flightRecords = [];
-  RailOperator _selectedOperator = RailOperator.tra;
+  MileageKind _selectedOperator = MileageKind.tra;
   MileageTab _selectedTab = MileageTab.rail;
-  bool _isLoading = true;
   bool _isSaving = false;
-  String? _lastUserUid;
 
   @override
   void initState() {
     super.initState();
     _timeController.text = _dateFormat.format(DateTime.now());
     _flightDateController.text = _dateOnlyFormat.format(DateTime.now());
-    _loadRecords();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final uid = context.read<AuthProvider>().currentUser?.uid;
-    if (uid == _lastUserUid) return;
-    _lastUserUid = uid;
-    if (uid == null || uid.isEmpty) {
-      setState(() => _flightRecords = []);
-      return;
-    }
-    Future.microtask(() => _refreshUserMileageData(uid));
+    // 紀錄由 MileageHistoryProvider 管理（本機 sqflite＋登入後合併雲端）；
+    // 延到第一幀之後載入，避免在 build 期間 notifyListeners。
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final vm = context.read<MileageHistoryProvider>();
+      if (vm.records.status == ViewState.initial) unawaited(vm.load());
+    });
   }
 
   @override
@@ -108,110 +95,25 @@ class _MileagePageState extends State<MileagePage> {
     super.dispose();
   }
 
-  Future<void> _loadRecords() async {
-    final prefs = await SharedPreferences.getInstance();
-    final payload = prefs.getStringList(_storageKey) ?? [];
-    setState(() {
-      _records = payload
-          .map((item) => MileageRecord.fromJson(json.decode(item)))
-          .toList()
-        ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      _isLoading = false;
-    });
-    final uid = context.read<AuthProvider>().currentUser?.uid;
-    if (uid != null && uid.isNotEmpty) {
-      await _refreshUserMileageData(uid);
-    }
+  Future<void> _refresh() async {
+    final vm = context.read<MileageHistoryProvider>();
+    await vm.pullFromCloud();
+    await vm.load();
   }
 
-  Future<void> _refreshUserMileageData(String uid) async {
+  /// 寫入紀錄；雲端失敗時本機已保存，以 [cloudFailedMessage] 提示。
+  /// 本機寫入成功回傳 true。
+  Future<bool> _save(MileageTrip trip, String cloudFailedMessage) async {
+    final l10n = context.l10n;
     try {
-      final railRecords = await _railRepository.load(uid);
-      final flightRecords = await _flightRepository.load(uid);
-      if (!mounted) return;
-      setState(() {
-        _records = _mergeRailRecords(_records, railRecords);
-        _flightRecords = flightRecords;
-      });
-    } catch (_) {
-      if (mounted) {
-        debugPrint('Failed to load cloud mileage data');
-      }
-    }
-  }
-
-  List<MileageRecord> _mergeRailRecords(
-      List<MileageRecord> localRecords, List<RailMileageRecord> cloudRecords) {
-    final merged = <String, MileageRecord>{};
-    for (final item in localRecords) {
-      merged[item.id] = item;
-    }
-    for (final item in cloudRecords) {
-      final legacy = _railMileageRecordToLegacy(item);
-      merged.putIfAbsent(legacy.id, () => legacy);
-    }
-    final list = merged.values.toList();
-    list.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    return list;
-  }
-
-  MileageRecord _railMileageRecordToLegacy(RailMileageRecord record) {
-    return MileageRecord(
-      id: record.id,
-      operator: record.operator == RailTrafficType.hsr
-          ? RailOperator.hsr
-          : RailOperator.tra,
-      origin: record.origin,
-      destination: record.destination,
-      trainNo: record.trainNo,
-      distanceKm: record.distanceKm,
-      rawQr: record.rawQr,
-      createdAt: record.createdAt,
-    );
-  }
-
-  RailMileageRecord _legacyToRailMileageRecord(MileageRecord record) {
-    return RailMileageRecord(
-      id: record.id,
-      operator: record.operator == RailOperator.hsr
-          ? RailTrafficType.hsr
-          : RailTrafficType.tra,
-      origin: record.origin,
-      destination: record.destination,
-      trainNo: record.trainNo,
-      distanceKm: record.distanceKm,
-      rawQr: record.rawQr,
-      createdAt: record.createdAt,
-    );
-  }
-
-  Future<void> _saveRecords() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(
-      _storageKey,
-      _records.map((record) => json.encode(record.toJson())).toList(),
-    );
-  }
-
-  Future<void> _saveRailToCloud(MileageRecord record) async {
-    final uid = context.read<AuthProvider>().currentUser?.uid;
-    if (uid == null || uid.isEmpty) return;
-    try {
-      await _railRepository.upsert(uid, _legacyToRailMileageRecord(record));
-    } catch (_) {
-      if (mounted) {
-        _showMessage(context.l10n.mileageCloudSyncFailed);
-      }
-    }
-  }
-
-  Future<void> _deleteRailFromCloud(String id) async {
-    final uid = context.read<AuthProvider>().currentUser?.uid;
-    if (uid == null || uid.isEmpty) return;
-    try {
-      await _railRepository.delete(uid, id);
-    } catch (_) {
-      debugPrint('Delete rail mileage from cloud failed');
+      await context.read<MileageHistoryProvider>().add(trip);
+      return true;
+    } on MileageCloudSyncException {
+      if (mounted) _showMessage(cloudFailedMessage, tone: AppTone.warning);
+      return true;
+    } on Exception {
+      if (mounted) _showMessage(l10n.mileageSaveFailed, tone: AppTone.danger);
+      return false;
     }
   }
 
@@ -270,37 +172,40 @@ class _MileagePageState extends State<MileagePage> {
 
     setState(() => _isSaving = true);
     try {
-      final distance = await _calculateMileage(
-        origin,
-        destination,
-        _selectedOperator,
-      );
-      final record = MileageRecord(
+      final double distance;
+      try {
+        distance =
+            await _calculateMileage(origin, destination, _selectedOperator);
+      } on Object catch (_) {
+        // 站名查無、後端失敗或座標格式錯誤都無法算出里程，不寫入紀錄。
+        if (mounted) _showMessage(context.l10n.mileageCalcFailed);
+        return;
+      }
+      if (!mounted) return;
+      final trip = MileageTrip(
         id: DateTime.now().microsecondsSinceEpoch.toString(),
-        operator: _selectedOperator,
+        kind: _selectedOperator,
         origin: origin,
         destination: destination,
-        trainNo: trainNo,
+        number: trainNo,
         distanceKm: distance,
         rawQr: _rawController.text.trim(),
-        createdAt: travelTime,
+        travelledAt: travelTime,
+        createdAt: DateTime.now(),
       );
+      final l10n = context.l10n;
+      final saved = await _save(trip, l10n.mileageCloudSyncFailed);
+      if (!saved || !mounted) return;
       setState(() {
-        _records = [record, ..._records];
         _originController.clear();
         _destinationController.clear();
         _trainNoController.clear();
         _timeController.text = _dateFormat.format(DateTime.now());
         _rawController.clear();
       });
-      await _saveRecords();
-      await _saveRailToCloud(record);
-      if (!mounted) return;
-      _showMessage(context.l10n
-          .mileageAdded(TransitFormat.distance(context, distance * 1000)));
-    } catch (error) {
-      if (!mounted) return;
-      _showMessage(context.l10n.mileageCalcFailed);
+      _showMessage(
+          l10n.mileageAdded(TransitFormat.distance(context, distance * 1000)),
+          tone: AppTone.success);
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }
@@ -327,26 +232,24 @@ class _MileagePageState extends State<MileagePage> {
       return;
     }
 
-    final uid = context.read<AuthProvider>().currentUser?.uid;
-    if (uid == null || uid.isEmpty) {
-      _showMessage(context.l10n.mileageSignInRequired);
-      return;
-    }
-
-    final record = FlightMileageRecord(
+    final trip = MileageTrip(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
-      airline: airline,
-      flightNo: flightNo,
-      departureAirport: departure,
-      arrivalAirport: arrival,
-      travelDate: DateTime.tryParse(dateText) ?? DateTime.now(),
+      kind: MileageKind.flight,
+      origin: departure,
+      destination: arrival,
+      carrier: airline,
+      number: flightNo,
       distanceKm: double.parse(distanceText),
       note: _flightNoteController.text.trim(),
+      travelledAt: _dateOnlyFormat.tryParse(dateText) ?? DateTime.now(),
       createdAt: DateTime.now(),
     );
 
+    // 未登入也先存在裝置上；登入後才同步雲端。
+    final l10n = context.l10n;
+    final saved = await _save(trip, l10n.mileageFlightSyncFailed);
+    if (!saved || !mounted) return;
     setState(() {
-      _flightRecords = [record, ..._flightRecords];
       _flightAirlineController.clear();
       _flightNoController.clear();
       _flightDepartureController.clear();
@@ -355,23 +258,15 @@ class _MileagePageState extends State<MileagePage> {
       _flightNoteController.clear();
       _flightDateController.text = _dateOnlyFormat.format(DateTime.now());
     });
-
-    try {
-      await _flightRepository.upsert(uid, record);
-      if (!mounted) return;
-      _showMessage(context.l10n.mileageFlightAdded);
-    } catch (_) {
-      if (!mounted) return;
-      _showMessage(context.l10n.mileageFlightSyncFailed);
-    }
+    _showMessage(l10n.mileageFlightAdded, tone: AppTone.success);
   }
 
   Future<double> _calculateMileage(
     String origin,
     String destination,
-    RailOperator operator,
+    MileageKind operator,
   ) async {
-    final operatorCode = operator == RailOperator.hsr ? 'hsr' : 'tra';
+    final operatorCode = operator == MileageKind.hsr ? 'hsr' : 'tra';
     final originStation = await _findStation(operatorCode, origin);
     final destinationStation = await _findStation(operatorCode, destination);
 
@@ -379,7 +274,7 @@ class _MileagePageState extends State<MileagePage> {
       throw StateError('Station not found');
     }
 
-    if (operator == RailOperator.hsr) {
+    if (operator == MileageKind.hsr) {
       final hsrMileage = {
         '南港': 0.0,
         '台北': 9.2,
@@ -452,7 +347,10 @@ class _MileagePageState extends State<MileagePage> {
     if (q.isEmpty) return null;
     return BackendClient.instance.getRowOrNull(
       'api/rail/stations/find',
-      query: {'operator': operatorCode, 'q': q.length > 50 ? q.substring(0, 50) : q},
+      query: {
+        'operator': operatorCode,
+        'q': q.length > 50 ? q.substring(0, 50) : q
+      },
     );
   }
 
@@ -478,60 +376,49 @@ class _MileagePageState extends State<MileagePage> {
 
   double _degreeToRadian(double degree) => degree * pi / 180;
 
-  Future<void> _deleteRecord(MileageRecord record) async {
-    setState(() {
-      _records = _records.where((item) => item.id != record.id).toList();
-    });
-    await _saveRecords();
-    await _deleteRailFromCloud(record.id);
+  void _showMessage(String message, {AppTone tone = AppTone.neutral}) {
+    showAppSnackBar(context, message: message, tone: tone);
   }
 
-  Future<void> _deleteFlightRecord(FlightMileageRecord record) async {
-    setState(() {
-      _flightRecords =
-          _flightRecords.where((item) => item.id != record.id).toList();
-    });
-    final uid = context.read<AuthProvider>().currentUser?.uid;
-    if (uid != null && uid.isNotEmpty) {
-      await _flightRepository.delete(uid, record.id);
-    }
-  }
-
-  void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
+  void _openHistory() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const MileageHistoryPage()),
     );
   }
 
-  double get _totalMileage =>
-      _records.fold<double>(0, (sum, record) => sum + record.distanceKm);
-
-  double get _totalFlightMileage =>
-      _flightRecords.fold<double>(0, (sum, record) => sum + record.distanceKm);
-
-  double _operatorMileage(RailOperator operator) => _records
-      .where((record) => record.operator == operator)
-      .fold(0, (sum, record) => sum + record.distanceKm);
-
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<MileageHistoryProvider>();
+    final state = vm.records;
+    final trips = state.data;
     return Scaffold(
       backgroundColor: _surfaceColor,
       appBar: AppCustomBar(
         title: context.l10n.mileageTitle,
+        actions: [
+          AppIconButton(
+            icon: Icons.history_rounded,
+            tooltip: context.l10n.mileageHistoryOpen,
+            onPressed: _openHistory,
+          ),
+        ],
       ),
-      body: _isLoading
-          ? const AppPageLoading()
+      body: trips == null
+          ? (state.hasError
+              ? AppErrorView(error: state.error!, onRetry: vm.load)
+              : const AppPageLoading())
           : RefreshIndicator(
-              onRefresh: _loadRecords,
+              onRefresh: _refresh,
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  _buildSummary(),
+                  if (state.hasError) ...[
+                    AppErrorView(
+                        error: state.error!, onRetry: vm.load, compact: true),
+                    const SizedBox(height: 16),
+                  ],
+                  _buildSummary(MileageSummary.of(trips)),
                   const SizedBox(height: 16),
                   _buildTabSwitcher(),
                   const SizedBox(height: 16),
@@ -539,16 +426,14 @@ class _MileagePageState extends State<MileagePage> {
                       ? _buildInputPanel()
                       : _buildFlightInputPanel(),
                   const SizedBox(height: 16),
-                  _selectedTab == MileageTab.rail
-                      ? _buildRecordList()
-                      : _buildFlightRecordList(),
+                  _buildRecentList(vm, trips),
                 ],
               ),
             ),
     );
   }
 
-  Widget _buildSummary() {
+  Widget _buildSummary(MileageSummary summary) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -574,7 +459,7 @@ class _MileagePageState extends State<MileagePage> {
           ),
           const SizedBox(height: 8),
           Text(
-            '${_totalMileage.toStringAsFixed(1)} km',
+            '${summary.totalKm.toStringAsFixed(1)} km',
             style: TextStyle(
               color: _textPrimary,
               fontSize: 34,
@@ -587,7 +472,7 @@ class _MileagePageState extends State<MileagePage> {
               Expanded(
                 child: _buildStatChip(
                   context.l10n.transportTra,
-                  _operatorMileage(RailOperator.tra),
+                  summary.byKind[MileageKind.tra]!,
                   _traColor,
                 ),
               ),
@@ -595,7 +480,7 @@ class _MileagePageState extends State<MileagePage> {
               Expanded(
                 child: _buildStatChip(
                   context.l10n.transportThsr,
-                  _operatorMileage(RailOperator.hsr),
+                  summary.byKind[MileageKind.hsr]!,
                   _hsrColor,
                 ),
               ),
@@ -603,7 +488,7 @@ class _MileagePageState extends State<MileagePage> {
               Expanded(
                 child: _buildStatChip(
                   context.l10n.transportAviation,
-                  _totalFlightMileage,
+                  summary.byKind[MileageKind.flight]!,
                   _flightColor,
                 ),
               ),
@@ -668,15 +553,15 @@ class _MileagePageState extends State<MileagePage> {
       ),
       child: Column(
         children: [
-          SegmentedButton<RailOperator>(
+          SegmentedButton<MileageKind>(
             segments: [
               ButtonSegment(
-                value: RailOperator.tra,
+                value: MileageKind.tra,
                 label: Text(context.l10n.transportTra),
                 icon: Icon(Icons.train_rounded),
               ),
               ButtonSegment(
-                value: RailOperator.hsr,
+                value: MileageKind.hsr,
                 label: Text(context.l10n.transportThsr),
                 icon: Icon(Icons.train_outlined),
               ),
@@ -863,120 +748,51 @@ class _MileagePageState extends State<MileagePage> {
     );
   }
 
-  Widget _buildRecordList() {
-    if (_records.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 32),
-        child: Center(
-          child: Text(context.l10n.mileageNoRailRecords),
-        ),
+  /// 目前分頁（鐵道／航空）最近幾筆紀錄；全部紀錄到歷史查詢頁瀏覽。
+  Widget _buildRecentList(MileageHistoryProvider vm, List<MileageTrip> all) {
+    final l10n = context.l10n;
+    final rail = _selectedTab == MileageTab.rail;
+    final trips = [
+      for (final t in all)
+        if (t.kind.isRail == rail) t,
+    ];
+    if (trips.isEmpty) {
+      return AppEmptyState(
+        icon: rail ? Icons.train_rounded : Icons.flight_takeoff_rounded,
+        message: rail ? l10n.mileageNoRailRecords : l10n.mileageNoFlightRecords,
       );
     }
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          context.l10n.mileageRailRecords,
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+        AppSectionHeader(
+          title: rail ? l10n.mileageRailRecords : l10n.mileageFlightRecords,
+          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
         ),
-        const SizedBox(height: 8),
-        ..._records.map((record) => _buildRecordTile(record)),
+        AppCard(
+          padding: EdgeInsets.zero,
+          child: Column(
+            children: [
+              for (final t in trips.take(_recentLimit))
+                MileageTripTile(
+                  key: ValueKey('mileage-recent-${t.id}'),
+                  trip: t,
+                  onTap: vm.busy ? null : () => openMileageTrip(context, vm, t),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: AppButton(
+            label: l10n.mileageHistoryViewAll(all.length),
+            icon: Icons.history_rounded,
+            variant: AppButtonVariant.text,
+            onPressed: _openHistory,
+          ),
+        ),
       ],
-    );
-  }
-
-  Widget _buildFlightRecordList() {
-    if (_flightRecords.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 32),
-        child: Center(
-          child: Text(context.l10n.mileageNoFlightRecords),
-        ),
-      );
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          context.l10n.mileageFlightRecords,
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 8),
-        ..._flightRecords.map((record) => _buildFlightRecordTile(record)),
-      ],
-    );
-  }
-
-  Widget _buildRecordTile(MileageRecord record) {
-    final color = record.operator == RailOperator.hsr ? _hsrColor : _traColor;
-    return Dismissible(
-      key: ValueKey(record.id),
-      direction: DismissDirection.endToStart,
-      background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 20),
-        color: Theme.of(context).colorScheme.error,
-        child: Icon(Icons.delete_rounded,
-            color: Theme.of(context).colorScheme.onError),
-      ),
-      onDismissed: (_) => _deleteRecord(record),
-      child: Card(
-        elevation: 0,
-        margin: const EdgeInsets.only(bottom: 8),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        child: ListTile(
-          leading: CircleAvatar(
-            backgroundColor: color.withOpacity(0.12),
-            foregroundColor: color,
-            child: Icon(record.operator == RailOperator.hsr
-                ? Icons.train_outlined
-                : Icons.train_rounded),
-          ),
-          title: Text('${record.origin} → ${record.destination}'),
-          subtitle: Text(
-            '${record.operator == RailOperator.tra ? context.l10n.transportTra : context.l10n.transportThsr}${record.trainNo.isEmpty ? '' : ' · ${record.trainNo}'} · ${_dateFormat.format(record.createdAt)}',
-          ),
-          trailing: Text(
-            '${record.distanceKm.toStringAsFixed(1)} km',
-            style: const TextStyle(fontWeight: FontWeight.w700),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFlightRecordTile(FlightMileageRecord record) {
-    return Dismissible(
-      key: ValueKey(record.id),
-      direction: DismissDirection.endToStart,
-      background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 20),
-        color: Theme.of(context).colorScheme.error,
-        child: Icon(Icons.delete_rounded,
-            color: Theme.of(context).colorScheme.onError),
-      ),
-      onDismissed: (_) => _deleteFlightRecord(record),
-      child: Card(
-        elevation: 0,
-        margin: const EdgeInsets.only(bottom: 8),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        child: ListTile(
-          leading: CircleAvatar(
-            backgroundColor: _flightColor.withOpacity(0.12),
-            foregroundColor: _flightColor,
-            child: const Icon(Icons.flight_takeoff_rounded),
-          ),
-          title: Text('${record.airline} ${record.flightNo}'),
-          subtitle: Text(
-            '${record.departureAirport} → ${record.arrivalAirport} · ${_dateOnlyFormat.format(record.travelDate)}${record.note.isEmpty ? '' : ' · ${record.note}'}',
-          ),
-          trailing: Text(
-            '${record.distanceKm.toStringAsFixed(1)} km',
-            style: const TextStyle(fontWeight: FontWeight.w700),
-          ),
-        ),
-      ),
     );
   }
 }
@@ -1072,22 +888,22 @@ class RailQrParser {
     );
   }
 
-  static RailOperator? _detectOperator(String value) {
+  static MileageKind? _detectOperator(String value) {
     final lowerValue = value.toLowerCase();
     if (lowerValue.contains('thsr') || value.contains('高鐵')) {
-      return RailOperator.hsr;
+      return MileageKind.hsr;
     }
     if (lowerValue.contains('tra') ||
         value.contains('台鐵') ||
         value.contains('臺鐵')) {
-      return RailOperator.tra;
+      return MileageKind.tra;
     }
     return null;
   }
 }
 
 class ParsedRailQr {
-  final RailOperator? operator;
+  final MileageKind? operator;
   final String? origin;
   final String? destination;
   final String? trainNo;
@@ -1100,68 +916,9 @@ class ParsedRailQr {
   });
 }
 
-class MileageRecord {
-  final String id;
-  final RailOperator operator;
-  final String origin;
-  final String destination;
-  final String trainNo;
-  final double distanceKm;
-  final String rawQr;
-  final DateTime createdAt;
-
-  MileageRecord({
-    required this.id,
-    required this.operator,
-    required this.origin,
-    required this.destination,
-    required this.trainNo,
-    required this.distanceKm,
-    required this.rawQr,
-    required this.createdAt,
-  });
-
-  factory MileageRecord.fromJson(Map<String, dynamic> json) {
-    return MileageRecord(
-      id: json['id'],
-      operator: RailOperator.values.firstWhere(
-        (item) => item.name == json['operator'],
-        orElse: () => RailOperator.tra,
-      ),
-      origin: json['origin'],
-      destination: json['destination'],
-      trainNo: json['trainNo'] ?? '',
-      distanceKm: (json['distanceKm'] as num).toDouble(),
-      rawQr: json['rawQr'] ?? '',
-      createdAt: DateTime.parse(json['createdAt']),
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'operator': operator.name,
-      'origin': origin,
-      'destination': destination,
-      'trainNo': trainNo,
-      'distanceKm': distanceKm,
-      'rawQr': rawQr,
-      'createdAt': createdAt.toIso8601String(),
-    };
-  }
-}
-
 class _StationPosition {
   final double latitude;
   final double longitude;
 
   _StationPosition(this.latitude, this.longitude);
-}
-
-enum RailOperator {
-  tra('台鐵'),
-  hsr('高鐵');
-
-  final String label;
-  const RailOperator(this.label);
 }

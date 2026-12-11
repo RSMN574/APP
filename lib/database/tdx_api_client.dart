@@ -144,7 +144,7 @@ class TdxApiClient {
 
       // 失敗一律拋出（訊息格式供 AppErrorHandler 解析狀態碼，例如 429 → rateLimited）。
       // 不帶回應內容與網址，避免出現在日誌或畫面。
-      throw HttpException('TDX API error: ${response.statusCode}');
+      throw TdxHttpException(response.statusCode);
     }
   }
 
@@ -195,4 +195,13 @@ class TdxApiClient {
       throw TimeoutException('TDX request timed out after $_timeout');
     }
   }
+}
+
+/// TDX（經後端代理）回傳非 200。訊息格式維持 `TDX API error: <code>`
+/// （AppErrorHandler 依此解析狀態碼），另外提供 [statusCode] 讓呼叫端精準判斷，
+/// 例如「此縣市未提供資料」的 400。
+class TdxHttpException extends HttpException {
+  const TdxHttpException(this.statusCode) : super('TDX API error: $statusCode');
+
+  final int statusCode;
 }

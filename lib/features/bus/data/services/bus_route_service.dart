@@ -1,3 +1,4 @@
+import 'package:com.rsmn574.app/core/city/taiwan_city.dart';
 import 'dart:convert';
 import 'dart:math';
 
@@ -15,15 +16,8 @@ class BusRouteService {
   const BusRouteService();
 
   /// 公車模組支援的城市 id 白名單（用於表名防護）。
-  static const Set<String> allowedCityIds = {
-    'Taichung',
-    'Taipei',
-    'NewTaipei',
-    'Taoyuan',
-    'Tainan',
-    'Kaohsiung',
-    'Keelung',
-    'Hsinchu',
+  static final Set<String> allowedCityIds = {
+    for (final c in TaiwanCity.supporting(CityTransportType.bus)) c.tdxCityName,
     'InterCity',
   };
 

@@ -1,0 +1,31 @@
+00:00 +0: loading C:/untitled/test/design_system/adoption_batch32_test.dart
+00:00 +0: SeatStatusBadge → AppBadge hasSeat=true loading=false
+00:00 +1: SeatStatusBadge → AppBadge hasSeat=false loading=false
+00:00 +2: SeatStatusBadge → AppBadge hasSeat=null loading=false
+00:00 +3: SeatStatusBadge → AppBadge hasSeat=null loading=true
+00:00 +4: AuthErrorBanner → AppBanner(danger) with live region
+00:00 +5: StationDetailPage connector cards → AppExpansionTile 320dp zh_Hant_TW ×1.3: status badge, expand
+00:01 +6: StationDetailPage connector cards → AppExpansionTile 320dp en ×1.3: status badge, expand
+00:01 +7: StationDetailPage connector cards → AppExpansionTile 360dp zh_Hant_TW ×1.3: status badge, expand
+00:01 +8: StationDetailPage connector cards → AppExpansionTile 360dp en ×1.3: status badge, expand
+00:01 +9: StationDetailPage connector cards → AppExpansionTile dark theme renders without exceptions
+00:01 +10: AppExpansionTile titleBadge wraps instead of overflowing
+00:01 +11: Main navigation → AppNavigationBar 4 labelled tabs switch pages (reduceMotion: false)
+[replace] city=Taichung in=3
+[replace] after insert db_count=3
+[LIFECYCLE] route changed timestamp=2026-12-08T22:09:18.236261 event=0 lifecycle=resumed splash=false route=/ provider=unknown api=idle gps=unknown route=/
+[LIFECYCLE] startup load started timestamp=2026-12-08T22:09:18.241297 event=0 lifecycle=resumed splash=false route=/ provider=startup_loading api=idle gps=unknown
+[LIFECYCLE] splash waiting timestamp=2026-12-08T22:09:18.243292 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown
+[LIFECYCLE] startup onboarding resolved timestamp=2026-12-08T22:09:18.304919 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown showOnboarding=false
+[LIFECYCLE] startup load completed timestamp=2026-12-08T22:09:18.304919 event=0 lifecycle=resumed splash=true route=/ provider=startup_ready api=idle gps=unknown
+[LIFECYCLE] splash hidden timestamp=2026-12-08T22:09:18.305909 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown
+[rail_station] tra synced: 3
+[rail_station] hsr synced: 3
+00:02 +12: Main navigation → AppNavigationBar 4 labelled tabs switch pages (reduceMotion: true)
+[LIFECYCLE] route changed timestamp=2026-12-08T22:09:19.451589 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success route=/
+[LIFECYCLE] startup load started timestamp=2026-12-08T22:09:19.453581 event=0 lifecycle=resumed splash=false route=/ provider=startup_loading api=idle gps=success
+[LIFECYCLE] splash waiting timestamp=2026-12-08T22:09:19.455611 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=success
+[LIFECYCLE] startup onboarding resolved timestamp=2026-12-08T22:09:19.466620 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=success showOnboarding=false
+[LIFECYCLE] startup load completed timestamp=2026-12-08T22:09:19.466620 event=0 lifecycle=resumed splash=true route=/ provider=startup_ready api=idle gps=success
+[LIFECYCLE] splash hidden timestamp=2026-12-08T22:09:19.466620 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=success
+00:03 +13: All tests passed!

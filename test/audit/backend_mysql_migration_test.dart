@@ -102,12 +102,14 @@ void main() {
       final near =
           await runNetworkIsolated(() => getNearTrainStation(24.14, 120.68));
       expect((near.first as Map)['StationID'], '3300');
-      // train_page 以 [0]=設施、[1]=車站 讀取：順序必須與原本 MySQL 串接相同。
+      // 後端 facility 是巢狀形狀（StationName 物件），不是舊 MySQL 的 StationNameZh_tw。
       final facility =
           await runNetworkIsolated(() => fetchTrainStationFacility('1000'));
-      expect(facility, hasLength(2));
-      expect(facility[0]['StationNameZh_tw'], '臺北');
-      expect(facility[1]['StationClass'], '0');
+      expect(facility!.name(isEnglish: false), '臺北');
+      expect(facility.stationClass, '0');
+      expect(facility.maps, isNotEmpty);
+      expect(await runNetworkIsolated(() => fetchTrainStationFacility('9999')),
+          isNull);
     });
 
     test('YouBike stations', () async {

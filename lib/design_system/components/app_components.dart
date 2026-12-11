@@ -231,7 +231,14 @@ class AppSearchField extends StatelessWidget {
   }
 }
 
-/// 統一 Dialog（取代不受 Theme 控制的 quickalert）。
+/// 統一 Dialog（取代不受 Theme 控制的 quickalert 與各頁自製 AlertDialog）。
+///
+/// - 回傳 `true`＝確認、`false`＝取消、`null`＝點外面或返回鍵關閉。
+/// - [showCancel]：是否顯示取消鈕；預設只要給了 [confirmLabel] 或 [cancelLabel]
+///   就顯示（相容既有呼叫）。純說明對話框（只有「關閉」）傳 `false`。
+/// - [destructive]：確認鈕用 error 色（刪除帳號、清除資料、重設）。
+/// - [icon]：標題上方的圖示（Material 3 `AlertDialog.icon`）。
+/// - [iconColor]：圖示顏色（例如天氣警特報等級色）；破壞性時一律 error 色。
 Future<bool?> showAppDialog(
   BuildContext context, {
   required String title,
@@ -240,16 +247,23 @@ Future<bool?> showAppDialog(
   String? confirmLabel,
   String? cancelLabel,
   bool destructive = false,
+  IconData? icon,
+  Color? iconColor,
+  bool? showCancel,
 }) {
   final scheme = Theme.of(context).colorScheme;
   final l10n = MaterialLocalizations.of(context);
+  final withCancel =
+      showCancel ?? (cancelLabel != null || confirmLabel != null);
   return showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
+      icon: icon == null ? null : Icon(icon),
+      iconColor: destructive ? scheme.error : iconColor,
       title: Text(title),
       content: content ?? (message == null ? null : Text(message)),
       actions: [
-        if (cancelLabel != null || confirmLabel != null)
+        if (withCancel)
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
             child: Text(cancelLabel ?? l10n.cancelButtonLabel),

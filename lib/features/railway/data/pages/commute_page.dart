@@ -18,6 +18,9 @@ import 'package:com.rsmn574.app/models/bus_route.dart';
 import 'package:com.rsmn574.app/const/app_colors.dart';
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
 import 'package:com.rsmn574.app/const/transit_brand_colors.dart';
+import 'package:com.rsmn574.app/const/app_design_tokens.dart';
+import 'package:com.rsmn574.app/design_system/components/app_navigation.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart';
 
 // 定義品牌色（保留品牌識別）
 // 業者識別色統一由 TransitBrandColors 管理。
@@ -30,15 +33,25 @@ class Commute extends StatefulWidget {
   _CommuteState createState() => _CommuteState();
 }
 
-class _CommuteState extends State<Commute> {
-  int _currentIndex = 0;
+class _CommuteState extends State<Commute> with SingleTickerProviderStateMixin {
   final PageController _pageController = PageController();
+
+  /// 頂部「通勤／旅行」分頁（設計系統 AppTabBar），與 PageView 雙向同步。
+  late final TabController _tabController =
+      TabController(length: 2, vsync: this);
   List<Map<String, dynamic>> scheduleData = [];
 
   @override
   void initState() {
     super.initState();
     fetchScheduleData();
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    _pageController.dispose();
+    super.dispose();
   }
 
   Future<void> scheduleTodayReminders() async {
@@ -157,9 +170,7 @@ class _CommuteState extends State<Commute> {
             ),
             const SizedBox(height: 20),
             ElevatedButton.icon(
-              onPressed: () {
-                // TODO: 這裡加入導向新增行程的邏輯
-              },
+              onPressed: _showAddTripSources,
               icon: const Icon(Icons.add),
               label: Text(AppLocalizations.of(context)!.text_39),
               style: ElevatedButton.styleFrom(
@@ -176,343 +187,45 @@ class _CommuteState extends State<Commute> {
     );
   }
 
-  Future<void> _dialogBuilder(BuildContext context, Map<String, dynamic> data) {
-    final colors = context.appColors;
-    return showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AnimatedOpacity(
-          opacity: 1.0,
-          duration: const Duration(milliseconds: 300),
-          child: Dialog(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-            ),
-            elevation: 8,
-            backgroundColor: colors.cardBackground,
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 400),
-              curve: Curves.easeOutQuint,
-              padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 20),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [colors.cardBackground, colors.mutedBackground],
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: colors.shadow,
-                    blurRadius: 15,
-                    spreadRadius: 2,
-                  ),
-                ],
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  TweenAnimationBuilder(
-                    tween: Tween<double>(begin: 0.8, end: 1.0),
-                    duration: const Duration(milliseconds: 500),
-                    curve: Curves.elasticOut,
-                    builder: (context, double value, child) {
-                      return Transform.scale(
-                        scale: value,
-                        child: child,
-                      );
-                    },
-                    child: Text(
-                      AppLocalizations.of(context)!.text_40,
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                        color: colors.info,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 500),
-                    curve: Curves.easeOutQuad,
-                    decoration: BoxDecoration(
-                      color: colors.cardBackground,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: colors.shadow,
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      children: [
-                        _buildDialogOption(
-                            context,
-                            Icons.info_outline_rounded,
-                            AppLocalizations.of(context)!.text_41,
-                            "info",
-                            data),
-                        Divider(
-                          height: 1,
-                          thickness: 0.5,
-                          indent: 16,
-                          endIndent: 16,
-                          color: colors.divider,
-                        ),
-                        _buildDialogOption(context, Icons.edit_outlined,
-                            AppLocalizations.of(context)!.text_42, "edit"),
-                        Divider(
-                          height: 1,
-                          thickness: 0.5,
-                          indent: 16,
-                          endIndent: 16,
-                          color: colors.divider,
-                        ),
-                        _buildDialogOption(
-                            context,
-                            Icons.delete_outline_rounded,
-                            AppLocalizations.of(context)!.text_43,
-                            "remove",
-                            data),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  TweenAnimationBuilder(
-                    tween: Tween<double>(begin: 0.0, end: 1.0),
-                    duration: const Duration(milliseconds: 400),
-                    curve: Curves.easeInOut,
-                    builder: (context, double value, child) {
-                      return Opacity(
-                        opacity: value,
-                        child: Transform.translate(
-                          offset: Offset(0, 20 * (1 - value)),
-                          child: child,
-                        ),
-                      );
-                    },
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () => Navigator.of(context).pop(),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: colors.info,
-                          foregroundColor: AppColors.onColor(colors.info),
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          elevation: 2,
-                        ),
-                        child: Text(
-                          AppLocalizations.of(context)!.text_44,
-                          style: TextStyle(
-                            color: AppColors.onColor(colors.info),
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildDialogOption(
-      BuildContext context, IconData icon, String title, String id,
-      [Map<String, dynamic>? other]) {
-    final colors = context.appColors;
-    return InkWell(
-      onTap: () async {
-        if (id == "remove") {
-          final schedule = ScheduleModel(
-            type: other?['type'],
-            id: other?['id'],
-            route: other?['Route'],
-          );
-
-          final result =
-              await context.read<RailwayProvider>().removeSchedule(schedule);
-
-          if (result == -1) {
-            ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(AppLocalizations.of(context)!.text_45)));
-          } else if (result == 100) {
-            fetchScheduleData();
-            ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(AppLocalizations.of(context)!.text_46)));
-          } else {
-            ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(AppLocalizations.of(context)!.text_47)));
-          }
-
-          await removeReminder(other!['Route'].toString());
-          Navigator.pop(context);
-        } else if (id == "info") {
-          showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              final dialogColors = context.appColors;
-              return AnimatedOpacity(
-                opacity: 1.0,
-                duration: const Duration(milliseconds: 300),
-                child: Dialog(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  elevation: 8,
-                  backgroundColor: dialogColors.cardBackground,
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 400),
-                    curve: Curves.easeOutQuint,
-                    padding: const EdgeInsets.symmetric(
-                        vertical: 24, horizontal: 20),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          dialogColors.cardBackground,
-                          dialogColors.mutedBackground,
-                        ],
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: dialogColors.shadow,
-                          blurRadius: 15,
-                          spreadRadius: 2,
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        TweenAnimationBuilder(
-                          tween: Tween<double>(begin: 0.8, end: 1.0),
-                          duration: const Duration(milliseconds: 500),
-                          curve: Curves.elasticOut,
-                          builder: (context, double value, child) {
-                            return Transform.scale(
-                              scale: value,
-                              child: child,
-                            );
-                          },
-                          child: Text(
-                            AppLocalizations.of(context)!.text_48,
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                              color: dialogColors.info,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        TweenAnimationBuilder(
-                          tween: Tween<double>(begin: 0.0, end: 1.0),
-                          duration: const Duration(milliseconds: 500),
-                          curve: Curves.easeOutQuad,
-                          builder: (context, double value, child) {
-                            return Opacity(
-                              opacity: value,
-                              child: Transform.translate(
-                                offset: Offset(0, 20 * (1 - value)),
-                                child: child,
-                              ),
-                            );
-                          },
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              _buildInfoRow(
-                                  AppLocalizations.of(context)!.text_49,
-                                  other?['StartingStopName'] ?? ''),
-                              const SizedBox(height: 12),
-                              _buildInfoRow(
-                                  AppLocalizations.of(context)!.text_50,
-                                  other?['FinalStopName'] ?? ''),
-                              const SizedBox(height: 12),
-                              _buildInfoRow(
-                                  AppLocalizations.of(context)!.text_51,
-                                  other?['UserStartingStopName'] ?? ''),
-                              const SizedBox(height: 12),
-                              _buildInfoRow(
-                                  AppLocalizations.of(context)!.text_52,
-                                  other?['UserDestinationStopName'] ?? ''),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 24),
-                        TweenAnimationBuilder(
-                          tween: Tween<double>(begin: 0.0, end: 1.0),
-                          duration: const Duration(milliseconds: 400),
-                          curve: Curves.easeInOut,
-                          builder: (context, double value, child) {
-                            return Opacity(
-                              opacity: value,
-                              child: Transform.translate(
-                                offset: Offset(0, 20 * (1 - value)),
-                                child: child,
-                              ),
-                            );
-                          },
-                          child: SizedBox(
-                            width: double.infinity,
-                            child: ElevatedButton(
-                              onPressed: () => Navigator.of(context).pop(),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: dialogColors.info,
-                                foregroundColor:
-                                    AppColors.onColor(dialogColors.info),
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 14),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                elevation: 2,
-                              ),
-                              child: Text(
-                                AppLocalizations.of(context)!.text_44,
-                                style: TextStyle(
-                                  color: AppColors.onColor(dialogColors.info),
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
-          );
-        }
-      },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Row(
+  /// 「新增行程」：行程是在臺鐵／高鐵查詢結果的車次上按「加入行程」存入，
+  /// 這裡讓使用者選擇要到哪個查詢頁（AUD-01：原本按鈕沒有任何作用）。
+  Future<void> _showAddTripSources() {
+    final l10n = context.l10n;
+    return showAppBottomSheet<void>(
+      context,
+      builder: (sheetContext) => SingleChildScrollView(
+        padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Icon(icon, color: colors.info),
-            const SizedBox(width: 10),
-            Flexible(
+            AppSectionHeader(title: l10n.commuteAddTripSheetTitle),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.sm),
               child: Text(
-                title,
-                style: TextStyle(fontSize: 18, color: colors.textPrimary),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                l10n.commuteAddTripSheetHint,
+                style: Theme.of(sheetContext)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(color: sheetContext.appColors.textSecondary),
               ),
+            ),
+            AppListTile(
+              leadingIcon: Icons.train_rounded,
+              title: l10n.commuteAddTripFromTra,
+              onTap: () {
+                Navigator.pop(sheetContext);
+                Navigator.pushNamed(context, 'train');
+              },
+            ),
+            AppListTile(
+              leadingIcon: Icons.directions_railway_filled_rounded,
+              title: l10n.commuteAddTripFromThsr,
+              onTap: () {
+                Navigator.pop(sheetContext);
+                Navigator.pushNamed(context, 'HSR');
+              },
             ),
           ],
         ),
@@ -520,27 +233,88 @@ class _CommuteState extends State<Commute> {
     );
   }
 
-  Widget _buildInfoRow(String label, String value) {
-    final colors = context.appColors;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-            color: colors.textSecondary,
-          ),
+  /// 長按行程卡的選項：原本是自製動畫對話框（彈跳縮放、漸層底、寫死圓角 20、
+  /// 字級 22），改為設計系統底部面板＋列表列。原本的「編輯行程」選項沒有任何作用
+  /// （點擊不做事），已移除；座位號碼仍由卡片上的座位徽章編輯。
+  Future<void> _dialogBuilder(BuildContext context, Map<String, dynamic> data) {
+    final l10n = AppLocalizations.of(context)!;
+    return showAppBottomSheet<void>(
+      context,
+      builder: (sheetContext) => SingleChildScrollView(
+        padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AppSectionHeader(title: l10n.text_40),
+            AppListTile(
+              leadingIcon: Icons.info_outline_rounded,
+              title: l10n.text_41,
+              onTap: () {
+                Navigator.pop(sheetContext);
+                _showScheduleInfo(data);
+              },
+            ),
+            AppListTile(
+              leadingIcon: Icons.delete_outline_rounded,
+              iconTone: AppIconTone.danger,
+              title: l10n.text_43,
+              showChevron: false,
+              onTap: () {
+                Navigator.pop(sheetContext);
+                _removeSchedule(data);
+              },
+            ),
+          ],
         ),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 14,
-            color: colors.textPrimary,
-          ),
-        ),
-      ],
+      ),
+    );
+  }
+
+  Future<void> _removeSchedule(Map<String, dynamic> data) async {
+    final l10n = AppLocalizations.of(context)!;
+    final schedule = ScheduleModel(
+      type: data['type'],
+      id: data['id'],
+      route: data['Route'],
+    );
+    final result =
+        await context.read<RailwayProvider>().removeSchedule(schedule);
+    if (!mounted) return;
+    if (result == 100) {
+      fetchScheduleData();
+      showAppSnackBar(context, message: l10n.text_46, tone: AppTone.success);
+    } else {
+      showAppSnackBar(
+        context,
+        message: result == -1 ? l10n.text_45 : l10n.text_47,
+        tone: AppTone.danger,
+      );
+    }
+    await removeReminder(data['Route'].toString());
+  }
+
+  void _showScheduleInfo(Map<String, dynamic> data) {
+    final l10n = AppLocalizations.of(context)!;
+    String field(String key) => '${data[key] ?? ''}';
+    showAppDialog(
+      context,
+      icon: Icons.route_rounded,
+      title: l10n.text_48,
+      confirmLabel: l10n.text_44,
+      showCancel: false,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AppKeyValueRow(label: l10n.text_49, value: field('StartingStopName')),
+          AppKeyValueRow(label: l10n.text_50, value: field('FinalStopName')),
+          AppKeyValueRow(
+              label: l10n.text_51, value: field('UserStartingStopName')),
+          AppKeyValueRow(
+              label: l10n.text_52, value: field('UserDestinationStopName')),
+        ],
+      ),
     );
   }
 
@@ -578,8 +352,11 @@ class _CommuteState extends State<Commute> {
                   // 路線資料來自 MySQL：連線失敗時提示，不讓點擊變成未處理例外。
                   debugPrint('[Commute] getBusRouteWithId failed: $e');
                   if (!context.mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(context.l10n.text_108)));
+                  showAppSnackBar(
+                    context,
+                    message: context.l10n.text_108,
+                    tone: AppTone.danger,
+                  );
                   return;
                 }
                 if (!context.mounted) return;
@@ -728,157 +505,47 @@ class _CommuteState extends State<Commute> {
     );
   }
 
-  void _editSeatNumber(BuildContext context, TextEditingController controller,
-      Map<String, dynamic> data, String type) {
-    final colors = context.appColors;
-    showDialog(
-      context: context,
-      builder: (context) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          elevation: 8,
-          backgroundColor: colors.cardBackground,
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 20),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [colors.cardBackground, colors.mutedBackground],
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: colors.shadow,
-                  blurRadius: 15,
-                  spreadRadius: 2,
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  AppLocalizations.of(context)!.text_59,
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: colors.info,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                TextField(
-                  controller: controller,
-                  maxLength: 10,
-                  style: TextStyle(color: colors.textPrimary),
-                  decoration: InputDecoration(
-                    hintText: AppLocalizations.of(context)!.text_60,
-                    hintStyle: TextStyle(color: colors.textHint),
-                    counterText: "",
-                    filled: true,
-                    fillColor: colors.mutedBackground,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide.none,
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 14,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: () => Navigator.pop(context),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: colors.mutedBackground,
-                          foregroundColor: colors.textPrimary,
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: Text(
-                          AppLocalizations.of(context)!.text_36,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: () async {
-                          String newSeatNumber = controller.text.trim();
-                          if (newSeatNumber.isNotEmpty) {
-                            final schedule = ScheduleModel(
-                                id: data["id"],
-                                type: type,
-                                route: data['Route'],
-                                startingStopName: data['UserStartingStopName'],
-                                finalStopName: data['UserDestinationStopName'],
-                                seatNumber: newSeatNumber);
+  Future<void> _editSeatNumber(
+      BuildContext context,
+      TextEditingController controller,
+      Map<String, dynamic> data,
+      String type) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showAppDialog(
+      context,
+      icon: Icons.event_seat_rounded,
+      title: l10n.text_59,
+      confirmLabel: l10n.text_35,
+      cancelLabel: l10n.text_36,
+      content: AppTextField(
+        controller: controller,
+        hint: l10n.text_60,
+        textInputAction: TextInputAction.done,
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    var newSeatNumber = controller.text.trim();
+    if (newSeatNumber.isEmpty) return;
+    // 原輸入框限制 10 字（maxLength）；AppTextField 沒有字數限制，於送出時截斷。
+    if (newSeatNumber.length > 10) {
+      newSeatNumber = newSeatNumber.substring(0, 10);
+    }
+    final schedule = ScheduleModel(
+        id: data["id"],
+        type: type,
+        route: data['Route'],
+        startingStopName: data['UserStartingStopName'],
+        finalStopName: data['UserDestinationStopName'],
+        seatNumber: newSeatNumber);
 
-                            final output = await context
-                                .read<RailwayProvider>()
-                                .updateSchedule(schedule);
-
-                            if (output == -1) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                      content: Text(
-                                          AppLocalizations.of(context)!
-                                              .text_61)));
-                            } else if (output == 100) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                      content: Text(
-                                          AppLocalizations.of(context)!
-                                              .text_62)));
-                            } else {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                      content: Text(
-                                          AppLocalizations.of(context)!
-                                              .text_61)));
-                            }
-                          }
-                          Navigator.pop(context);
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: colors.info,
-                          foregroundColor: AppColors.onColor(colors.info),
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          elevation: 2,
-                        ),
-                        child: Text(
-                          AppLocalizations.of(context)!.text_35,
-                          style: TextStyle(
-                            color: AppColors.onColor(colors.info),
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+    final output =
+        await this.context.read<RailwayProvider>().updateSchedule(schedule);
+    if (!mounted) return;
+    final ok = output == 100;
+    showAppSnackBar(
+      this.context,
+      message: ok ? l10n.text_62 : l10n.text_61,
+      tone: ok ? AppTone.success : AppTone.danger,
     );
   }
 
@@ -999,7 +666,6 @@ class _CommuteState extends State<Commute> {
   }
 
   Widget _buildTrainCard(Map<String, dynamic> data) {
-    final colors = context.appColors;
     String seatNumber = data['seatNumber'] ?? '';
     TextEditingController seatController =
         TextEditingController(text: seatNumber);
@@ -1247,14 +913,14 @@ class _CommuteState extends State<Commute> {
   }
 
   void _onTabTapped(int index) {
-    setState(() {
-      _currentIndex = index;
-    });
-    _pageController.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
+    final duration = AppMotion.of(context, AppMotion.normal);
+    // 減少動態時直接跳頁（animateToPage 不接受 0 長度動畫）。
+    if (duration == Duration.zero) {
+      _pageController.jumpToPage(index);
+    } else {
+      _pageController.animateToPage(index,
+          duration: duration, curve: AppMotion.standard);
+    }
   }
 
   @override
@@ -1266,120 +932,36 @@ class _CommuteState extends State<Commute> {
 
     return Column(
       children: [
-        CustomBottomNavigationBar(
-          currentIndex: _currentIndex,
-          onTap: _onTabTapped,
+        Material(
+          color: context.appColors.cardBackground,
+          child: AppTabBar(
+            controller: _tabController,
+            onTap: _onTabTapped,
+            tabs: [
+              AppTabItem(
+                icon: Icons.directions_bus_rounded,
+                label: context.l10n.text_70,
+              ),
+              AppTabItem(
+                icon: Icons.airplanemode_active_rounded,
+                label: context.l10n.text_71,
+              ),
+            ],
+          ),
         ),
         Expanded(
           child: PageView(
             controller: _pageController,
             onPageChanged: (index) {
-              setState(() {
-                _currentIndex = index;
-              });
+              // 目前頁由 TabController 記錄（AppTabBar 顯示選中狀態）。
+              if (_tabController.index != index) {
+                _tabController.animateTo(index);
+              }
             },
             children: pages,
           ),
         ),
       ],
-    );
-  }
-}
-
-class CustomBottomNavigationBar extends StatelessWidget {
-  final int currentIndex;
-  final ValueChanged<int> onTap;
-
-  const CustomBottomNavigationBar({
-    super.key,
-    required this.currentIndex,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.appColors;
-    return Container(
-      decoration: BoxDecoration(
-        color: colors.cardBackground,
-        boxShadow: [
-          BoxShadow(
-            color: colors.shadow,
-            blurRadius: 4,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            _buildTabItem(
-              context,
-              index: 0,
-              icon: Icons.directions_bus,
-              label: AppLocalizations.of(context)!.text_70,
-            ),
-            _buildTabItem(
-              context,
-              index: 1,
-              icon: Icons.airplanemode_active,
-              label: AppLocalizations.of(context)!.text_71,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTabItem(BuildContext context,
-      {required int index, required IconData icon, required String label}) {
-    final colors = context.appColors;
-    final isSelected = index == currentIndex;
-    return GestureDetector(
-      onTap: () => onTap(index),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 350),
-        curve: Curves.easeInOutCubic,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected ? colors.info : Colors.transparent,
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: colors.info.withValues(alpha: 0.3),
-                    blurRadius: 6,
-                    offset: const Offset(0, 3),
-                  ),
-                ]
-              : null,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              color: isSelected
-                  ? AppColors.onColor(colors.info)
-                  : colors.textSecondary,
-            ),
-            if (isSelected)
-              Padding(
-                padding: const EdgeInsets.only(left: 8),
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    color: AppColors.onColor(colors.info),
-                    fontWeight: FontWeight.w500,
-                    fontSize: 14,
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
     );
   }
 }

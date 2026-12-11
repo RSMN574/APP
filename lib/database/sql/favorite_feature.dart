@@ -3,6 +3,7 @@ import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
 import 'package:com.rsmn574.app/models/bus_route.dart';
+import 'package:com.rsmn574.app/core/logging/dev_log.dart';
 
 class FavoriteService {
   static final FavoriteService _instance = FavoriteService._internal();
@@ -31,7 +32,7 @@ class FavoriteService {
       version: 5,
       onCreate: (db, version) async {
         await _createStationTable(db);
-        print('Creating FavoritesRoute table');
+        devLog('Creating FavoritesRoute table');
         await db.execute('''
           CREATE TABLE IF NOT EXISTS FavoritesRoute (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -56,7 +57,7 @@ class FavoriteService {
           )
         ''');
 
-        print('Creating FavoritesStop table');
+        devLog('Creating FavoritesStop table');
         await db.execute('''
           CREATE TABLE IF NOT EXISTS FavoritesStop (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -108,7 +109,7 @@ class FavoriteService {
             await db.execute(
                 'ALTER TABLE FavoritesStop ADD COLUMN created_at INTEGER DEFAULT (strftime("%s", "now"))');
           } catch (e) {
-            print('升級數據庫時出錯: $e');
+            devLog('升級數據庫時出錯: $e');
           }
         }
       },
@@ -179,7 +180,7 @@ class FavoriteService {
 
       return 100; // 成功
     } catch (e) {
-      print('添加收藏路線失敗: $e');
+      devLog('添加收藏路線失敗: $e');
       return 200; // 失敗
     }
   }
@@ -197,7 +198,7 @@ class FavoriteService {
 
       return rowsAffected > 0 ? 100 : 200;
     } catch (e) {
-      print('移除收藏路線失敗: $e');
+      devLog('移除收藏路線失敗: $e');
       return 200;
     }
   }
@@ -213,7 +214,7 @@ class FavoriteService {
       );
       return result.isNotEmpty;
     } catch (e) {
-      print('檢查收藏狀態失敗: $e');
+      devLog('檢查收藏狀態失敗: $e');
       return false;
     }
   }
@@ -310,7 +311,7 @@ class FavoriteService {
       stopChanges.value++;
       return 100; // 成功
     } catch (e) {
-      print('添加收藏站牌失敗: $e');
+      devLog('添加收藏站牌失敗: $e');
       return 200; // 失敗
     }
   }
@@ -329,7 +330,7 @@ class FavoriteService {
       if (rowsAffected > 0) stopChanges.value++;
       return rowsAffected > 0 ? 100 : 200;
     } catch (e) {
-      print('移除收藏站牌失敗: $e');
+      devLog('移除收藏站牌失敗: $e');
       return 200;
     }
   }
@@ -345,7 +346,7 @@ class FavoriteService {
       );
       return result.isNotEmpty;
     } catch (e) {
-      print('檢查站牌收藏狀態失敗: $e');
+      devLog('檢查站牌收藏狀態失敗: $e');
       return false;
     }
   }

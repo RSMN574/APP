@@ -20,6 +20,8 @@ import 'package:com.rsmn574.app/features/ev_charging/data/pages/ev_station_page.
 import 'package:com.rsmn574.app/features/tools/data/pages/speedometer_page.dart';
 import 'package:com.rsmn574.app/features/parking/data/pages/parking_page.dart';
 import 'package:com.rsmn574.app/features/traffic/data/pages/traffic_page.dart';
+import 'package:com.rsmn574.app/features/ferry/data/pages/ferry_page.dart';
+import 'package:com.rsmn574.app/features/ferry/data/state/ferry_provider.dart';
 import 'package:com.rsmn574.app/secure_storage/secure_storage.dart';
 import 'package:com.rsmn574.app/features/notification/data/services/arrival_reminder_task.dart';
 import 'package:com.rsmn574.app/features/diagnostics/data/pages/metro_map_test_page.dart';
@@ -42,9 +44,11 @@ import 'core/localization/app_language.dart';
 import 'core/error/app_error_handler.dart';
 import 'package:com.rsmn574.app/features/diagnostics/data/pages/diagnostics_page.dart';
 import 'package:com.rsmn574.app/design_system/gallery/design_system_gallery.dart';
+import 'package:com.rsmn574.app/design_system/components/app_navigation.dart';
+import 'package:com.rsmn574.app/const/app_design_tokens.dart' show AppMotion;
 import 'core/startup/startup_metrics.dart';
 import 'core/lifecycle/app_lifecycle_diagnostics.dart';
-import 'firebase/analytics_service.dart';
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import 'firebase/app_check_service.dart';
 import 'firebase/remote_config_service.dart';
 import 'firebase/crashlytics_reporter.dart';
@@ -57,6 +61,12 @@ import 'features/auth/data/pages/login_page.dart';
 import 'features/auth/data/pages/profile_page.dart';
 import 'features/nearby_stations/data/pages/nearby_stations_page.dart';
 import 'features/sync/data/state/cloud_sync_provider.dart';
+import 'features/footprint/data/repositories/footprint_repository.dart';
+import 'features/footprint/data/state/footprint_provider.dart';
+import 'features/footprint/data/state/footprint_tracker.dart';
+import 'features/footprint/data/widgets/footprint_unlock_listener.dart';
+import 'features/mileage/data/repositories/mileage_history_repository.dart';
+import 'features/mileage/data/state/mileage_history_provider.dart';
 import 'features/auth/data/state/auth_provider.dart';
 import 'features/bus/data/pages/bus_page.dart';
 import 'features/bus/data/pages/intercity_bus_page.dart';
@@ -145,6 +155,9 @@ class AppInitializer {
     } catch (e, stack) {
       _log.severe('Firebase 初始化失敗', e, stack);
     }
+    // 讀取使用者的「使用統計」設定並套用（Firebase 失敗時為 no-op）；
+    // 必須在 app_open 之前，關閉統計的使用者才不會送出任何事件。
+    await AnalyticsService.instance.initialize();
   }
 
   /// 首幀之後才執行的非必要初始化；各項彼此獨立，單一失敗不影響其他項目。
@@ -193,7 +206,9 @@ class AppInitializer {
         _runGuarded('arrival_reminder', initializeArrivalReminderService));
 
     // TDX 改由後端代理（Token 只在伺服器上）：清掉舊版存在裝置上的 TDX Token。
-    unawaited(_runGuarded('legacy_tdx_token', SecureStorage.purgeLegacyTdxToken));
+    unawaited(
+      _runGuarded('legacy_tdx_token', SecureStorage.purgeLegacyTdxToken),
+    );
 
     // 首次預載資料（bus list → SQLite）：失敗不影響 App，保留本地快取。
     unawaited(_runGuarded('bootstrap', () async {
@@ -229,6 +244,8 @@ class ProviderSetup {
     LifecycleCoordinator Function()? lifecycleCoordinator,
     LocationService? locationService,
     DistrictLookupService? districtLookup,
+    FootprintRepository? footprintRepository,
+    MileageHistoryRepository? mileageHistoryRepository,
     ApiCache? apiCache,
     CodePushController Function()? codePushController,
   }) {
@@ -249,7 +266,16 @@ class ProviderSetup {
       // 回應快取（離線時顯示最後有效資料）。正式環境寫檔，測試注入記憶體版本。
       Provider<ApiCache>(create: (_) => apiCache ?? FileApiCache()),
       Provider<DistrictLookupService>(
-        create: (_) => districtLookup ?? TdxDistrictLookupService(),
+        // 同一個約 100 m 格子不重複查詢；城市偵測與足跡打卡共用同一份結果。
+        create: (_) =>
+            districtLookup ??
+            CachedDistrictLookupService(TdxDistrictLookupService()),
+      ),
+      // 城市打卡／成就（我的足跡）：App 層級單一資料入口；
+      // 資料庫在第一次打卡或開啟「我的足跡」時才開啟，不影響啟動。
+      Provider<FootprintRepository>(
+        create: (_) => footprintRepository ?? FootprintRepository(),
+        dispose: (_, repository) => repository.dispose(),
       ),
       // 捷運資料層（App 層級單一實例）：捷運頁與附近站點共用同一份目錄快取、
       // 到站看板快取與請求合併，不各自建立 API 請求或解析邏輯。
@@ -341,6 +367,30 @@ class ProviderSetup {
         )..start(),
         dispose: (_, router) => router.dispose(),
       ),
+      // 自動打卡：首頁可互動後開始，沿用 LocationProvider 的定位；只在前景、
+      // 已有「使用 App 時」定位權限時查詢行政區（不請求權限、不用背景定位）。
+      Provider<FootprintTracker>(
+        lazy: false,
+        create: (context) {
+          final location = context.read<LocationProvider>();
+          final tracker = FootprintTracker(
+            locationChanges: location,
+            readLocation: () =>
+                (latitude: location.latitude, longitude: location.longitude),
+            location: context.read<LocationService>(),
+            districts: context.read<DistrictLookupService>(),
+            repository: context.read<FootprintRepository>(),
+            lifecycle: context.read<LifecycleCoordinator>(),
+          );
+          unawaited(
+            StartupMetrics.homeInteractive
+                .timeout(const Duration(seconds: 5), onTimeout: () {})
+                .then((_) => tracker.start()),
+          );
+          return tracker;
+        },
+        dispose: (_, tracker) => tracker.dispose(),
+      ),
       // 下車提醒（前景定位服務；同時只追蹤一個目的地）。
       ChangeNotifierProvider(create: (_) => AlightingReminderController()),
       ChangeNotifierProvider(create: (_) => MarkerProvider()),
@@ -368,6 +418,31 @@ class ProviderSetup {
         update: (_, auth, sync) =>
             (sync ?? CloudSyncProvider())..attachUser(auth.currentUser?.uid),
       ),
+      // 足跡即時備份：登入狀態交給資料層，「同步到雲端」開啟（預設）時新打卡即時寫入
+      // Firestore。只傳 uid，不在啟動時讀寫雲端。
+      ProxyProvider<AuthProvider, FootprintAccount>(
+        lazy: false,
+        update: (context, auth, _) {
+          final uid = auth.currentUser?.uid;
+          context.read<FootprintRepository>().attachUser(uid);
+          return FootprintAccount(uid);
+        },
+      ),
+      // 「我的足跡」畫面狀態：延遲建立（開頁才讀資料庫），登入後依設定同步。
+      ChangeNotifierProxyProvider<AuthProvider, FootprintProvider>(
+        create: (context) =>
+            FootprintProvider(repository: context.read<FootprintRepository>()),
+        update: (_, auth, footprints) =>
+            footprints!..attachUser(auth.currentUser?.uid),
+      ),
+      // 里程頁與歷史查詢：延遲建立（開頁才讀資料庫），登入後合併雲端紀錄。
+      ChangeNotifierProxyProvider<AuthProvider, MileageHistoryProvider>(
+        create: (_) => MileageHistoryProvider(
+          repository: mileageHistoryRepository ?? MileageHistoryRepository(),
+        ),
+        update: (_, auth, mileage) =>
+            mileage!..attachUser(auth.currentUser?.uid),
+      ),
     ];
   }
 }
@@ -388,6 +463,7 @@ class AppRoutes {
   static const String designSystem = "/debug/design-system";
   static const String parking = "parking";
   static const String traffic = "traffic";
+  static const String ferry = "ferry";
   static const String speedometer = "speedometer";
   static const String taxi = "taxi";
   static const String authLogin = "/auth/login";
@@ -421,21 +497,15 @@ Future<void> main() async {
   WidgetsBinding.instance.addPostFrameCallback((_) {
     StartupMetrics.markFirstFrame();
     unawaited(AppInitializer.initializeDeferred());
-    unawaited(AppAnalytics.logAppOpen());
+    unawaited(AnalyticsService.instance.logAppOpen());
   });
 }
 
 // 定义 SVG 资源路径的常量类
 class SvgAssets {
   static const String notifications = 'assets/icons/notifications-outline.svg';
-  static const String homeOutline = 'assets/icons/home-outline.svg';
-  static const String home = 'assets/icons/home.svg';
-  static const String busStop = 'assets/icons/bus-stop.svg';
   static const String navigateOutline = 'assets/icons/navigate-outline.svg';
   static const String navigate = 'assets/icons/navigate.svg';
-  static const String personOutline = 'assets/icons/person-outline.svg';
-  static const String person = 'assets/icons/person.svg';
-  static const String commuteOutlined = 'assets/icons/commute-outlined.svg';
 }
 
 class NavigationBarApp extends StatefulWidget {
@@ -516,10 +586,14 @@ class _NavigationBarAppState extends State<NavigationBarApp>
           debugShowCheckedModeBanner: false,
           // 橫向瀏海／挖孔：左右安全區統一處理（見 HorizontalSafeArea）。
           builder: (context, child) => CodePushRestartPrompt(
-            child: HorizontalSafeArea(child: child ?? const SizedBox.shrink()),
+            child: FootprintUnlockListener(
+              child:
+                  HorizontalSafeArea(child: child ?? const SizedBox.shrink()),
+            ),
           ),
           navigatorObservers: [
             AppLifecycleRouteObserver(),
+            AnalyticsRouteObserver(),
             ...widget.navigatorObservers,
           ],
           routes: {
@@ -557,6 +631,10 @@ class _NavigationBarAppState extends State<NavigationBarApp>
                   const DiagnosticsPage(),
             AppRoutes.parking: (BuildContext context) => (Parking()),
             AppRoutes.traffic: (BuildContext context) => (Traffic()),
+            AppRoutes.ferry: (BuildContext context) => ChangeNotifierProvider(
+                  create: (_) => FerryProvider(),
+                  child: const FerryPage(),
+                ),
             AppRoutes.speedometer: (BuildContext context) => (Speedometer()),
             AppRoutes.taxi: (BuildContext context) => ChangeNotifierProvider(
                   create: (_) => TaxiProvider(),
@@ -583,14 +661,12 @@ class TaiwanPass extends StatefulWidget {
   State<TaiwanPass> createState() => _TaiwanPassState();
 }
 
-class _TaiwanPassState extends State<TaiwanPass>
-    with SingleTickerProviderStateMixin {
+class _TaiwanPassState extends State<TaiwanPass> {
   int currentPageIndex = 0;
+
+  /// 底部分頁的 Analytics 畫面代碼（順序同導覽列）。
+  static const _tabScreenNames = ['home', 'commute', 'nearby', 'profile'];
   String? selectedRegion;
-  // 在 State 類別新增動畫控制器
-  late AnimationController _navIconController;
-  final double _activeIconSize = 24;
-  final double _inactiveIconSize = 22;
   final PageController _pageController = PageController(); // 控制 PageView
   // QA C4：縣市清單由 TaiwanCity 產生（id 為中文名稱，與 CityProvider 一致）。
   List<CityItem> get regions {
@@ -608,8 +684,8 @@ class _TaiwanPassState extends State<TaiwanPass>
     final outcome =
         await context.read<CityAutoDetector>().detect(requestPermission: true);
     if (outcome.switched) {
-      unawaited(AppAnalytics.logCityChanged(
-          city: outcome.detectedCity!.tdxCityName, source: 'gps'));
+      unawaited(AnalyticsService.instance.logCitySelection(
+          city: outcome.detectedCity!.cityCode, source: 'gps'));
       unawaited(
           AppErrorHandler.setContext(city: outcome.detectedCity!.tdxCityName));
     }
@@ -618,11 +694,6 @@ class _TaiwanPassState extends State<TaiwanPass>
   @override
   void initState() {
     super.initState();
-    _navIconController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 300),
-    );
-
     final city = Provider.of<CityProvider>(context, listen: false).city;
     unawaited(AppErrorHandler.setContext(city: city, feature: 'home'));
 
@@ -647,14 +718,19 @@ class _TaiwanPassState extends State<TaiwanPass>
     final tab = appHomeTabRequest.value;
     if (tab == null || !mounted) return;
     appHomeTabRequest.value = null;
+    _logTabScreen(tab.index);
     if (_pageController.hasClients) _pageController.jumpToPage(tab.index);
     setState(() => currentPageIndex = tab.index);
+  }
+
+  void _logTabScreen(int index) {
+    if (index == currentPageIndex) return;
+    unawaited(AnalyticsService.instance.logScreenView(_tabScreenNames[index]));
   }
 
   @override
   void dispose() {
     appHomeTabRequest.removeListener(_onHomeTabRequest);
-    _navIconController.dispose();
     _pageController.dispose();
     super.dispose();
   }
@@ -761,8 +837,9 @@ class _TaiwanPassState extends State<TaiwanPass>
                           final code =
                               TaiwanCity.tryParse(newValue)?.tdxCityName;
                           if (code != null) {
-                            unawaited(AppAnalytics.logCityChanged(
-                                city: code, source: 'home_selector'));
+                            unawaited(AnalyticsService.instance
+                                .logCitySelection(
+                                    city: code, source: 'home_selector'));
                             unawaited(AppErrorHandler.setContext(city: code));
                           }
                         },
@@ -907,120 +984,50 @@ class _TaiwanPassState extends State<TaiwanPass>
     );
   }
 
+  /// 底部主導覽：設計系統 [AppNavigationBar]（高 64、標籤常駐、指示器
+  /// primaryContainer、動畫走 `AppMotion.of`）。取代原本的 SVG 圖示＋漸層
+  /// ShaderMask＋彈跳動畫＋毛玻璃自製導覽列。
   Widget _buildNavigationBar() {
-    final colorScheme = Theme.of(context).colorScheme;
-    final reducedMotion =
-        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    return Container(
-      decoration: BoxDecoration(
-        boxShadow: [
-          BoxShadow(
-            color: colorScheme.shadow.withValues(alpha: 0.1),
-            blurRadius: 16,
-            offset: const Offset(0, -4),
-          )
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-          child: NavigationBarTheme(
-            data: AppThemes.getNavigationBarTheme(context),
-            child: NavigationBar(
-              selectedIndex: currentPageIndex,
-              animationDuration: reducedMotion
-                  ? Duration.zero
-                  : const Duration(milliseconds: 800),
-              onDestinationSelected: (int index) {
-                if (!reducedMotion) {
-                  _navIconController
-                      .forward()
-                      .then((_) => _navIconController.reverse());
-                }
-                _pageController.animateToPage(
-                  index,
-                  duration: reducedMotion
-                      ? Duration.zero
-                      : const Duration(milliseconds: 500),
-                  curve: Curves.easeInOutCubic,
-                );
-              },
-              destinations: [
-                _buildAnimatedDestination(
-                  iconPath: SvgAssets.homeOutline,
-                  activeIconPath: SvgAssets.home,
-                  label: AppLocalizations.of(context)!.text_222,
-                ),
-                _buildAnimatedDestination(
-                  iconPath: SvgAssets.commuteOutlined,
-                  activeIconPath: SvgAssets.commuteOutlined,
-                  label: AppLocalizations.of(context)!.text_223,
-                ),
-                _buildAnimatedDestination(
-                  iconPath: SvgAssets.busStop,
-                  activeIconPath: SvgAssets.busStop,
-                  label: AppLocalizations.of(context)!.text_29,
-                ),
-                _buildAnimatedDestination(
-                  iconPath: SvgAssets.personOutline,
-                  activeIconPath: SvgAssets.person,
-                  label: AppLocalizations.of(context)!.text_224,
-                ),
-              ],
-            ),
-          ),
+    final l10n = AppLocalizations.of(context)!;
+    return AppNavigationBar(
+      selectedIndex: currentPageIndex,
+      onSelected: (index) {
+        // 只記錄目的分頁：animateToPage 會經過中間分頁並觸發 onPageChanged。
+        _logTabScreen(index);
+        final duration = AppMotion.of(context, AppMotion.normal);
+        // 減少動態時直接跳頁（animateToPage 不接受 0 長度動畫，Debug 會 assert）。
+        if (duration == Duration.zero) {
+          _pageController.jumpToPage(index);
+        } else {
+          _pageController.animateToPage(
+            index,
+            duration: duration,
+            curve: AppMotion.standard,
+          );
+        }
+      },
+      items: [
+        AppNavigationItem(
+          icon: Icons.home_outlined,
+          selectedIcon: Icons.home_rounded,
+          label: l10n.text_222,
         ),
-      ),
-    );
-  }
-
-  Widget _buildAnimatedDestination({
-    required String iconPath,
-    required String activeIconPath,
-    required String label,
-  }) {
-    return NavigationDestination(
-      label: label,
-      icon: TweenAnimationBuilder<double>(
-        tween: Tween(begin: _inactiveIconSize, end: _inactiveIconSize),
-        duration: (MediaQuery.maybeOf(context)?.disableAnimations ?? false)
-            ? Duration.zero
-            : const Duration(milliseconds: 300),
-        builder: (context, size, _) {
-          return SvgPicture.asset(
-            iconPath,
-            width: size,
-            height: size,
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          );
-        },
-      ),
-      selectedIcon: TweenAnimationBuilder<double>(
-        tween: Tween(begin: _inactiveIconSize, end: _activeIconSize),
-        duration: (MediaQuery.maybeOf(context)?.disableAnimations ?? false)
-            ? Duration.zero
-            : const Duration(milliseconds: 300),
-        curve: Curves.elasticOut,
-        builder: (context, size, _) {
-          return ShaderMask(
-            shaderCallback: (Rect bounds) {
-              // 選中圖示的漸層跟隨主題主色（原本固定 blueAccent，深色模式偏暗）。
-              final primary = Theme.of(context).colorScheme.primary;
-              return LinearGradient(
-                colors: [primary, primary.withValues(alpha: 0.7)],
-                stops: const [0.3, 1.0],
-              ).createShader(bounds);
-            },
-            child: SvgPicture.asset(
-              activeIconPath,
-              width: size,
-              height: size,
-              color: Colors.white,
-            ),
-          );
-        },
-      ),
+        AppNavigationItem(
+          icon: Icons.commute_outlined,
+          selectedIcon: Icons.commute_rounded,
+          label: l10n.text_223,
+        ),
+        AppNavigationItem(
+          icon: Icons.directions_bus_outlined,
+          selectedIcon: Icons.directions_bus_rounded,
+          label: l10n.text_29,
+        ),
+        AppNavigationItem(
+          icon: Icons.person_outline_rounded,
+          selectedIcon: Icons.person_rounded,
+          label: l10n.text_224,
+        ),
+      ],
     );
   }
 

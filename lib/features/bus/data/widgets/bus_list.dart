@@ -3,14 +3,13 @@ import 'package:flutter_svg/svg.dart';
 
 import 'package:com.rsmn574.app/l10n/app_localizations.dart';
 import 'package:com.rsmn574.app/features/bus/data/pages/bus_time_page.dart';
-import 'package:com.rsmn574.app/const/app_colors.dart';
 import 'package:com.rsmn574.app/const/app_design_tokens.dart';
 
 class Buslist extends StatefulWidget {
   final List suggestions;
   final String city;
 
-  const Buslist({required this.suggestions, required this.city});
+  const Buslist({super.key, required this.suggestions, required this.city});
 
   @override
   State<Buslist> createState() => _BuslistState();
@@ -303,32 +302,6 @@ class _BuslistState extends State<Buslist> with AutomaticKeepAliveClientMixin {
           );
         },
       ),
-    );
-  }
-
-  // 可選：添加收藏功能
-  Widget _buildFavoriteButton(dynamic route) {
-    final isFavorite = favoritesBusRoute.contains(route.routeId);
-
-    return IconButton(
-      icon: Icon(
-        isFavorite ? Icons.favorite : Icons.favorite_border,
-        color: isFavorite
-            ? Theme.of(context).colorScheme.error
-            : context.appColors.textHint,
-        size: 20,
-      ),
-      onPressed: () {
-        setState(() {
-          if (isFavorite) {
-            favoritesBusRoute.remove(route.routeId);
-          } else {
-            favoritesBusRoute.add(route.routeId);
-          }
-        });
-        // 保存到本地儲存
-        // saveList("favoritesBusRoute", favoritesBusRoute);
-      },
     );
   }
 

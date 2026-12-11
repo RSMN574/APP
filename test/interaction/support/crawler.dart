@@ -20,7 +20,9 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:taiwantong_maps/taiwantong_maps.dart';
+
+import 'fake_map_platform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'coverage.dart';
@@ -50,9 +52,11 @@ class CrawlConfig {
   final ScreenshotPolicy screenshots;
 
   static CrawlConfig fromEnvironment() {
-    const shots = String.fromEnvironment('CRAWL_SCREENSHOTS', defaultValue: 'pages');
+    const shots =
+        String.fromEnvironment('CRAWL_SCREENSHOTS', defaultValue: 'pages');
     const depth = int.fromEnvironment('CRAWL_MAX_DEPTH', defaultValue: 3);
-    const perRoute = int.fromEnvironment('CRAWL_MAX_ACTIONS_PER_ROUTE', defaultValue: 120);
+    const perRoute =
+        int.fromEnvironment('CRAWL_MAX_ACTIONS_PER_ROUTE', defaultValue: 120);
     return CrawlConfig(
       maxDepth: depth,
       maxActionsPerRoute: perRoute,
@@ -76,10 +80,12 @@ class RouteTracker extends NavigatorObserver {
   }
 
   @override
-  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) => stack.remove(route);
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) =>
+      stack.remove(route);
 
   @override
-  void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) => stack.remove(route);
+  void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) =>
+      stack.remove(route);
 
   @override
   void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
@@ -146,7 +152,8 @@ class Crawler {
     while (elapsed < max) {
       await tester.pump(step);
       elapsed += step;
-      if (!tester.binding.hasScheduledFrame && elapsed >= const Duration(milliseconds: 400)) break;
+      if (!tester.binding.hasScheduledFrame &&
+          elapsed >= const Duration(milliseconds: 400)) break;
     }
   }
 
@@ -181,11 +188,13 @@ class Crawler {
     if (route is ModalRoute) {
       final ctx = route.subtreeContext;
       if (ctx != null && (ctx as Element).mounted) {
-        final first = _firstPageWidget(ctx) ?? _firstProjectWidget(ctx, skipWrappers: true);
+        final first = _firstPageWidget(ctx) ??
+            _firstProjectWidget(ctx, skipWrappers: true);
         if (first != null) name = first;
       }
     }
-    if (route.runtimeType.toString().startsWith('_DropdownRoute')) name = 'DropdownMenu';
+    if (route.runtimeType.toString().startsWith('_DropdownRoute'))
+      name = 'DropdownMenu';
     if (route.runtimeType.toString().startsWith('_PopupMenuRoute')) {
       name = 'PopupMenu';
     }
@@ -193,9 +202,27 @@ class Crawler {
   }
 
   static const _wrapperTypes = {
-    'Theme', 'Builder', 'StatefulBuilder', 'Padding', 'SafeArea', 'Container', 'Material', 'MediaQuery',
-    'ChangeNotifierProvider', 'Consumer', 'Selector', 'PopScope', 'WillPopScope', 'Directionality',
-    'ValueListenableBuilder', 'AnimatedBuilder', 'SizedBox', 'Center', 'Align', 'ClipRRect', 'DecoratedBox',
+    'Theme',
+    'Builder',
+    'StatefulBuilder',
+    'Padding',
+    'SafeArea',
+    'Container',
+    'Material',
+    'MediaQuery',
+    'ChangeNotifierProvider',
+    'Consumer',
+    'Selector',
+    'PopScope',
+    'WillPopScope',
+    'Directionality',
+    'ValueListenableBuilder',
+    'AnimatedBuilder',
+    'SizedBox',
+    'Center',
+    'Align',
+    'ClipRRect',
+    'DecoratedBox',
   };
 
   static final Set<String> _pageNames = {
@@ -246,13 +273,22 @@ class Crawler {
     if (root == null) return const [];
     final perLocation = <String, int>{};
     final out = <Target>[];
-    final onstage = find.byElementPredicate((_) => true, skipOffstage: true).evaluate().toSet();
+    final onstage = find
+        .byElementPredicate((_) => true, skipOffstage: true)
+        .evaluate()
+        .toSet();
     void visit(Element e) {
-      final refs = cov.entriesFor(e.widget).where((r) => _actionKinds.contains(r.kind)).toList();
+      final refs = cov
+          .entriesFor(e.widget)
+          .where((r) => _actionKinds.contains(r.kind))
+          .toList();
       if (refs.isNotEmpty && onstage.contains(e)) {
-        final n = perLocation.update(refs.first.locationKey, (v) => v + 1, ifAbsent: () => 0);
+        final n = perLocation.update(refs.first.locationKey, (v) => v + 1,
+            ifAbsent: () => 0);
         if (n < config.maxInstancesPerLocation) out.add(Target(e, refs, n));
-      } else if (refs.isEmpty && _looksInteractive(e.widget) && cov.locationOf(e.widget) != null) {
+      } else if (refs.isEmpty &&
+          _looksInteractive(e.widget) &&
+          cov.locationOf(e.widget) != null) {
         final loc = cov.locationOf(e.widget)!;
         cov.unmatchedLocalWidgets.update(loc, (v) => v + 1, ifAbsent: () => 1);
       }
@@ -267,7 +303,11 @@ class Crawler {
   }
 
   bool _looksInteractive(Widget w) =>
-      w is GestureDetector || w is InkWell || w is ButtonStyleButton || w is IconButton || w is ListTile;
+      w is GestureDetector ||
+      w is InkWell ||
+      w is ButtonStyleButton ||
+      w is IconButton ||
+      w is ListTile;
 
   int _priority(Target t) {
     final cb = t.refs.first.callback;
@@ -278,7 +318,8 @@ class Crawler {
     if (inter.contains('選單') || inter == '選擇') p = 30;
     if (cb == 'onTap' || cb == 'onPressed') p = 40;
     if (inter == '分頁切換' || inter == '底部導航切換') p = 60;
-    if (inter.contains('捲動') || inter.contains('滑動') || inter.contains('刷新')) p = 70;
+    if (inter.contains('捲動') || inter.contains('滑動') || inter.contains('刷新'))
+      p = 70;
     if (inter.startsWith('返回')) p = 90;
     if (t.risky) p += 100;
     return p;
@@ -290,7 +331,7 @@ class Crawler {
     // 必須屬於最上層路由（被對話框 barrier 或上層頁面蓋住的不算）。
     if (!_inTopRoute(t.element)) return false;
     if (t.refs.first.interaction.startsWith('返回')) return true; // AppBar 本身不需點
-    if (t.widget is GoogleMap) return true;
+    if (t.widget is TaiwantongMap) return true;
     if (_tapPoint(t) != null || _isScrollableKind(t)) return true;
     // 不在可視範圍：位於可捲動容器內者，點擊前會先 ensureVisible。
     return t.element.findAncestorStateOfType<ScrollableState>() != null;
@@ -315,14 +356,18 @@ class Crawler {
 
   bool _isScrollableKind(Target t) {
     final i = t.refs.first.interaction;
-    return i.contains('捲動') || i.contains('滑動') || i.contains('刷新') || i.contains('拖曳');
+    return i.contains('捲動') ||
+        i.contains('滑動') ||
+        i.contains('刷新') ||
+        i.contains('拖曳');
   }
 
   /// 找一個點擊後「第一個命中的互動元件就是目標本身」的座標。
   Offset? _tapPoint(Target t) {
     if (!t.element.mounted) return null;
     final ro = t.element.renderObject;
-    if (ro is! RenderBox || !ro.attached || !ro.hasSize || ro.debugNeedsLayout) return null;
+    if (ro is! RenderBox || !ro.attached || !ro.hasSize || ro.debugNeedsLayout)
+      return null;
     final size = ro.size;
     if (size.isEmpty) return null;
     final origin = ro.localToGlobal(Offset.zero);
@@ -337,7 +382,8 @@ class Crawler {
     ];
     for (final c in candidates) {
       final g = origin + c;
-      if (g.dx < 0 || g.dy < 0 || g.dx >= screen.width || g.dy >= screen.height) continue;
+      if (g.dx < 0 || g.dy < 0 || g.dx >= screen.width || g.dy >= screen.height)
+        continue;
       final result = HitTestResult();
       try {
         tester.binding.hitTestInView(result, g, tester.view.viewId);
@@ -345,7 +391,8 @@ class Crawler {
         return null; // 版面尚未完成（例如對話框正在建立）
       }
       final targets = result.path.map((e) => e.target).toList();
-      final selfIndex = targets.indexWhere((x) => x == ro || _isDescendantRender(x, ro));
+      final selfIndex =
+          targets.indexWhere((x) => x == ro || _isDescendantRender(x, ro));
       if (selfIndex < 0) continue;
       return g;
     }
@@ -377,7 +424,8 @@ class Crawler {
 
   int _visibleTextFingerprint() {
     var h = 17;
-    for (final e in find.byType(Text, skipOffstage: true).evaluate().take(400)) {
+    for (final e
+        in find.byType(Text, skipOffstage: true).evaluate().take(400)) {
       final w = e.widget as Text;
       h = Object.hash(h, w.data ?? w.textSpan?.toPlainText());
     }
@@ -392,10 +440,11 @@ class Crawler {
     return {for (final k in p.getKeys()) k: p.get(k)};
   }
 
-  List<String> _effects(_Snapshot before, _Snapshot after, Map<String, Object?> prefsBefore,
-      Map<String, Object?> prefsAfter) {
+  List<String> _effects(_Snapshot before, _Snapshot after,
+      Map<String, Object?> prefsBefore, Map<String, Object?> prefsAfter) {
     final out = <String>[];
-    final pushed = after.routes.where((r) => !before.routes.contains(r)).toList();
+    final pushed =
+        after.routes.where((r) => !before.routes.contains(r)).toList();
     for (final r in pushed) {
       out.add('開啟 ${describeRoute(r)}');
     }
@@ -416,24 +465,31 @@ class Crawler {
   // ───────────────────────────── 探索 ─────────────────────────────
 
   /// 探索目前最上層路由；回傳 false 代表該路由已被移除（無法返回）。
-  Future<void> exploreTop({int depth = 0, Future<bool> Function()? reopen}) async {
+  Future<void> exploreTop(
+      {int depth = 0, Future<bool> Function()? reopen}) async {
     var route = tracker.top;
     if (route == null) return;
     final pageKey = describeRoute(route);
     cov.visitedPages.add(pageKey);
     exploredPages.add(pageKey);
-    if (config.screenshots == ScreenshotPolicy.pages || config.screenshots == ScreenshotPolicy.all) {
+    if (config.screenshots == ScreenshotPolicy.pages ||
+        config.screenshots == ScreenshotPolicy.all) {
       await screenshot('page_$pageKey');
     }
     var actions = 0;
     var reopens = 0;
-    while (actions < config.maxActionsPerRoute && totalActions < config.maxTotalActions) {
+    while (actions < config.maxActionsPerRoute &&
+        totalActions < config.maxTotalActions) {
       if (tracker.top != route) {
         // 動作把本路由關掉了（例如對話框的確認鍵）→ 視需要重新開啟。
-        if (!tracker.stack.contains(route) && reopen != null && reopens < config.maxPopupReopens) {
+        if (!tracker.stack.contains(route) &&
+            reopen != null &&
+            reopens < config.maxPopupReopens) {
           reopens++;
           final ok = await reopen();
-          if (!ok || tracker.top == null || describeRoute(tracker.top) != pageKey) break;
+          if (!ok ||
+              tracker.top == null ||
+              describeRoute(tracker.top) != pageKey) break;
           route = tracker.top;
           continue;
         }
@@ -459,13 +515,15 @@ class Crawler {
 
   String _key(String page, Target t) => '$page|${t.location}|${t.instance}';
 
-  Future<void> _runTarget(Target t, String page, int depth, Route<dynamic> home) async {
+  Future<void> _runTarget(
+      Target t, String page, int depth, Route<dynamic> home) async {
     final ref = t.refs.first;
     final prefsBefore = await _prefs();
     final before = snapshot();
     _errors.clear();
     String? shotBefore;
-    if (config.screenshots == ScreenshotPolicy.all) shotBefore = await screenshot('before_${ref.id}');
+    if (config.screenshots == ScreenshotPolicy.all)
+      shotBefore = await screenshot('before_${ref.id}');
     final notes = <String>[];
     Object? thrown;
     String action = ref.interaction;
@@ -482,11 +540,14 @@ class Crawler {
     final layoutOnly = errors.isNotEmpty && errors.every(_isLayoutError);
 
     var outcome = Outcome.pass;
-    if (thrown != null || (errors.isNotEmpty && !layoutOnly)) outcome = Outcome.fail;
+    if (thrown != null || (errors.isNotEmpty && !layoutOnly))
+      outcome = Outcome.fail;
     // 爬蟲無法操作（被遮住、捲動後被回收）不是 App 錯誤：記為略過。
     if (thrown is _NotOperable && errors.isEmpty) outcome = Outcome.skip;
     // 診斷頁的「QA 測試例外」按鈕刻意丟出例外。
-    if (errors.isNotEmpty && errors.every((e) => e.exceptionAsString().contains('QA FlutterError test'))) {
+    if (errors.isNotEmpty &&
+        errors.every(
+            (e) => e.exceptionAsString().contains('QA FlutterError test'))) {
       outcome = Outcome.pass;
       notes.add('預期中的測試例外（診斷頁）');
     }
@@ -496,18 +557,27 @@ class Crawler {
     }
     // 預期導航比對
     final expectedNav = t.refs.expand((r) => r.nav).toSet();
-    final pushedPages = after.routes.where((r) => !before.routes.contains(r)).map(describeRoute).toList();
+    final pushedPages = after.routes
+        .where((r) => !before.routes.contains(r))
+        .map(describeRoute)
+        .toList();
     if (expectedNav.isNotEmpty && outcome == Outcome.pass) {
       final hit = pushedPages.any((p) => expectedNav.any(p.contains));
       if (!hit) {
         outcome = Outcome.warn;
-        notes.add('預期導航至 ${expectedNav.join('/')}，實際：${pushedPages.isEmpty ? '未導航' : pushedPages.join(', ')}');
+        notes.add(
+            '預期導航至 ${expectedNav.join('/')}，實際：${pushedPages.isEmpty ? '未導航' : pushedPages.join(', ')}');
       }
     }
-    if (effects.isEmpty && outcome == Outcome.pass && (ref.callback == 'onTap' || ref.callback == 'onPressed')) {
+    if (effects.isEmpty &&
+        outcome == Outcome.pass &&
+        (ref.callback == 'onTap' || ref.callback == 'onPressed')) {
       notes.add('無可觀察的變化（可能為空回呼或條件不足）');
     }
-    final errText = errors.map((e) => e.exceptionAsString().split('\n').first).toSet().join(' | ');
+    final errText = errors
+        .map((e) => e.exceptionAsString().split('\n').first)
+        .toSet()
+        .join(' | ');
     String? shot;
     if (outcome == Outcome.fail &&
         (config.screenshots == ScreenshotPolicy.failures ||
@@ -522,35 +592,55 @@ class Crawler {
       action: action,
       page: page,
       suite: suite,
-      detail: [...notes, if (errText.isNotEmpty) '例外：$errText', if (shotBefore != null) 'before=$shotBefore']
-          .join('；'),
+      detail: [
+        ...notes,
+        if (errText.isNotEmpty) '例外：$errText',
+        if (shotBefore != null) 'before=$shotBefore'
+      ].join('；'),
       effects: effects,
       screenshot: shot,
     );
     for (final r in t.refs) {
       cov.record(r, attempt);
       for (final b in cov.builderCallersOf(r)) {
-        cov.record(b, Attempt(outcome: outcome == Outcome.fail ? Outcome.fail : Outcome.passIndirect,
-            action: '內部元件：$action', page: page, suite: suite, detail: attempt.detail));
+        cov.record(
+            b,
+            Attempt(
+                outcome: outcome == Outcome.fail
+                    ? Outcome.fail
+                    : Outcome.passIndirect,
+                action: '內部元件：$action',
+                page: page,
+                suite: suite,
+                detail: attempt.detail));
       }
     }
     if (t.element.mounted) cov.markAncestors(t.element, attempt);
     if (outcome == Outcome.fail) {
-      cov.finding(Finding('crash', page, '${ref.id}：${attempt.detail}', entryId: ref.id, screenshot: shot));
+      cov.finding(Finding('crash', page, '${ref.id}：${attempt.detail}',
+          entryId: ref.id, screenshot: shot));
     }
 
     // 新路由：彈出視窗歸屬 + 遞迴探索 + 返回
-    final pushed = after.routes.where((r) => !before.routes.contains(r)).toList();
+    final pushed =
+        after.routes.where((r) => !before.routes.contains(r)).toList();
     for (final (route, st) in tracker.pushes.skip(before.pushes)) {
       if (route is PopupRoute) {
         for (final p in cov.popupEntriesFromStack(st)) {
-          cov.record(p, Attempt(outcome: Outcome.pass, action: '由 ${ref.id} 開啟', page: page, suite: suite,
-              effects: [describeRoute(route)]));
+          cov.record(
+              p,
+              Attempt(
+                  outcome: Outcome.pass,
+                  action: '由 ${ref.id} 開啟',
+                  page: page,
+                  suite: suite,
+                  effects: [describeRoute(route)]));
         }
       }
     }
     if (after.snack > before.snack) _markFeedback('SnackBar', t, page);
-    if (PlatformLog.since(before.platform).any((c) => c.channel.contains('fluttertoast'))) {
+    if (PlatformLog.since(before.platform)
+        .any((c) => c.channel.contains('fluttertoast'))) {
       _markFeedback('Toast', t, page);
     }
 
@@ -564,14 +654,21 @@ class Crawler {
     final file = t.refs.first.file;
     for (final r in cov.byId.values) {
       if (r.kind == 'popup' && r.widgetType == kind && r.file == file) {
-        cov.record(r, Attempt(outcome: Outcome.passIndirect, action: '$kind 顯示（同檔推定）', page: page, suite: suite));
+        cov.record(
+            r,
+            Attempt(
+                outcome: Outcome.passIndirect,
+                action: '$kind 顯示（同檔推定）',
+                page: page,
+                suite: suite));
       }
     }
   }
 
   bool _isLayoutError(FlutterErrorDetails d) {
     final s = d.exceptionAsString();
-    return s.contains('overflowed') || s.contains('RenderFlex') && s.contains('overflow');
+    return s.contains('overflowed') ||
+        s.contains('RenderFlex') && s.contains('overflow');
   }
 
   List<FlutterErrorDetails> _collectErrors() {
@@ -585,15 +682,16 @@ class Crawler {
   }
 
   /// 新開啟的頁面／彈出視窗：驗證、遞迴探索、返回、再次進入、快速連點。
-  Future<void> _handlePushed(Target opener, Route<dynamic> route, String fromPage, int depth,
-      Route<dynamic> home) async {
+  Future<void> _handlePushed(Target opener, Route<dynamic> route,
+      String fromPage, int depth, Route<dynamic> home) async {
     final key = describeRoute(route);
     final isPopup = route is PopupRoute;
     if (isPopup) {
       await _checkPopupLifecycle(opener, route, fromPage);
       if (tracker.stack.contains(route) || await _reopen(opener, home)) {
         if (depth < config.maxDepth + 1) {
-          await exploreTop(depth: depth + 1, reopen: () => _reopen(opener, home));
+          await exploreTop(
+              depth: depth + 1, reopen: () => _reopen(opener, home));
         }
       }
       return;
@@ -611,7 +709,8 @@ class Crawler {
 
   Future<bool> _reopen(Target opener, Route<dynamic> home) async {
     await _popTo(home);
-    final again = discoverTargets().where((x) => x.location == opener.location && x.instance == opener.instance);
+    final again = discoverTargets().where(
+        (x) => x.location == opener.location && x.instance == opener.instance);
     if (again.isEmpty) return false;
     final before = tracker.stack.length;
     await _perform(again.first, []);
@@ -620,18 +719,24 @@ class Crawler {
   }
 
   /// Dialog／BottomSheet／選單生命週期：標題內容、點背景、返回鍵、再次開啟。
-  Future<void> _checkPopupLifecycle(Target opener, Route<dynamic> route, String fromPage) async {
+  Future<void> _checkPopupLifecycle(
+      Target opener, Route<dynamic> route, String fromPage) async {
     final key = describeRoute(route);
     if (!navChecked.add('popup:$key')) return;
-    final texts = find.byType(Text, skipOffstage: true).evaluate()
+    final texts = find
+        .byType(Text, skipOffstage: true)
+        .evaluate()
         .where((e) => ModalRoute.of(e) == route)
         .map((e) => (e.widget as Text).data ?? '')
         .where((s) => s.trim().isNotEmpty)
         .take(6)
         .toList();
     final notes = <String>['內容：${texts.isEmpty ? '(無文字)' : texts.join(' / ')}'];
-    if (texts.isEmpty && !key.contains('Dropdown') && !key.contains('PopupMenu')) {
-      cov.finding(Finding('popup-empty', fromPage, '$key 開啟後沒有任何文字內容', entryId: opener.refs.first.id));
+    if (texts.isEmpty &&
+        !key.contains('Dropdown') &&
+        !key.contains('PopupMenu')) {
+      cov.finding(Finding('popup-empty', fromPage, '$key 開啟後沒有任何文字內容',
+          entryId: opener.refs.first.id));
     }
     // 點背景
     final barrier = route is ModalRoute && route.barrierDismissible;
@@ -642,7 +747,8 @@ class Crawler {
         ? (closedByBarrier ? '點背景關閉 ✓' : '點背景未關閉 ✗')
         : (closedByBarrier ? '點背景關閉（非預期）' : '不可點背景關閉 ✓'));
     if (barrier && !closedByBarrier) {
-      cov.finding(Finding('popup-barrier', fromPage, '$key 設定 barrierDismissible 但點背景未關閉'));
+      cov.finding(Finding(
+          'popup-barrier', fromPage, '$key 設定 barrierDismissible 但點背景未關閉'));
     }
     // 返回鍵
     final home = tracker.stack.isEmpty ? route : tracker.stack.first;
@@ -651,34 +757,46 @@ class Crawler {
     if (current != null && describeRoute(current) == key) {
       await systemBack();
       await settle();
-      notes.add(!tracker.stack.contains(current) ? '返回鍵關閉 ✓' : '返回鍵未關閉（PopScope）');
+      notes.add(
+          !tracker.stack.contains(current) ? '返回鍵關閉 ✓' : '返回鍵未關閉（PopScope）');
       final reopened = await _reopen(opener, home);
       notes.add(reopened ? '再次開啟 ✓' : '再次開啟 ✗');
       if (!reopened) {
-        cov.finding(Finding('popup-reopen', fromPage, '$key 關閉後無法再次開啟', entryId: opener.refs.first.id));
+        cov.finding(Finding('popup-reopen', fromPage, '$key 關閉後無法再次開啟',
+            entryId: opener.refs.first.id));
       }
     }
     for (final r in opener.refs) {
-      cov.record(r, Attempt(outcome: Outcome.pass, action: 'Dialog/BottomSheet 生命週期', page: fromPage,
-          suite: suite, detail: notes.join('；')));
+      cov.record(
+          r,
+          Attempt(
+              outcome: Outcome.pass,
+              action: 'Dialog/BottomSheet 生命週期',
+              page: fromPage,
+              suite: suite,
+              detail: notes.join('；')));
     }
   }
 
   /// 導航入口：返回、再次進入、快速連點是否重複建立頁面。
-  Future<void> _checkNavigation(Target opener, String destKey, String fromPage, Route<dynamic> home) async {
+  Future<void> _checkNavigation(Target opener, String destKey, String fromPage,
+      Route<dynamic> home) async {
     final notes = <String>[];
     await _popTo(home, preferAppBarBack: true, notes: notes);
     notes.add(tracker.top == home ? '返回上一頁 ✓' : '返回失敗 ✗');
-    final again = discoverTargets().where((x) => x.location == opener.location && x.instance == opener.instance);
+    final again = discoverTargets().where(
+        (x) => x.location == opener.location && x.instance == opener.instance);
     if (again.isNotEmpty) {
       final before = tracker.stack.length;
       await _perform(again.first, []);
       await settle();
-      final ok = tracker.stack.length > before && describeRoute(tracker.top) == destKey;
+      final ok = tracker.stack.length > before &&
+          describeRoute(tracker.top) == destKey;
       notes.add(ok ? '再次進入 ✓' : '再次進入結果不同（${describeRoute(tracker.top)}）');
       await _popTo(home);
       // 快速連點兩次
-      final again2 = discoverTargets().where((x) => x.location == opener.location && x.instance == opener.instance);
+      final again2 = discoverTargets().where((x) =>
+          x.location == opener.location && x.instance == opener.instance);
       if (again2.isNotEmpty) {
         final p = _tapPoint(again2.first);
         if (p != null) {
@@ -690,7 +808,8 @@ class Crawler {
           final added = tracker.stack.length - b;
           notes.add(added > 1 ? '快速連點建立了 $added 個頁面 ✗' : '快速連點未重複建立頁面 ✓');
           if (added > 1) {
-            cov.finding(Finding('duplicate-route', fromPage, '快速連點 ${opener.refs.first.id} 推入 $added 個 $destKey',
+            cov.finding(Finding('duplicate-route', fromPage,
+                '快速連點 ${opener.refs.first.id} 推入 $added 個 $destKey',
                 entryId: opener.refs.first.id));
           }
         }
@@ -698,18 +817,32 @@ class Crawler {
       await _popTo(home);
     }
     for (final r in opener.refs) {
-      cov.record(r, Attempt(outcome: notes.any((n) => n.contains('✗')) ? Outcome.warn : Outcome.pass,
-          action: '導航測試', page: fromPage, suite: suite, detail: notes.join('；')));
+      cov.record(
+          r,
+          Attempt(
+              outcome: notes.any((n) => n.contains('✗'))
+                  ? Outcome.warn
+                  : Outcome.pass,
+              action: '導航測試',
+              page: fromPage,
+              suite: suite,
+              detail: notes.join('；')));
     }
   }
 
   /// 回到 [home]：優先使用 AppBar 返回鍵（覆蓋 AppBar 項目），否則系統返回鍵，最後強制 pop。
-  Future<void> _popTo(Route<dynamic> home, {bool preferAppBarBack = false, List<String>? notes}) async {
+  Future<void> _popTo(Route<dynamic> home,
+      {bool preferAppBarBack = false, List<String>? notes}) async {
     var guard = 0;
-    while (tracker.top != null && tracker.top != home && tracker.stack.contains(home) && guard++ < 8) {
+    while (tracker.top != null &&
+        tracker.top != home &&
+        tracker.stack.contains(home) &&
+        guard++ < 8) {
       final top = tracker.top!;
       if (preferAppBarBack && top is PageRoute) {
-        final back = find.byWidgetPredicate((w) => w is BackButton || w is BackButtonIcon, skipOffstage: true)
+        final back = find
+            .byWidgetPredicate((w) => w is BackButton || w is BackButtonIcon,
+                skipOffstage: true)
             .hitTestable();
         if (back.evaluate().isNotEmpty) {
           final appBarRefs = _appBarRefsOnTop();
@@ -718,8 +851,13 @@ class Crawler {
           if (!tracker.stack.contains(top)) {
             notes?.add('AppBar 返回鍵 ✓');
             for (final r in appBarRefs) {
-              cov.record(r, Attempt(outcome: Outcome.pass, action: 'AppBar 返回鍵', page: describeRoute(top),
-                  suite: suite));
+              cov.record(
+                  r,
+                  Attempt(
+                      outcome: Outcome.pass,
+                      action: 'AppBar 返回鍵',
+                      page: describeRoute(top),
+                      suite: suite));
             }
             continue;
           }
@@ -738,7 +876,13 @@ class Crawler {
         }
       } else if (top is PageRoute) {
         for (final r in _appBarRefsFor(top)) {
-          cov.record(r, Attempt(outcome: Outcome.pass, action: '系統返回鍵', page: describeRoute(top), suite: suite));
+          cov.record(
+              r,
+              Attempt(
+                  outcome: Outcome.pass,
+                  action: '系統返回鍵',
+                  page: describeRoute(top),
+                  suite: suite));
         }
       }
     }
@@ -752,13 +896,15 @@ class Crawler {
     if (ctx == null || !(ctx as Element).mounted) return const [];
     final out = <InventoryRef>[];
     try {
-    void visit(Element e) {
-      if (!e.mounted) return;
-      if (e.widget is AppBar || e.widget is SliverAppBar) {
-        out.addAll(cov.entriesFor(e.widget).where((r) => r.interaction.startsWith('返回')));
+      void visit(Element e) {
+        if (!e.mounted) return;
+        if (e.widget is AppBar || e.widget is SliverAppBar) {
+          out.addAll(cov
+              .entriesFor(e.widget)
+              .where((r) => r.interaction.startsWith('返回')));
+        }
+        e.visitChildren(visit);
       }
-      e.visitChildren(visit);
-    }
 
       ctx.visitChildren(visit);
     } catch (_) {}
@@ -774,20 +920,35 @@ class Crawler {
     final inter = ref.interaction;
     final finder = find.byElementPredicate((e) => identical(e, t.element));
 
-    if (w is GoogleMap) return _mapSuite(t, notes);
+    if (w is TaiwantongMap) return _mapSuite(t, notes);
     if (inter.startsWith('返回')) {
       return '返回鍵（於離開頁面時測試）';
     }
-    if (w is TextField || w is TextFormField || inter == '輸入' || inter == '鍵盤送出') {
+    if (w is TextField ||
+        w is TextFormField ||
+        inter == '輸入' ||
+        inter == '鍵盤送出') {
       return _inputSuite(t, finder, notes);
     }
-    if (w is Switch || w is Checkbox || w is Radio || w is SwitchListTile || w is CheckboxListTile ||
-        w is RadioListTile || w is ChoiceChip || w is FilterChip || inter == '切換') {
+    if (w is Switch ||
+        w is Checkbox ||
+        w is Radio ||
+        w is SwitchListTile ||
+        w is CheckboxListTile ||
+        w is RadioListTile ||
+        w is ChoiceChip ||
+        w is FilterChip ||
+        inter == '切換') {
       return _toggleSuite(t, finder, notes);
     }
-    if (w is Slider || w is RangeSlider || inter == '滑桿') return _sliderSuite(t, finder, notes);
-    if (w is DropdownButton || w is DropdownButtonFormField || w is PopupMenuButton || w is DropdownMenu ||
-        inter == '開啟選單' || (inter == '選擇' && ref.widgetType.contains('Dropdown'))) {
+    if (w is Slider || w is RangeSlider || inter == '滑桿')
+      return _sliderSuite(t, finder, notes);
+    if (w is DropdownButton ||
+        w is DropdownButtonFormField ||
+        w is PopupMenuButton ||
+        w is DropdownMenu ||
+        inter == '開啟選單' ||
+        (inter == '選擇' && ref.widgetType.contains('Dropdown'))) {
       return _menuSuite(t, finder, notes);
     }
     if (w is NavigationBar || inter == '底部導航切換') return _navBarSuite(t, notes);
@@ -799,7 +960,8 @@ class Crawler {
       return '展開→收合';
     }
     if (w is RefreshIndicator || inter == '下拉刷新') {
-      await tester.fling(finder, const Offset(0, 400), 1200, warnIfMissed: false);
+      await tester.fling(finder, const Offset(0, 400), 1200,
+          warnIfMissed: false);
       await settle();
       return '下拉刷新';
     }
@@ -807,7 +969,10 @@ class Crawler {
       await tester.drag(finder, const Offset(-500, 0), warnIfMissed: false);
       return '左滑刪除';
     }
-    if (w is PageView || w is TabBarView || inter == '左右滑動切頁' || inter == '水平滑動') {
+    if (w is PageView ||
+        w is TabBarView ||
+        inter == '左右滑動切頁' ||
+        inter == '水平滑動') {
       await tester.drag(finder, const Offset(-300, 0), warnIfMissed: false);
       await settle();
       await tester.drag(finder, const Offset(300, 0), warnIfMissed: false);
@@ -851,7 +1016,8 @@ class Crawler {
     var p = _tapPoint(t);
     if (p == null) {
       try {
-        await tester.ensureVisible(find.byElementPredicate((e) => identical(e, t.element)));
+        await tester.ensureVisible(
+            find.byElementPredicate((e) => identical(e, t.element)));
       } catch (_) {}
       await tester.pump(const Duration(milliseconds: 300));
       if (!t.element.mounted) throw const _NotOperable('捲動後元件已被回收');
@@ -872,8 +1038,12 @@ class Crawler {
     ('錯誤格式輸入', '😀 ​ 💥 -1e309 NaN'),
   ];
 
-  Future<String> _inputSuite(Target t, Finder finder, List<String> notes) async {
-    final field = find.descendant(of: finder, matching: find.byType(EditableText)).evaluate().isNotEmpty
+  Future<String> _inputSuite(
+      Target t, Finder finder, List<String> notes) async {
+    final field = find
+            .descendant(of: finder, matching: find.byType(EditableText))
+            .evaluate()
+            .isNotEmpty
         ? find.descendant(of: finder, matching: find.byType(EditableText)).first
         : finder;
     final base = tracker.top;
@@ -889,9 +1059,11 @@ class Crawler {
               ? (field.evaluate().first.widget as EditableText).controller.text
               : null);
       final ok = errs.isEmpty;
-      results.add('$name${ok ? '✓' : '✗'}${shown != null && shown != text && text.isNotEmpty ? '(顯示長度 ${shown.length})' : ''}');
+      results.add(
+          '$name${ok ? '✓' : '✗'}${shown != null && shown != text && text.isNotEmpty ? '(顯示長度 ${shown.length})' : ''}');
       if (!ok) {
-        notes.add('$name 例外：${errs.first.exceptionAsString().split('\n').first}');
+        notes.add(
+            '$name 例外：${errs.first.exceptionAsString().split('\n').first}');
         _errors.addAll(errs);
       }
       if (base != null && tracker.top != base) await _popTo(base);
@@ -907,7 +1079,8 @@ class Crawler {
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await settle();
       results.add('鍵盤送出✓');
-      if (base != null && tracker.top != base && tracker.top is PopupRoute) await _popTo(base);
+      if (base != null && tracker.top != base && tracker.top is PopupRoute)
+        await _popTo(base);
     }
     notes.add(results.join(' '));
     return '輸入測試（${kInputCases.length + 2} 案例）';
@@ -929,12 +1102,14 @@ class Crawler {
 
   Element? _sameElement(Target t) {
     for (final e in discoverTargets()) {
-      if (e.location == t.location && e.instance == t.instance) return e.element;
+      if (e.location == t.location && e.instance == t.instance)
+        return e.element;
     }
     return null;
   }
 
-  Future<String> _toggleSuite(Target t, Finder finder, List<String> notes) async {
+  Future<String> _toggleSuite(
+      Target t, Finder finder, List<String> notes) async {
     final before = _valueOf(t.widget);
     final prefsBefore = await _prefs();
     await _tap(t);
@@ -959,7 +1134,8 @@ class Crawler {
     return '切換測試';
   }
 
-  Future<String> _sliderSuite(Target t, Finder finder, List<String> notes) async {
+  Future<String> _sliderSuite(
+      Target t, Finder finder, List<String> notes) async {
     double? v(Widget w) => w is Slider ? w.value : null;
     final before = v(t.widget);
     await tester.drag(finder, const Offset(80, 0), warnIfMissed: false);
@@ -977,8 +1153,13 @@ class Crawler {
       await _tap(Target(_sameElement(t) ?? t.element, t.refs, t.instance));
       await settle();
       if (tracker.top == base) return const [];
-      final items = find.byWidgetPredicate(
-              (w) => w is DropdownMenuItem || w is PopupMenuItem || w is CheckedPopupMenuItem || w is MenuItemButton,
+      final items = find
+          .byWidgetPredicate(
+              (w) =>
+                  w is DropdownMenuItem ||
+                  w is PopupMenuItem ||
+                  w is CheckedPopupMenuItem ||
+                  w is MenuItemButton,
               skipOffstage: true)
           .hitTestable()
           .evaluate()
@@ -998,7 +1179,8 @@ class Crawler {
       return '開啟選單（空）';
     }
     final firstLabel = _label(items.first);
-    await tester.tapAt(tester.getCenter(find.byElementPredicate((e) => identical(e, items.first))));
+    await tester.tapAt(tester
+        .getCenter(find.byElementPredicate((e) => identical(e, items.first))));
     await settle();
     notes.add('選擇第一項「$firstLabel」${tracker.top == base ? '✓' : ''}');
     if (base != null && tracker.top != base && tracker.top is! PopupRoute) {
@@ -1010,7 +1192,8 @@ class Crawler {
       if (again.length > 1) {
         final other = again[again.length > 2 ? 2 : 1];
         final label = _label(other);
-        await tester.tapAt(tester.getCenter(find.byElementPredicate((e) => identical(e, other))));
+        await tester.tapAt(tester
+            .getCenter(find.byElementPredicate((e) => identical(e, other))));
         await settle();
         notes.add('選擇其他「$label」✓');
         if (base != null && tracker.top != base) await _popTo(base);
@@ -1028,7 +1211,9 @@ class Crawler {
   }
 
   String _label(Element e) {
-    final t = find.descendant(of: find.byElementPredicate((x) => identical(x, e)), matching: find.byType(Text));
+    final t = find.descendant(
+        of: find.byElementPredicate((x) => identical(x, e)),
+        matching: find.byType(Text));
     final els = t.evaluate();
     if (els.isEmpty) return '?';
     return (els.first.widget as Text).data ?? '?';
@@ -1036,7 +1221,8 @@ class Crawler {
 
   Future<String> _navBarSuite(Target t, List<String> notes) async {
     final dests = find.descendant(
-        of: find.byElementPredicate((e) => identical(e, t.element)), matching: find.byType(NavigationDestination));
+        of: find.byElementPredicate((e) => identical(e, t.element)),
+        matching: find.byType(NavigationDestination));
     final n = dests.evaluate().length;
     for (var i = 0; i < n; i++) {
       await tester.tap(dests.at(i), warnIfMissed: false);
@@ -1049,13 +1235,17 @@ class Crawler {
     }
     await settle();
     final bar = find.byType(NavigationBar).evaluate();
-    final idx = bar.isEmpty ? null : (bar.first.widget as NavigationBar).selectedIndex;
-    notes.add('目的地 $n 個，逐一切換後快速連續切換，最終 selectedIndex=$idx ${idx == 0 ? '✓' : '✗'}');
+    final idx =
+        bar.isEmpty ? null : (bar.first.widget as NavigationBar).selectedIndex;
+    notes.add(
+        '目的地 $n 個，逐一切換後快速連續切換，最終 selectedIndex=$idx ${idx == 0 ? '✓' : '✗'}');
     return '底部導航切換';
   }
 
   Future<String> _tabSuite(Target t, List<String> notes) async {
-    final tabs = find.descendant(of: find.byElementPredicate((e) => identical(e, t.element)), matching: find.byType(Tab));
+    final tabs = find.descendant(
+        of: find.byElementPredicate((e) => identical(e, t.element)),
+        matching: find.byType(Tab));
     final n = tabs.evaluate().length;
     final count = n == 0 ? 0 : n;
     for (var i = 0; i < count; i++) {
@@ -1073,11 +1263,15 @@ class Crawler {
   }
 
   Future<String> _scrollSuite(Target t, Finder finder) async {
-    final scrollable = find.descendant(of: finder, matching: find.byType(Scrollable)).evaluate();
+    final scrollable = find
+        .descendant(of: finder, matching: find.byType(Scrollable))
+        .evaluate();
     final axis = scrollable.isEmpty
         ? Axis.vertical
-        : axisDirectionToAxis((scrollable.first.widget as Scrollable).axisDirection);
-    final d = axis == Axis.vertical ? const Offset(0, -300) : const Offset(-300, 0);
+        : axisDirectionToAxis(
+            (scrollable.first.widget as Scrollable).axisDirection);
+    final d =
+        axis == Axis.vertical ? const Offset(0, -300) : const Offset(-300, 0);
     await tester.drag(finder, d, warnIfMissed: false);
     await settle(const Duration(milliseconds: 600));
     await tester.drag(finder, d * 3, warnIfMissed: false);
@@ -1087,22 +1281,25 @@ class Crawler {
   }
 
   Future<String> _mapSuite(Target t, List<String> notes) async {
-    final map = t.widget as GoogleMap;
-    final fake = FakeGoogleMapsPlatform.instance;
-    final mapId = fake.liveMaps.isEmpty ? null : fake.liveMaps.last;
-    if (mapId == null) {
+    final map = t.widget as TaiwantongMap;
+    final page = FakeMapWebViewPlatform.instance.last;
+    if (page == null || !page.ready) {
       notes.add('地圖尚未建立');
       return '地圖';
     }
-    // 縮放／拖曳：送出相機移動事件
-    fake.simulateCameraMove(mapId, CameraPosition(target: const LatLng(kFakeLat + 0.01, kFakeLng), zoom: 16));
+    // 縮放／拖曳：由假地圖頁送出相機移動事件（與實機地圖頁相同的訊息）
+    page.simulateCameraMove(kFakeLat + 0.01, kFakeLng, 16);
     await settle();
-    await tester.drag(find.byElementPredicate((e) => identical(e, t.element)), const Offset(-100, -50),
+    await tester.drag(find.byElementPredicate((e) => identical(e, t.element)),
+        const Offset(-100, -50),
         warnIfMissed: false);
-    final markers = {...map.markers, ...?fake.markersByMap[mapId]}.toList();
+    final markers = {
+      ...map.markers.map((m) => m.markerId.value),
+      ...page.markers.keys
+    }.toList();
     var tapped = 0;
-    for (final m in markers.take(2)) {
-      fake.tapMarker(mapId, m.markerId);
+    for (final id in markers.take(2)) {
+      page.tapMarker(id);
       await settle();
       tapped++;
       final base = tracker.stack.isEmpty ? null : tracker.stack.first;
@@ -1110,14 +1307,20 @@ class Crawler {
         await _popTo(tracker.stack[tracker.stack.length - 2]);
       }
     }
-    fake.tapMap(mapId, const LatLng(kFakeLat, kFakeLng));
+    page.tapMap(kFakeLat, kFakeLng);
     await settle();
     notes.add('相機移動事件 ✓；Marker ${markers.length} 個，點擊 $tapped 個；地圖點擊 ✓');
     if (tapped > 0) {
       final page = describeRoute(tracker.top);
       for (final r in cov.byId.values.where((r) => r.kind == 'map')) {
         if (page.contains(r.page) || r.file == t.refs.first.file) {
-          cov.record(r, Attempt(outcome: Outcome.passIndirect, action: '透過地圖事件點擊 Marker', page: page, suite: suite));
+          cov.record(
+              r,
+              Attempt(
+                  outcome: Outcome.passIndirect,
+                  action: '透過地圖事件點擊 Marker',
+                  page: page,
+                  suite: suite));
         }
       }
     }
@@ -1128,20 +1331,25 @@ class Crawler {
 
   Future<String?> screenshot(String label) async {
     if (config.screenshots == ScreenshotPolicy.none) return null;
-    if (!Platform.isWindows && !Platform.isLinux && !Platform.isMacOS) return null;
+    if (!Platform.isWindows && !Platform.isLinux && !Platform.isMacOS)
+      return null;
     try {
       final view = tester.binding.renderViews.first;
       // ignore: invalid_use_of_protected_member
       final layer = view.debugLayer;
       if (layer is! OffsetLayer) return null;
       final safe = label.replaceAll(RegExp(r'[^\w一-鿿.-]+'), '_');
-      final name = '${(++_shotSeq).toString().padLeft(4, '0')}_${safe.length > 80 ? safe.substring(0, 80) : safe}.png';
-      final dir = Directory('test/reports/screenshots/$suite')..createSync(recursive: true);
+      final name =
+          '${(++_shotSeq).toString().padLeft(4, '0')}_${safe.length > 80 ? safe.substring(0, 80) : safe}.png';
+      final dir = Directory('test/reports/screenshots/$suite')
+        ..createSync(recursive: true);
       await tester.runAsync(() async {
         final image = await layer.toImage(view.paintBounds, pixelRatio: 0.5);
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
         image.dispose();
-        if (bytes != null) File('${dir.path}/$name').writeAsBytesSync(bytes.buffer.asUint8List());
+        if (bytes != null)
+          File('${dir.path}/$name')
+              .writeAsBytesSync(bytes.buffer.asUint8List());
       });
       return 'screenshots/$suite/$name';
     } catch (_) {

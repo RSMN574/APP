@@ -1,3 +1,4 @@
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import 'package:flutter/foundation.dart';
 import 'dart:async';
 
@@ -7,6 +8,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../database/sql/sqlite.dart';
 import '../firebase_options.dart';
+import 'package:com.rsmn574.app/core/logging/dev_log.dart';
 
 FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
@@ -40,7 +42,7 @@ void setupForegroundMessageHandler() {
   // 先取消已有的监听器，避免重复触发
   _onMessageSubscription?.cancel();
 
-  print("前台消息处理已启动");
+  devLog("前台消息处理已启动");
   _onMessageSubscription =
       FirebaseMessaging.onMessage.listen((RemoteMessage message) {
     final record = notificationRecordFor(message);
@@ -116,12 +118,21 @@ Future<void> requestPermission() async {
     sound: true,
   );
 
+  unawaited(AnalyticsService.instance.logPermissionResult(
+    permissionType: 'notification',
+    result: switch (settings.authorizationStatus) {
+      AuthorizationStatus.authorized => 'granted',
+      AuthorizationStatus.provisional => 'provisional',
+      AuthorizationStatus.denied => 'denied',
+      AuthorizationStatus.notDetermined => 'not_determined',
+    },
+  ));
   if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-    print('User granted permission');
+    devLog('User granted permission');
   } else if (settings.authorizationStatus == AuthorizationStatus.provisional) {
-    print('User granted provisional permission');
+    devLog('User granted provisional permission');
   } else {
-    print('User declined or has not accepted permission');
+    devLog('User declined or has not accepted permission');
   }
 }
 
@@ -157,7 +168,7 @@ Future<void> setupFirebaseMessaging() async {
   _onMessageOpenedAppSubscription?.cancel();
   _onMessageOpenedAppSubscription =
       FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-    print('A message was opened: ${message.notification?.title}');
+    devLog('A message was opened: ${message.notification?.title}');
   });
 }
 

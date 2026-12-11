@@ -14,7 +14,7 @@ class LegalPage extends StatelessWidget {
   final LegalSection section;
 
   /// 條款最後更新日（固定日期，依語系格式化）。
-  static final DateTime lastUpdated = DateTime(2026, 11, 10);
+  static final DateTime lastUpdated = DateTime(2026, 12, 11);
 
   @override
   Widget build(BuildContext context) {
@@ -22,9 +22,17 @@ class LegalPage extends StatelessWidget {
     final isPrivacy = section == LegalSection.privacy;
     final sections = isPrivacy
         ? [
+            (l10n.legalPrivacyIntroTitle, l10n.legalPrivacyIntroBody),
             (l10n.legalPrivacyDataTitle, l10n.legalPrivacyDataBody),
+            (l10n.legalPrivacyLocationTitle, l10n.legalPrivacyLocationBody),
+            (l10n.legalPrivacyFootprintTitle, l10n.legalPrivacyFootprintBody),
             (l10n.legalPrivacyUseTitle, l10n.legalPrivacyUseBody),
+            (l10n.legalPrivacyThirdPartyTitle, l10n.legalPrivacyThirdPartyBody),
             (l10n.legalPrivacyRetentionTitle, l10n.legalPrivacyRetentionBody),
+            (l10n.legalPrivacyRightsTitle, l10n.legalPrivacyRightsBody),
+            (l10n.legalPrivacyChildrenTitle, l10n.legalPrivacyChildrenBody),
+            (l10n.legalPrivacySecurityTitle, l10n.legalPrivacySecurityBody),
+            (l10n.legalPrivacyChangesTitle, l10n.legalPrivacyChangesBody),
             (l10n.legalPrivacyContactTitle, l10n.legalPrivacyContactBody),
           ]
         : [

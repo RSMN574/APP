@@ -1,5 +1,8 @@
 import 'package:com.rsmn574.app/core/widgets/app_custom_bar.dart';
+import 'package:com.rsmn574.app/core/localization/transit_formatters.dart';
 import 'package:flutter/material.dart';
+import 'package:com.rsmn574.app/design_system/components/app_feedback.dart';
+import 'package:com.rsmn574.app/design_system/foundations/app_tone.dart';
 import 'package:provider/provider.dart';
 import 'package:com.rsmn574.app/features/railway/data/state/railway_provider.dart';
 
@@ -99,38 +102,17 @@ class HSRSchedulePage extends StatelessWidget {
                   if (!context.mounted) return;
 
                   if (output == -1) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(AppLocalizations.of(context)!.text_395),
-                        backgroundColor: colors.warning,
-                        behavior: SnackBarBehavior.floating,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                    );
+                    showAppSnackBar(context,
+                        message: AppLocalizations.of(context)!.text_395,
+                        tone: AppTone.warning);
                   } else if (output == 100) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(AppLocalizations.of(context)!.text_396),
-                        backgroundColor: colors.success,
-                        behavior: SnackBarBehavior.floating,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                    );
+                    showAppSnackBar(context,
+                        message: AppLocalizations.of(context)!.text_396,
+                        tone: AppTone.success);
                   } else {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(AppLocalizations.of(context)!.text_397),
-                        backgroundColor: colors.danger,
-                        behavior: SnackBarBehavior.floating,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                    );
+                    showAppSnackBar(context,
+                        message: AppLocalizations.of(context)!.text_397,
+                        tone: AppTone.danger);
                   }
                 }
               },
@@ -826,7 +808,8 @@ class HSRSchedulePage extends StatelessWidget {
                 context,
                 icon: Icons.timer_rounded,
                 title: AppLocalizations.of(context)!.text_412,
-                value: context.l10n.unitMinutes(90),
+                value: TransitFormat.duration(
+                    context, const Duration(minutes: 90)),
               ),
               _buildHSRFeature(
                 context,

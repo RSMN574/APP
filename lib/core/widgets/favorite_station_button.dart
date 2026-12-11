@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../database/sql/favorite_feature.dart';
+import '../../design_system/design_system.dart';
 import '../error/app_error_handler.dart';
 import '../localization/l10n.dart';
 
@@ -67,7 +68,6 @@ class _FavoriteStationButtonState extends State<FavoriteStationButton> {
     final saved = _saved;
     if (saved == null || _busy) return;
     final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.maybeOf(context);
     setState(() => _busy = true);
     try {
       if (saved) {
@@ -82,16 +82,26 @@ class _FavoriteStationButtonState extends State<FavoriteStationButton> {
       }
       if (!mounted) return;
       setState(() => _saved = !saved);
-      messenger?.showSnackBar(SnackBar(
-        content: Text(saved
+      showAppSnackBar(
+        context,
+        message: saved
             ? l10n.favoriteStationRemoved(widget.nameZh)
-            : l10n.favoriteStationAdded(widget.nameZh)),
-      ));
+            : l10n.favoriteStationAdded(widget.nameZh),
+        tone: saved ? AppTone.neutral : AppTone.success,
+        // 共用元件：維持原本 showSnackBar 的排隊行為（不取代畫面上既有的提示）。
+        replaceCurrent: false,
+      );
     } on Exception catch (e, st) {
       unawaited(AppErrorHandler.recordNonFatal(e, st,
           feature: 'favorites', reason: 'station_toggle'));
-      messenger
-          ?.showSnackBar(SnackBar(content: Text(l10n.favoriteStationFailed)));
+      if (mounted) {
+        showAppSnackBar(
+          context,
+          message: l10n.favoriteStationFailed,
+          tone: AppTone.danger,
+          replaceCurrent: false,
+        );
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -99,17 +109,12 @@ class _FavoriteStationButtonState extends State<FavoriteStationButton> {
 
   @override
   Widget build(BuildContext context) {
-    final saved = _saved ?? false;
-    final cs = Theme.of(context).colorScheme;
-    return IconButton(
-      onPressed: _saved == null || _busy ? null : _toggle,
-      tooltip: saved
-          ? context.l10n.favoriteStationRemove
-          : context.l10n.favoriteStationAdd,
-      icon: Icon(
-        saved ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-        color: saved ? cs.error : cs.onSurfaceVariant,
-      ),
+    // 外觀與動畫統一由設計系統 AppFavoriteButton 提供（第三十一批）。
+    return AppFavoriteButton(
+      isFavorite: _saved ?? false,
+      onChanged: _saved == null || _busy ? null : (_) => _toggle(),
+      addTooltip: context.l10n.favoriteStationAdd,
+      removeTooltip: context.l10n.favoriteStationRemove,
     );
   }
 }

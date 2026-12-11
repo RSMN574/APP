@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nearby_fastest_widget_name">Catch next nearby</string>
+    <string name="nearby_fastest_widget_description">The fastest bus, metro or train you can walk to and catch</string>
+    <string name="nearby_fastest_widget_open_app">Open the app to get your location</string>
+</resources>

@@ -58,6 +58,21 @@ class NoopErrorReporter implements ErrorReporter {
   Future<void> setCustomKey(String key, Object value) async {}
 }
 
+/// [AppErrorHandler.onErrorRecorded] 收到的錯誤摘要（不含訊息與堆疊）。
+class AppErrorReport {
+  const AppErrorReport({
+    required this.category,
+    required this.fatal,
+    this.feature,
+    this.statusCode,
+  });
+
+  final AppErrorCategory category;
+  final bool fatal;
+  final String? feature;
+  final int? statusCode;
+}
+
 /// App 統一錯誤處理服務。
 ///
 /// - 捕捉 Flutter framework、PlatformDispatcher、Zone 與 Isolate 未處理錯誤
@@ -73,6 +88,10 @@ class AppErrorHandler {
 
   /// 相同錯誤在此時間內只回報一次。
   static Duration dedupeWindow = const Duration(minutes: 1);
+
+  /// 錯誤記錄後的通知（去重之後）：Analytics 用來送 api_error／network_error 等
+  /// 錯誤事件。只拿到分類、功能代碼與狀態碼，不含錯誤訊息。
+  static void Function(AppErrorReport report)? onErrorRecorded;
   static const int _maxBreadcrumbs = 30;
   static const int _maxDedupeEntries = 200;
 
@@ -129,6 +148,18 @@ class AppErrorHandler {
       return;
     }
     unawaited(_safe(() => _reporter.recordFlutterError(details, fatal: fatal)));
+    final listener = onErrorRecorded;
+    if (listener != null) {
+      try {
+        listener(AppErrorReport(
+          category: AppErrorCategory.unknown,
+          feature: 'flutter_ui',
+          fatal: fatal,
+        ));
+      } on Exception {
+        // 統計失敗不可影響錯誤處理。
+      }
+    }
   }
 
   /// 渲染、版面與圖片載入錯誤不會讓 App 停止運作，不應算成閃退。
@@ -169,6 +200,20 @@ class AppErrorHandler {
 
     final signature = _signature(error, stack, feature ?? reason ?? '');
     if (_isDuplicate(signature)) return;
+
+    final listener = onErrorRecorded;
+    if (listener != null) {
+      try {
+        listener(AppErrorReport(
+          category: category,
+          feature: feature,
+          fatal: fatal,
+          statusCode: statusCodeOf(error),
+        ));
+      } on Exception {
+        // 統計失敗不可影響錯誤處理。
+      }
+    }
 
     if (kDebugMode) {
       debugPrint('[AppErrorHandler] ${fatal ? 'FATAL' : 'non-fatal'} '
@@ -244,6 +289,16 @@ class AppErrorHandler {
     }
     if (text.contains('token is unavailable')) return AppErrorCategory.auth;
     return AppErrorCategory.unknown;
+  }
+
+  /// 從例外文字取出 HTTP 狀態碼（`HTTP 500`、`TDX API error: 404`、
+  /// `BackendException(..., status=503)`）；沒有時為 null。
+  static int? statusCodeOf(Object error) {
+    final original = error is _SanitizedError ? error.original : error;
+    final match = RegExp(r'(?:HTTP|status|error)\s*[:=]?\s*(\d{3})\b',
+            caseSensitive: false)
+        .firstMatch(original.toString());
+    return match == null ? null : int.tryParse(match.group(1)!);
   }
 
   static int? _statusCode(String text) {

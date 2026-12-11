@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
+import 'package:com.rsmn574.app/core/localization/transit_formatters.dart';
+
 import 'package:flutter/material.dart';
 
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
@@ -12,8 +15,10 @@ import 'package:com.rsmn574.app/design_system/components/app_custom_bar.dart';
 import 'package:com.rsmn574.app/design_system/foundations/app_design_tokens.dart';
 import 'package:com.rsmn574.app/design_system/foundations/transit_brand_colors.dart';
 
+import '../../../nearby_stations/data/widgets/station_transfers.dart';
 import '../services/rail_departure_adapter.dart';
 import '../services/thsr/thsr_schedule_service.dart';
+import '../services/thsr/thsr_station_service.dart';
 
 /// 取得某高鐵站從 [now] 起的當日班次。
 typedef HsrStationDeparturesLoader = Future<List<NextDeparture>> Function(
@@ -66,6 +71,7 @@ class _HsrStationPageState extends State<HsrStationPage> {
   @override
   void initState() {
     super.initState();
+    unawaited(AnalyticsService.instance.logTimetableView(transportType: 'hsr'));
     unawaited(_load());
   }
 
@@ -102,6 +108,12 @@ class _HsrStationPageState extends State<HsrStationPage> {
       appBar: AppCustomBar(
         title: l10n.hsrStationTitle(name),
         actions: [
+          StationTransfersButton(
+            locate: () async => railStationPosition(
+              await const ThsrStationService().fetchStations(),
+              widget.stationId,
+            ),
+          ),
           FavoriteStationButton(
             mode: FavoriteStationMode.thsr,
             stationId: widget.stationId,
@@ -220,7 +232,7 @@ class _DepartureTile extends StatelessWidget {
             ),
           ),
           Text(
-            l10n.hsrStationMinutes(minutes < 0 ? 0 : minutes),
+            TransitFormat.minutes(l10n, minutes, l10n.hsrStationMinutes),
             style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
           ),
         ],

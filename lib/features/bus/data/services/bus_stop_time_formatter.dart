@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:com.rsmn574.app/core/localization/transit_formatters.dart';
 import 'package:com.rsmn574.app/core/transit/arrival_status.dart';
 import 'package:com.rsmn574.app/l10n/app_localizations.dart';
 
@@ -18,6 +19,10 @@ class StopArrival {
   /// 是否為「有即時資料可自動更新」的狀態（由 formatter 判斷）。
   final bool hasLiveData;
 
+  /// 距離到站／發車的分鐘數（排序用；「即將進站」為 0，固定時刻或無資料為 null）。
+  /// 排序不可再解析 [displayTime]：滿 60 分會顯示成「1 小時 5 分」，英文也不含「分鐘」。
+  final int? etaMinutes;
+
   const StopArrival({
     required this.displayTime,
     required this.status,
@@ -26,6 +31,7 @@ class StopArrival {
     required this.stopPosition,
     required this.stopId,
     required this.hasLiveData,
+    this.etaMinutes,
   });
 }
 
@@ -66,6 +72,7 @@ class BusStopTimeFormatter {
       if (estimateRaw == 0 || minutes < 1) {
         return StopArrival(
           displayTime: l10n.text_316,
+          etaMinutes: 0,
           status: ArrivalStatus.arriving,
           plateNumb: plate,
           estimatesJson: estimates,
@@ -76,7 +83,8 @@ class BusStopTimeFormatter {
       }
       if (minutes < 3) {
         return StopArrival(
-          displayTime: l10n.nearStopMinutes(minutes.toString()),
+          displayTime: _minutesText(l10n, minutes),
+          etaMinutes: minutes,
           status: ArrivalStatus.approaching,
           plateNumb: plate,
           estimatesJson: estimates,
@@ -86,7 +94,8 @@ class BusStopTimeFormatter {
         );
       }
       return StopArrival(
-        displayTime: l10n.nearStopMinutes(minutes.toString()),
+        displayTime: _minutesText(l10n, minutes),
+        etaMinutes: minutes,
         status: ArrivalStatus.minutes,
         plateNumb: '',
         estimatesJson: estimates,
@@ -117,6 +126,7 @@ class BusStopTimeFormatter {
           if (totalMinutes < 1) {
             return StopArrival(
               displayTime: l10n.text_316,
+              etaMinutes: 0,
               status: ArrivalStatus.arriving,
               plateNumb: plate,
               estimatesJson: estimates,
@@ -127,7 +137,8 @@ class BusStopTimeFormatter {
           }
           if (totalMinutes < 3) {
             return StopArrival(
-              displayTime: l10n.nearStopMinutes(totalMinutes.toString()),
+              displayTime: _minutesText(l10n, totalMinutes),
+              etaMinutes: totalMinutes,
               status: ArrivalStatus.approaching,
               plateNumb: plate,
               estimatesJson: estimates,
@@ -137,7 +148,8 @@ class BusStopTimeFormatter {
             );
           }
           return StopArrival(
-            displayTime: l10n.nearStopMinutes(totalMinutes.toString()),
+            displayTime: _minutesText(l10n, totalMinutes),
+            etaMinutes: totalMinutes,
             status: ArrivalStatus.minutes,
             plateNumb: '',
             estimatesJson: estimates,
@@ -146,10 +158,12 @@ class BusStopTimeFormatter {
             hasLiveData: true,
           );
         }
+        // 滿 60 分改顯示發車時刻（與原本一致），排序仍可用分鐘數。
         final hh = parsed.hour.toString().padLeft(2, '0');
         final mm = parsed.minute.toString().padLeft(2, '0');
         return StopArrival(
           displayTime: '$hh:$mm',
+          etaMinutes: totalMinutes,
           // 尚未發車：NextBusTime 為即時 API 的預計發車時間，不是固定班表。
           status: ArrivalStatus.notDeparted,
           plateNumb: '',
@@ -172,6 +186,11 @@ class BusStopTimeFormatter {
       hasLiveData: false,
     );
   }
+
+  /// 分鐘數 → 「3 分鐘」；滿 60 分進位成「1 小時 5 分」。
+  static String _minutesText(AppLocalizations l10n, int minutes) =>
+      TransitFormat.minutes(
+          l10n, minutes, (m) => l10n.nearStopMinutes(m.toString()));
 
   /// 從 `stopTime['Estimates']` 收集車牌清單。
   ///

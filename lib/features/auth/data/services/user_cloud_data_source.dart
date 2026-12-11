@@ -1,3 +1,4 @@
+import '../../../footprint/data/services/footprint_cloud_store.dart';
 import '../../../sync/data/services/schedule_cloud_store.dart';
 import 'dart:typed_data';
 
@@ -5,8 +6,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
 import '../model/auth_user_model.dart';
-
-
 
 class UserCloudDataSource {
   UserCloudDataSource({FirebaseFirestore? firestore, FirebaseStorage? storage})
@@ -55,6 +54,20 @@ class UserCloudDataSource {
       }
       await batch.commit();
     }
+    // 里程紀錄（航班、臺鐵）也是 users/{uid} 的子集合，必須一併刪除
+    // （原本漏刪：刪除帳號後紀錄仍留在 Firestore）。
+    for (final name in const ['flight_records', 'rail_records']) {
+      final records = await _userDoc(uid).collection(name).get();
+      for (var i = 0; i < records.docs.length; i += 400) {
+        final batch = _firestore.batch();
+        for (final doc in records.docs.skip(i).take(400)) {
+          batch.delete(doc.reference);
+        }
+        await batch.commit();
+      }
+    }
+    // Firestore 刪除文件不會連帶刪除子集合：足跡另外刪。
+    await FootprintCloudStore(firestore: _firestore).deleteAll(uid);
     await _userDoc(uid).delete();
     try {
       await _avatarRef(uid).delete();

@@ -6,8 +6,13 @@ import 'package:provider/provider.dart';
 import 'package:com.rsmn574.app/database/sql/schedule.dart';
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
 import 'package:com.rsmn574.app/core/widgets/app_loading.dart';
+import 'package:com.rsmn574.app/core/logging/dev_log.dart';
+import 'package:com.rsmn574.app/core/widgets/app_error_view.dart';
+import 'package:com.rsmn574.app/core/error/error_mapper.dart';
 
 class RoutePlanner extends StatefulWidget {
+  const RoutePlanner({super.key});
+
   @override
   _RoutePlannerState createState() => _RoutePlannerState();
 }
@@ -30,7 +35,9 @@ class _RoutePlannerState extends State<RoutePlanner>
   // 路線規劃支援的縣市；名稱與順序來自 TaiwanCity（與全 App 城市選單一致）。
   static const _plannerCities = [TaiwanCity.taipei, TaiwanCity.taichung];
   late final String _lang = Localizations.localeOf(context).languageCode;
-  late List<String> cities = [for (final c in _plannerCities) c.displayName(_lang)];
+  late List<String> cities = [
+    for (final c in _plannerCities) c.displayName(_lang)
+  ];
   List<String> citiesID = [for (final c in _plannerCities) c.tdxCityName];
   late ValueNotifier<String> selectedCityNotifier =
       ValueNotifier<String>(TaiwanCity.taichung.displayName(_lang));
@@ -43,23 +50,6 @@ class _RoutePlannerState extends State<RoutePlanner>
   // TabController 用來監聽當前的 Tab
   late TabController tabController;
   // 站点数据
-  late Map<String, List<String>> busStopsByRoute = {
-    '101路': [
-      AppLocalizations.of(context)!.text_591,
-      '101大樓',
-      AppLocalizations.of(context)!.text_592
-    ],
-    '202路': [
-      AppLocalizations.of(context)!.text_175,
-      AppLocalizations.of(context)!.text_593,
-      AppLocalizations.of(context)!.text_594
-    ],
-    '33路': [
-      AppLocalizations.of(context)!.text_595,
-      AppLocalizations.of(context)!.text_596,
-      AppLocalizations.of(context)!.text_597
-    ],
-  };
 
 // 站点选择
   String? selectedDepartureStation; // 当前选择的出发站
@@ -72,7 +62,6 @@ class _RoutePlannerState extends State<RoutePlanner>
   List<String> arrivalStations = []; // 根据选择的路线更新的到达站
   int? RouteID;
 
-  List<String> filteredStops = [];
   TextEditingController departureController = TextEditingController();
   TextEditingController destinationController = TextEditingController();
 
@@ -83,100 +72,48 @@ class _RoutePlannerState extends State<RoutePlanner>
     tabController = TabController(length: 2, vsync: this);
   }
 
-  Future<void> fetchBusRoutes() async {
-    try {
-      final routes = await context
-          .read<BusProvider>()
-          .fetchRouteNames(selectedCityIDNotifier.value);
+  @override
+  void dispose() {
+    tabController.dispose();
+    departureController.dispose();
+    destinationController.dispose();
+    selectedCityNotifier.dispose();
+    selectedCityIDNotifier.dispose();
+    busRoutesNotifier.dispose();
+    _routesError.dispose();
+    _routesLoading.dispose();
+    super.dispose();
+  }
 
+  /// 路線清單載入失敗（與「此縣市沒有路線」分開顯示）。
+  final ValueNotifier<Object?> _routesError = ValueNotifier<Object?>(null);
+  final ValueNotifier<bool> _routesLoading = ValueNotifier<bool>(true);
+  int _routesRequest = 0;
+
+  Future<void> fetchBusRoutes() async {
+    final request = ++_routesRequest;
+    final city = selectedCityIDNotifier.value;
+    _routesError.value = null;
+    _routesLoading.value = true;
+    busRoutesNotifier.value = const [];
+    try {
+      final routes = await context.read<BusProvider>().fetchRouteNames(city);
+      if (!mounted || request != _routesRequest) return;
       busRoutesNotifier.value = routes;
-    } catch (e) {
-      print("Error fetching bus routes: $e");
+    } on Exception catch (e) {
+      // 原本只 print，畫面永遠停在載入中。
+      if (!mounted || request != _routesRequest) return;
+      devLog('Error fetching bus routes: $e');
+      busRoutesNotifier.value = const [];
+      _routesError.value = e;
+    } finally {
+      if (mounted && request == _routesRequest) _routesLoading.value = false;
     }
   }
 
   void updateBusStops() {
-    if (selectedRoute == null || !busStopsByRoute.containsKey(selectedRoute)) {
-      filteredStops = [];
-    } else {
-      filteredStops = busStopsByRoute[selectedRoute!]!;
-      selectedCityNotifier.value;
-    }
     departureController.clear();
     destinationController.clear();
-  }
-
-  void showBusStopPicker(TextEditingController controller) {
-    if (selectedRoute == null ||
-        !(busStopsByRoute.containsKey(selectedRoute))) {
-      return;
-    }
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        String searchQuery = '';
-        return StatefulBuilder(
-          builder: (context, setState) {
-            return AlertDialog(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              title: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(AppLocalizations.of(context)!.text_598,
-                      style: const TextStyle(
-                          fontSize: 18, fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 10),
-                  TextField(
-                    decoration: InputDecoration(
-                      hintText: AppLocalizations.of(context)!.text_599,
-                      prefixIcon: const Icon(Icons.search),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    onChanged: (value) {
-                      setState(() {
-                        searchQuery = value;
-                        filteredStops = (busStopsByRoute[selectedRoute!] ?? [])
-                            .where((stop) => stop.contains(searchQuery))
-                            .toList();
-                      });
-                    },
-                  ),
-                ],
-              ),
-              content: SizedBox(
-                width: double.maxFinite,
-                height: (MediaQuery.sizeOf(context).height * 0.35)
-                    .clamp(120.0, 300.0),
-                child: ListView.builder(
-                  itemCount: filteredStops.length,
-                  itemBuilder: (context, index) {
-                    return ListTile(
-                      title: Text(filteredStops[index]),
-                      onTap: () {
-                        controller.text = filteredStops[index];
-                        Navigator.of(context).pop();
-                      },
-                    );
-                  },
-                ),
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: Text(AppLocalizations.of(context)!.text_44),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
   }
 
   @override
@@ -185,9 +122,21 @@ class _RoutePlannerState extends State<RoutePlanner>
 
     return Padding(
       padding: const EdgeInsets.all(20.0),
-      child: ValueListenableBuilder<List<Map<String, dynamic>>>(
-        valueListenable: busRoutesNotifier,
-        builder: (context, busRoutes, child) {
+      child: ListenableBuilder(
+        listenable:
+            Listenable.merge([busRoutesNotifier, _routesError, _routesLoading]),
+        builder: (context, child) {
+          final busRoutes = busRoutesNotifier.value;
+          final routesError = _routesError.value;
+          if (routesError != null) {
+            return AppErrorView(error: routesError, onRetry: fetchBusRoutes);
+          }
+          if (busRoutes.isEmpty && !_routesLoading.value) {
+            return AppEmptyState(
+              icon: Icons.directions_bus_outlined,
+              message: AppLocalizations.of(context)!.text_33,
+            );
+          }
           if (busRoutes.isEmpty) {
             return Center(
               child: Column(
@@ -489,44 +438,34 @@ class _RoutePlannerState extends State<RoutePlanner>
     );
   }
 
-  // 构建 TabBar
-  PreferredSize _buildTabBar(List routeInfo) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return PreferredSize(
-      preferredSize: const Size.fromHeight(60),
-      child: Container(
-        color: colorScheme.surfaceContainer,
-        child: TabBar(
-          controller: tabController, // 绑定 TabController
-          // controller:  _tabController ,
-          indicatorColor: Theme.of(context).colorScheme.primary,
-          labelColor: Theme.of(context).colorScheme.primary,
-          unselectedLabelColor: colorScheme.onSurfaceVariant,
-          indicatorWeight: 3.0,
-          indicatorSize: TabBarIndicatorSize.label,
-          labelStyle:
-              const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          unselectedLabelStyle: const TextStyle(fontSize: 16),
-          tabs: [
-            Tab(icon: const Icon(Icons.directions_bus), text: routeInfo[0]),
-            Tab(icon: const Icon(Icons.swap_horiz), text: routeInfo[1]),
-          ],
-        ),
-      ),
-    );
-  }
-
   // 獲取路線基本資訊與所有停靠站
   Future<Map<String, dynamic>> _fetchBusRouteData(String routeName) async {
+    // 原本寫死 'Taichung'：選臺北的路線卻查臺中的站序。
     return context.read<BusProvider>().fetchRouteWithStops(
           routeName: routeName,
-          city: 'Taichung',
+          city: selectedCityIDNotifier.value,
         );
   }
 
+  /// 載入路線站序；失敗時提示並回傳 null（onTap 沒有呼叫端可接例外）。
+  Future<Map<String, dynamic>?> _loadRouteDataOrNotify() async {
+    final route = selectedRoute;
+    if (route == null) return null;
+    try {
+      return await _fetchBusRouteData(route);
+    } on Exception catch (error) {
+      if (!mounted) return null;
+      final l10n = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(ErrorMapper.message(l10n, error))),
+      );
+      return null;
+    }
+  }
+
   void showStationPicker(String type) async {
-    final data = await _fetchBusRouteData(selectedRoute!);
+    final data = await _loadRouteDataOrNotify();
+    if (data == null || !mounted) return;
     final route = data['route'];
     final stops = data['stops'];
 
@@ -573,7 +512,8 @@ class _RoutePlannerState extends State<RoutePlanner>
   }
 
   void showStationPicker2() async {
-    final data = await _fetchBusRouteData(selectedRoute!);
+    final data = await _loadRouteDataOrNotify();
+    if (data == null || !mounted) return;
     final route = data['route'];
     final stops = data['stops'];
 
@@ -614,45 +554,10 @@ class _RoutePlannerState extends State<RoutePlanner>
     }
   }
 
-// 構建搜索框
-  Widget _buildSearchBox({required Function(String) onSearch}) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8.0),
-      child: TextField(
-        decoration: InputDecoration(
-          hintText: AppLocalizations.of(context)!.text_607,
-          prefixIcon: Icon(Icons.search),
-          border: OutlineInputBorder(),
-        ),
-        onChanged: onSearch,
-      ),
-    );
-  }
-
-  // 構建站點列表
-  Widget _buildStationList({
-    required List<dynamic> stops,
-    required Function(String) onStationSelected,
-  }) {
-    return ListView.builder(
-      itemCount: stops.length,
-      itemBuilder: (context, index) {
-        String stationName = stops[index]["StopName"]["Zh_tw"];
-        return ListTile(
-          title: Text(stationName),
-          onTap: () {
-            onStationSelected(stationName);
-          },
-        );
-      },
-    );
-  }
-
   void showRoutePicker() async {
     String? selected = await showDialog<String>(
       context: context,
       builder: (BuildContext context) {
-        String searchQuery = '';
         // 提取 route 部分
 
         List<Map<String, dynamic>> filtered = busRoutesNotifier.value;
@@ -680,7 +585,6 @@ class _RoutePlannerState extends State<RoutePlanner>
                     ),
                     onChanged: (value) {
                       setState(() {
-                        searchQuery = value;
                         filtered = busRoutesNotifier.value
                             .where((item) =>
                                 item["route"].toString().contains(value))
@@ -703,7 +607,8 @@ class _RoutePlannerState extends State<RoutePlanner>
                         Navigator.of(context)
                             .pop(filtered[index]["route"]); // 返回选择的路线
 
-                        RouteID = int.parse(filtered[index]["id"]);
+                        // RouteID 不一定是純數字（AUD-03）；非數字時不寫入。
+                        RouteID = int.tryParse('${filtered[index]["id"]}');
                       },
                     );
                   },

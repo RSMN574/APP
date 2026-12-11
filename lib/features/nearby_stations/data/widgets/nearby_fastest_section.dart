@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:com.rsmn574.app/core/localization/transit_formatters.dart';
 
 import '../../../../const/app_design_tokens.dart';
 import '../../../../const/transit_brand_colors.dart';
@@ -230,7 +231,8 @@ class _DepartureCard extends StatelessWidget {
           Text(
             minutes < 1
                 ? l10n.nearbyFastestDue
-                : l10n.nearbyFastestMinutes(minutes),
+                : TransitFormat.minutes(
+                    l10n, minutes, l10n.nearbyFastestMinutes),
             style: text.titleMedium?.copyWith(
               color: accent,
               fontWeight: FontWeight.w700,

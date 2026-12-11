@@ -12,6 +12,8 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:com.rsmn574.app/features/railway/data/pages/hsr_schedule_page.dart';
 import 'package:com.rsmn574.app/features/railway/data/widgets/hsr_station_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:com.rsmn574.app/design_system/components/app_feedback.dart';
+import 'package:com.rsmn574.app/design_system/foundations/app_tone.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -19,13 +21,16 @@ import 'package:com.rsmn574.app/const/app_colors.dart';
 import 'package:com.rsmn574.app/const/surface_decoration.dart';
 
 import 'package:com.rsmn574.app/features/railway/data/widgets/seat_status_badge.dart';
-import '../../../../firebase/analytics_service.dart';
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import '../model/hsr_seat_status_model.dart';
 import '../state/hsr_seat_status_provider.dart';
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
 import 'package:com.rsmn574.app/core/localization/transit_formatters.dart';
 import 'package:com.rsmn574.app/const/transit_brand_colors.dart';
 import 'package:com.rsmn574.app/core/widgets/app_loading.dart';
+import 'package:com.rsmn574.app/features/railway/data/widgets/rail_fare_strip.dart';
+import 'package:com.rsmn574.app/features/railway/data/services/thsr/thsr_station_service.dart';
+import 'package:com.rsmn574.app/core/error/error_mapper.dart';
 
 /// 高鐵品牌色（固定語意、不隨主題變化）
 const Color hsrBrandColor = Color(0xFFDC5321);
@@ -64,7 +69,7 @@ class _HSRState extends State<HSR> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    unawaited(AppAnalytics.logFeatureOpened('hsr'));
+    unawaited(AnalyticsService.instance.logFeatureUsage('hsr'));
     _tabController = TabController(length: 3, vsync: this);
   }
 
@@ -765,6 +770,37 @@ class _StationSearchPageState extends State<StationSearchPage> {
     ));
   }
 
+  /// 熱門車站 Chip：依車站代碼從車站資料取完整資料（原本只填站名、沒有代碼，
+  /// 「查詢車站」按了沒反應）。
+  Future<void> _pickPopularStation(String stationId) async {
+    final l10n = AppLocalizations.of(context)!;
+    Map<String, dynamic>? station;
+    try {
+      final stations = await const ThsrStationService().fetchStations();
+      for (final s in stations) {
+        if (s['StationID']?.toString() == stationId) {
+          station = s;
+          break;
+        }
+      }
+    } on Exception catch (error) {
+      if (!mounted) return;
+      _showSnack(context, ErrorMapper.message(l10n, error), isError: true);
+      return;
+    }
+    if (!mounted) return;
+    if (station == null) {
+      _showSnack(context, l10n.text_160, isError: true);
+      return;
+    }
+    final picked = station;
+    setState(() {
+      selectedStation = picked;
+      _controller.text = picked['StationName']?['Zh_tw']?.toString() ?? '';
+      _isStationSelected = true;
+    });
+  }
+
   Future<void> _pickStation() async {
     final l10n = AppLocalizations.of(context)!;
     final selected = await StationDialog.showStationDialog(context);
@@ -866,25 +902,17 @@ class _StationSearchPageState extends State<StationSearchPage> {
                       spacing: 10,
                       runSpacing: 10,
                       children: [
-                        l10n.text_175,
-                        l10n.text_185,
-                        l10n.text_192,
-                        l10n.text_193,
-                        l10n.text_178,
-                        l10n.text_181,
+                        // 高鐵沒有「高雄車站」（高雄是左營站），原本兩個 Chip 指向同一站。
+                        (l10n.text_175, '1000'),
+                        (l10n.text_185, '1040'),
+                        (l10n.text_193, '1070'),
+                        (l10n.text_178, '1010'),
+                        (l10n.text_181, '1020'),
                       ]
-                          .map((name) => _buildChip(
+                          .map((chip) => _buildChip(
                                 context,
-                                name,
-                                onTap: () {
-                                  setState(() {
-                                    // 快速選擇只有站名，沒有車站 ID：清掉先前選的車站，
-                                    // 避免收藏或開啟到別站。
-                                    selectedStation = null;
-                                    _controller.text = name;
-                                    _isStationSelected = true;
-                                  });
-                                },
+                                chip.$1,
+                                onTap: () => _pickPopularStation(chip.$2),
                               ))
                           .toList(),
                     ),
@@ -1044,6 +1072,14 @@ class _RoutePageState extends State<RoutePage> {
           return Column(
             children: [
               _buildDateBar(context, seatStatus, seatError, isSeatLoading),
+              RailFareStrip(
+                load: ({bool force = false}) =>
+                    context.read<RailwayProvider>().thsrFares(
+                          '${widget.departure["StationID"]}',
+                          '${widget.destination["StationID"]}',
+                          force: force,
+                        ),
+              ),
               Expanded(
                 child: ScrollablePositionedList.builder(
                   itemScrollController: _itemScrollController,
@@ -1879,15 +1915,9 @@ Widget _buildChip(BuildContext context, String label, {VoidCallback? onTap}) {
 }
 
 void _showSnack(BuildContext context, String message, {bool isError = false}) {
-  final colors = context.appColors;
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text(message),
-      backgroundColor: isError ? colors.danger : colors.info,
-      behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-    ),
+  showAppSnackBar(
+    context,
+    message: message,
+    tone: isError ? AppTone.danger : AppTone.info,
   );
 }

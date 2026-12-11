@@ -7,10 +7,9 @@ import 'package:com.rsmn574.app/features/bus/data/pages/bus_stop_info_page.dart'
 import 'package:com.rsmn574.app/features/bus/data/pages/bus_time_page.dart';
 import 'package:com.rsmn574.app/features/bus/data/pages/route_planning_page.dart';
 import 'package:com.rsmn574.app/features/bus/data/widgets/bus_list.dart';
+import 'package:com.rsmn574.app/features/bus/data/widgets/bus_fare_info_view.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:quickalert/models/quickalert_type.dart';
-import 'package:quickalert/widgets/quickalert_dialog.dart';
 
 import 'package:com.rsmn574.app/const/app_colors.dart';
 import 'package:com.rsmn574.app/const/regular_class.dart';
@@ -23,12 +22,13 @@ import 'package:com.rsmn574.app/features/bus/data/state/bus_provider.dart';
 import 'package:com.rsmn574.app/features/bus/data/services/bus_search_service.dart';
 
 import '../../../../database/bootstrap_service.dart';
-import '../../../../firebase/analytics_service.dart';
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import '../../../../core/widgets/app_custom_bar.dart';
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
 import 'package:com.rsmn574.app/const/app_design_tokens.dart';
-import 'package:com.rsmn574.app/features/bus/data/widgets/bus_favorites_tab_strip.dart';
+import 'package:com.rsmn574.app/design_system/components/app_segmented_control.dart';
 import 'package:com.rsmn574.app/core/widgets/app_loading.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart';
 
 class Bus extends StatefulWidget {
   const Bus({Key? key}) : super(key: key);
@@ -58,7 +58,6 @@ class MenuItemData {
 /// 公車頁可選城市：「全部」「公路客運」為特殊項目，其餘縣市名稱與 TDX 代碼
 /// 一律由 [TaiwanCity] 產生，避免各頁自行維護清單（QA C4）。
 
-
 final List<CityItem> cities = [
   const CityItem(name: '全部', id: 'all'),
   for (final city in TaiwanCity.supporting(CityTransportType.bus))
@@ -69,8 +68,7 @@ final List<CityItem> cities = [
 final List<MenuItemData> menuItems = [
   const MenuItemData(id: 'route', title: 'text_1', icon: Icons.favorite),
   const MenuItemData(id: 'stop', title: 'text_2', icon: Icons.favorite),
-  const MenuItemData(
-      id: 'shuttleBus', title: 'text_4', icon: Icons.airport_shuttle),
+  // 「接駁車」尚未實作，上架前不顯示入口（AUD-02）。
 ];
 
 class BusState extends State<Bus> {
@@ -89,6 +87,9 @@ class BusState extends State<Bus> {
   TextEditingController busIdController = TextEditingController();
   final ValueNotifier<List> suggestions = ValueNotifier<List>([]);
 
+  /// 搜尋失敗（離線／500）。與「查無結果」分開顯示（AUD-07）。
+  final ValueNotifier<Object?> _searchError = ValueNotifier<Object?>(null);
+
   // 搜尋防抖 / 競態控制
   Timer? _debounceTimer;
   int _searchSeq = 0;
@@ -98,7 +99,6 @@ class BusState extends State<Bus> {
 
   // ✅ P2：改為由主題取得，避免硬編碼品牌色。
   Color get _primaryColor => Theme.of(context).colorScheme.primary;
-  Color get _secondaryColor => context.appColors.mutedBackground;
 
   // ---------------------------------------------------------------------------
   // 生命週期
@@ -110,7 +110,7 @@ class BusState extends State<Bus> {
     final currentCity = Provider.of<CityProvider>(context, listen: false).city;
 
     // 只在此處記錄一次「公車頁面開啟」，避免 build 重複上報。
-    unawaited(AppAnalytics.logFeatureOpened('bus_page'));
+    unawaited(AnalyticsService.instance.logFeatureUsage('bus_page'));
 
     BootstrapService.instance.dbVersion.addListener(_onDbUpdated);
 
@@ -144,6 +144,7 @@ class BusState extends State<Bus> {
     suggestionsHeightNotifier.dispose();
     busIdController.dispose();
     suggestions.dispose();
+    _searchError.dispose();
     super.dispose();
   }
 
@@ -262,6 +263,7 @@ class BusState extends State<Bus> {
     _debounceTimer?.cancel();
     _debounceTimer = null;
     _searchSeq++;
+    _searchError.value = null;
   }
 
   void _onSearchChanged(String text) {
@@ -280,17 +282,32 @@ class BusState extends State<Bus> {
 
     final seq = _searchSeq;
     _debounceTimer = Timer(const Duration(milliseconds: 300), () async {
-      final result = await _updateSuggestions(
-        type == SearchType.route ? 'route' : 'stop',
-      );
+      final List<dynamic> result;
+      try {
+        result = await _updateSuggestions(
+          type == SearchType.route ? 'route' : 'stop',
+        );
+      } on Exception catch (error) {
+        // Timer 回呼沒有呼叫端可接例外：不攔截會變成未處理的非同步錯誤，
+        // 畫面也停在上一次的結果（AUD-07）。
+        if (!mounted || seq != _searchSeq) return;
+        suggestions.value = const [];
+        _searchError.value = error;
+        return;
+      }
       if (!mounted || seq != _searchSeq) return;
       suggestions.value = result;
       if (type == SearchType.route) {
-        unawaited(AppAnalytics.logBusRouteSearch(
+        unawaited(AnalyticsService.instance.logBusSearch(
           city: correspondingIDNotifier.value,
           resultCount: result.length,
         ));
       }
+      unawaited(AnalyticsService.instance.logSearch(
+        searchType: type == SearchType.route ? 'bus_route' : 'bus_stop',
+        resultCount: result.length,
+        city: correspondingIDNotifier.value,
+      ));
     });
   }
 
@@ -322,122 +339,27 @@ class BusState extends State<Bus> {
   // ---------------------------------------------------------------------------
 
   void _showInfoMenu() {
-    final colorScheme = Theme.of(context).colorScheme;
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: AppThemes.getSurface(context),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
-      ),
-      builder: (context) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.xl20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: colorScheme.outlineVariant,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xl20),
-              _buildMenuOption(
-                icon: Icons.confirmation_number_rounded,
-                title: AppLocalizations.of(context)!.text_17,
-                subtitle: AppLocalizations.of(context)!.text_18,
-                onTap: _navigateToFareInfo,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              _buildMenuOption(
-                icon: Icons.warning_amber_rounded,
-                title: AppLocalizations.of(context)!.text_19,
-                subtitle: AppLocalizations.of(context)!.text_20,
-                onTap: _navigateToAlertInfo,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildMenuOption({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required VoidCallback onTap,
-  }) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        child: Container(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          decoration: BoxDecoration(
-            color: AppThemes.getCardColor(context),
-            borderRadius: BorderRadius.circular(AppRadius.md),
-            boxShadow: [
-              BoxShadow(
-                color: colorScheme.shadow.withOpacity(0.05),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      _primaryColor,
-                      _primaryColor.withOpacity(0.8),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(AppRadius.md),
-                ),
-                child: Icon(icon, size: 24, color: colorScheme.onPrimary),
-              ),
-              const SizedBox(width: AppSpacing.lg),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: AppTypography.bodyLarge,
-                        fontWeight: FontWeight.w600,
-                        color: colorScheme.onSurface,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        fontSize: AppTypography.bodyMedium,
-                        color: colorScheme.onSurface.withOpacity(0.7),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                Icons.arrow_forward_ios,
-                size: 16,
-                color: colorScheme.onSurface.withOpacity(0.4),
-              ),
-            ],
-          ),
+    final l10n = AppLocalizations.of(context)!;
+    showAppBottomSheet<void>(
+      context,
+      builder: (sheetContext) => SingleChildScrollView(
+        padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppListTile(
+              leadingIcon: Icons.confirmation_number_rounded,
+              title: l10n.text_17,
+              subtitle: l10n.text_18,
+              onTap: _navigateToFareInfo,
+            ),
+            AppListTile(
+              leadingIcon: Icons.warning_amber_rounded,
+              title: l10n.text_19,
+              subtitle: l10n.text_20,
+              onTap: _navigateToAlertInfo,
+            ),
+          ],
         ),
       ),
     );
@@ -458,72 +380,26 @@ class BusState extends State<Bus> {
   }
 
   Widget _buildFareInfoContent() {
-    final colorScheme = Theme.of(context).colorScheme;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildCityDropdown(false),
-          const SizedBox(height: AppSpacing.xl20),
-          Container(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            decoration: BoxDecoration(
-              color: AppThemes.getSurface(context),
-              borderRadius: BorderRadius.circular(AppRadius.md),
-              boxShadow: [
-                BoxShadow(
-                  color: colorScheme.shadow.withOpacity(0.05),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(
-                    AppLocalizations.of(context)!.text_21,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: _primaryColor,
-                    ),
-                  ),
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildInfoText(AppLocalizations.of(context)!.text_22),
-                    const SizedBox(height: AppSpacing.md),
-                    _buildInfoText(AppLocalizations.of(context)!.text_23),
-                    const SizedBox(height: AppSpacing.md),
-                    _buildInfoText(AppLocalizations.of(context)!.text_24),
-                    const SizedBox(height: AppSpacing.md),
-                    _buildInfoText(context.l10n.busFareETicketNote),
-                  ],
-                ),
-              ],
-            ),
+    // 票價說明隨城市切換：下拉選單改變 correspondingIDNotifier 時整頁重建。
+    return ValueListenableBuilder<String>(
+      valueListenable: correspondingIDNotifier,
+      builder: (context, cityId, _) {
+        final item = cities.where((c) => c.id == cityId).firstOrNull;
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _buildCityDropdown(false),
+              const SizedBox(height: AppSpacing.xl20),
+              BusFareInfoView(
+                city: cityId,
+                cityLabel: item == null ? '' : _cityLabel(context, item),
+              ),
+            ],
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildInfoText(String text) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: AppTypography.bodyLarge,
-          height: 1.5,
-          color: Theme.of(context).colorScheme.onSurface,
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -582,70 +458,47 @@ class BusState extends State<Bus> {
   }
 
   Widget _buildAlertCard(Map<String, dynamic> alert) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12.0),
-      decoration: BoxDecoration(
-        color: AppThemes.getSurface(context),
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        boxShadow: [
-          BoxShadow(
-            color: colorScheme.shadow.withOpacity(0.05),
-            offset: const Offset(0, 4),
-            blurRadius: 8,
+    final colors = context.appColors;
+    final text = Theme.of(context).textTheme;
+    // 公告內文可能很長：不用 AppListTile（副標最多兩行），改卡片內完整顯示。
+    return AppCard(
+      margin: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const AppIconContainer(
+            size: AppSizes.iconContainerSmall,
+            child: Icon(Icons.warning_amber_rounded),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  alert['Title'] ?? AppLocalizations.of(context)!.text_25,
+                  style: text.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: colors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xxs),
+                Text(
+                  alert['Description'] ?? AppLocalizations.of(context)!.text_26,
+                  style: text.bodyMedium?.copyWith(color: colors.textSecondary),
+                ),
+              ],
+            ),
           ),
         ],
-      ),
-      child: ListTile(
-        contentPadding: const EdgeInsets.all(AppSpacing.lg),
-        leading: Container(
-          padding: const EdgeInsets.all(AppSpacing.sm),
-          decoration: BoxDecoration(
-            color: AppThemes.getCardColor(context),
-            borderRadius: BorderRadius.circular(AppRadius.sm),
-          ),
-          child: Icon(Icons.warning, color: _primaryColor, size: 20),
-        ),
-        title: Text(
-          alert['Title'] ?? AppLocalizations.of(context)!.text_25,
-          style: TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: AppTypography.bodyLarge,
-            color: colorScheme.onSurface,
-          ),
-        ),
-        subtitle: Text(
-          alert['Description'] ?? AppLocalizations.of(context)!.text_26,
-          style: TextStyle(
-            fontSize: AppTypography.bodyMedium,
-            color: colorScheme.onSurface.withOpacity(0.7),
-          ),
-        ),
       ),
     );
   }
 
   Widget _buildNoDataWidget() {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.info_outline,
-            size: 64,
-            color: colorScheme.onSurface.withOpacity(0.3),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          Text(
-            AppLocalizations.of(context)!.text_27,
-            style: TextStyle(
-              color: colorScheme.onSurface.withOpacity(0.6),
-              fontSize: AppTypography.bodyLarge,
-            ),
-          ),
-        ],
-      ),
+    return AppEmptyState(
+      icon: Icons.info_outline,
+      message: AppLocalizations.of(context)!.text_27,
     );
   }
 
@@ -806,7 +659,7 @@ class BusState extends State<Bus> {
                   if (city != null) {
                     unawaited(
                         context.read<CityProvider>().setCity(city.cityNameZh));
-                    unawaited(AppAnalytics.logCityChanged(
+                    unawaited(AnalyticsService.instance.logCitySelection(
                         city: city.tdxCityName, source: 'bus_page'));
                   }
 
@@ -1143,7 +996,8 @@ class BusState extends State<Bus> {
     );
   }
 
-  /// 收藏分類切換列（見 BusFavoritesTabStrip）。
+  /// 收藏分類切換列：設計系統 AppSegmentedControl（等寬分段、選中語意、
+  /// 英文最多兩行；取代原本的 BusFavoritesTabStrip）。
   Widget _buildTabBar() {
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -1155,17 +1009,29 @@ class BusState extends State<Bus> {
         borderRadius:
             const BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
       ),
-      child: BusFavoritesTabStrip(
-        labels: [for (final m in menuItems) _menuTitle(m.id)],
-        icons: [for (final m in menuItems) m.icon],
-        selectedIndex: _current,
-        onSelected: (index) {
+      child: AppSegmentedControl<int>(
+        segments: [
+          for (var i = 0; i < menuItems.length; i++)
+            AppSegment(
+              value: i,
+              label: _menuTitle(menuItems[i].id),
+              icon: menuItems[i].icon,
+            ),
+        ],
+        selected: _current,
+        onChanged: (index) {
           setState(() => _current = index);
-          pageController.animateToPage(
-            index,
-            duration: AppMotion.of(context, AppMotion.normal),
-            curve: AppMotion.standard,
-          );
+          final duration = AppMotion.of(context, AppMotion.normal);
+          // 減少動態時直接跳頁（animateToPage 不接受 0 長度動畫，Debug 會 assert）。
+          if (duration == Duration.zero) {
+            pageController.jumpToPage(index);
+          } else {
+            pageController.animateToPage(
+              index,
+              duration: duration,
+              curve: AppMotion.standard,
+            );
+          }
         },
       ),
     );
@@ -1180,8 +1046,6 @@ class BusState extends State<Bus> {
         return l10n.text_2;
       case 'routeplan':
         return l10n.text_3;
-      case 'shuttleBus':
-        return l10n.text_4;
       default:
         return id;
     }
@@ -1201,7 +1065,7 @@ class BusState extends State<Bus> {
           case "routeplan":
             return RoutePlanner();
           default:
-            return _buildComingSoon();
+            return const SizedBox.shrink();
         }
       },
     );
@@ -1279,60 +1143,18 @@ class BusState extends State<Bus> {
     VoidCallback? onTap,
     VoidCallback? onRemove,
   }) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Container(
-      decoration: BoxDecoration(
-        color: AppThemes.getCardColor(context),
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        boxShadow: [
-          BoxShadow(
-            color: colorScheme.shadow.withOpacity(0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        leading: Container(
-          padding: const EdgeInsets.all(AppSpacing.sm),
-          decoration: BoxDecoration(
-            color: AppThemes.getSurface(context),
-            borderRadius: BorderRadius.circular(AppRadius.sm),
-          ),
-          child: Icon(
-            onRemove != null ? Icons.directions_bus : Icons.favorite,
-            color: _primaryColor,
-            size: 20,
-          ),
-        ),
-        title: Text(
-          title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: AppTypography.bodyLarge,
-            color: colorScheme.onSurface,
-          ),
-        ),
-        subtitle: subtitle != null
-            ? Text(
-                subtitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: AppTypography.bodyMedium,
-                  color: colorScheme.onSurface.withOpacity(0.7),
-                ),
-              )
-            : null,
+    return AppCard(
+      padding: EdgeInsets.zero,
+      radius: AppRadius.md,
+      child: AppListTile(
+        leadingIcon: onRemove != null ? Icons.directions_bus : Icons.favorite,
+        title: title,
+        subtitle: subtitle,
         trailing: onRemove != null
-            ? IconButton(
-                icon: Icon(
-                  Icons.favorite,
-                  color: context.appColors.danger,
-                ),
+            ? AppIconButton(
+                icon: Icons.favorite,
+                tooltip: context.l10n.dsFavoriteRemove,
+                color: context.appColors.danger,
                 onPressed: onRemove,
               )
             : null,
@@ -1342,60 +1164,10 @@ class BusState extends State<Bus> {
   }
 
   Widget _buildEmptyState(String message) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Center(
-      child: SingleChildScrollView(padding: const EdgeInsets.all(16), child: Column(mainAxisSize: MainAxisSize.min, 
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.favorite_border,
-            size: 64,
-            color: colorScheme.onSurface.withOpacity(0.3),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          Text(
-            context.l10n.commonEmptyWithSubject(message),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: AppTypography.bodyLarge,
-              color: colorScheme.onSurface.withOpacity(0.6),
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            AppLocalizations.of(context)!.text_31,
-            style: TextStyle(
-              fontSize: AppTypography.bodyMedium,
-              color: colorScheme.onSurface.withOpacity(0.5),
-            ),
-          ),
-        ],
-      )),
-    );
-  }
-
-  Widget _buildComingSoon() {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.build,
-            size: 64,
-            color: colorScheme.onSurface.withOpacity(0.4),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          Text(
-            AppLocalizations.of(context)!.text_32,
-            style: TextStyle(
-              fontSize: AppTypography.bodyLarge,
-              color: colorScheme.onSurface.withOpacity(0.6),
-            ),
-          ),
-        ],
-      ),
+    return AppEmptyState(
+      icon: Icons.favorite_border,
+      title: context.l10n.commonEmptyWithSubject(message),
+      message: AppLocalizations.of(context)!.text_31,
     );
   }
 
@@ -1422,9 +1194,18 @@ class BusState extends State<Bus> {
                 ),
               ],
             ),
-            child: ValueListenableBuilder<List>(
-              valueListenable: suggestions,
-              builder: (context, list, _) {
+            child: ListenableBuilder(
+              listenable: Listenable.merge([suggestions, _searchError]),
+              builder: (context, _) {
+                final error = _searchError.value;
+                if (error != null) {
+                  return AppErrorView(
+                    error: error,
+                    compact: true,
+                    onRetry: () => _onSearchChanged(busIdController.text),
+                  );
+                }
+                final list = suggestions.value;
                 if (list.isEmpty) {
                   return Center(
                     child: Text(
@@ -1506,37 +1287,32 @@ class BusState extends State<Bus> {
 
     if (!BusSearchService.allowedCityIds.contains(cityId)) return;
 
-    unawaited(AppAnalytics.logFeatureOpened('bus_time_page'));
+    unawaited(AnalyticsService.instance.logFeatureUsage('bus_time_page'));
 
     final Map<String, dynamic>? detail;
     try {
       detail = await context.read<BusProvider>().fetchRouteDetail(
-        cityId: cityId,
-        routeName: routeName,
-        jsonField: jsonField,
-      );
+            cityId: cityId,
+            routeName: routeName,
+            jsonField: jsonField,
+          );
     } catch (e) {
       // 路線明細來自 MySQL：連線失敗時提示使用者，不讓點擊變成未處理例外。
       debugPrint('[Bus] fetchRouteDetail failed: $e');
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(context.l10n.text_108)));
+      showAppSnackBar(
+        context,
+        message: context.l10n.text_108,
+        tone: AppTone.danger,
+      );
       return;
     }
 
     if (!mounted) return;
 
-    final rawRouteID = route.routeID.toString();
-    const needsPaddingCities = [
-      'Keelung',
-      'Hsinchu',
-      'HsinchuCounty',
-      'Pingtung',
-      'InterCity',
-    ];
-    final finalRouteID = needsPaddingCities.contains(cityId)
-        ? rawRouteID.padLeft(4, '0')
-        : rawRouteID;
+    // 後端回傳的 RouteID 是與 TDX 相同的字串（含前導 0，2026-12-08 逐縣市比對），
+    // 不可再補零：舊的 padLeft(4) 會把不足四碼的 RouteID 改成錯的值。
+    final finalRouteID = route.routeID;
 
     Navigator.push(
       context,
@@ -1557,7 +1333,7 @@ class BusState extends State<Bus> {
   }
 
   void _navigateToStopDetails(Map<String, dynamic> stop) {
-    unawaited(AppAnalytics.logFeatureOpened('bus_stop_info_page'));
+    unawaited(AnalyticsService.instance.logFeatureUsage('bus_stop_info_page'));
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -1569,25 +1345,23 @@ class BusState extends State<Bus> {
     );
   }
 
-  void _showConfirmDialog(
-      BuildContext context, String item, String SharedPreferencesList) {
-    QuickAlert.show(
-      context: context,
-      type: QuickAlertType.confirm,
-      text: AppLocalizations.of(context)!.text_34,
-      confirmBtnText: AppLocalizations.of(context)!.text_35,
-      cancelBtnText: AppLocalizations.of(context)!.text_36,
-      confirmBtnColor: context.appColors.success,
-      onCancelBtnTap: () => Navigator.pop(context),
-      onConfirmBtnTap: () async {
-        await _removeFavorite(context, item, SharedPreferencesList);
-        if (context.mounted) Navigator.pop(context);
-      },
+  Future<void> _showConfirmDialog(
+      BuildContext context, String item, String SharedPreferencesList) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showAppDialog(
+      context,
+      icon: Icons.heart_broken_rounded,
+      title: l10n.text_34,
+      confirmLabel: l10n.text_35,
+      cancelLabel: l10n.text_36,
+      destructive: true,
     );
+    if (confirmed != true || !mounted) return;
+    await _removeFavorite(item, SharedPreferencesList);
   }
 
   Future<void> _removeFavorite(
-      BuildContext context, String item, String SharedPreferencesList) async {
+      String item, String SharedPreferencesList) async {
     final db = favorite_feature();
     try {
       if (SharedPreferencesList == "FavoritesRoute") {
@@ -1595,60 +1369,57 @@ class BusState extends State<Bus> {
       } else if (SharedPreferencesList == "FavoritesStop") {
         await db.removeFavoriteStop(item, correspondingIDNotifier.value);
       }
-      unawaited(AppAnalytics.logFavoriteAction(
-        feature: SharedPreferencesList == "FavoritesRoute" ? 'bus_route' : 'bus_stop',
+      unawaited(AnalyticsService.instance.logFavoriteAction(
+        feature: SharedPreferencesList == "FavoritesRoute"
+            ? 'bus_route'
+            : 'bus_stop',
         added: false,
       ));
       await _reloadFavorites(force: true);
     } catch (e, st) {
       debugPrint('remove favorite failed: $e\n$st');
+      // 原本失敗時毫無提示，使用者會以為已取消收藏。
+      if (!mounted) return;
+      showAppSnackBar(
+        context,
+        message: AppLocalizations.of(context)!.text_299,
+        tone: AppTone.danger,
+      );
     }
   }
 
   Widget BusStopList(List suggestions) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final highlightColor = colorScheme.primary.withOpacity(0.12);
-
-    return ListView.builder(
+    return ListView.separated(
       itemCount: suggestions.length,
+      separatorBuilder: (_, __) =>
+          const AppDivider(indent: AppDivider.listIndent),
       itemBuilder: (context, index) {
-        return Container(
-          margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-          decoration: BoxDecoration(
-            color: index == 0 ? highlightColor : AppThemes.getSurface(context),
-            borderRadius: BorderRadius.circular(AppRadius.sm),
-          ),
-          child: ListTile(
-            leading: Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: colorScheme.primary.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Icon(Icons.place, size: 16, color: colorScheme.primary),
-            ),
-            title: Text(
-              suggestions[index].toString(),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontWeight: FontWeight.w500,
-                color: colorScheme.onSurface,
-              ),
-            ),
-            onTap: () {
-              unawaited(AppAnalytics.logFeatureOpened('bus_stop_info_page'));
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => BusStopInfo(
-                    suggestions[index].toString(),
-                    city: correspondingIDNotifier.value,
-                  ),
+        final name = suggestions[index].toString();
+        // 第一筆是最符合的站名：以選取底色提示，與路線搜尋結果一致。
+        return AppListTile(
+          leadingIcon: Icons.place,
+          title: name,
+          selected: index == 0,
+          trailing: index == 0
+              ? Icon(
+                  Icons.chevron_right_rounded,
+                  size: AppSizes.iconLg,
+                  color: context.appColors.textHint,
+                )
+              : null,
+          onTap: () {
+            unawaited(AnalyticsService.instance
+                .logFeatureUsage('bus_stop_info_page'));
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => BusStopInfo(
+                  name,
+                  city: correspondingIDNotifier.value,
                 ),
-              );
-            },
-          ),
+              ),
+            );
+          },
         );
       },
     );

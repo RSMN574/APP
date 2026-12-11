@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../../design_system/design_system.dart';
 import '../localization/l10n.dart';
 import 'app_restarter.dart';
 import 'code_push_controller.dart';
@@ -50,17 +51,18 @@ class _CodePushRestartPromptState extends State<CodePushRestartPrompt> {
     if (messenger == null) return;
     final l10n = context.l10n;
     _showing = true;
-    final snackBar = SnackBar(
-      content: Text(l10n.codePushReadyMessage),
-      duration: const Duration(seconds: 10),
+    showAppSnackBar(
+      context,
+      message: l10n.codePushReadyMessage,
+      tone: AppTone.info,
+      duration: AppMotion.snackBarLong,
       showCloseIcon: true,
-      action: SnackBarAction(
-        label: l10n.codePushRestartNow,
-        onPressed: () => restartForCodePush(
-            messenger, l10n.codePushRestartFailed, widget.restarter),
-      ),
-    );
-    messenger.showSnackBar(snackBar).closed.then((reason) {
+      // 背景事件：排在使用者剛觸發的提示之後，不蓋掉它（與原本 showSnackBar 相同）。
+      replaceCurrent: false,
+      actionLabel: l10n.codePushRestartNow,
+      onAction: () => restartForCodePush(
+          messenger, l10n.codePushRestartFailed, widget.restarter),
+    ).closed.then((reason) {
       _showing = false;
       if (reason != SnackBarClosedReason.action) {
         controller.dismissRestartPrompt();

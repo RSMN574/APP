@@ -17,6 +17,7 @@ export 'foundations/app_tone.dart';
 export 'foundations/arrival_status_colors.dart';
 export 'foundations/surface_decoration.dart';
 export 'foundations/transit_brand_colors.dart';
+export 'foundations/transit_operator.dart';
 
 // Theme
 export '../const/regular_const.dart' show AppThemes;
@@ -35,3 +36,11 @@ export 'components/app_data_display.dart';
 export 'components/app_feedback.dart';
 export 'components/app_list_tile.dart';
 export 'components/app_segmented_control.dart';
+
+// Components — 提案部件 v3（第三十批）
+export 'components/app_buttons.dart';
+export 'components/app_form_controls.dart';
+export 'components/app_navigation.dart';
+export 'components/app_transit_cards.dart';
+export 'components/app_transit_controls.dart';
+export 'components/app_utility_components.dart';

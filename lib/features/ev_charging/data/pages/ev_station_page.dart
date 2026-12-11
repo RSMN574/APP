@@ -1,10 +1,11 @@
+import 'package:com.rsmn574.app/core/widgets/map/app_map_view.dart';
 import 'package:com.rsmn574.app/core/widgets/app_custom_bar.dart';
 import 'package:com.rsmn574.app/core/city/taiwan_city.dart';
 import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:taiwantong_maps/taiwantong_maps.dart';
 import 'package:provider/provider.dart';
 
 import 'package:com.rsmn574.app/const/regular_class.dart';
@@ -22,6 +23,15 @@ import '../../../../const/app_colors.dart';
 import '../../../../const/surface_decoration.dart';
 import '../../../../core/utils/share.dart';
 import 'package:com.rsmn574.app/core/widgets/app_loading.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart'
+    show
+        AppBadge,
+        AppExpansionTile,
+        AppRadius,
+        AppSizes,
+        AppSpacing,
+        AppTone,
+        showAppSnackBar;
 
 class EVStation extends StatefulWidget {
   const EVStation({super.key});
@@ -46,7 +56,7 @@ class _EVStationState extends State<EVStation> {
   }();
   String get selectedCity => regions[_cities.indexOf(_city)];
   Object? _loadError;
-  GoogleMapController? _mapController;
+  TaiwantongMapController? _mapController;
 
   /// 載入後最近的充電站；地圖在載入完成後才建立，以此作為初始鏡頭位置
   /// （先前在地圖建立前呼叫 animateCamera，切換縣市時鏡頭停在原城市）。
@@ -152,7 +162,8 @@ class _EVStationState extends State<EVStation> {
         final target = LatLng(double.parse(first['PositionLat']),
             double.parse(first['PositionLon']));
         _cameraTarget = target;
-        _mapController?.animateCamera(CameraUpdate.newLatLngZoom(target, 14));
+        _mapController
+            ?.tryAnimateCamera(CameraUpdate.newLatLngZoom(target, 14));
       }
     } on Exception catch (e) {
       if (!mounted) return;
@@ -183,9 +194,11 @@ class _EVStationState extends State<EVStation> {
         _availability = const {};
         _onlyAvailable = false;
       });
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
-          content:
-              Text(AppLocalizations.of(context)!.evAvailabilityUnavailable)));
+      showAppSnackBar(
+        context,
+        message: AppLocalizations.of(context)!.evAvailabilityUnavailable,
+        tone: AppTone.warning,
+      );
     }
     _filterStations(_searchController.text);
   }
@@ -252,7 +265,7 @@ class _EVStationState extends State<EVStation> {
       final lat = double.parse(station["PositionLat"]);
       final lon = double.parse(station["PositionLon"]);
 
-      _mapController?.animateCamera(
+      _mapController?.tryAnimateCamera(
         CameraUpdate.newCameraPosition(
           CameraPosition(
             target: LatLng(lat, lon),
@@ -386,7 +399,7 @@ class _EVStationState extends State<EVStation> {
                         ? null
                         : CameraPosition(target: _cameraTarget!, zoom: 14),
                     followUserOnStart: _cameraTarget == null,
-                    onMapCreated: (GoogleMapController controller) {
+                    onMapCreated: (TaiwantongMapController controller) {
                       _mapController = controller;
                     },
                   ),
@@ -1021,308 +1034,209 @@ class _StationDetailPageState extends State<StationDetailPage> {
   Widget _buildModernConnectorCard(MergedConnector connector) {
     final colors = context.appColors;
     final l10n = AppLocalizations.of(context)!;
-    final status = _getConnectorStatus(
-        int.tryParse(connector.ConnectorStatus ?? '0') ?? 0);
+    final status =
+        _connectorStatus(int.tryParse(connector.ConnectorStatus ?? '0') ?? 0);
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      decoration: SurfaceDecoration.cardShadow(context, radius: 20),
-      child: Theme(
-        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
-          tilePadding: const EdgeInsets.all(20),
-          iconColor: colors.info,
-          collapsedIconColor: colors.info,
-          leading: Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: _getColor(connector.type).withOpacity(0.15),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Icon(
-              _getIcon(connector.type),
-              size: 24,
-              color: _getColor(connector.type),
-            ),
+      margin: const EdgeInsets.only(bottom: AppSpacing.lg),
+      decoration: SurfaceDecoration.cardShadow(context, radius: AppRadius.xl),
+      // 設計系統 AppExpansionTile：展開箭頭會旋轉（原本是靜態圖示，看不出已展開），
+      // 動畫尊重減少動態；狀態膠囊空間不足時換行（不再擠壓接頭名稱）。
+      child: AppExpansionTile(
+        leading: Container(
+          width: AppSizes.iconContainer,
+          height: AppSizes.iconContainer,
+          decoration: BoxDecoration(
+            color: _getColor(connector.type).withValues(alpha: 0.15),
+            borderRadius: AppRadius.roundedMd,
           ),
-          title: Row(
-            children: [
-              Flexible(
-                child: Text(
-                  _getTypeName(connector.type),
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: colors.textPrimary,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: status['color'].withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: status['color'].withOpacity(0.3),
-                    width: 1,
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      status['icon'],
-                      size: 14,
-                      color: status['color'],
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      status['text'],
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: status['color'],
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+          child: Icon(
+            _getIcon(connector.type),
+            size: AppSizes.iconMd,
+            color: _getColor(connector.type),
           ),
-          subtitle: Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Row(
+        ),
+        title: _getTypeName(connector.type),
+        titleBadge: AppBadge(
+          label: status.text,
+          tone: status.tone,
+          icon: status.icon,
+        ),
+        details: Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.xs,
+          children: [
+            AppBadge(
+              label: connector.floor,
+              tone: AppTone.info,
+              icon: Icons.layers_rounded,
+            ),
+            AppBadge(
+              label: l10n.evConnectorCount(connector.quantity),
+              tone: AppTone.success,
+              icon: Icons.electrical_services_rounded,
+            ),
+          ],
+        ),
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.xs),
+            child: Column(
               children: [
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: colors.infoContainer,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
+                  padding: const EdgeInsets.all(16),
+                  decoration: SurfaceDecoration.muted(context, radius: 16),
                   child: Row(
-                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      Icon(
-                        Icons.layers_rounded,
-                        size: 14,
-                        color: colors.info,
+                      _buildDetailItem(
+                        l10n.text_383,
+                        '${connector.power}kW',
+                        Icons.bolt_rounded,
                       ),
-                      const SizedBox(width: 4),
-                      Text(
-                        connector.floor,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: colors.info,
-                          fontWeight: FontWeight.w600,
-                        ),
+                      Container(
+                        height: 30,
+                        width: 1,
+                        color: colors.divider,
+                      ),
+                      _buildDetailItem(
+                        l10n.text_374,
+                        connector.rate,
+                        Icons.attach_money_rounded,
+                      ),
+                      Container(
+                        height: 30,
+                        width: 1,
+                        color: colors.divider,
+                      ),
+                      _buildDetailItem(
+                        l10n.text_384,
+                        '${connector.quantity}',
+                        Icons.power_rounded,
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(height: 16),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: colors.successContainer,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: colors.success.withOpacity(0.3),
-                      width: 1,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
+                  padding: const EdgeInsets.all(16),
+                  decoration: SurfaceDecoration.muted(context, radius: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(
-                        Icons.electrical_services_rounded,
-                        size: 14,
-                        color: colors.success,
-                      ),
-                      const SizedBox(width: 4),
                       Text(
-                        l10n.evConnectorCount(connector.quantity),
+                        l10n.text_385,
                         style: TextStyle(
-                          fontSize: 12,
-                          color: colors.success,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
+                          color: colors.info,
                         ),
                       ),
+                      const SizedBox(height: 12),
+                      ...connector.points.map((point) => Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(4),
+                                  decoration: BoxDecoration(
+                                    color: colors.infoContainer,
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: Icon(
+                                    Icons.location_on_rounded,
+                                    size: 14,
+                                    color: colors.info,
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Text(
+                                    l10n.evChargingPointId(point),
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      color: colors.textSecondary,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )),
                     ],
                   ),
                 ),
               ],
             ),
           ),
-          trailing: Container(
-            padding: const EdgeInsets.all(8),
-            decoration: SurfaceDecoration.muted(context, radius: 10),
-            child: Icon(
-              Icons.expand_more_rounded,
-              size: 20,
-              color: colors.info,
-            ),
-          ),
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-              child: Column(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: SurfaceDecoration.muted(context, radius: 16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        _buildDetailItem(
-                          l10n.text_383,
-                          '${connector.power}kW',
-                          Icons.bolt_rounded,
-                        ),
-                        Container(
-                          height: 30,
-                          width: 1,
-                          color: colors.divider,
-                        ),
-                        _buildDetailItem(
-                          l10n.text_374,
-                          connector.rate,
-                          Icons.attach_money_rounded,
-                        ),
-                        Container(
-                          height: 30,
-                          width: 1,
-                          color: colors.divider,
-                        ),
-                        _buildDetailItem(
-                          l10n.text_384,
-                          '${connector.quantity}',
-                          Icons.power_rounded,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: SurfaceDecoration.muted(context, radius: 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.text_385,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: colors.info,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        ...connector.points.map((point) => Padding(
-                              padding: const EdgeInsets.only(bottom: 8),
-                              child: Row(
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(4),
-                                    decoration: BoxDecoration(
-                                      color: colors.infoContainer,
-                                      borderRadius: BorderRadius.circular(6),
-                                    ),
-                                    child: Icon(
-                                      Icons.location_on_rounded,
-                                      size: 14,
-                                      color: colors.info,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Text(
-                                      l10n.evChargingPointId(point),
-                                      style: TextStyle(
-                                        fontSize: 13,
-                                        color: colors.textSecondary,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            )),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+        ],
       ),
     );
   }
 
+  /// 功率／費率／數量三欄：等寬（Expanded）、置中、最多兩行，
+  /// 英文標籤在 320dp、字級 1.3 不再溢出。
   Widget _buildDetailItem(String title, String value, IconData icon) {
     final colors = context.appColors;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 18, color: colors.info),
-        const SizedBox(height: 4),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.w700,
-            color: colors.info,
+    return Expanded(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 18, color: colors.info),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: colors.info,
+            ),
           ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          title,
-          style: TextStyle(
-            fontSize: 11,
-            color: colors.textSecondary,
-            fontWeight: FontWeight.w500,
+          const SizedBox(height: 2),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 11,
+              color: colors.textSecondary,
+              fontWeight: FontWeight.w500,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
-  Map<String, dynamic> _getConnectorStatus(int status) {
-    final colors = context.appColors;
+  /// 接頭狀態 → 設計系統色調（顏色之外另有圖示與文字，不只靠顏色辨識）。
+  ({String text, AppTone tone, IconData icon}) _connectorStatus(int status) {
     final l10n = AppLocalizations.of(context)!;
-    switch (status) {
-      case 1:
-        return {
-          'text': l10n.text_386,
-          'color': colors.success,
-          'icon': Icons.check_circle_rounded,
-        };
-      case 2:
-        return {
-          'text': l10n.text_387,
-          'color': colors.warning,
-          'icon': Icons.ev_station_rounded,
-        };
-      case 3:
-        return {
-          'text': l10n.text_388,
-          'color': colors.danger,
-          'icon': Icons.build_rounded,
-        };
-      default:
-        return {
-          'text': l10n.text_321,
-          'color': colors.textHint,
-          'icon': Icons.help_outline_rounded,
-        };
-    }
+    return switch (status) {
+      1 => (
+          text: l10n.text_386,
+          tone: AppTone.success,
+          icon: Icons.check_circle_rounded,
+        ),
+      2 => (
+          text: l10n.text_387,
+          tone: AppTone.warning,
+          icon: Icons.ev_station_rounded,
+        ),
+      3 => (
+          text: l10n.text_388,
+          tone: AppTone.danger,
+          icon: Icons.build_rounded,
+        ),
+      _ => (
+          text: l10n.text_321,
+          tone: AppTone.neutral,
+          icon: Icons.help_outline_rounded,
+        ),
+    };
   }
 
   String _getTypeName(String type) {

@@ -1,0 +1,5 @@
+{
+  "flutterVersion": "3.38.5",
+  "analyzeWarnings": 62,
+  "note": "analyzeWarnings 只能往下調；新增 warning 會讓 qa_check 失敗。2026-12-08 第二十五批建立。"
+}

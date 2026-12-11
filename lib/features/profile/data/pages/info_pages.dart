@@ -1,16 +1,17 @@
 import 'package:com.rsmn574.app/core/utils/external_link.dart';
 import 'package:com.rsmn574.app/features/notification/data/services/arrival_reminder_task.dart';
 import 'package:flutter/material.dart';
+import 'package:com.rsmn574.app/design_system/components/app_feedback.dart';
+import 'package:com.rsmn574.app/design_system/foundations/app_tone.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:quickalert/models/quickalert_type.dart';
-import 'package:quickalert/widgets/quickalert_dialog.dart';
+import 'package:com.rsmn574.app/design_system/components/app_components.dart';
 
 import 'package:com.rsmn574.app/features/diagnostics/data/pages/diagnostics_page.dart';
 import 'package:com.rsmn574.app/firebase/fcm.dart';
-import 'package:com.rsmn574.app/features/profile/data/pages/taiwan_cities_page.dart';
 import 'package:com.rsmn574.app/features/mileage/data/pages/mileage_page.dart';
+import 'package:com.rsmn574.app/features/footprint/data/pages/footprint_page.dart';
 import 'package:com.rsmn574.app/features/auth/data/state/auth_provider.dart';
 import 'package:com.rsmn574.app/features/settings/data/pages/settings_page.dart';
 import 'package:com.rsmn574.app/const/app_colors.dart';
@@ -140,6 +141,7 @@ class InfoPages extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: IconButton(
+                        tooltip: AppLocalizations.of(context)!.text_446,
                         icon: Icon(
                           Icons.settings_rounded,
                           color: colors.info,
@@ -164,19 +166,21 @@ class InfoPages extends StatelessWidget {
                   children: [
                     // 「歷史行程」已移除（2026-11-24 稽核）：點擊沒有任何動作，
                     // 且 App 不保存過去行程（ScheduleService.deleteExpiredSchedules），沒有可顯示的資料。
-                    _buildFeatureButton(
-                      context,
-                      Icons.location_city_rounded,
-                      AppLocalizations.of(context)!.text_54,
-                      'city',
-                      colors.success,
-                    ),
+                    // 「城市」已移除（2026-12-09）：打卡不保存、縮圖資源不存在，
+                    // 已由「我的足跡」（自動打卡＋成就）取代；里程歷史改在里程頁查詢。
                     _buildFeatureButton(
                       context,
                       Icons.airline_stops_rounded,
                       AppLocalizations.of(context)!.text_678,
                       'mile',
                       colors.warning,
+                    ),
+                    _buildFeatureButton(
+                      context,
+                      Icons.travel_explore_rounded,
+                      l10n.footprintEntry,
+                      'footprint',
+                      colors.info,
                     ),
                   ],
                 ),
@@ -198,40 +202,26 @@ class InfoPages extends StatelessWidget {
                 onTap: () async {
                   final packageInfo = await PackageInfo.fromPlatform();
                   if (!context.mounted) return;
-                  QuickAlert.show(
-                    context: context,
-                    type: QuickAlertType.info,
-                    text: context.l10n.profileVersionInfo(
+                  final l10n = context.l10n;
+                  final copy = await showAppDialog(
+                    context,
+                    icon: Icons.info_outline_rounded,
+                    title: l10n.text_679,
+                    message: l10n.profileVersionInfo(
                         packageInfo.version, packageInfo.buildNumber),
-                    confirmBtnText: AppDiagnostics.enabled
-                        ? context.l10n.profileCopyToken
-                        : context.l10n.commonConfirm,
-                    onConfirmBtnTap: () {
-                      // 推播 Token 屬測試用資訊，不在正式版 UI 提供複製。
-                      if (!AppDiagnostics.enabled) {
-                        Navigator.of(context).pop();
-                        return;
-                      }
-                      Clipboard.setData(
-                        ClipboardData(
-                            text: FCMtoken ?? context.l10n.profileInvalidToken),
-                      ).then((_) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              AppLocalizations.of(context)!.text_681,
-                            ),
-                            backgroundColor: colors.info,
-                            behavior: SnackBarBehavior.floating,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                        );
-                      });
-                      Navigator.of(context).pop();
-                    },
+                    confirmLabel: AppDiagnostics.enabled
+                        ? l10n.profileCopyToken
+                        : l10n.commonConfirm,
+                    // 正式版只有「確認」；推播 Token 屬測試用資訊，不在正式版 UI 提供複製。
+                    showCancel: AppDiagnostics.enabled,
                   );
+                  if (copy != true || !AppDiagnostics.enabled) return;
+                  await Clipboard.setData(
+                    ClipboardData(text: FCMtoken ?? l10n.profileInvalidToken),
+                  );
+                  if (!context.mounted) return;
+                  showAppSnackBar(context,
+                      message: l10n.text_681, tone: AppTone.info);
                 },
               ),
               const SizedBox(height: 12),
@@ -277,15 +267,15 @@ class InfoPages extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: () {
-          if (id == 'city') {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => TaiwanCitiesPage()),
-            );
-          } else if (id == 'mile') {
+          if (id == 'mile') {
             Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => const MileagePage()),
+            );
+          } else if (id == 'footprint') {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const FootprintPage()),
             );
           }
         },

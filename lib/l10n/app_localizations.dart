@@ -6966,7 +6966,7 @@ abstract class AppLocalizations {
   /// No description provided for @transitAlertEmptyMessage.
   ///
   /// In zh, this message translates to:
-  /// **'目前尚無可顯示的交通公告；公告來源尚未串接'**
+  /// **'目前沒有交通公告'**
   String get transitAlertEmptyMessage;
 
   /// No description provided for @transitAlertPartialSourceError.
@@ -7866,19 +7866,19 @@ abstract class AppLocalizations {
   /// No description provided for @legalPrivacyDataBody.
   ///
   /// In zh, this message translates to:
-  /// **'台灣通可能處理帳號資訊、裝置與應用程式診斷資訊、定位資料、交通查詢與收藏內容。定位僅在提供附近站點、路線規劃或導航功能時使用；通知僅用於交通提醒與服務通知。'**
+  /// **'• 帳號資料（只在你選擇註冊或登入時）：電子郵件、暱稱、大頭照。\n• 你建立的內容：收藏的路線與站牌、通勤行程、航班與臺鐵里程紀錄。未登入時只存在裝置上；登入後同步到雲端。\n• 位置資料：精確與概略位置，詳見「位置資料」。\n• 相機：只在你掃描 QR Code 時開啟，影像在裝置上即時辨識，不會上傳或保存。\n• 相片：只在你更換大頭照時讀取你選取的那一張，上傳後作為大頭照。\n• 診斷與使用資料：當機紀錄、效能數據、功能使用事件（例如開啟的功能、查詢的縣市），以及 Firebase 產生的裝置識別碼。功能使用事件只含功能與縣市代碼，不含搜尋文字、站名、座標或帳號；可在「設定 › 傳送使用統計」關閉，關閉後不再傳送。\n• 推播識別碼：用來傳送交通提醒與服務通知。'**
   String get legalPrivacyDataBody;
 
   /// No description provided for @legalPrivacyUseTitle.
   ///
   /// In zh, this message translates to:
-  /// **'資料用途與第三方服務'**
+  /// **'資料用途'**
   String get legalPrivacyUseTitle;
 
   /// No description provided for @legalPrivacyUseBody.
   ///
   /// In zh, this message translates to:
-  /// **'資料用於提供交通查詢、同步收藏、推播通知、錯誤診斷與改善服務。部分功能使用 Firebase、Google Maps、交通資料服務及天氣服務；各服務依其隱私政策處理資料。'**
+  /// **'我們使用資料來：提供交通查詢與提醒、同步你的收藏與紀錄、修正錯誤與改善效能、了解功能使用情形以改進服務，以及維護服務安全（例如防止濫用）。我們不販售你的個人資料、不投放廣告，也不會把資料用於跨 App 追蹤。'**
   String get legalPrivacyUseBody;
 
   /// No description provided for @legalPrivacyRetentionTitle.
@@ -7890,7 +7890,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalPrivacyRetentionBody.
   ///
   /// In zh, this message translates to:
-  /// **'本機偏好與快取保存在裝置上。登入者可在個人資料頁申請刪除帳號；刪除後，與帳號相關的資料將依服務保存政策處理。你也可以在系統設定中撤銷定位、相機與通知權限。'**
+  /// **'• 裝置上的設定、收藏與快取：在你清除 App 資料或解除安裝時刪除。\n• 雲端資料：在「個人資料」頁刪除帳號時，會一併刪除帳號、個人檔案、大頭照、通勤行程、里程紀錄與足跡等雲端資料。\n• 診斷與分析資料：依 Firebase 的保存設定到期後自動刪除，不包含你的帳號資料。\n• 你可以隨時在系統設定撤銷定位、相機、相片與通知權限，或在 Android 設定中重設或刪除廣告 ID。'**
   String get legalPrivacyRetentionBody;
 
   /// No description provided for @legalPrivacyContactTitle.
@@ -7902,7 +7902,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalPrivacyContactBody.
   ///
   /// In zh, this message translates to:
-  /// **'若對資料處理有疑問，請透過應用程式內的問題回報管道聯絡服務維護者。'**
+  /// **'對本政策或你的資料有任何問題或請求，請在「設定 › 問題回報」開啟 GitHub Issues 與服務維護者聯絡（https://github.com/RSMN574/APP/issues）。'**
   String get legalPrivacyContactBody;
 
   /// No description provided for @legalTermsServiceTitle.
@@ -10550,6 +10550,1776 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'即時空槍資訊暫時無法取得，先顯示充電站資料'**
   String get evAvailabilityUnavailable;
+
+  /// AppFavoriteButton：尚未收藏時的按鈕說明
+  ///
+  /// In zh, this message translates to:
+  /// **'加入收藏'**
+  String get dsFavoriteAdd;
+
+  /// AppFavoriteButton：已收藏時的按鈕說明
+  ///
+  /// In zh, this message translates to:
+  /// **'取消收藏'**
+  String get dsFavoriteRemove;
+
+  /// AppQuantityStepper：加一
+  ///
+  /// In zh, this message translates to:
+  /// **'增加'**
+  String get dsStepperIncrease;
+
+  /// AppQuantityStepper：減一
+  ///
+  /// In zh, this message translates to:
+  /// **'減少'**
+  String get dsStepperDecrease;
+
+  /// AppProgressSteps：目前步驟（螢幕閱讀器）
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {current} 步，共 {total} 步'**
+  String dsStepProgress(int current, int total);
+
+  /// AppProgressSteps：已完成步驟（螢幕閱讀器）
+  ///
+  /// In zh, this message translates to:
+  /// **'已完成'**
+  String get dsStepDone;
+
+  /// 行程時間（分鐘）
+  ///
+  /// In zh, this message translates to:
+  /// **'{minutes} 分鐘'**
+  String dsDurationMinutes(int minutes);
+
+  /// 行程時間（小時＋分鐘）
+  ///
+  /// In zh, this message translates to:
+  /// **'{hours} 小時 {minutes} 分'**
+  String dsDurationHoursMinutes(int hours, int minutes);
+
+  /// AppTripSummary：轉乘次數
+  ///
+  /// In zh, this message translates to:
+  /// **'{count, plural, =0{直達} other{轉乘 {count} 次}}'**
+  String dsTransferCount(int count);
+
+  /// AppDepartureRow：準點
+  ///
+  /// In zh, this message translates to:
+  /// **'準點'**
+  String get dsOnTime;
+
+  /// AppDepartureRow：誤點分鐘
+  ///
+  /// In zh, this message translates to:
+  /// **'晚 {minutes} 分'**
+  String dsDelayMinutes(int minutes);
+
+  /// AppDepartureRow：班次取消
+  ///
+  /// In zh, this message translates to:
+  /// **'停駛'**
+  String get dsCancelled;
+
+  /// AppDepartureRow／AppTicketCard：月台
+  ///
+  /// In zh, this message translates to:
+  /// **'{platform} 月台'**
+  String dsPlatform(String platform);
+
+  /// AppTicketCard：車廂
+  ///
+  /// In zh, this message translates to:
+  /// **'{car} 車'**
+  String dsTicketCar(String car);
+
+  /// AppTicketCard：座位
+  ///
+  /// In zh, this message translates to:
+  /// **'{seat} 座位'**
+  String dsTicketSeat(String seat);
+
+  /// AppDateTimeBar：以出發時間查詢
+  ///
+  /// In zh, this message translates to:
+  /// **'出發'**
+  String get dsDepartAt;
+
+  /// AppDateTimeBar：以抵達時間查詢
+  ///
+  /// In zh, this message translates to:
+  /// **'抵達'**
+  String get dsArriveBy;
+
+  /// AppDateTimeBar：回到現在
+  ///
+  /// In zh, this message translates to:
+  /// **'現在'**
+  String get dsNow;
+
+  /// AppDateTimeBar：前一天
+  ///
+  /// In zh, this message translates to:
+  /// **'前一天'**
+  String get dsPreviousDay;
+
+  /// AppDateTimeBar：後一天
+  ///
+  /// In zh, this message translates to:
+  /// **'後一天'**
+  String get dsNextDay;
+
+  /// AppTextField：顯示密碼
+  ///
+  /// In zh, this message translates to:
+  /// **'顯示密碼'**
+  String get dsShowPassword;
+
+  /// AppTextField：隱藏密碼
+  ///
+  /// In zh, this message translates to:
+  /// **'隱藏密碼'**
+  String get dsHidePassword;
+
+  /// AppYouBikeStationCard：螢幕閱讀器摘要
+  ///
+  /// In zh, this message translates to:
+  /// **'可借 {bikes}，可還 {docks}'**
+  String dsYouBikeRentReturn(int bikes, int docks);
+
+  /// AppYouBikeStationCard：YouBike 2.0E 電輔車數量
+  ///
+  /// In zh, this message translates to:
+  /// **'電輔車 {count}'**
+  String dsElectricBikes(int count);
+
+  /// 設定頁資料來源說明：地圖（取代已移除的 Google Maps API）
+  ///
+  /// In zh, this message translates to:
+  /// **'• 地圖：台灣通地圖（© OpenStreetMap 貢獻者）'**
+  String get settingsDataSourceMap;
+
+  /// AppBadge 朗讀用：項目名稱＋狀態（例如「標準座艙：有座」）
+  ///
+  /// In zh, this message translates to:
+  /// **'{label}：{status}'**
+  String dsLabeledStatus(String label, String status);
+
+  /// 車輛清單的預估到站時間（time 已含單位，滿 60 分顯示小時）
+  ///
+  /// In zh, this message translates to:
+  /// **'預估時間：{time}'**
+  String busEstimateText(String time);
+
+  /// No description provided for @busFareSelectCity.
+  ///
+  /// In zh, this message translates to:
+  /// **'請先選擇縣市，即可查看該縣市的公車計費方式。'**
+  String get busFareSelectCity;
+
+  /// No description provided for @busFarePricingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'計費方式'**
+  String get busFarePricingTitle;
+
+  /// No description provided for @busFarePricingSection.
+  ///
+  /// In zh, this message translates to:
+  /// **'段次計費：依路線分段收費，跨越分段點需再付一段票。上車或下車收費請依車上標示。'**
+  String get busFarePricingSection;
+
+  /// No description provided for @busFarePricingMileage.
+  ///
+  /// In zh, this message translates to:
+  /// **'里程計費：上車先扣基本里程票價，下車再依實際搭乘距離補扣。使用電子票證時上下車都要刷卡。'**
+  String get busFarePricingMileage;
+
+  /// No description provided for @busFarePricingStage.
+  ///
+  /// In zh, this message translates to:
+  /// **'區間計費：依上、下車站所在的票價區間收費。使用電子票證時上下車都要刷卡。'**
+  String get busFarePricingStage;
+
+  /// No description provided for @busFarePricingOther.
+  ///
+  /// In zh, this message translates to:
+  /// **'本縣市路線的計費方式不一，請以各路線公告為準。'**
+  String get busFarePricingOther;
+
+  /// No description provided for @busFarePricingNameSection.
+  ///
+  /// In zh, this message translates to:
+  /// **'段次'**
+  String get busFarePricingNameSection;
+
+  /// No description provided for @busFarePricingNameMileage.
+  ///
+  /// In zh, this message translates to:
+  /// **'里程'**
+  String get busFarePricingNameMileage;
+
+  /// No description provided for @busFarePricingNameStage.
+  ///
+  /// In zh, this message translates to:
+  /// **'區間'**
+  String get busFarePricingNameStage;
+
+  /// 計費方式路線數
+  ///
+  /// In zh, this message translates to:
+  /// **'{name} {count} 條'**
+  String busFarePricingCount(String name, int count);
+
+  /// No description provided for @busFarePricingMixed.
+  ///
+  /// In zh, this message translates to:
+  /// **'各計費方式路線數：{list}'**
+  String busFarePricingMixed(String list);
+
+  /// No description provided for @busFareListSeparator.
+  ///
+  /// In zh, this message translates to:
+  /// **'、'**
+  String get busFareListSeparator;
+
+  /// No description provided for @busFareSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'一段票票價'**
+  String get busFareSectionTitle;
+
+  /// No description provided for @busFareCashAdult.
+  ///
+  /// In zh, this message translates to:
+  /// **'全票（現金）'**
+  String get busFareCashAdult;
+
+  /// No description provided for @busFareETicketAdult.
+  ///
+  /// In zh, this message translates to:
+  /// **'全票（電子票證）'**
+  String get busFareETicketAdult;
+
+  /// No description provided for @busFareETicketStudent.
+  ///
+  /// In zh, this message translates to:
+  /// **'學生（電子票證）'**
+  String get busFareETicketStudent;
+
+  /// No description provided for @busFareETicketSenior.
+  ///
+  /// In zh, this message translates to:
+  /// **'敬老（電子票證）'**
+  String get busFareETicketSenior;
+
+  /// 票價金額
+  ///
+  /// In zh, this message translates to:
+  /// **'{price} 元'**
+  String busFareYuan(int price);
+
+  /// No description provided for @busFareFreeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'免費路線'**
+  String get busFareFreeTitle;
+
+  /// 免費路線數
+  ///
+  /// In zh, this message translates to:
+  /// **'本縣市有 {count} 條免費公車路線。'**
+  String busFareFreeRoutes(int count);
+
+  /// No description provided for @busFareLocalTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{city}市民優惠'**
+  String busFareLocalTitle(String city);
+
+  /// No description provided for @busFareETicketTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'電子票證'**
+  String get busFareETicketTitle;
+
+  /// No description provided for @busFareETicketBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'可使用悠遊卡（EasyCard）、一卡通（iPASS）、愛金卡（icash 2.0）等電子票證；部分縣市刷卡有轉乘或票價優惠，實際以各縣市公告為準。'**
+  String get busFareETicketBody;
+
+  /// No description provided for @busFareNoData.
+  ///
+  /// In zh, this message translates to:
+  /// **'交通部 TDX 目前沒有提供{city}的公車票價資料，請以業者或站牌公告為準。'**
+  String busFareNoData(String city);
+
+  /// No description provided for @busFareInterCityBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'公路客運多依搭乘里程或起訖站計價，不同業者與路線票價不同。請在路線頁查看該路線的票價說明，或以業者公告為準。'**
+  String get busFareInterCityBody;
+
+  /// 票價資料來源
+  ///
+  /// In zh, this message translates to:
+  /// **'資料來源：交通部 TDX 運輸資料流通服務（{count} 條路線彙整）。'**
+  String busFareSource(int count);
+
+  /// No description provided for @busFareDisclaimer.
+  ///
+  /// In zh, this message translates to:
+  /// **'票價可能調整，實際票價以業者與站牌公告為準。'**
+  String get busFareDisclaimer;
+
+  /// No description provided for @transferNearbyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'附近轉乘'**
+  String get transferNearbyTitle;
+
+  /// 附近沒有 YouBike
+  ///
+  /// In zh, this message translates to:
+  /// **'{meters} 公尺內沒有 YouBike 站。'**
+  String transferNoBikeNearby(int meters);
+
+  /// No description provided for @transferBikeNoLiveData.
+  ///
+  /// In zh, this message translates to:
+  /// **'暫無即時車位'**
+  String get transferBikeNoLiveData;
+
+  /// No description provided for @transferRefresh.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新整理'**
+  String get transferRefresh;
+
+  /// No description provided for @transferWalkHere.
+  ///
+  /// In zh, this message translates to:
+  /// **'步行導航到這裡'**
+  String get transferWalkHere;
+
+  /// No description provided for @transferNearbyBusTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'附近公車站'**
+  String get transferNearbyBusTitle;
+
+  /// No description provided for @transferNoBusNearby.
+  ///
+  /// In zh, this message translates to:
+  /// **'附近 400 公尺內沒有公車站。'**
+  String get transferNoBusNearby;
+
+  /// No description provided for @transferBusRoutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'路線 {routes}'**
+  String transferBusRoutes(String routes);
+
+  /// 附近 YouBike 可借數
+  ///
+  /// In zh, this message translates to:
+  /// **'可借 {count}'**
+  String transferBikesAvailable(int count);
+
+  /// No description provided for @transferTapToRetry.
+  ///
+  /// In zh, this message translates to:
+  /// **'點此查看'**
+  String get transferTapToRetry;
+
+  /// No description provided for @transferLoading.
+  ///
+  /// In zh, this message translates to:
+  /// **'查詢中…'**
+  String get transferLoading;
+
+  /// No description provided for @taiwanTripTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'台灣好行'**
+  String get taiwanTripTitle;
+
+  /// No description provided for @taiwanTripSearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜尋路線、景點或業者'**
+  String get taiwanTripSearchHint;
+
+  /// No description provided for @taiwanTripHighwayGroup.
+  ///
+  /// In zh, this message translates to:
+  /// **'跨縣市（公路局）'**
+  String get taiwanTripHighwayGroup;
+
+  /// 台灣好行縣市分組標題
+  ///
+  /// In zh, this message translates to:
+  /// **'{group}（{count} 條）'**
+  String taiwanTripGroupCount(String group, int count);
+
+  /// No description provided for @taiwanTripEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前沒有台灣好行路線資料。'**
+  String get taiwanTripEmpty;
+
+  /// No description provided for @taiwanTripNoMatch.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到符合「{query}」的路線。'**
+  String taiwanTripNoMatch(String query);
+
+  /// No description provided for @taiwanTripSource.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料來源：交通部 TDX 觀光公車（台灣好行）。班次與票價以台灣好行官網及業者公告為準。'**
+  String get taiwanTripSource;
+
+  /// No description provided for @taiwanTripNoStops.
+  ///
+  /// In zh, this message translates to:
+  /// **'這條路線目前沒有站序資料。'**
+  String get taiwanTripNoStops;
+
+  /// No description provided for @taiwanTripRouteMap.
+  ///
+  /// In zh, this message translates to:
+  /// **'官方路線圖'**
+  String get taiwanTripRouteMap;
+
+  /// No description provided for @taiwanTripToward.
+  ///
+  /// In zh, this message translates to:
+  /// **'往 {stop}'**
+  String taiwanTripToward(String stop);
+
+  /// No description provided for @taiwanTripUpdatedAt.
+  ///
+  /// In zh, this message translates to:
+  /// **'{time} 更新'**
+  String taiwanTripUpdatedAt(String time);
+
+  /// No description provided for @intercitySearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜尋路線編號或起訖站'**
+  String get intercitySearchHint;
+
+  /// No description provided for @footprintTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'我的足跡'**
+  String get footprintTitle;
+
+  /// No description provided for @footprintEntry.
+  ///
+  /// In zh, this message translates to:
+  /// **'我的足跡'**
+  String get footprintEntry;
+
+  /// No description provided for @footprintTabCities.
+  ///
+  /// In zh, this message translates to:
+  /// **'縣市'**
+  String get footprintTabCities;
+
+  /// No description provided for @footprintTabCheckIns.
+  ///
+  /// In zh, this message translates to:
+  /// **'打卡'**
+  String get footprintTabCheckIns;
+
+  /// No description provided for @footprintTabAchievements.
+  ///
+  /// In zh, this message translates to:
+  /// **'成就'**
+  String get footprintTabAchievements;
+
+  /// No description provided for @footprintStatDistricts.
+  ///
+  /// In zh, this message translates to:
+  /// **'行政區'**
+  String get footprintStatDistricts;
+
+  /// No description provided for @footprintStatCities.
+  ///
+  /// In zh, this message translates to:
+  /// **'縣市'**
+  String get footprintStatCities;
+
+  /// No description provided for @footprintStatAchievements.
+  ///
+  /// In zh, this message translates to:
+  /// **'成就'**
+  String get footprintStatAchievements;
+
+  /// 縣市打卡進度：已打卡區數／總區數・百分比
+  ///
+  /// In zh, this message translates to:
+  /// **'{visited}/{total} 區・{percent}%'**
+  String footprintCityProgress(int visited, int total, int percent);
+
+  /// No description provided for @footprintEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'還沒有足跡'**
+  String get footprintEmptyTitle;
+
+  /// No description provided for @footprintEmptyMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'允許定位並開啟 App 時，每到一個新的鄉鎮市區就會自動打卡。'**
+  String get footprintEmptyMessage;
+
+  /// 打卡清單副標：縣市、首次到達日期、到達次數
+  ///
+  /// In zh, this message translates to:
+  /// **'{city}・首次 {date}・{count} 次'**
+  String footprintCheckInSubtitle(String city, String date, int count);
+
+  /// No description provided for @footprintVisitedTowns.
+  ///
+  /// In zh, this message translates to:
+  /// **'已打卡'**
+  String get footprintVisitedTowns;
+
+  /// No description provided for @footprintUnvisitedTowns.
+  ///
+  /// In zh, this message translates to:
+  /// **'尚未到訪'**
+  String get footprintUnvisitedTowns;
+
+  /// No description provided for @footprintCityComplete.
+  ///
+  /// In zh, this message translates to:
+  /// **'已走遍'**
+  String get footprintCityComplete;
+
+  /// No description provided for @footprintSettings.
+  ///
+  /// In zh, this message translates to:
+  /// **'足跡設定'**
+  String get footprintSettings;
+
+  /// No description provided for @footprintAutoCheckIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'自動打卡'**
+  String get footprintAutoCheckIn;
+
+  /// No description provided for @footprintAutoCheckInHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'只在 App 開啟且允許定位時記錄行政區，不使用背景定位、不保存座標'**
+  String get footprintAutoCheckInHint;
+
+  /// No description provided for @footprintCloudSync.
+  ///
+  /// In zh, this message translates to:
+  /// **'同步到雲端'**
+  String get footprintCloudSync;
+
+  /// No description provided for @footprintCloudSyncHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'把足跡備份到你的帳號，換手機也看得到'**
+  String get footprintCloudSyncHint;
+
+  /// No description provided for @footprintCloudSyncLoginHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'登入後才能同步'**
+  String get footprintCloudSyncLoginHint;
+
+  /// No description provided for @footprintSyncNow.
+  ///
+  /// In zh, this message translates to:
+  /// **'立即同步'**
+  String get footprintSyncNow;
+
+  /// No description provided for @footprintSyncing.
+  ///
+  /// In zh, this message translates to:
+  /// **'同步中…'**
+  String get footprintSyncing;
+
+  /// No description provided for @footprintSyncFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'足跡同步失敗'**
+  String get footprintSyncFailed;
+
+  /// 足跡上次雲端同步時間
+  ///
+  /// In zh, this message translates to:
+  /// **'上次同步：{time}'**
+  String footprintLastSynced(String time);
+
+  /// No description provided for @footprintClear.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除足跡'**
+  String get footprintClear;
+
+  /// No description provided for @footprintClearConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除所有足跡？'**
+  String get footprintClearConfirmTitle;
+
+  /// No description provided for @footprintClearConfirmMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'會刪除這台裝置上的打卡紀錄與成就；已開啟雲端同步時，雲端副本也會一併刪除。刪除後無法復原。'**
+  String get footprintClearConfirmMessage;
+
+  /// No description provided for @footprintCleared.
+  ///
+  /// In zh, this message translates to:
+  /// **'已清除足跡'**
+  String get footprintCleared;
+
+  /// No description provided for @footprintClearFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'本機足跡已清除，但雲端副本刪除失敗，請稍後再試'**
+  String get footprintClearFailed;
+
+  /// 到達新行政區的提示
+  ///
+  /// In zh, this message translates to:
+  /// **'打卡成功：{city}{town}'**
+  String footprintNewDistrict(String city, String town);
+
+  /// 成就解鎖提示
+  ///
+  /// In zh, this message translates to:
+  /// **'解鎖成就：{title}'**
+  String footprintAchievementUnlocked(String title);
+
+  /// No description provided for @footprintView.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看'**
+  String get footprintView;
+
+  /// 成就解鎖日期
+  ///
+  /// In zh, this message translates to:
+  /// **'{date} 解鎖'**
+  String footprintAchievementUnlockedOn(String date);
+
+  /// No description provided for @footprintAchievementsUnlocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'已解鎖'**
+  String get footprintAchievementsUnlocked;
+
+  /// No description provided for @footprintAchievementsInProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'進行中'**
+  String get footprintAchievementsInProgress;
+
+  /// 「走遍縣市」成就目前進度最高的縣市
+  ///
+  /// In zh, this message translates to:
+  /// **'最接近：{city}'**
+  String footprintAchievementClosestCity(String city);
+
+  /// No description provided for @footprintAchievementProgressLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'進度'**
+  String get footprintAchievementProgressLabel;
+
+  /// No description provided for @achievementFirstCheckInTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'初來乍到'**
+  String get achievementFirstCheckInTitle;
+
+  /// No description provided for @achievementFirstCheckInDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成第一次打卡'**
+  String get achievementFirstCheckInDesc;
+
+  /// No description provided for @achievementDistricts10Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'小小旅人'**
+  String get achievementDistricts10Title;
+
+  /// No description provided for @achievementDistricts10Desc.
+  ///
+  /// In zh, this message translates to:
+  /// **'累計打卡 10 個鄉鎮市區'**
+  String get achievementDistricts10Desc;
+
+  /// No description provided for @achievementDistricts50Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'走透透'**
+  String get achievementDistricts50Title;
+
+  /// No description provided for @achievementDistricts50Desc.
+  ///
+  /// In zh, this message translates to:
+  /// **'累計打卡 50 個鄉鎮市區'**
+  String get achievementDistricts50Desc;
+
+  /// No description provided for @achievementDistricts100Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'百區達人'**
+  String get achievementDistricts100Title;
+
+  /// No description provided for @achievementDistricts100Desc.
+  ///
+  /// In zh, this message translates to:
+  /// **'累計打卡 100 個鄉鎮市區'**
+  String get achievementDistricts100Desc;
+
+  /// No description provided for @achievementCityDistricts5Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'在地深耕'**
+  String get achievementCityDistricts5Title;
+
+  /// No description provided for @achievementCityDistricts5Desc.
+  ///
+  /// In zh, this message translates to:
+  /// **'在同一個縣市打卡 5 個鄉鎮市區'**
+  String get achievementCityDistricts5Desc;
+
+  /// No description provided for @achievementCityCompleteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'縣市制霸'**
+  String get achievementCityCompleteTitle;
+
+  /// No description provided for @achievementCityCompleteDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'走遍任一縣市的所有鄉鎮市區'**
+  String get achievementCityCompleteDesc;
+
+  /// No description provided for @achievementCities5Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'跨縣市旅人'**
+  String get achievementCities5Title;
+
+  /// No description provided for @achievementCities5Desc.
+  ///
+  /// In zh, this message translates to:
+  /// **'到訪 5 個縣市'**
+  String get achievementCities5Desc;
+
+  /// No description provided for @achievementCities11Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'半個臺灣'**
+  String get achievementCities11Title;
+
+  /// No description provided for @achievementCities11Desc.
+  ///
+  /// In zh, this message translates to:
+  /// **'到訪 11 個縣市'**
+  String get achievementCities11Desc;
+
+  /// No description provided for @achievementAllCitiesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'全臺制霸'**
+  String get achievementAllCitiesTitle;
+
+  /// No description provided for @achievementAllCitiesDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'到訪全部 22 個縣市'**
+  String get achievementAllCitiesDesc;
+
+  /// No description provided for @achievementIslandFirstTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'跳島啟程'**
+  String get achievementIslandFirstTitle;
+
+  /// No description provided for @achievementIslandFirstDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'到訪澎湖、金門或連江任一離島縣'**
+  String get achievementIslandFirstDesc;
+
+  /// No description provided for @achievementIslandAllTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'離島三冠'**
+  String get achievementIslandAllTitle;
+
+  /// No description provided for @achievementIslandAllDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'到訪澎湖、金門、連江三個離島縣'**
+  String get achievementIslandAllDesc;
+
+  /// No description provided for @achievementStreak3Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'三天打卡'**
+  String get achievementStreak3Title;
+
+  /// No description provided for @achievementStreak3Desc.
+  ///
+  /// In zh, this message translates to:
+  /// **'連續 3 天打卡'**
+  String get achievementStreak3Desc;
+
+  /// No description provided for @achievementStreak7Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'一週不間斷'**
+  String get achievementStreak7Title;
+
+  /// No description provided for @achievementStreak7Desc.
+  ///
+  /// In zh, this message translates to:
+  /// **'連續 7 天打卡'**
+  String get achievementStreak7Desc;
+
+  /// No description provided for @achievementStreak30Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'月月在路上'**
+  String get achievementStreak30Title;
+
+  /// No description provided for @achievementStreak30Desc.
+  ///
+  /// In zh, this message translates to:
+  /// **'連續 30 天打卡'**
+  String get achievementStreak30Desc;
+
+  /// No description provided for @legalPrivacyFootprintTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'我的足跡（城市打卡）'**
+  String get legalPrivacyFootprintTitle;
+
+  /// No description provided for @legalPrivacyFootprintBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'開啟「自動打卡」（預設開啟，可在「我的足跡」設定關閉）時，App 只在前景且你已允許「使用 App 時」定位的情況下，把目前座標送到台灣通伺服器查詢所在鄉鎮市區；結果只保存行政區名稱、首次與最近到達時間、到達次數、有打卡的日期與成就，不保存座標或移動軌跡，也不使用背景定位。未登入時，這些資料只存在你的裝置上；登入後，「同步到雲端」預設開啟，足跡會備份到你帳號下的 Firebase Cloud Firestore（新的打卡會即時上傳），只有你本人可以讀取。你可以在「我的足跡」設定關閉同步，關閉後只保存在裝置上。你可以隨時在「我的足跡」清除全部足跡（含雲端副本）；刪除帳號時，雲端足跡也會一併刪除。'**
+  String get legalPrivacyFootprintBody;
+
+  /// No description provided for @mapOsmAttribution.
+  ///
+  /// In zh, this message translates to:
+  /// **'© OpenStreetMap contributors'**
+  String get mapOsmAttribution;
+
+  /// No description provided for @legalPrivacyIntroTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'適用範圍'**
+  String get legalPrivacyIntroTitle;
+
+  /// No description provided for @legalPrivacyIntroBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'本政策說明「台灣通」App（以下稱本 App）如何蒐集、使用、分享與保存你的資料。本 App 由個人開發者維護，提供公車、捷運、鐵路、航空、YouBike、停車、路況與天氣等交通資訊。使用本 App 即表示你已閱讀並了解本政策。'**
+  String get legalPrivacyIntroBody;
+
+  /// No description provided for @legalPrivacyLocationTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'位置資料'**
+  String get legalPrivacyLocationTitle;
+
+  /// No description provided for @legalPrivacyLocationBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'• 用途：顯示附近站點與 YouBike、地圖上的目前位置、路線規劃與下車提醒。\n• 只在你授予「使用 App 時」的定位權限後使用；本 App 不要求背景定位權限。\n• 開啟下車提醒時，會以前景服務持續定位並在通知列顯示，提醒結束或你關閉後立即停止。\n• 查詢附近站點時，座標會送到台灣通伺服器，再轉送交通部 TDX 取得資料。這些請求不帶有你的帳號資訊；伺服器日誌可能短暫記錄請求內容以供維運與除錯。'**
+  String get legalPrivacyLocationBody;
+
+  /// No description provided for @legalPrivacyThirdPartyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'第三方服務'**
+  String get legalPrivacyThirdPartyTitle;
+
+  /// No description provided for @legalPrivacyThirdPartyBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'本 App 使用下列服務，各服務依其隱私政策處理資料：\n• Google Firebase（Authentication、Cloud Firestore、Cloud Storage、Analytics、Crashlytics、Performance Monitoring、Cloud Messaging、Remote Config、App Check）：帳號、雲端同步、診斷、推播與服務安全。\n• 台灣通伺服器：代理交通部 TDX 運輸資料流通服務，並提供站點資料與地圖服務。\n• OpenStreetMap：地圖圖資（© OpenStreetMap contributors，經台灣通地圖服務提供）。\n• 交通部中央氣象署開放資料：天氣資訊。\n• Shorebird：檢查與下載 App 更新修補。\n• 你點選導航或外部連結時，會開啟 Google 地圖或瀏覽器，之後由該服務處理。\nFirebase 套件可能取得 Android 廣告 ID 以統計使用情形；本 App 不使用它投放廣告。'**
+  String get legalPrivacyThirdPartyBody;
+
+  /// No description provided for @legalPrivacyRightsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'你的權利'**
+  String get legalPrivacyRightsTitle;
+
+  /// No description provided for @legalPrivacyRightsBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'依個人資料保護法，你可以查詢、閱覽、更正或刪除你的個人資料，或要求停止蒐集、處理及利用。大多數操作可以直接在 App 內完成（編輯個人檔案、刪除紀錄、刪除帳號）；其他請求請透過下方聯絡方式提出。'**
+  String get legalPrivacyRightsBody;
+
+  /// No description provided for @legalPrivacyChildrenTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'兒童隱私'**
+  String get legalPrivacyChildrenTitle;
+
+  /// No description provided for @legalPrivacyChildrenBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'本 App 並非專為 13 歲以下兒童設計，也不會在知情的情況下蒐集兒童的個人資料。若你發現兒童提供了個人資料，請與我們聯絡以便刪除。'**
+  String get legalPrivacyChildrenBody;
+
+  /// No description provided for @legalPrivacySecurityTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料安全'**
+  String get legalPrivacySecurityTitle;
+
+  /// No description provided for @legalPrivacySecurityBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'App 與伺服器、Firebase 之間的連線一律以 HTTPS 加密；雲端資料以 Firebase 安全規則限制只有你本人能讀寫。即使如此，任何系統都無法保證絕對安全。'**
+  String get legalPrivacySecurityBody;
+
+  /// No description provided for @legalPrivacyChangesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'政策更新'**
+  String get legalPrivacyChangesTitle;
+
+  /// No description provided for @legalPrivacyChangesBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'本政策更新時，會在 App 內與政策網頁公布新版本並更新「最後更新」日期；重大變更會另以 App 內通知說明。'**
+  String get legalPrivacyChangesBody;
+
+  /// No description provided for @mileageHistoryTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'歷史查詢'**
+  String get mileageHistoryTitle;
+
+  /// No description provided for @mileageHistoryOpen.
+  ///
+  /// In zh, this message translates to:
+  /// **'查詢歷史紀錄'**
+  String get mileageHistoryOpen;
+
+  /// No description provided for @mileageHistoryRecent.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近紀錄'**
+  String get mileageHistoryRecent;
+
+  /// 里程頁最近紀錄下方的連結：開啟歷史查詢
+  ///
+  /// In zh, this message translates to:
+  /// **'查看全部 {count} 筆'**
+  String mileageHistoryViewAll(int count);
+
+  /// No description provided for @mileageHistoryRangeLast30Days.
+  ///
+  /// In zh, this message translates to:
+  /// **'近 30 天'**
+  String get mileageHistoryRangeLast30Days;
+
+  /// No description provided for @mileageHistoryRangeThisYear.
+  ///
+  /// In zh, this message translates to:
+  /// **'今年'**
+  String get mileageHistoryRangeThisYear;
+
+  /// No description provided for @mileageHistoryRangeAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部'**
+  String get mileageHistoryRangeAll;
+
+  /// No description provided for @mileageHistoryRangeCustom.
+  ///
+  /// In zh, this message translates to:
+  /// **'自訂日期'**
+  String get mileageHistoryRangeCustom;
+
+  /// No description provided for @mileageHistoryKindAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部類型'**
+  String get mileageHistoryKindAll;
+
+  /// 自訂查詢日期範圍
+  ///
+  /// In zh, this message translates to:
+  /// **'{start} – {end}'**
+  String mileageHistoryDateRange(String start, String end);
+
+  /// 歷史查詢結果統計：筆數與總里程
+  ///
+  /// In zh, this message translates to:
+  /// **'共 {count} 筆・{distance}'**
+  String mileageHistorySummary(int count, String distance);
+
+  /// No description provided for @mileageHistoryEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'這段期間沒有紀錄'**
+  String get mileageHistoryEmptyTitle;
+
+  /// No description provided for @mileageHistoryEmptyMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'換個日期範圍或交通類型再查詢看看。'**
+  String get mileageHistoryEmptyMessage;
+
+  /// No description provided for @mileageHistoryClear.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除查詢結果'**
+  String get mileageHistoryClear;
+
+  /// 清除歷史紀錄確認對話框標題
+  ///
+  /// In zh, this message translates to:
+  /// **'清除 {count} 筆紀錄？'**
+  String mileageHistoryClearTitle(int count);
+
+  /// No description provided for @mileageHistoryClearMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'會刪除目前查詢條件下的所有紀錄，刪除後無法復原。'**
+  String get mileageHistoryClearMessage;
+
+  /// No description provided for @mileageHistoryClearCloudNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'你已登入，雲端上的這些紀錄也會一併刪除。'**
+  String get mileageHistoryClearCloudNote;
+
+  /// 清除歷史紀錄完成提示
+  ///
+  /// In zh, this message translates to:
+  /// **'已清除 {count} 筆紀錄'**
+  String mileageHistoryCleared(int count);
+
+  /// No description provided for @mileageHistoryDelete.
+  ///
+  /// In zh, this message translates to:
+  /// **'刪除這筆紀錄'**
+  String get mileageHistoryDelete;
+
+  /// No description provided for @mileageHistoryDeleteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'刪除這筆紀錄？'**
+  String get mileageHistoryDeleteTitle;
+
+  /// No description provided for @mileageHistoryDeleteMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'刪除後無法復原。'**
+  String get mileageHistoryDeleteMessage;
+
+  /// No description provided for @mileageHistoryDeleted.
+  ///
+  /// In zh, this message translates to:
+  /// **'已刪除紀錄'**
+  String get mileageHistoryDeleted;
+
+  /// No description provided for @mileageHistoryDeleteFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'刪除失敗，請稍後再試'**
+  String get mileageHistoryDeleteFailed;
+
+  /// No description provided for @mileageHistoryCloudDeleteFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已從裝置刪除，但雲端同步失敗'**
+  String get mileageHistoryCloudDeleteFailed;
+
+  /// No description provided for @mileageHistoryCloudPullFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法取得雲端紀錄，先顯示裝置上的紀錄'**
+  String get mileageHistoryCloudPullFailed;
+
+  /// No description provided for @mileageHistoryKind.
+  ///
+  /// In zh, this message translates to:
+  /// **'類型'**
+  String get mileageHistoryKind;
+
+  /// No description provided for @mileageHistoryRoute.
+  ///
+  /// In zh, this message translates to:
+  /// **'路線'**
+  String get mileageHistoryRoute;
+
+  /// No description provided for @mileageHistoryDistance.
+  ///
+  /// In zh, this message translates to:
+  /// **'里程'**
+  String get mileageHistoryDistance;
+
+  /// No description provided for @mileageHistoryNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'備註'**
+  String get mileageHistoryNote;
+
+  /// No description provided for @mileageSaveFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'紀錄儲存失敗，請稍後再試'**
+  String get mileageSaveFailed;
+
+  /// 公車站牌資訊對話框：站牌所在城市（取代寫死的中文字串）
+  ///
+  /// In zh, this message translates to:
+  /// **'所在城市：{city}'**
+  String busStopCityLabel(String city);
+
+  /// 通勤頁「新增行程」選擇來源的底部面板標題
+  ///
+  /// In zh, this message translates to:
+  /// **'從哪裡加入行程'**
+  String get commuteAddTripSheetTitle;
+
+  /// 通勤頁「新增行程」面板說明
+  ///
+  /// In zh, this message translates to:
+  /// **'查詢班次後，在車次上按「加入行程」即可加到這裡。'**
+  String get commuteAddTripSheetHint;
+
+  /// 通勤頁新增行程：前往臺鐵查詢
+  ///
+  /// In zh, this message translates to:
+  /// **'臺鐵時刻查詢'**
+  String get commuteAddTripFromTra;
+
+  /// 通勤頁新增行程：前往高鐵查詢
+  ///
+  /// In zh, this message translates to:
+  /// **'高鐵時刻查詢'**
+  String get commuteAddTripFromThsr;
+
+  /// 計程車頁說明（取代開發中的車資預估文字）
+  ///
+  /// In zh, this message translates to:
+  /// **'設定上車地點與目的地後，會開啟 Uber App，車資與叫車都在 Uber 中確認。'**
+  String get taxiIntro;
+
+  /// No description provided for @trafficTabOverview.
+  ///
+  /// In zh, this message translates to:
+  /// **'總覽'**
+  String get trafficTabOverview;
+
+  /// No description provided for @trafficTabSpeed.
+  ///
+  /// In zh, this message translates to:
+  /// **'路段車速'**
+  String get trafficTabSpeed;
+
+  /// No description provided for @trafficTabEventMap.
+  ///
+  /// In zh, this message translates to:
+  /// **'事件地圖'**
+  String get trafficTabEventMap;
+
+  /// No description provided for @trafficTabCms.
+  ///
+  /// In zh, this message translates to:
+  /// **'資訊看板'**
+  String get trafficTabCms;
+
+  /// No description provided for @trafficDirectionNorth.
+  ///
+  /// In zh, this message translates to:
+  /// **'北向'**
+  String get trafficDirectionNorth;
+
+  /// No description provided for @trafficDirectionSouth.
+  ///
+  /// In zh, this message translates to:
+  /// **'南向'**
+  String get trafficDirectionSouth;
+
+  /// No description provided for @trafficDirectionEast.
+  ///
+  /// In zh, this message translates to:
+  /// **'東向'**
+  String get trafficDirectionEast;
+
+  /// No description provided for @trafficDirectionWest.
+  ///
+  /// In zh, this message translates to:
+  /// **'西向'**
+  String get trafficDirectionWest;
+
+  /// No description provided for @trafficSelectRoad.
+  ///
+  /// In zh, this message translates to:
+  /// **'道路'**
+  String get trafficSelectRoad;
+
+  /// 路段起訖
+  ///
+  /// In zh, this message translates to:
+  /// **'{start} → {end}'**
+  String trafficSectionRange(String start, String end);
+
+  /// No description provided for @trafficSpeedKmh.
+  ///
+  /// In zh, this message translates to:
+  /// **'{speed} km/h'**
+  String trafficSpeedKmh(int speed);
+
+  /// 路段行駛時間
+  ///
+  /// In zh, this message translates to:
+  /// **'行駛約 {duration}'**
+  String trafficTravelTime(String duration);
+
+  /// No description provided for @trafficSpeedLimit.
+  ///
+  /// In zh, this message translates to:
+  /// **'速限 {limit}'**
+  String trafficSpeedLimit(int limit);
+
+  /// No description provided for @trafficCongestionSmooth.
+  ///
+  /// In zh, this message translates to:
+  /// **'順暢'**
+  String get trafficCongestionSmooth;
+
+  /// No description provided for @trafficCongestionHeavy.
+  ///
+  /// In zh, this message translates to:
+  /// **'車多'**
+  String get trafficCongestionHeavy;
+
+  /// No description provided for @trafficCongestionCongested.
+  ///
+  /// In zh, this message translates to:
+  /// **'壅塞'**
+  String get trafficCongestionCongested;
+
+  /// No description provided for @trafficCongestionUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'無資料'**
+  String get trafficCongestionUnknown;
+
+  /// No description provided for @trafficCongestionLegend.
+  ///
+  /// In zh, this message translates to:
+  /// **'依車速分級：70 以上順暢、40–69 車多、未滿 40 壅塞'**
+  String get trafficCongestionLegend;
+
+  /// No description provided for @trafficDataTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'資料時間 {time}'**
+  String trafficDataTime(String time);
+
+  /// No description provided for @trafficNoSections.
+  ///
+  /// In zh, this message translates to:
+  /// **'這個方向沒有路段資料'**
+  String get trafficNoSections;
+
+  /// No description provided for @trafficNearbyEvents.
+  ///
+  /// In zh, this message translates to:
+  /// **'離我最近的事件'**
+  String get trafficNearbyEvents;
+
+  /// No description provided for @trafficEventDistance.
+  ///
+  /// In zh, this message translates to:
+  /// **'距離 {distance}'**
+  String trafficEventDistance(String distance);
+
+  /// No description provided for @trafficNearbyNeedsLocation.
+  ///
+  /// In zh, this message translates to:
+  /// **'開啟定位後可依距離排序事件'**
+  String get trafficNearbyNeedsLocation;
+
+  /// No description provided for @trafficNoEventsWithLocation.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前沒有可在地圖上顯示的事件'**
+  String get trafficNoEventsWithLocation;
+
+  /// No description provided for @trafficEventsWithoutLocation.
+  ///
+  /// In zh, this message translates to:
+  /// **'另有 {count} 則事件沒有座標，未顯示在地圖上'**
+  String trafficEventsWithoutLocation(int count);
+
+  /// No description provided for @trafficCmsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'這個方向目前沒有看板訊息'**
+  String get trafficCmsEmpty;
+
+  /// No description provided for @trafficCmsMile.
+  ///
+  /// In zh, this message translates to:
+  /// **'{mile} 公里處'**
+  String trafficCmsMile(String mile);
+
+  /// No description provided for @trafficCmsNearestFirst.
+  ///
+  /// In zh, this message translates to:
+  /// **'離我最近'**
+  String get trafficCmsNearestFirst;
+
+  /// 行車資訊頁標題（取代含「(範例)」的 text_636）
+  ///
+  /// In zh, this message translates to:
+  /// **'高速公路行車資訊'**
+  String get trafficPageTitle;
+
+  /// No description provided for @railFareTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'單程票價'**
+  String get railFareTitle;
+
+  /// No description provided for @railFareStandard.
+  ///
+  /// In zh, this message translates to:
+  /// **'標準車廂'**
+  String get railFareStandard;
+
+  /// No description provided for @railFareBusiness.
+  ///
+  /// In zh, this message translates to:
+  /// **'商務車廂'**
+  String get railFareBusiness;
+
+  /// No description provided for @railFareNonReserved.
+  ///
+  /// In zh, this message translates to:
+  /// **'自由座'**
+  String get railFareNonReserved;
+
+  /// No description provided for @railFareTzeChiang.
+  ///
+  /// In zh, this message translates to:
+  /// **'自強'**
+  String get railFareTzeChiang;
+
+  /// No description provided for @railFareChuKuang.
+  ///
+  /// In zh, this message translates to:
+  /// **'莒光'**
+  String get railFareChuKuang;
+
+  /// No description provided for @railFareLocal.
+  ///
+  /// In zh, this message translates to:
+  /// **'區間／復興'**
+  String get railFareLocal;
+
+  /// 票價金額
+  ///
+  /// In zh, this message translates to:
+  /// **'{price} 元'**
+  String railFarePrice(int price);
+
+  /// 優待票（孩童、敬老、愛心）金額
+  ///
+  /// In zh, this message translates to:
+  /// **'（優待 {price} 元）'**
+  String railFareConcession(int price);
+
+  /// No description provided for @railFareConcessionNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'優待票：孩童、敬老、愛心'**
+  String get railFareConcessionNote;
+
+  /// No description provided for @railFareEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'查無這段行程的票價'**
+  String get railFareEmpty;
+
+  /// No description provided for @parkingOnStreetTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'路邊停車'**
+  String get parkingOnStreetTitle;
+
+  /// No description provided for @parkingOnStreetEntry.
+  ///
+  /// In zh, this message translates to:
+  /// **'路邊停車格與即時空位'**
+  String get parkingOnStreetEntry;
+
+  /// No description provided for @parkingOnStreetVacancyOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'只看有空位'**
+  String get parkingOnStreetVacancyOnly;
+
+  /// 路段即時空位／總格數
+  ///
+  /// In zh, this message translates to:
+  /// **'空位 {available}／{total}'**
+  String parkingOnStreetVacancy(int available, int total);
+
+  /// No description provided for @parkingOnStreetFull.
+  ///
+  /// In zh, this message translates to:
+  /// **'已滿'**
+  String get parkingOnStreetFull;
+
+  /// No description provided for @parkingOnStreetNoLive.
+  ///
+  /// In zh, this message translates to:
+  /// **'無即時空位資料'**
+  String get parkingOnStreetNoLive;
+
+  /// 縣市沒有路邊停車路段資料
+  ///
+  /// In zh, this message translates to:
+  /// **'{city}沒有提供路邊停車資料'**
+  String parkingOnStreetUnsupported(String city);
+
+  /// No description provided for @parkingOnStreetNoLiveCity.
+  ///
+  /// In zh, this message translates to:
+  /// **'這個縣市只有路段與費率，沒有即時空位'**
+  String get parkingOnStreetNoLiveCity;
+
+  /// No description provided for @parkingOnStreetNoVacancy.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前沒有顯示空位的路段'**
+  String get parkingOnStreetNoVacancy;
+
+  /// 即時空位的資料時間
+  ///
+  /// In zh, this message translates to:
+  /// **'空位資料時間 {time}'**
+  String parkingOnStreetUpdated(String time);
+
+  /// No description provided for @parkingOnStreetNearest.
+  ///
+  /// In zh, this message translates to:
+  /// **'依距離排序'**
+  String get parkingOnStreetNearest;
+
+  /// No description provided for @ferryTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'船運'**
+  String get ferryTitle;
+
+  /// No description provided for @ferryTabRoutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'航線'**
+  String get ferryTabRoutes;
+
+  /// No description provided for @ferryTabPorts.
+  ///
+  /// In zh, this message translates to:
+  /// **'港口地圖'**
+  String get ferryTabPorts;
+
+  /// No description provided for @ferryTabNews.
+  ///
+  /// In zh, this message translates to:
+  /// **'航運公告'**
+  String get ferryTabNews;
+
+  /// No description provided for @ferrySuspended.
+  ///
+  /// In zh, this message translates to:
+  /// **'暫停營運'**
+  String get ferrySuspended;
+
+  /// No description provided for @ferryNoTimetable.
+  ///
+  /// In zh, this message translates to:
+  /// **'開放資料沒有船班時刻，出發前請向業者確認班次'**
+  String get ferryNoTimetable;
+
+  /// No description provided for @ferryOperators.
+  ///
+  /// In zh, this message translates to:
+  /// **'營運業者'**
+  String get ferryOperators;
+
+  /// 撥打業者電話按鈕
+  ///
+  /// In zh, this message translates to:
+  /// **'電話 {phone}'**
+  String ferryPhone(String phone);
+
+  /// No description provided for @ferryReservation.
+  ///
+  /// In zh, this message translates to:
+  /// **'訂位'**
+  String get ferryReservation;
+
+  /// No description provided for @ferryWebsite.
+  ///
+  /// In zh, this message translates to:
+  /// **'官網'**
+  String get ferryWebsite;
+
+  /// No description provided for @ferryFare.
+  ///
+  /// In zh, this message translates to:
+  /// **'票價'**
+  String get ferryFare;
+
+  /// No description provided for @ferryRouteMap.
+  ///
+  /// In zh, this message translates to:
+  /// **'航線與海象'**
+  String get ferryRouteMap;
+
+  /// No description provided for @ferryVessels.
+  ///
+  /// In zh, this message translates to:
+  /// **'船舶'**
+  String get ferryVessels;
+
+  /// 航線距離
+  ///
+  /// In zh, this message translates to:
+  /// **'航程 {km} 公里'**
+  String ferryDistance(String km);
+
+  /// No description provided for @ferryNoNews.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前沒有航運公告'**
+  String get ferryNoNews;
+
+  /// No description provided for @ferrySearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜尋航線或港口'**
+  String get ferrySearchHint;
+
+  /// No description provided for @ferryNoMatch.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到符合的航線'**
+  String get ferryNoMatch;
+
+  /// 港口的航線數
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 條航線'**
+  String ferryPortRoutes(int count);
+
+  /// No description provided for @ferryOpenNews.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看公告'**
+  String get ferryOpenNews;
+
+  /// No description provided for @cyclingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'自行車道'**
+  String get cyclingTitle;
+
+  /// No description provided for @cyclingEntry.
+  ///
+  /// In zh, this message translates to:
+  /// **'自行車道地圖'**
+  String get cyclingEntry;
+
+  /// 縣市沒有自行車道資料
+  ///
+  /// In zh, this message translates to:
+  /// **'{city}沒有提供自行車道資料'**
+  String cyclingUnsupported(String city);
+
+  /// 自行車道長度
+  ///
+  /// In zh, this message translates to:
+  /// **'{km} 公里'**
+  String cyclingLength(String km);
+
+  /// 自行車道條數
+  ///
+  /// In zh, this message translates to:
+  /// **'共 {count} 條'**
+  String cyclingRouteCount(int count);
+
+  /// No description provided for @cyclingShowAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'顯示全部'**
+  String get cyclingShowAll;
+
+  /// No description provided for @transferTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'轉乘建議'**
+  String get transferTitle;
+
+  /// No description provided for @transferMetro.
+  ///
+  /// In zh, this message translates to:
+  /// **'捷運'**
+  String get transferMetro;
+
+  /// No description provided for @transferBus.
+  ///
+  /// In zh, this message translates to:
+  /// **'公車'**
+  String get transferBus;
+
+  /// 附近沒有捷運站
+  ///
+  /// In zh, this message translates to:
+  /// **'{meters} 公尺內沒有捷運站'**
+  String transferNoMetro(int meters);
+
+  /// 附近沒有公車站牌
+  ///
+  /// In zh, this message translates to:
+  /// **'{meters} 公尺內沒有公車站牌'**
+  String transferNoBus(int meters);
+
+  /// No description provided for @transferNoPosition.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到這個車站的位置'**
+  String get transferNoPosition;
+
+  /// No description provided for @transferSorted.
+  ///
+  /// In zh, this message translates to:
+  /// **'依直線距離排序'**
+  String get transferSorted;
+
+  /// 公車站牌還有更多路線
+  ///
+  /// In zh, this message translates to:
+  /// **'等 {count} 條路線'**
+  String transferMoreRoutes(int count);
+
+  /// 目前縣市沒有 YouBike 站點時的空狀態（AUD-05）
+  ///
+  /// In zh, this message translates to:
+  /// **'{city}沒有 YouBike 站點'**
+  String youbikeNoStationsInCity(String city);
+
+  /// No description provided for @settingsAnalyticsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'傳送使用統計'**
+  String get settingsAnalyticsTitle;
+
+  /// No description provided for @settingsAnalyticsSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'以匿名功能代碼協助改善 App（Firebase Analytics）；關閉後不再傳送'**
+  String get settingsAnalyticsSubtitle;
+
+  /// No description provided for @onboardingLegalPrefix.
+  ///
+  /// In zh, this message translates to:
+  /// **'繼續使用即表示你同意台灣通的'**
+  String get onboardingLegalPrefix;
+
+  /// No description provided for @onboardingLegalAnd.
+  ///
+  /// In zh, this message translates to:
+  /// **'與'**
+  String get onboardingLegalAnd;
+
+  /// No description provided for @onboardingDemoStopCityHall.
+  ///
+  /// In zh, this message translates to:
+  /// **'市政府'**
+  String get onboardingDemoStopCityHall;
+
+  /// No description provided for @onboardingDemoToBanqiao.
+  ///
+  /// In zh, this message translates to:
+  /// **'往 板橋'**
+  String get onboardingDemoToBanqiao;
+
+  /// No description provided for @onboardingDemoToSongshanAirport.
+  ///
+  /// In zh, this message translates to:
+  /// **'往 松山機場'**
+  String get onboardingDemoToSongshanAirport;
+
+  /// No description provided for @onboardingDemoYoubikeStation.
+  ///
+  /// In zh, this message translates to:
+  /// **'捷運市政府站（3 號出口）'**
+  String get onboardingDemoYoubikeStation;
+
+  /// No description provided for @onboardingDemoTaipeiMain.
+  ///
+  /// In zh, this message translates to:
+  /// **'台北車站'**
+  String get onboardingDemoTaipeiMain;
+
+  /// No description provided for @onboardingDemoThsrTaichung.
+  ///
+  /// In zh, this message translates to:
+  /// **'高鐵台中站'**
+  String get onboardingDemoThsrTaichung;
+
+  /// No description provided for @onboardingDemoFengChia.
+  ///
+  /// In zh, this message translates to:
+  /// **'逢甲大學'**
+  String get onboardingDemoFengChia;
+
+  /// No description provided for @onboardingDemoKaohsiung.
+  ///
+  /// In zh, this message translates to:
+  /// **'高雄'**
+  String get onboardingDemoKaohsiung;
+
+  /// No description provided for @onboardingDemoZuoying.
+  ///
+  /// In zh, this message translates to:
+  /// **'左營'**
+  String get onboardingDemoZuoying;
+
+  /// No description provided for @onboardingDemoTzeChiang.
+  ///
+  /// In zh, this message translates to:
+  /// **'自強'**
+  String get onboardingDemoTzeChiang;
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,9 @@
 import 'package:com.rsmn574.app/core/utils/external_link.dart';
 import 'package:com.rsmn574.app/core/widgets/app_error_view.dart';
 import 'package:flutter/material.dart';
+import 'package:com.rsmn574.app/design_system/components/app_feedback.dart';
+import 'package:com.rsmn574.app/design_system/foundations/app_tone.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart';
 import 'package:provider/provider.dart';
 
 import 'package:com.rsmn574.app/features/airport/data/state/airport_provider.dart';
@@ -1326,7 +1329,6 @@ class _PlaneState extends State<Plane> {
   }
 
   Widget _buildSearchResults() {
-    final colors = context.appColors;
     return ValueListenableBuilder<String>(
       valueListenable: _searchQuery,
       builder: (context, input, _) {
@@ -1340,18 +1342,11 @@ class _PlaneState extends State<Plane> {
 
         if (input != formattedFlightNumber.replaceAll(' ', '')) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(context.l10n
-                    .airportFlightNumberFormatted(formattedFlightNumber)),
-                backgroundColor: colors.info,
-                behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                duration: const Duration(seconds: 2),
-              ),
-            );
+            showAppSnackBar(context,
+                message: context.l10n
+                    .airportFlightNumberFormatted(formattedFlightNumber),
+                tone: AppTone.info,
+                duration: const Duration(seconds: 2));
           });
         }
 
@@ -2030,7 +2025,7 @@ class _FlightInfoCardState extends State<FlightInfoCard>
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: const Duration(milliseconds: 300),
+      duration: AppMotion.normal,
       vsync: this,
     );
     _rotationAnimation = Tween(begin: 0.0, end: 0.5).animate(_controller);
@@ -2188,151 +2183,150 @@ class _FlightInfoCardState extends State<FlightInfoCard>
     final l10n = AppLocalizations.of(context)!;
     final statusColor = _getStatusColor(context);
 
-    return Card(
-      elevation: 3,
-      margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      color: colors.cardBackground,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () {
-          setState(() {
-            _expanded = !_expanded;
-            _expanded ? _controller.forward() : _controller.reverse();
-          });
-        },
-        child: AnimatedSize(
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeInOut,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildAirlineBadge(context),
-                    const SizedBox(width: 16),
-                    Expanded(
+    return AppCard(
+      margin: const EdgeInsets.symmetric(
+        vertical: AppSpacing.sm,
+        horizontal: AppSpacing.md,
+      ),
+      radius: AppRadius.lg,
+      padding: EdgeInsets.zero,
+      onTap: () {
+        setState(() {
+          _expanded = !_expanded;
+          _expanded ? _controller.forward() : _controller.reverse();
+        });
+      },
+      child: AnimatedSize(
+        duration: AppMotion.of(context, AppMotion.normal),
+        curve: AppMotion.standard,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.cardPadding),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildAirlineBadge(context),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                '${widget.flight['AirlineID']} ${widget.flight['FlightNumber']}',
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: colors.textPrimary,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: statusColor.withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Text(
+                                isDeparture ? l10n.text_67 : l10n.text_68,
+                                style: TextStyle(
+                                  color: statusColor,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          context.l10n.airportTerminal(airportCode, terminal),
+                          style: theme.textTheme.bodyMedium
+                              ?.copyWith(color: colors.textSecondary),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Flexible(child: _buildTimeComparison(context)),
+                  Icon(
+                    isDeparture ? Icons.flight_takeoff : Icons.flight_land,
+                    size: 32,
+                    color: colors.info,
+                  ),
+                ],
+              ),
+              if (_expanded)
+                Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: MediaQuery.of(context).size.height * 0.4,
+                    ),
+                    child: SingleChildScrollView(
+                      physics: const ClampingScrollPhysics(),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Row(
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  '${widget.flight['AirlineID']} ${widget.flight['FlightNumber']}',
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: colors.textPrimary,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 12, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: statusColor.withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: Text(
-                                  isDeparture ? l10n.text_67 : l10n.text_68,
-                                  style: TextStyle(
-                                    color: statusColor,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ],
+                          Divider(height: 24, color: colors.divider),
+                          _buildDetailRow(
+                            context,
+                            Icons.departure_board,
+                            l10n.text_787,
+                            gate,
                           ),
-                          const SizedBox(height: 8),
-                          Text(
-                            context.l10n.airportTerminal(airportCode, terminal),
-                            style: theme.textTheme.bodyMedium
-                                ?.copyWith(color: colors.textSecondary),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
+                          if (isArrival)
+                            _buildDetailRow(
+                              context,
+                              Icons.luggage,
+                              l10n.text_790,
+                              widget.flight['BaggageClaim'] ?? '--',
+                            ),
+                          _buildDetailRow(
+                            context,
+                            Icons.assignment_ind,
+                            l10n.text_791,
+                            widget.flight['CheckCounter'] ?? '--',
+                          ),
+                          _buildDetailRow(
+                            context,
+                            Icons.update,
+                            l10n.text_792,
+                            _formatTime(widget.flight['UpdateTime']),
                           ),
                         ],
                       ),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Flexible(child: _buildTimeComparison(context)),
-                    Icon(
-                      isDeparture ? Icons.flight_takeoff : Icons.flight_land,
-                      size: 32,
-                      color: colors.info,
-                    ),
-                  ],
-                ),
-                if (_expanded)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 16),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxHeight: MediaQuery.of(context).size.height * 0.4,
-                      ),
-                      child: SingleChildScrollView(
-                        physics: const ClampingScrollPhysics(),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Divider(height: 24, color: colors.divider),
-                            _buildDetailRow(
-                              context,
-                              Icons.departure_board,
-                              l10n.text_787,
-                              gate,
-                            ),
-                            if (isArrival)
-                              _buildDetailRow(
-                                context,
-                                Icons.luggage,
-                                l10n.text_790,
-                                widget.flight['BaggageClaim'] ?? '--',
-                              ),
-                            _buildDetailRow(
-                              context,
-                              Icons.assignment_ind,
-                              l10n.text_791,
-                              widget.flight['CheckCounter'] ?? '--',
-                            ),
-                            _buildDetailRow(
-                              context,
-                              Icons.update,
-                              l10n.text_792,
-                              _formatTime(widget.flight['UpdateTime']),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
                   ),
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 300),
-                  child: _expanded
-                      ? Icon(Icons.expand_less,
-                          color: colors.textSecondary, key: const ValueKey(1))
-                      : RotationTransition(
-                          turns: _rotationAnimation,
-                          child: Icon(Icons.expand_more,
-                              color: colors.textSecondary,
-                              key: const ValueKey(2)),
-                        ),
                 ),
-              ],
-            ),
+              AnimatedSwitcher(
+                duration: AppMotion.of(context, AppMotion.normal),
+                child: _expanded
+                    ? Icon(Icons.expand_less,
+                        color: colors.textSecondary, key: const ValueKey(1))
+                    : RotationTransition(
+                        turns: _rotationAnimation,
+                        child: Icon(Icons.expand_more,
+                            color: colors.textSecondary,
+                            key: const ValueKey(2)),
+                      ),
+              ),
+            ],
           ),
         ),
       ),
