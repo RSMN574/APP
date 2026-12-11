@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../../../core/error/app_error_handler.dart';
-import '../../../../firebase/analytics_service.dart';
 import '../../../../firebase/performance_service.dart';
 import '../services/bus_schedule_remote_data_source.dart';
 import '../repositories/bus_schedule_repository.dart';
@@ -133,13 +132,9 @@ class BusScheduleProvider extends ChangeNotifier {
       } else {
         _error = error;
         _status = BusScheduleStatus.error;
-        final category = AppErrorHandler.classify(error);
+        // api_error／network_error 由 AppErrorHandler → AnalyticsService 統一送出。
         unawaited(AppErrorHandler.recordNonFatal(error, stack,
             feature: 'bus_schedule'));
-        unawaited(AppAnalytics.logApiError(
-          api: 'bus_daily_timetable',
-          category: category.name,
-        ));
       }
     }
     _notify();

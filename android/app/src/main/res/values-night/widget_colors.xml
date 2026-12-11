@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 桌面小工具配色（深色）。 -->
+<resources>
+    <color name="widget_surface">#F21B2330</color>
+    <color name="widget_text">#FFE6E9EE</color>
+    <color name="widget_text_secondary">#FFAAB2BD</color>
+    <color name="widget_accent">#FF6BA8FF</color>
+</resources>

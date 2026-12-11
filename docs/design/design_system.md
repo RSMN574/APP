@@ -12,7 +12,7 @@
 | 顏色（隨主題） | `AppColors`（ThemeExtension）＋ `ColorScheme` | `app_colors.dart`、`regular_const.dart` | 卡片、文字、邊框、語意色（success / warning / danger / info）、`onColor()` |
 | 顏色（固定識別色） | `TransitBrandColors` | `transit_brand_colors.dart` | 品牌漸層、高鐵橘、台鐵藍、YouBike 黃、插圖強調色、分類色、`readableOn()` |
 | 到站狀態色 | `ArrivalStatusColors`（ThemeExtension） | `arrival_status_colors.dart` | 即將進站／N 分鐘／未發車／末班／停駛 |
-| 地圖 | `AppMapStyles` | `map_styles.dart` | 淺色／深色 Google Maps 樣式 |
+| 地圖 | `AppMapView`（台灣通地圖 SDK） | `core/widgets/map/app_map_view.dart` | 隨主題送出 `light`／`dark` 配色；聚合點用 `primary`；不再使用 Google Maps 樣式 JSON |
 | 間距 | `AppSpacing` | `app_design_tokens.dart` | xs 4・sm 8・md 12・lg 16・xl20 20・xl 24・xxl 32；pageMargin 16、cardPadding 16、sectionGap 24 |
 | 圓角 | `AppRadius` | 同上 | sm 8・md 12・lg 16・xl 20・full；`roundedSm/Md/Lg/Xl/Full` |
 | 字級 | `AppTypography` | 同上 | display 32・headline 24・title 20/16/14・body 16/14/12・label 14/12；行高；`arrivalTimeStyle`（等寬數字） |
@@ -56,7 +56,7 @@ duration: const Duration(milliseconds: 250),
 | AppChip | `ArrivalChip`（到站狀態）+ `ChipThemeData` | 一般 Chip 用 Material `Chip`/`FilterChip` | ArrivalChip 3 處 |
 | AppTabBar | `TabBarThemeData`、`TabWidget` | 公車頁收藏分類改為等寬分段（見 §4） | — |
 | AppBottomNavigationBar | `NavigationBarThemeData`（`main.dart` `NavigationBarApp`） | 高度 64、指示器 primaryContainer | 首頁殼 |
-| AppDialog | `showAppDialog()` + `DialogThemeData` | surfaceContainer、圓角 20 | 已建立 |
+| AppDialog | `showAppDialog()` + `DialogThemeData` | surfaceContainer、圓角 20；`icon`、`destructive`、`showCancel`（純說明只留一顆鈕） | 已建立 |
 | AppBottomSheet | `showAppBottomSheet()` + `BottomSheetThemeData` | 拖曳把手、圓角 20 | 已建立 |
 | AppLoading | `AppLoadingView`（含訊息）／`AppLoading`（純動畫，舊） | 兩者都尊重減少動態效果 | 2 / 5 處 |
 | AppEmptyState | `AppEmptyView` | 圖示 + 標題 + 說明 + 動作 | 3 處 |
@@ -79,7 +79,7 @@ duration: const Duration(milliseconds: 250),
 | 首頁 YouBike 站點面板 | 「詳情 >」看起來是連結但沒有動作 | 移除 |
 | 首頁 YouBike 站點面板 | 步行時間／距離列英文過長會溢出 | `Flexible` + ellipsis |
 | 首頁 YouBike 站點面板 | 站名、地址只顯示中文 | 英文介面使用 TDX 英文欄位，沒有時回退中文 |
-| 首頁地圖 | 深色模式地圖仍是白底 | `AppMapStyles.dark`，Marker/Polyline 更醒目 |
+| 首頁地圖 | 深色模式地圖仍是白底 | 台灣通地圖 SDK `darkMode`（`AppMapView` 依主題切換），Marker/Polyline 更醒目 |
 | 首頁 BottomSheet | 把手 `grey.shade300`、底色 `cardColor`（深色為近黑） | `outlineVariant`、`appColors.cardBackground` |
 | 首頁導覽列 | 選中圖示漸層固定 `blueAccent` | 跟隨主題主色 |
 | 公車頁收藏分類 | 3 張 100px 卡片 + 邊距 = 368px，360dp 第 3 張被裁切（前次報告遺留） | 改為等寬 `Expanded`、標籤最多 2 行、`InkWell` 回饋、`Semantics(selected)`、動畫尊重減少動態 |
@@ -171,4 +171,21 @@ import 'package:com.rsmn574.app/design_system/design_system.dart';
 ### 7.4 驗證
 
 - `test/design_system/design_system_test.dart`：色調對比（淺／深）、圖示唯一、容量條門檻與減少動態、分段切換語意、Banner live region、路線徽章對比、Snackbar、展示頁 320／360dp × 淺／深 × 字級 1.3 捲動到底無例外、元件目錄不得出現 `Color(0x…)`／`Colors.*`（守門）。
-- 尚未做：既有頁面逐頁改用新元件（例如 `SeatStatusBadge` → `AppBadge`、`AuthErrorBanner` → `AppBanner`、`BusFavoritesTabStrip` → `AppSegmentedControl`）；應逐頁替換並截圖比對，不在本批一次改。
+- 已完成（第三十二批）：`SeatStatusBadge` 改由 `AppBadge` 繪製、`AuthErrorBanner` 改由 `AppBanner(danger)` 繪製（兩者只保留狀態／錯誤碼 → 色調與文案的對應）；`BusFavoritesTabStrip` 已刪除，公車頁直接用 `AppSegmentedControl`。
+
+## 8. 提案部件 v3（第三十批，2026-12-08）
+
+Design System v2.1 artifact 列為「提案、Flutter 尚未實作」的 27 個元件，全部放在 `lib/design_system/components/`，由入口檔 `design_system.dart` 匯出；只讀語意 Token，沒有 `Colors.*`／`Color(0x…)`（`design_system_gate.py` 新檔債務 0）。§2 表中「AppButton 不包裝」「AppTabBar 用 Theme」改為：主題仍是唯一來源，元件只把各頁重複的組合（載入中、滿版、圖示同列、48dp 分頁）收斂起來。
+
+| 檔案 | 元件 | 重點 |
+|---|---|---|
+| `app_buttons.dart` | `AppButton`（filled／tonal／outlined／text／danger）、`AppIconButton` | 高 48、圓角 12、左右 20（同 ThemeData）；`loading` 停用並顯示進度圈（減少動態時改沙漏圖示）；`expand` 滿版；圖示按鈕 `tooltip` 必填、`isSelected` 切換語意 |
+| `app_form_controls.dart` | `AppTextField`、`AppSwitchTile`、`AppCheckboxTile`、`AppRadioGroup<T>`、`AppQuantityStepper` | 清除鈕、密碼顯示切換（l10n）、錯誤＝紅框＋圖示＋文字；設定列整列可點、`MergeSemantics`；單選用 Material `RadioGroup`；步進器到上下限停用並可由螢幕閱讀器直接調整 |
+| `app_navigation.dart` | `AppNavigationBar`、`AppTabBar`、`AppTransportGrid`、`AppPageIndicator` | 導覽列高 64、標籤常駐、徽章 99+；分頁 48dp、圖示同列；交通入口圓形 56、< 400dp 4 欄；頁碼朗讀「第 N 頁，共 M 頁」 |
+| `app_transit_cards.dart` | `AppStopCard`、`AppRouteCard`、`AppTripSummary`、`AppDepartureRow`、`AppTicketCard`、`AppYouBikeStationCard` | 業者色見下；到站膠囊在窄螢幕自動換行；誤點／準點／停駛用 `AppBadge`；票頭用 `legibleSurface`；YouBike 數量 0／≤3／其他 → danger／warning／success |
+| `app_transit_controls.dart` | `AppStationMarker`、`AppFavoriteButton`、`AppMapToast` | 標記選中放大＋主色外圈；收藏空心／實心＋縮放（尊重減少動態）；地圖提示反相底色、live region |
+| `app_utility_components.dart` | `AppTooltip`、`AppDivider`、`AppAvatar`、`AppProgressSteps`、`AppExpansionTile`、`AppDateTimeBar`、`AppGroupedList` | 虛線／帶字分隔線；頭像圖片→縮寫→圖示；步驟完成＝勾、目前＝粗框＋粗體；展開動畫走 `AppMotion.of`，`titleBadge`／`details` 放標題旁狀態膠囊與摘要列；日期列前後一天、出發／抵達、現在；分組列表縮排分隔線 |
+
+**業者色**：`AppTransitOperator`（`foundations/transit_operator.dart`）提供預設色與圖示——公車 `TransitBrandColors.bus` #1A73E8、捷運 `metro` #0070BD、臺鐵 `tra`、高鐵 `thsr`、YouBike `youBike`。有官方路線色時一律以 `lineColor` 傳入（`operator.resolve(lineColor)`）。識別色當文字用 `readableOn`；識別色當「放文字的色塊」用新的 `TransitBrandColors.legibleSurface`（高鐵橘 #DC5321 上黑白字都只有約 4.3:1，票頭改用加深色塊＋白字）。
+
+**驗證**：`test/design_system/proposal_components_test.dart`——27 元件 × 320／360dp × 中／英 × 淺／深 × 字級 1.3 版面矩陣（216 項）＋ 33 項行為／語意／對比測試；展示頁測試擴為中／英 × 淺／深 × 320／360dp。第三十一批已替換：設定頁（`AppGroupedList`／`AppListTile`／`AppSwitchTile`／`AppRadioGroup`／`showAppDialog`）、車站收藏鈕（`AppFavoriteButton`）、導覽頁與首頁交通入口頁碼（`AppPageIndicator`）、捷運車站面板展開列（`AppExpansionTile`）、通勤頁頂部分頁（`AppTabBar`）。第三十二批：充電站詳情接頭卡（`AppExpansionTile` 新增 `titleBadge`、`details`）、高鐵座位徽章、會員錯誤橫幅、公車收藏分類列、主導覽列（`AppNavigationBar`：Material 圖示＋常駐標籤，取代 SVG＋漸層＋彈跳＋毛玻璃）。第三十三批：`showAppDialog` 新增 `icon`／`showCancel`，5 個對話框改用；34 處實色底提示列改 `showAppSnackBar(tone)`；捷運規劃途經站展開列改 `AppExpansionTile(dense)`。

@@ -1,3 +1,4 @@
+import '../model/on_street_parking.dart';
 import '../services/parking_tdx_service.dart';
 
 /// 停車場資料入口：依縣市向 TDX 取得路外停車場與即時剩餘車位。
@@ -19,4 +20,12 @@ class ParkingRepository {
   /// 該縣市的路外停車場（含位於該縣市的臺鐵、高鐵車站停車場）。失敗時拋出。
   Future<List<Map<String, dynamic>>> offStreetCarParks(String tdxCity) =>
       _tdx.carParks(tdxCity);
+
+  /// 路邊停車路段（縣市沒有提供時為空清單）。失敗時拋出。
+  Future<List<OnStreetSegment>> onStreetSegments(String tdxCity) =>
+      _tdx.onStreetSegments(tdxCity);
+
+  /// 路邊停車即時空位（縣市沒有即時資料時為空清單）。失敗時拋出。
+  Future<List<OnStreetAvailability>> onStreetAvailability(String tdxCity) =>
+      _tdx.onStreetAvailability(tdxCity);
 }

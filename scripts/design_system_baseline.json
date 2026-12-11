@@ -1,0 +1,157 @@
+{
+ "lib/core/widgets/app_loading.dart": {
+  "motion.raw": 1
+ },
+ "lib/core/widgets/map.dart": {
+  "motion.raw": 1
+ },
+ "lib/core/widgets/map/cluster_icon.dart": {
+  "color.material": 1
+ },
+ "lib/core/widgets/tab.dart": {
+  "motion.raw": 2
+ },
+ "lib/features/airport/data/model/airport_model.dart": {
+  "color.material": 1
+ },
+ "lib/features/airport/data/pages/airport_page.dart": {
+  "font.offScale": 19,
+  "motion.raw": 4
+ },
+ "lib/features/bus/data/pages/bus_history_page.dart": {
+  "font.offScale": 1
+ },
+ "lib/features/bus/data/pages/bus_page.dart": {
+  "font.offScale": 3,
+  "motion.raw": 1
+ },
+ "lib/features/bus/data/pages/bus_stop_info_page.dart": {
+  "font.offScale": 4,
+  "motion.raw": 1
+ },
+ "lib/features/bus/data/pages/bus_time_page.dart": {
+  "font.offScale": 6,
+  "motion.raw": 2
+ },
+ "lib/features/bus/data/pages/route_planning_page.dart": {
+  "font.offScale": 3,
+  "motion.raw": 1
+ },
+ "lib/features/bus/data/widgets/bus_list.dart": {
+  "font.offScale": 2,
+  "motion.raw": 1
+ },
+ "lib/features/diagnostics/data/pages/metro_map_test_page.dart": {
+  "color.material": 50,
+  "font.offScale": 1
+ },
+ "lib/features/ev_charging/data/pages/ev_station_page.dart": {
+  "font.offScale": 5
+ },
+ "lib/features/home/data/widgets/transport_grid.dart": {
+  "font.offScale": 1
+ },
+ "lib/features/metro/data/widgets/metro_geo_map.dart": {
+  "color.literal": 1,
+  "motion.raw": 2
+ },
+ "lib/features/metro/data/widgets/metro_header.dart": {
+  "font.offScale": 2
+ },
+ "lib/features/metro/data/widgets/metro_tab_bar.dart": {
+  "font.offScale": 2,
+  "motion.raw": 1
+ },
+ "lib/features/metro/data/widgets/metro_ui_utils.dart": {
+  "color.literal": 8
+ },
+ "lib/features/mileage/data/pages/mileage_page.dart": {
+  "color.literal": 2,
+  "font.offScale": 1
+ },
+ "lib/features/nearby_stations/data/pages/nearby_stations_page.dart": {
+  "color.material": 1,
+  "font.offScale": 1
+ },
+ "lib/features/nearby_stations/data/widgets/nearby_metro_section.dart": {
+  "color.material": 2
+ },
+ "lib/features/notification/data/pages/notification_page.dart": {
+  "font.offScale": 2
+ },
+ "lib/features/parking/data/pages/parking_page.dart": {
+  "font.offScale": 6,
+  "motion.raw": 1
+ },
+ "lib/features/profile/data/pages/info_pages.dart": {
+  "font.offScale": 2
+ },
+ "lib/features/railway/data/pages/commute_page.dart": {
+  "color.literal": 2,
+  "color.material": 15,
+  "font.offScale": 6
+ },
+ "lib/features/railway/data/pages/hsr_page.dart": {
+  "color.literal": 4,
+  "font.offScale": 7,
+  "motion.raw": 1
+ },
+ "lib/features/railway/data/pages/hsr_schedule_page.dart": {
+  "color.literal": 1,
+  "font.offScale": 9
+ },
+ "lib/features/railway/data/pages/train_page.dart": {
+  "font.offScale": 18,
+  "motion.raw": 2
+ },
+ "lib/features/railway/data/pages/train_schedule_page.dart": {
+  "color.material": 2,
+  "font.offScale": 14,
+  "motion.raw": 2
+ },
+ "lib/features/railway/data/services/tra/tra_station_service.dart": {
+  "color.material": 7
+ },
+ "lib/features/railway/data/widgets/hsr_station_dialog.dart": {
+  "color.literal": 7,
+  "font.offScale": 2
+ },
+ "lib/features/railway/data/widgets/train_station_dialog.dart": {
+  "font.offScale": 2
+ },
+ "lib/features/startup/data/pages/splash_page.dart": {
+  "motion.raw": 3
+ },
+ "lib/features/startup/data/state/startup_provider.dart": {
+  "motion.raw": 1
+ },
+ "lib/features/tools/data/pages/speedometer_page.dart": {
+  "color.literal": 22,
+  "color.material": 67,
+  "font.offScale": 5,
+  "motion.raw": 2
+ },
+ "lib/features/traffic/data/pages/traffic_page.dart": {
+  "font.offScale": 2
+ },
+ "lib/features/transit_alerts/data/widgets/transit_alert_center.dart": {
+  "color.material": 1,
+  "font.offScale": 8,
+  "motion.raw": 1
+ },
+ "lib/features/weather/data/widgets/weather_card.dart": {
+  "font.offScale": 5,
+  "motion.raw": 1
+ },
+ "lib/features/youbike/data/widgets/bike_default_content.dart": {
+  "color.literal": 2,
+  "font.offScale": 4
+ },
+ "lib/features/youbike/data/widgets/bike_prediction_card.dart": {
+  "font.offScale": 6,
+  "motion.raw": 2
+ },
+ "lib/main.dart": {
+  "motion.raw": 1
+ }
+}

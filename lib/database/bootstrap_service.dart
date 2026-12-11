@@ -10,6 +10,7 @@ import 'package:com.rsmn574.app/models/bus_route.dart';
 import '../core/error/app_error_handler.dart';
 import 'meta_db.dart';
 import 'rail_station_store.dart';
+import 'package:com.rsmn574.app/core/logging/dev_log.dart';
 
 class BootstrapService {
   BootstrapService._();
@@ -45,32 +46,33 @@ class BootstrapService {
   }
 
   Future<void> _loadBusRoutes(String city) async {
-    print('[bootstrap] 開始 city=$city');
+    devLog('[bootstrap] 開始 city=$city');
     try {
       final etag = await MetaDb.instance.get(_etagKey);
-      print('[bootstrap] etag=$etag');
+      devLog('[bootstrap] etag=$etag');
 
       final uri = Uri.parse('$_baseUrl/bootstrap')
           .replace(queryParameters: {'city': city});
-      print('[bootstrap] url=$uri');
+      devLog('[bootstrap] url=$uri');
 
       final resp = await http.get(uri, headers: {
         'Accept': 'application/json',
         if (etag != null && etag.isNotEmpty) 'If-None-Match': etag,
       }).timeout(_timeout);
 
-      print('[bootstrap] status=${resp.statusCode}');
+      devLog('[bootstrap] status=${resp.statusCode}');
       if (resp.statusCode == 304) {
-        print('[bootstrap] 304 跳過');
+        devLog('[bootstrap] 304 跳過');
         return;
       }
       if (resp.statusCode != 200) {
         throw Exception('status ${resp.statusCode}');
       }
 
-      final data = jsonDecode(utf8.decode(resp.bodyBytes)) as Map<String, dynamic>;
+      final data =
+          jsonDecode(utf8.decode(resp.bodyBytes)) as Map<String, dynamic>;
       final rawList = (data['busList'] as List?) ?? const [];
-      print('[bootstrap] raw=${rawList.length}');
+      devLog('[bootstrap] raw=${rawList.length}');
 
       final busList = <BusRoute>[];
       for (final e in rawList) {
@@ -78,34 +80,35 @@ class BootstrapService {
         try {
           busList.add(BusRoute.fromJson(Map<String, dynamic>.from(e)));
         } catch (err) {
-          print('[bootstrap] parse fail: $err');
+          devLog('[bootstrap] parse fail: $err');
         }
       }
-      print('[bootstrap] parsed=${busList.length}');
+      devLog('[bootstrap] parsed=${busList.length}');
 
       // replaceCity('all') 會先清空整張 bus_route；伺服器回傳空清單或
       // 全部解析失敗時不可覆蓋，否則本地路線快取會被清光。
       if (busList.isEmpty) {
-        print('[bootstrap] 無有效路線資料，保留本地快取');
+        devLog('[bootstrap] 無有效路線資料，保留本地快取');
         return;
       }
 
       await BusRouteDb.instance.replaceCity(city, busList);
-      print('[bootstrap] replaceCity done');
+      devLog('[bootstrap] replaceCity done');
 
       final newEtag = resp.headers['etag'];
       if (newEtag != null && newEtag.isNotEmpty) {
         await MetaDb.instance.set(_etagKey, newEtag);
-        print('[bootstrap] etag saved=$newEtag');
+        devLog('[bootstrap] etag saved=$newEtag');
       }
 
       dbVersion.value++;
-      print('[bootstrap] dbVersion=${dbVersion.value}');
+      devLog('[bootstrap] dbVersion=${dbVersion.value}');
     } catch (e, st) {
-      print('[bootstrap] 失敗: $e');
-      print('[bootstrap] stack: $st');
+      devLog('[bootstrap] 失敗: $e');
+      devLog('[bootstrap] stack: $st');
     }
   }
+
   /// 手動強制同步（下拉刷新用）
   Future<void> sync({String city = 'all'}) async {
     await MetaDb.instance.set(_etagKey, ''); // 讓 If-None-Match 失效

@@ -1,17 +1,22 @@
+import 'package:com.rsmn574.app/core/city/taiwan_city.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:com.rsmn574.app/l10n/app_localizations.dart';
 
 import '../../../../database/sql/app_database.dart';
 import 'package:com.rsmn574.app/models/bus_route.dart';
+import '../model/bus_fare_summary.dart';
 import '../model/bus_stop_info_result.dart';
+import '../model/taiwan_trip_route.dart';
 import '../services/bus_arrival_service.dart';
+import '../services/bus_fare_service.dart';
 import '../services/bus_realtime_service.dart';
 import '../services/bus_route_service.dart';
 import '../services/bus_search_service.dart';
 import '../services/bus_shape_service.dart';
 import '../services/bus_station_service.dart';
 import '../services/bus_stop_info_service.dart';
+import '../services/taiwan_trip_service.dart';
 
 /// 公車資料 Repository
 ///
@@ -33,12 +38,16 @@ class BusRepository {
     BusShapeService shapeService = const BusShapeService(),
     BusStationService stationService = const BusStationService(),
     BusStopInfoService stopInfoService = const BusStopInfoService(),
+    BusFareService fareService = const BusFareService(),
+    TaiwanTripService taiwanTripService = const TaiwanTripService(),
   })  : _routes = routeService,
         _realtime = realtimeService,
         _arrivals = arrivalService,
         _shapes = shapeService,
         _stations = stationService,
-        _stopInfo = stopInfoService;
+        _stopInfo = stopInfoService,
+        _fares = fareService,
+        _taiwanTrip = taiwanTripService;
 
   final BusRouteService _routes;
   final BusRealtimeService _realtime;
@@ -46,16 +55,27 @@ class BusRepository {
   final BusShapeService _shapes;
   final BusStationService _stations;
   final BusStopInfoService _stopInfo;
+  final BusFareService _fares;
+  final TaiwanTripService _taiwanTrip;
 
-  static const List<String> allCities = [
-    'Taichung',
-    'Taipei',
-    'NewTaipei',
-    'Taoyuan',
-    'Tainan',
-    'Kaohsiung',
-    'Keelung',
-    'Hsinchu',
+  /// 台灣好行：路線、站序、線型、預估到站（TDX Tourism）。
+  Future<List<TaiwanTripRoute>> fetchTaiwanTripRoutes() =>
+      _taiwanTrip.fetchRoutes();
+  Future<TaiwanTripRouteStops> fetchTaiwanTripStops(String routeUid) =>
+      _taiwanTrip.fetchStops(routeUid);
+  Future<List<String>> fetchTaiwanTripShapes(String routeUid) =>
+      _taiwanTrip.fetchShapes(routeUid);
+  Future<Map<(String, int), Map<String, dynamic>>> fetchTaiwanTripEta(
+          String routeUid) =>
+      _taiwanTrip.fetchEta(routeUid);
+
+  /// 縣市市區公車票價概況（票價說明頁）。
+  Future<BusFareSummary> fetchFareSummary(String city) =>
+      _fares.fetchSummary(city);
+
+  /// 由 [TaiwanCity] 產生（單一來源），最後加上公路客運。
+  static final List<String> allCities = [
+    for (final c in TaiwanCity.supporting(CityTransportType.bus)) c.tdxCityName,
     'InterCity',
   ];
 

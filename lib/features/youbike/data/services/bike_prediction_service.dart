@@ -18,11 +18,8 @@ class BikePredictionService {
   BikePredictionService._();
   static final BikePredictionService instance = BikePredictionService._();
 
-  /// ⚠️ 請依你的環境修改：
-  /// - Android Emulator 連本機 → http://10.0.2.2:3000/api
-  /// - iOS Simulator     → http://localhost:3000/api
-  /// - 實機 / 正式站     → https://your-domain.com/api
-  static String baseUrl = AppConfig.serviceUrl+"/api";
+  /// 後端 `/api/predict`，網址來自 `--dart-define` 的 `SERVICE_URL`（`AppConfig`）；測試可覆寫。
+  static String baseUrl = AppConfig.serviceUrl + "/api";
 
   static const Duration _timeout = Duration(seconds: 12);
 
@@ -41,7 +38,6 @@ class BikePredictionService {
       if (window != null) 'window': '$window',
       if (adaptive) 'adaptive': '1',
     });
-  print(uri);
     try {
       final res = await http.get(uri).timeout(_timeout);
       if (res.statusCode != 200) {
@@ -50,7 +46,8 @@ class BikePredictionService {
         if (body != null) {
           final parsed = BikePredictionResponse.fromJson(body);
           throw BikePredictionException(
-            code: body['error']?['code']?.toString() ?? 'HTTP_${res.statusCode}',
+            code:
+                body['error']?['code']?.toString() ?? 'HTTP_${res.statusCode}',
             message: parsed.errorMessage ?? 'HTTP ${res.statusCode}',
           );
         }
@@ -60,7 +57,8 @@ class BikePredictionService {
         );
       }
 
-      final body = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+      final body =
+          jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
       final parsed = BikePredictionResponse.fromJson(body);
       if (!parsed.success) {
         throw BikePredictionException(
@@ -72,7 +70,8 @@ class BikePredictionService {
     } on BikePredictionException {
       rethrow;
     } catch (e) {
-      throw BikePredictionException(code: 'NETWORK_ERROR', message: e.toString());
+      throw BikePredictionException(
+          code: 'NETWORK_ERROR', message: e.toString());
     }
   }
 

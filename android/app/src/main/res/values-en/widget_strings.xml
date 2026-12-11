@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorite_stops_widget_name">Saved stops</string>
+    <string name="favorite_stops_widget_description">Upcoming arrivals at your saved bus stops</string>
+    <string name="favorite_stops_widget_open_app">Open the app to load your saved stops</string>
+    <string name="favorite_stops_widget_refresh">Refresh</string>
+</resources>

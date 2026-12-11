@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../../../design_system/design_system.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../model/auth_failure.dart';
 
-
+/// 登入／註冊／忘記密碼／個人資料頁的錯誤橫幅。
+///
+/// 外觀交給設計系統 [AppBanner]（danger：錯誤圖示＋淡紅底＋邊框，
+/// `liveRegion` 讓螢幕閱讀器自動朗讀），這裡只負責錯誤碼 → 文案。
 class AuthErrorBanner extends StatelessWidget {
   const AuthErrorBanner({super.key, required this.error});
 
@@ -29,21 +33,9 @@ class AuthErrorBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Semantics(
-      liveRegion: true,
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: colorScheme.errorContainer,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Text(
-          _message(AppLocalizations.of(context)!),
-          style: TextStyle(color: colorScheme.onErrorContainer),
-        ),
-      ),
+    return AppBanner(
+      tone: AppTone.danger,
+      message: _message(AppLocalizations.of(context)!),
     );
   }
 }

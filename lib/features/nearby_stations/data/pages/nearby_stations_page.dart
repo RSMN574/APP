@@ -1,10 +1,11 @@
+import 'package:com.rsmn574.app/core/widgets/map/app_map_view.dart';
 import 'package:com.rsmn574.app/core/widgets/favorite_station_button.dart';
 import 'package:com.rsmn574.app/core/transit/favorite_station_mode.dart';
 import '../widgets/nearby_hsr_section.dart';
 import 'package:com.rsmn574.app/core/error/app_error_handler.dart';
 import 'package:com.rsmn574.app/core/widgets/app_error_view.dart';
 import 'package:com.rsmn574.app/core/widgets/app_custom_bar.dart';
-import 'package:com.rsmn574.app/firebase/analytics_service.dart';
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import 'package:com.rsmn574.app/firebase/remote_config_service.dart';
 import 'package:com.rsmn574.app/features/bus/data/services/bus_stop_time_formatter.dart';
 import 'package:com.rsmn574.app/core/widgets/arrival_chip.dart';
@@ -14,11 +15,11 @@ import 'package:animated_list_plus/animated_list_plus.dart';
 import 'package:animated_list_plus/transitions.dart';
 import 'package:flutter/material.dart';
 
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:taiwantong_maps/taiwantong_maps.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:provider/provider.dart';
-import 'package:quickalert/models/quickalert_type.dart';
-import 'package:quickalert/widgets/quickalert_dialog.dart';
+import 'package:com.rsmn574.app/core/widgets/favorite_feedback.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart';
 
 import '../../../../const/regular_class.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -91,8 +92,12 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
   /// QA B22：先前固定查詢臺中市，其他縣市的附近站牌無法顯示到站資訊。
   String get _currentTdxCity => context.read<CityProvider>().tdxCode;
 
-  GoogleMapController? _mapController;
+  TaiwantongMapController? _mapController;
   Future<List<BusStationInfo>>? _futureNearStations;
+
+  /// IndexedStack 裡看不到的那一頁使用的捲動 controller（AUD-04）。
+  final ScrollController _hiddenPageScroll = ScrollController();
+
   final DraggableScrollableController _scrollController =
       DraggableScrollableController();
   MarkerProvider? _markerProvider;
@@ -109,9 +114,9 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
   /// 捷運分頁點選的車站（第二頁顯示完整看板）。
   (MetroCatalog, NearbyMetroStation)? _selectedMetro;
 
-  GoogleMapController? get mapController => _mapController;
+  TaiwantongMapController? get mapController => _mapController;
 
-  void setMapController(GoogleMapController controller) {
+  void setMapController(TaiwantongMapController controller) {
     _mapController = controller;
   }
 
@@ -193,10 +198,19 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
       unawaited(_fastest.update(
           locationProvider.latitude, locationProvider.longitude));
     }
-    final stations = await _nearby.loadBusMarkerStations(
-      locationProvider.latitude,
-      locationProvider.longitude,
-    );
+    // _busInit 由 initState 呼叫、沒有人 await：Marker 載入失敗（離線、500）
+    // 必須在此攔截，否則成為未處理的非同步例外（AUD-13）。清單由 FutureBuilder 顯示錯誤。
+    final List<BusStationInfo>? stations;
+    try {
+      stations = await _nearby.loadBusMarkerStations(
+        locationProvider.latitude,
+        locationProvider.longitude,
+      );
+    } on Exception catch (e, st) {
+      unawaited(AppErrorHandler.recordNonFatal(e, st,
+          feature: 'nearby', reason: 'init_markers'));
+      return;
+    }
     if (mounted && stations != null) {
       _loadBusMarkers(stations);
     }
@@ -222,7 +236,8 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
   Future<void> _loadTabMarkers(double lat, double lon,
       {required bool force}) async {
     if (_tabSelect.value == 'fastest') {
-      if (!force) unawaited(AppAnalytics.logFeatureOpened('nearby_fastest'));
+      if (!force)
+        unawaited(AnalyticsService.instance.logFeatureUsage('nearby_fastest'));
       unawaited(_fastest.update(lat, lon));
       // 地圖仍顯示附近公車站牌。
       final stations =
@@ -239,7 +254,8 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
       }
     } else if (_tabSelect.value == "metro") {
       // 只記錄功能代碼；不記錄座標或站名。
-      if (!force) unawaited(AppAnalytics.logFeatureOpened('nearby_metro'));
+      if (!force)
+        unawaited(AnalyticsService.instance.logFeatureUsage('nearby_metro'));
       await _metro.update(lat, lon, refresh: force);
       if (mounted && _tabSelect.value == "metro") {
         _loadMarkers(_metro.markerResults);
@@ -326,6 +342,7 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
     _tabSelect.removeListener(_handleTabSelectChange);
     _selectStationID.removeListener(_updateMarkerStyle);
     _scrollController.dispose();
+    _hiddenPageScroll.dispose();
     _markerProvider?.setMarkers({});
     _nearby.dispose();
     _metro.dispose();
@@ -393,7 +410,7 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
 
             _indexNotifier.value = 1;
 
-            _mapController?.animateCamera(
+            _mapController?.tryAnimateCamera(
               CameraUpdate.newCameraPosition(
                 CameraPosition(
                   target: LatLng(station.positionLat, station.positionLon),
@@ -512,7 +529,7 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                   builder: (context, markers, child) {
                     return map(
                       markers: markers,
-                      onMapCreated: (GoogleMapController controller) {
+                      onMapCreated: (TaiwantongMapController controller) {
                         _mapController = controller;
                       },
                       // 定位按鈕成功後以新位置重新載入附近站牌。
@@ -589,6 +606,13 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                       child: ValueListenableBuilder<int>(
                         valueListenable: _indexNotifier,
                         builder: (context, index, child) {
+                          // IndexedStack 兩頁都掛著；面板 controller 只能給看得到的那一頁，
+                          // 否則拖曳把手 jumpTo 時會丟「attached to multiple scroll
+                          // views」（AUD-04）。看不到的頁面改掛一個沒人操作的 controller。
+                          final pageOneScroll =
+                              index == 0 ? scrollController : _hiddenPageScroll;
+                          final pageTwoScroll =
+                              index == 1 ? scrollController : _hiddenPageScroll;
                           return IndexedStack(
                             index: index,
                             children: <Widget>[
@@ -631,7 +655,7 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                                           });
                                           return NearbyFastestSection(
                                             viewModel: _fastest,
-                                            scrollController: scrollController,
+                                            scrollController: pageOneScroll,
                                             onTap: _openFastestDeparture,
                                           );
                                         case 0:
@@ -642,7 +666,7 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                                             }
                                           });
                                           return SingleChildScrollView(
-                                            controller: scrollController,
+                                            controller: pageOneScroll,
                                             padding: const EdgeInsets.only(
                                                 bottom: kNearbyFabClearance),
                                             child: FutureBuilder<
@@ -839,7 +863,7 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                                             }
                                           });
                                           return SingleChildScrollView(
-                                            controller: scrollController,
+                                            controller: pageOneScroll,
                                             padding: const EdgeInsets.only(
                                                 bottom: kNearbyFabClearance),
                                             child: NearbyMetroList(
@@ -858,7 +882,7 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                                             }
                                           });
                                           return SingleChildScrollView(
-                                            controller: scrollController,
+                                            controller: pageOneScroll,
                                             padding: const EdgeInsets.only(
                                                 bottom: kNearbyFabClearance),
                                             child: FutureBuilder<List<dynamic>>(
@@ -1075,7 +1099,7 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                                             }
                                           });
                                           return NearbyHsrList(
-                                            controller: scrollController,
+                                            controller: pageOneScroll,
                                             stations: _nearby.hsrStations(
                                               locationProvider.latitude,
                                               locationProvider.longitude,
@@ -1094,7 +1118,7 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
                                 },
                               ),
                               _buildDraggableScrollableSheetPageTwo(
-                                  scrollController),
+                                  pageTwoScroll),
                             ],
                           );
                         },
@@ -1171,7 +1195,7 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
     final firstStation = station["StationGroup"]["Stations"][0];
 
     void onCardTap() {
-      _mapController?.animateCamera(
+      _mapController?.tryAnimateCamera(
         CameraUpdate.newCameraPosition(
           CameraPosition(
             target: LatLng(
@@ -1223,7 +1247,7 @@ class _NearbyStationsPageState extends State<NearbyStationsPage>
   void _openMetroStation(MetroCatalog catalog, NearbyMetroStation station) {
     final group = station.group;
     if (group.lat != null && group.lon != null) {
-      _mapController?.animateCamera(
+      _mapController?.tryAnimateCamera(
         CameraUpdate.newCameraPosition(
           CameraPosition(target: LatLng(group.lat!, group.lon!), zoom: 17.0),
         ),
@@ -1430,12 +1454,11 @@ class _BusStopListState extends State<BusStopList>
         if (routeName == null || routeName.isEmpty) continue;
 
         final routeKey = "${routeName}_$direction";
-        final currentTime = _parseTimeToMinutes(item["time"]);
+        final currentTime = _etaMinutesOf(item);
 
         final existing = routeMap[routeKey];
         if (existing == null ||
-            (currentTime != -1 &&
-                currentTime < _parseTimeToMinutes(existing["time"]))) {
+            (currentTime != -1 && currentTime < _etaMinutesOf(existing))) {
           routeMap[routeKey] = item;
         }
       }
@@ -1670,28 +1693,14 @@ class _BusStopListState extends State<BusStopList>
 
                             if (!mounted) return;
 
-                            if (output == 100) {
-                              QuickAlert.show(
-                                context: context,
-                                type: QuickAlertType.success,
-                                text: AppLocalizations.of(context)!
-                                    .nearStopSaved(widget.stop),
-                              );
-                            } else if (output == -1) {
-                              QuickAlert.show(
-                                context: context,
-                                type: QuickAlertType.warning,
-                                text: AppLocalizations.of(context)!
-                                    .nearStopAlreadySaved(widget.stop),
-                              );
-                            } else if (output == 200) {
-                              QuickAlert.show(
-                                context: context,
-                                type: QuickAlertType.error,
-                                title: 'Oops...',
-                                text: AppLocalizations.of(context)!.text_336,
-                              );
-                            }
+                            final l10n = AppLocalizations.of(context)!;
+                            showFavoriteResultSnackBar(
+                              context,
+                              result: output,
+                              saved: l10n.nearStopSaved(widget.stop),
+                              already: l10n.nearStopAlreadySaved(widget.stop),
+                              failed: l10n.text_336,
+                            );
                           } else if (action == 'sort') {
                             _showSortDialog(context);
                           }
@@ -1906,8 +1915,7 @@ class _BusStopListState extends State<BusStopList>
     if (b["time"] == localizations.text_316) return 1;
     if (a["time"] == localizations.text_317) return 1;
     if (b["time"] == localizations.text_317) return -1;
-    return _parseTimeToMinutes(a['time'])
-        .compareTo(_parseTimeToMinutes(b['time']));
+    return _etaMinutesOf(a).compareTo(_etaMinutesOf(b));
   }
 
   int _timeDescComparator(Map<String, dynamic> a, Map<String, dynamic> b) {
@@ -1916,8 +1924,7 @@ class _BusStopListState extends State<BusStopList>
     if (b["time"] == localizations.text_316) return -1;
     if (a["time"] == localizations.text_317) return -1;
     if (b["time"] == localizations.text_317) return 1;
-    return _parseTimeToMinutes(b['time'])
-        .compareTo(_parseTimeToMinutes(a['time']));
+    return _etaMinutesOf(b).compareTo(_etaMinutesOf(a));
   }
 
   Widget _buildTabContentUI(List<Map<String, dynamic>> finalList) {
@@ -2082,6 +2089,14 @@ class _BusStopListState extends State<BusStopList>
     );
   }
 
+  /// 排序用分鐘數：優先用 formatter 算好的 `etaMinutes`（顯示文字可能是
+  /// 「1 小時 5 分」或英文，不能再拆字串），舊資料才退回解析 `time`。
+  int _etaMinutesOf(Map item) {
+    final eta = item['etaMinutes'];
+    if (eta is int) return eta;
+    return _parseTimeToMinutes(item['time']?.toString());
+  }
+
   int _parseTimeToMinutes(String? time) {
     if (time == null || time.isEmpty) return -1;
     final localizations = AppLocalizations.of(context)!;
@@ -2132,160 +2147,36 @@ class _BusStopListState extends State<BusStopList>
     return stationInfo;
   }
 
-  void _showSortDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Dialog(
-          backgroundColor: Theme.of(context).colorScheme.surface,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          child: Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surface,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Theme.of(context)
-                            .colorScheme
-                            .primary
-                            .withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Icon(
-                        Icons.sort_rounded,
-                        size: 24,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Flexible(
-                        child: Text(
-                      AppLocalizations.of(context)!.text_318,
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    )),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                _buildSortOption(
-                  AppLocalizations.of(context)!.nearStopSortAsc,
-                  SortType.nameAsc,
-                  Icons.numbers_rounded,
-                  Theme.of(context).colorScheme.primary,
-                ),
-                _buildSortOption(
-                  AppLocalizations.of(context)!.nearStopSortDesc,
-                  SortType.nameDesc,
-                  Icons.numbers_rounded,
-                  Theme.of(context).colorScheme.primary,
-                ),
-                _buildSortOption(
-                  AppLocalizations.of(context)!.text_319,
-                  SortType.timeAsc,
-                  Icons.access_time_rounded,
-                  context.appColors.success,
-                ),
-                _buildSortOption(
-                  AppLocalizations.of(context)!.text_320,
-                  SortType.timeDesc,
-                  Icons.access_time_rounded,
-                  context.appColors.warning,
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildSortOption(
-      String title, SortType type, IconData icon, Color color) {
-    final isSelected = _sortNotifier.value == type;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () {
-            _sortNotifier.value = type;
-            Navigator.pop(context);
-          },
-          borderRadius: BorderRadius.circular(12),
-          splashColor: color.withOpacity(0.1),
-          highlightColor: color.withOpacity(0.05),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
-              color: isSelected ? color.withOpacity(0.1) : Colors.transparent,
-              borderRadius: BorderRadius.circular(12),
-              border: isSelected
-                  ? Border.all(color: color.withOpacity(0.3), width: 1.5)
-                  : Border.all(
-                      color: Theme.of(context).colorScheme.outlineVariant,
-                      width: 1),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: isSelected ? color : color.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Icon(
-                    icon,
-                    size: 18,
-                    color: isSelected ? AppColors.onColor(color) : color,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    title,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: isSelected
-                          ? color
-                          : Theme.of(context).colorScheme.onSurface,
-                    ),
-                  ),
-                ),
-                if (isSelected)
-                  Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: color,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.check_rounded,
-                      size: 14,
-                      color: Theme.of(context).colorScheme.surface,
-                    ),
-                  ),
-              ],
-            ),
-          ),
+  Future<void> _showSortDialog(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final picked = await showAppChoiceDialog<SortType>(
+      context,
+      title: l10n.text_318,
+      value: _sortNotifier.value,
+      options: [
+        AppRadioOption(
+          value: SortType.nameAsc,
+          label: l10n.nearStopSortAsc,
+          icon: Icons.numbers_rounded,
         ),
-      ),
+        AppRadioOption(
+          value: SortType.nameDesc,
+          label: l10n.nearStopSortDesc,
+          icon: Icons.numbers_rounded,
+        ),
+        AppRadioOption(
+          value: SortType.timeAsc,
+          label: l10n.text_319,
+          icon: Icons.access_time_rounded,
+        ),
+        AppRadioOption(
+          value: SortType.timeDesc,
+          label: l10n.text_320,
+          icon: Icons.access_time_rounded,
+        ),
+      ],
     );
+    if (picked != null) _sortNotifier.value = picked;
   }
 
   PopupMenuItem<String> _buildPopupMenuItem({

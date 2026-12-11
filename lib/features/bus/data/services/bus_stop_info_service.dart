@@ -87,7 +87,31 @@ class BusStopInfoService {
       stationIds: stationIds,
       stopsByStation: filtered,
       fetchedAt: effectiveNow,
+      stationPositions: stationPositionsOf(info),
     );
+  }
+
+  /// 後端 `/api/bus/stations/info` 每列帶 `StationPosition`（物件或 JSON 字串）。
+  static Map<String, (double, double)> stationPositionsOf(List<dynamic> info) {
+    final out = <String, (double, double)>{};
+    for (final row in info) {
+      if (row is! Map) continue;
+      final id = row['StationID']?.toString();
+      var pos = row['StationPosition'];
+      if (pos is String && pos.isNotEmpty) {
+        try {
+          pos = json.decode(pos);
+        } on FormatException {
+          continue;
+        }
+      }
+      if (id == null || id.isEmpty || pos is! Map) continue;
+      final lat = pos['PositionLat'], lng = pos['PositionLon'];
+      if (lat is num && lng is num && (lat != 0 || lng != 0)) {
+        out.putIfAbsent(id, () => (lat.toDouble(), lng.toDouble()));
+      }
+    }
+    return out;
   }
 
   // -------------------------------------------------------------------------
@@ -95,10 +119,10 @@ class BusStopInfoService {
   // -------------------------------------------------------------------------
 
   Future<List<Map<String, dynamic>>> _enrichRouteInfo(
-      List<Map<String, dynamic>> stationInfo,
-      String city,
-      AppLocalizations l10n,
-      ) async {
+    List<Map<String, dynamic>> stationInfo,
+    String city,
+    AppLocalizations l10n,
+  ) async {
     final routeNames = <String>{};
     for (final item in stationInfo) {
       final name = _routeNameOf(item);
@@ -178,10 +202,10 @@ class BusStopInfoService {
 
   /// ✅ P3：改為呼叫 `BusStopTimeFormatter.format`，與 bus_time_page 共用同一份邏輯。
   List<Map<String, dynamic>> _attachArrivalTimes(
-      List<Map<String, dynamic>> stopData,
-      AppLocalizations l10n,
-      DateTime now,
-      ) {
+    List<Map<String, dynamic>> stopData,
+    AppLocalizations l10n,
+    DateTime now,
+  ) {
     return stopData.map((stop) {
       final arrival = BusStopTimeFormatter.format(
         stopTime: stop,
@@ -190,9 +214,10 @@ class BusStopInfoService {
       );
       final result = Map<String, dynamic>.from(stop);
       result["time"] = arrival.displayTime;
+      result["etaMinutes"] = arrival.etaMinutes;
       result["arrivalStatus"] = arrival.status;
       result["PlateNumb"] =
-      arrival.plateNumb.isEmpty ? null : arrival.plateNumb;
+          arrival.plateNumb.isEmpty ? null : arrival.plateNumb;
       result["hasLiveData"] = arrival.hasLiveData;
       return result;
     }).toList();

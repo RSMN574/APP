@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 
-import 'package:com.rsmn574.app/const/app_colors.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart';
+import 'package:com.rsmn574.app/l10n/app_localizations.dart';
 
-/// 座位狀態徽章。
+/// 座位狀態徽章（高鐵車次卡「標準座艙／商務座艙」）。
 ///
-/// [hasSeat]：
-/// - `true`  → 有座位（成功綠）
-/// - `false` → 無座位（錯誤紅）
-/// - `null`  → 未知（灰）
+/// 外觀交給設計系統 [AppBadge]，這裡只負責把座位狀態對應到色調與圖示：
+/// - `true`  → 有座位（success）
+/// - `false` → 無座位（danger）
+/// - `null`  → 未知（neutral）
+/// - [isLoading] → 載入中（neutral＋沙漏）
+///
+/// 朗讀文字帶上狀態（例如「標準座艙：有座」）；原本只讀座艙名稱，
+/// 視障使用者聽不出有沒有位子。
 class SeatStatusBadge extends StatelessWidget {
   const SeatStatusBadge({
     super.key,
@@ -22,58 +27,34 @@ class SeatStatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.appColors;
-
-    final Color bg;
-    final Color fg;
-    final IconData icon;
-    final String text;
-
-    if (isLoading) {
-      bg = colors.mutedBackground;
-      fg = colors.textSecondary;
-      icon = Icons.hourglass_empty_rounded;
-      text = '$label ...';
-    } else if (hasSeat == true) {
-      bg = colors.successContainer;
-      fg = colors.success;
-      icon = Icons.check_circle_rounded;
-      text = label;
-    } else if (hasSeat == false) {
-      bg = colors.dangerContainer;
-      fg = colors.danger;
-      icon = Icons.cancel_rounded;
-      text = label;
-    } else {
-      bg = colors.mutedBackground;
-      fg = colors.textHint;
-      icon = Icons.help_outline_rounded;
-      text = label;
-    }
-
-    return Container(
-      padding:
-      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: fg.withOpacity(0.3), width: 1),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 12, color: fg),
-          const SizedBox(width: 4),
-          Text(
-            text,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: fg,
-            ),
-          ),
-        ],
-      ),
+    final l10n = AppLocalizations.of(context)!;
+    final (tone, icon, status) = switch ((isLoading, hasSeat)) {
+      (true, _) => (
+          AppTone.neutral,
+          Icons.hourglass_empty_rounded,
+          l10n.commonLoading,
+        ),
+      (false, true) => (
+          AppTone.success,
+          Icons.check_circle_rounded,
+          l10n.text_214,
+        ),
+      (false, false) => (
+          AppTone.danger,
+          Icons.cancel_rounded,
+          l10n.text_215,
+        ),
+      (false, null) => (
+          AppTone.neutral,
+          Icons.help_outline_rounded,
+          l10n.text_321,
+        ),
+    };
+    return AppBadge(
+      label: isLoading ? '$label …' : label,
+      tone: tone,
+      icon: icon,
+      semanticsLabel: l10n.dsLabeledStatus(label, status),
     );
   }
 }

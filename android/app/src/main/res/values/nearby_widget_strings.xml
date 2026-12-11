@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nearby_fastest_widget_name">附近最快</string>
+    <string name="nearby_fastest_widget_description">附近步行可到、最快能搭上的公車、捷運與火車</string>
+    <string name="nearby_fastest_widget_open_app">開啟台灣通以取得位置</string>
+</resources>

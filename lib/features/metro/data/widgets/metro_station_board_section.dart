@@ -1,3 +1,4 @@
+import 'package:com.rsmn574.app/core/localization/transit_formatters.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -11,11 +12,13 @@ import '../state/metro_station_board_view_model.dart';
 import 'metro_ui_utils.dart';
 
 /// 預定班距的等候文字；上下限相同時只顯示單一數值（避免「20–20 分鐘」）。
-String metroHeadwayText(AppLocalizations l10n, MetroHeadway h) => h.minMinutes == h.maxMinutes
-    ? l10n.metroBoardHeadwayExact(h.minMinutes)
-    : l10n.metroBoardHeadway(h.minMinutes, h.maxMinutes);
+String metroHeadwayText(AppLocalizations l10n, MetroHeadway h) =>
+    h.minMinutes == h.maxMinutes
+        ? l10n.metroBoardHeadwayExact(h.minMinutes)
+        : l10n.metroBoardHeadway(h.minMinutes, h.maxMinutes);
 
-String _hhmm(DateTime t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+String _hhmm(DateTime t) =>
+    '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
 /// 車站詳情中的「列車資訊」區塊（View；資料由 [MetroStationBoardViewModel] 提供）。
 ///
@@ -37,12 +40,15 @@ class MetroStationBoardSection extends StatelessWidget {
     switch (state.status) {
       case ViewState.initial:
       case ViewState.loading:
-        body = const Padding(padding: EdgeInsets.all(AppSpacing.lg), child: Center(child: AppInlineLoading(size: 24)));
+        body = const Padding(
+            padding: EdgeInsets.all(AppSpacing.lg),
+            child: Center(child: AppInlineLoading(size: 24)));
       case ViewState.empty:
         body = Text(l10n.metroBoardNoData, style: text.bodyMedium);
       case ViewState.error when state.data == null:
         body = Row(children: [
-          Expanded(child: Text(l10n.metroBoardLoadFailed, style: text.bodyMedium)),
+          Expanded(
+              child: Text(l10n.metroBoardLoadFailed, style: text.bodyMedium)),
           TextButton(onPressed: vm.load, child: Text(l10n.commonRetry)),
         ]);
       default:
@@ -54,9 +60,11 @@ class MetroStationBoardSection extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                 child: Text(l10n.metroBoardLoadFailed,
-                    style: text.bodySmall?.copyWith(color: Theme.of(context).colorScheme.error)),
+                    style: text.bodySmall
+                        ?.copyWith(color: Theme.of(context).colorScheme.error)),
               ),
-            for (final board in state.data ?? const <MetroStationBoard>[]) _BoardView(board: board, catalog: catalog),
+            for (final board in state.data ?? const <MetroStationBoard>[])
+              _BoardView(board: board, catalog: catalog),
           ],
         );
     }
@@ -91,21 +99,35 @@ class _BoardView extends StatelessWidget {
     switch (board.source) {
       case MetroArrivalSource.live:
         arrivals
-          ..add(_Label(icon: Icons.sensors_rounded, text: l10n.metroBoardLive, color: cs.primary))
+          ..add(_Label(
+              icon: Icons.sensors_rounded,
+              text: l10n.metroBoardLive,
+              color: cs.primary))
           ..addAll(board.live.map((a) => _LiveRow(arrival: a)));
         final at = board.liveUpdatedAt;
         if (at != null) {
-          arrivals.add(Text(l10n.metroBoardLiveUpdatedAt(_hhmm(at.toLocal())),
+          arrivals.add(Text(
+              l10n.metroBoardLiveUpdatedAt(_hhmm(TaiwanTime.from(at))),
               style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)));
         }
       case MetroArrivalSource.scheduled:
         arrivals
-          ..add(_Label(icon: Icons.schedule_rounded, text: l10n.metroBoardScheduled, color: cs.onSurfaceVariant))
-          ..add(Text(board.liveSupported ? l10n.metroBoardNoLiveNow : l10n.metroBoardLiveNotProvided,
+          ..add(_Label(
+              icon: Icons.schedule_rounded,
+              text: l10n.metroBoardScheduled,
+              color: cs.onSurfaceVariant))
+          ..add(Text(
+              board.liveSupported
+                  ? l10n.metroBoardNoLiveNow
+                  : l10n.metroBoardLiveNotProvided,
               style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)))
-          ..addAll(board.scheduled.map((d) => _ScheduledRow(departure: d, now: now, catalog: catalog)));
+          ..addAll(board.scheduled.map(
+              (d) => _ScheduledRow(departure: d, now: now, catalog: catalog)));
       case MetroArrivalSource.none:
-        arrivals.add(Text(board.liveSupported ? l10n.metroBoardNoLiveNow : l10n.metroBoardLiveNotProvided,
+        arrivals.add(Text(
+            board.liveSupported
+                ? l10n.metroBoardNoLiveNow
+                : l10n.metroBoardLiveNotProvided,
             style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant)));
     }
 
@@ -117,7 +139,8 @@ class _BoardView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('${board.system} · ${board.stationId}', style: text.labelLarge),
+            Text('${board.system} · ${board.stationId}',
+                style: text.labelLarge),
             const SizedBox(height: AppSpacing.sm),
             ...arrivals,
             if (headway != null && board.source != MetroArrivalSource.live) ...[
@@ -126,7 +149,10 @@ class _BoardView extends StatelessWidget {
             ],
             if (board.firstLast.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.md),
-              _Label(icon: Icons.first_page_rounded, text: l10n.metroBoardFirstLast, color: cs.onSurfaceVariant),
+              _Label(
+                  icon: Icons.first_page_rounded,
+                  text: l10n.metroBoardFirstLast,
+                  color: cs.onSurfaceVariant),
               for (final f in board.firstLast)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 2),
@@ -139,7 +165,10 @@ class _BoardView extends StatelessWidget {
             ],
             if (board.exits.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.md),
-              _Label(icon: Icons.exit_to_app_rounded, text: l10n.metroBoardExits, color: cs.onSurfaceVariant),
+              _Label(
+                  icon: Icons.exit_to_app_rounded,
+                  text: l10n.metroBoardExits,
+                  color: cs.onSurfaceVariant),
               for (final e in board.exits) _ExitRow(exit: e),
             ],
           ],
@@ -161,7 +190,11 @@ class _Label extends StatelessWidget {
         child: Row(children: [
           Icon(icon, size: 18, color: color),
           const SizedBox(width: 6),
-          Text(text, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: color)),
+          Text(text,
+              style: Theme.of(context)
+                  .textTheme
+                  .labelLarge
+                  ?.copyWith(color: color)),
         ]),
       );
 }
@@ -189,13 +222,17 @@ class _LiveRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final locale = metroLocale(context);
     final dest = arrival.destinationName.resolve(locale);
-    final headSign = dest.isNotEmpty ? context.l10n.metroBoardTowards(dest) : arrival.tripHeadSign;
+    final headSign = dest.isNotEmpty
+        ? context.l10n.metroBoardTowards(dest)
+        : arrival.tripHeadSign;
     final normal = arrival.status == MetroServiceStatus.normal;
     final cs = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(children: [
-        Expanded(child: Text(headSign, style: Theme.of(context).textTheme.bodyLarge)),
+        Expanded(
+            child:
+                Text(headSign, style: Theme.of(context).textTheme.bodyLarge)),
         Text(
           _status(context),
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -209,7 +246,8 @@ class _LiveRow extends StatelessWidget {
 }
 
 class _ScheduledRow extends StatelessWidget {
-  const _ScheduledRow({required this.departure, required this.now, required this.catalog});
+  const _ScheduledRow(
+      {required this.departure, required this.now, required this.catalog});
   final MetroUpcomingDeparture departure;
   final DateTime now;
   final MetroCatalog catalog;
@@ -222,10 +260,13 @@ class _ScheduledRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(children: [
         Expanded(
-          child: Text(l10n.metroBoardTowards(departure.destinationName.resolve(metroLocale(context))),
+          child: Text(
+              l10n.metroBoardTowards(
+                  departure.destinationName.resolve(metroLocale(context))),
               style: Theme.of(context).textTheme.bodyLarge),
         ),
-        Text('${l10n.metroBoardDepartsAt(_hhmm(departure.at))}（${l10n.metroBoardMinutes(wait)}）',
+        Text(
+            '${l10n.metroBoardDepartsAt(_hhmm(departure.at))}（${l10n.metroBoardMinutes(wait)}）',
             style: Theme.of(context).textTheme.bodyMedium),
       ]),
     );
@@ -248,11 +289,18 @@ class _ExitRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(exit.name.resolve(metroLocale(context)), style: Theme.of(context).textTheme.bodyMedium),
+        Text(exit.name.resolve(metroLocale(context)),
+            style: Theme.of(context).textTheme.bodyMedium),
         if (exit.description.isNotEmpty || features.isNotEmpty)
           Text(
-            [if (exit.description.isNotEmpty) exit.description, if (features.isNotEmpty) features.join('・')].join('　'),
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+            [
+              if (exit.description.isNotEmpty) exit.description,
+              if (features.isNotEmpty) features.join('・')
+            ].join('　'),
+            style: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(color: cs.onSurfaceVariant),
           ),
       ]),
     );

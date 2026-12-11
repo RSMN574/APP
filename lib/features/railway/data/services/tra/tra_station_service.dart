@@ -2,10 +2,12 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:taiwantong_maps/taiwantong_maps.dart';
 
 import 'package:com.rsmn574.app/database/get_data.dart';
 import 'package:com.rsmn574.app/database/tdx_api_client.dart';
+
+import '../../model/tra_station_facility.dart';
 
 /// 臺鐵（TRA）車站與路網服務：車站清單、車站設施、鐵路路網 Polyline。
 class TraStationService {
@@ -30,8 +32,8 @@ class TraStationService {
     }).toList();
   }
 
-  /// 取得車站設施資料。
-  Future<List<dynamic>> fetchStationFacility(String stationID) {
+  /// 取得車站資訊（設施＋主檔）；查無此站回傳 null，失敗拋出。
+  Future<TraStationFacility?> fetchStationFacility(String stationID) {
     return fetchTrainStationFacility(stationID);
   }
 
@@ -145,7 +147,8 @@ List<List<LatLng>> _parseWKTGeometry(String wkt) {
         result.add(points);
       }
     } else {
-      debugPrint("Unknown WKT format: ${wkt.substring(0, min(50, wkt.length))}");
+      debugPrint(
+          "Unknown WKT format: ${wkt.substring(0, min(50, wkt.length))}");
     }
   } catch (e) {
     debugPrint(

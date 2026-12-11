@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 
 import 'package:com.rsmn574.app/features/transit_alerts/data/services/transit_alert_adapters.dart';
@@ -126,7 +129,8 @@ void main() {
       );
       expect(alerts.alerts.firstWhere((item) => item.id == 'thsr-1').startTime,
           isNotNull);
-      expect(client.paths, hasLength(3));
+      // 公車、公車最新消息、桃捷、臺鐵、高鐵五個來源各打一次。
+      expect(client.paths, hasLength(5));
       expect(
         client.queries.every(
           (query) => query?['\$top'] == '30' && query?['\$format'] == 'JSON',
@@ -183,6 +187,9 @@ void main() {
       () async {
     // 結構取自 2026-11-16 實際 TDX 回應。
     final client = _FakeTdxApi({
+      // 新來源的正式回應形狀：消息是陣列、臺鐵是 { Alerts: [...] }。
+      '/api/basic/v2/Bus/News/City/Taichung': <dynamic>[],
+      '/api/basic/v3/Rail/TRA/Alert': {'Alerts': <dynamic>[]},
       '/api/basic/v2/Bus/Alert/City/Taichung': [
         {
           'AlertID': '404451974',
@@ -287,6 +294,161 @@ void main() {
     expect(provider.alerts.map((a) => a.id), ['now', 'old']);
   });
 
+  test('TRA alert: normal operation (Status 1) is not listed', () async {
+    final client = _FakeTdxApi({
+      '/api/basic/v3/Rail/TRA/Alert': {
+        'AuthorityCode': 'TRA',
+        'Alerts': [
+          {
+            'Title': '全線營運正常',
+            'Status': 1,
+            'UpdateTime': '2026-12-09T15:29:00+08:00',
+          },
+        ],
+      },
+    });
+    expect(await TraTransitAlertAdapter(client: client).fetchAlerts(), isEmpty);
+  });
+
+  test('TRA alert: disruption is listed as a major TRA alert', () async {
+    final client = _FakeTdxApi({
+      '/api/basic/v3/Rail/TRA/Alert': {
+        'Alerts': [
+          {
+            'Title': '颱風停駛',
+            'Description': '花東線全線停駛',
+            'Status': 2,
+            'UpdateTime': '2026-12-09T15:29:00+08:00',
+          },
+        ],
+      },
+    });
+    final alerts = await TraTransitAlertAdapter(client: client).fetchAlerts();
+    expect(alerts, hasLength(1));
+    expect(alerts.single.transportType, TransportType.tra);
+    expect(alerts.single.severity, AlertSeverity.major);
+    expect(alerts.single.title, '颱風停駛');
+    expect(alerts.single.description, '花東線全線停駛');
+  });
+
+  test('bus news follows the selected city and cleans escaped HTML', () async {
+    var city = 'Taichung';
+    final client = _FakeTdxApi({
+      '/api/basic/v2/Bus/News/City/Taichung': [
+        {
+          'NewsID': 'n1',
+          'Department': '臺中市政府交通局',
+          'Title': '23路改道不停靠向上國中',
+          'NewsCategory': 1,
+          'Description':
+              '&lt;p&gt;第一行&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;img src="x.png"&gt;第二行&amp;說明&lt;/p&gt;',
+          'NewsURL': 'https://citybus.taichung.gov.tw/ebus/blog/n1',
+          'PublishTime': '2026-12-10T17:40:25+08:00',
+          'StartTime': '2026-12-10T00:00:00+08:00',
+          'EndTime': '2099-12-11T00:00:00+08:00',
+        },
+      ],
+      '/api/basic/v2/Bus/News/City/Taipei': <dynamic>[],
+    });
+    final adapter = BusNewsTransitAlertAdapter(
+      client: client,
+      cityName: () => city,
+    );
+
+    final alerts = await adapter.fetchAlerts();
+    expect(alerts, hasLength(1));
+    final news = alerts.single;
+    expect(news.id, 'BUSNEWS-n1');
+    expect(news.description, '第一行\n第二行&說明');
+    expect(news.alertType, AlertType.routeDetour);
+    expect(news.sourceUrl, 'https://citybus.taichung.gov.tw/ebus/blog/n1');
+    expect(news.status, AlertStatus.active);
+
+    city = 'Taipei';
+    expect(await adapter.fetchAlerts(), isEmpty);
+    expect(client.paths.last, '/api/basic/v2/Bus/News/City/Taipei');
+  });
+
+  test(
+    'bus news: description falls back to title; non-http URL dropped',
+    () async {
+      final client = _FakeTdxApi({
+        '/api/basic/v2/Bus/News/City/Taichung': [
+          {
+            'NewsID': 'n2',
+            'Title': '公告標題',
+            'Description': '&lt;p&gt;&lt;br&gt;&lt;/p&gt;',
+            'NewsURL': 'javascript:alert(1)',
+          },
+        ],
+      });
+      final news = (await BusNewsTransitAlertAdapter(
+        client: client,
+        cityName: () => 'Taichung',
+      ).fetchAlerts())
+          .single;
+      expect(news.description, '公告標題');
+      expect(news.sourceUrl, isNull);
+    },
+  );
+
+  test('bus news: failure throws instead of returning an empty list', () async {
+    final client = _FakeTdxApi({
+      '/api/basic/v2/Bus/News/City/Taichung': Exception('500'),
+    });
+    expect(
+      BusNewsTransitAlertAdapter(
+        client: client,
+        cityName: () => 'Taichung',
+      ).fetchAlerts(),
+      throwsException,
+    );
+  });
+
+  group('road news', () {
+    RoadNewsTransitAlertAdapter adapter(_FakeTdxApi c) =>
+        RoadNewsTransitAlertAdapter(client: c, cityName: () => 'Taichung');
+    const path = '/api/basic/v2/Road/Traffic/Live/News/City/Taichung';
+
+    test('uses the description as headline (title is generic)', () async {
+      final client = _FakeTdxApi({
+        path: {
+          'AuthorityCode': 'TXG',
+          'Newses': [
+            {
+              'NewsID': 'G7767',
+              'Department': '台中市交通局',
+              'Title': '市府公告',
+              'NewsCategory': 4,
+              'Description':
+                  '115年12月11日09時至17時 台74甲 1K+700~1K+900 內車道 施工,請小心駕駛',
+              'NewsURL': 'http://e-traffic.taichung.gov.tw',
+              'PublishTime': '2026-12-11T02:00:07+08:00',
+            },
+          ],
+        },
+      });
+      final news = (await adapter(client).fetchAlerts()).single;
+      expect(news.id, 'ROADNEWS-G7767');
+      expect(news.title, startsWith('115年12月11日09時至17時 台74甲'));
+      expect(news.location, '台中市交通局');
+      expect(news.transportType, TransportType.other);
+      expect(news.sourceUrl, 'http://e-traffic.taichung.gov.tw');
+      expect(client.rawUris.single.queryParameters[r'$top'], '30');
+    });
+
+    test('HTTP 400 means the city does not provide road news', () async {
+      expect(await adapter(_FakeTdxApi({})).fetchAlerts(), isEmpty);
+    });
+
+    test('other failures throw (not an empty list)', () async {
+      final client = _FakeTdxApi({path: http.Response('oops', 500)});
+      expect(adapter(client).fetchAlerts(), throwsA(isA<Exception>()));
+      final bad = _FakeTdxApi({path: <dynamic>[]});
+      expect(adapter(bad).fetchAlerts(), throwsFormatException);
+    });
+  });
+
   test('unconnected adapters never expose fake alerts', () async {
     expect(await AviationTransitAlertAdapter().fetchAlerts(), isEmpty);
   });
@@ -312,7 +474,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('交通公告中心'), findsOneWidget);
-    expect(find.text('目前尚無可顯示的交通公告；公告來源尚未串接'), findsOneWidget);
+    expect(find.text('目前沒有交通公告'), findsOneWidget);
   });
 }
 
@@ -350,6 +512,28 @@ class _FakeTdxApi extends TdxApiClient {
     if (response is Exception) throw response;
     return response;
   }
+
+  /// 與正式 [TdxApiClient.getRaw] 相同：非 200 拋出 [TdxHttpException]。
+  /// 沒有設定時視為 400（縣市未提供）。
+  @override
+  Future<http.Response> getResponse(
+    Uri uri, {
+    Future<void>? abortTrigger,
+  }) async {
+    rawUris.add(uri);
+    final response = responses[uri.path];
+    if (response is Exception) throw response;
+    if (response == null) throw const TdxHttpException(400);
+    if (response is http.Response) {
+      if (response.statusCode != 200) {
+        throw TdxHttpException(response.statusCode);
+      }
+      return response;
+    }
+    return http.Response.bytes(utf8.encode(jsonEncode(response)), 200);
+  }
+
+  final rawUris = <Uri>[];
 }
 
 class _FakeService extends TransitAlertService {

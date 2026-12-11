@@ -1,9 +1,15 @@
+import 'package:com.rsmn574.app/design_system/design_system.dart'
+    show AppButton, AppButtonVariant;
+import 'package:com.rsmn574.app/features/youbike/data/pages/youbike_station_page.dart';
+import 'package:com.rsmn574.app/features/youbike/data/services/nearby_bike_service.dart';
+import 'package:com.rsmn574.app/core/widgets/map/app_map_view.dart';
 import 'package:com.rsmn574.app/core/utils/external_link.dart';
 import 'dart:async';
-import 'package:com.rsmn574.app/firebase/analytics_service.dart';
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:provider/provider.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:taiwantong_maps/taiwantong_maps.dart';
 
 // 請替換為你專案的實際路徑
 import '../../../../const/app_colors.dart';
@@ -12,6 +18,9 @@ import '../../../../const/app_design_tokens.dart';
 import '../../../../models/bike.dart';
 import '../../../youbike/data/state/bike_provider.dart';
 import '../../../youbike/data/widgets/bike_default_content.dart';
+import '../../../../core/city/city_provider.dart';
+import '../../../transit_alerts/data/repositories/transit_alert_repository.dart';
+import '../../../transit_alerts/data/services/transit_alert_service.dart';
 import '../../../transit_alerts/data/state/transit_alert_provider.dart';
 
 import '../../../youbike/data/widgets/bike_prediction_card.dart';
@@ -25,10 +34,6 @@ import 'package:com.rsmn574.app/core/location/location_models.dart';
 import 'package:com.rsmn574.app/core/location/location_service.dart';
 import 'package:com.rsmn574.app/core/widgets/map_locate_button.dart';
 
-const ClusterManager _bikeCluster = ClusterManager(
-  clusterManagerId: ClusterManagerId("bike"),
-);
-
 class Home extends StatelessWidget {
   const Home({super.key});
 
@@ -38,7 +43,16 @@ class Home extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => BikeProvider()),
         ChangeNotifierProvider(create: (_) => MarkerProvider()), // ← Home 專屬
-        ChangeNotifierProvider(create: (_) => TransitAlertProvider()),
+        ChangeNotifierProvider(
+          // 公車最新消息跟著首頁選取的城市。
+          create: (context) => TransitAlertProvider(
+            repository: TransitAlertRepository(
+              service: TransitAlertService(
+                cityName: () => context.read<CityProvider>().tdxCode,
+              ),
+            ),
+          ),
+        ),
       ],
       child: const _HomeContent(),
     );
@@ -56,7 +70,7 @@ class _HomeState extends State<_HomeContent>
   @override
   bool get wantKeepAlive => true;
 
-  GoogleMapController? _mapController;
+  TaiwantongMapController? _mapController;
   PersistentBottomSheetController? _bikeBottomSheetController;
 
   final ValueNotifier<double> _sheetExtent = ValueNotifier(0.43);
@@ -65,17 +79,35 @@ class _HomeState extends State<_HomeContent>
 
   bool _showMainContent = true;
 
+  /// 首頁地圖是否已移到使用者位置（只自動移動一次，之後交給使用者操作）。
+  bool _centeredOnUser = false;
+  LatLng? _userPosition;
+  LocationProvider? _locationProvider;
+
   @override
   void initState() {
     super.initState();
+    // 啟動時的城市偵測（CityAutoDetector）取得定位後會寫入 LocationProvider；
+    // 首次安裝時權限對話框還沒回應，下方的 _getCurrentLocation 會拿不到定位，
+    // 要靠這裡在之後補上。
+    _locationProvider = context.read<LocationProvider>()
+      ..addListener(_onLocationProviderChanged);
+    _onLocationProviderChanged();
     _getCurrentLocation();
   }
 
   @override
   void dispose() {
+    _locationProvider?.removeListener(_onLocationProviderChanged);
     _sheetExtent.dispose();
-    _mapController?.dispose();
     super.dispose();
+  }
+
+  void _onLocationProviderChanged() {
+    final p = _locationProvider;
+    if (p == null || _centeredOnUser) return;
+    if (p.latitude == 0 && p.longitude == 0) return; // 尚未定位
+    _setUserPosition(LatLng(p.latitude, p.longitude));
   }
 
   /// 首頁地圖初始位置：不主動請求權限（權限在啟動時由城市偵測請求過一次）。
@@ -86,10 +118,48 @@ class _HomeState extends State<_HomeContent>
         );
     final fix = result.fix;
     if (!mounted || fix == null) return;
-    _currentPosition = LatLng(fix.latitude, fix.longitude);
-    await _mapController?.animateCamera(
-      CameraUpdate.newCameraPosition(CameraPosition(target: _currentPosition, zoom: 15.0)),
+    // 寫回共用定位：地圖藍點（AppMapView）讀的是 LocationProvider。城市沿用
+    // 上次的設定（未重新偵測）時，LocationProvider 原本沒有座標，藍點不會出現。
+    final provider = _locationProvider;
+    if (provider != null && provider.latitude == 0 && provider.longitude == 0) {
+      provider.setLocation(fix.latitude, fix.longitude);
+    }
+    _setUserPosition(LatLng(fix.latitude, fix.longitude));
+  }
+
+  void _setUserPosition(LatLng position) {
+    _userPosition = position;
+    // 同步到 HomeMap 的 initialPosition：地圖頁重新載入時會以它重新 init。
+    if (mounted && _currentPosition != position) {
+      setState(() => _currentPosition = position);
+    } else {
+      _currentPosition = position;
+    }
+    _centerOnUserIfReady();
+  }
+
+  /// AUD-14：定位與地圖建立的先後不固定。定位先完成時地圖控制器還不存在，
+  /// 原本會直接略過、地圖停在預設的臺北；改為兩邊都到齊時才移動一次。
+  void _centerOnUserIfReady() {
+    final controller = _mapController;
+    final target = _userPosition;
+    if (_centeredOnUser || controller == null || target == null) return;
+    _centeredOnUser = true;
+    unawaited(
+      controller.tryAnimateCamera(
+        CameraUpdate.newCameraPosition(
+          CameraPosition(target: target, zoom: 15.0),
+        ),
+      ),
     );
+  }
+
+  void _onMapCreated(TaiwantongMapController controller) {
+    _mapController = controller;
+    // 地圖頁（WebView）重新載入時會再呼叫一次，且相機已被重設為初始位置
+    // （Release 實機：啟動中地圖頁重新載入，首頁停在臺北）。每次建立都重新置中。
+    _centeredOnUser = false;
+    _centerOnUserIfReady();
   }
 
   /// 定位按鈕：移動相機、同步座標，YouBike 開啟中則依新位置重載站點。
@@ -98,8 +168,10 @@ class _HomeState extends State<_HomeContent>
     context.read<LocationProvider>().setLocation(fix.latitude, fix.longitude);
     final controller = _mapController;
     if (controller != null) {
-      final zoom = await controller.getZoomLevel();
-      await controller.animateCamera(CameraUpdate.newLatLngZoom(_currentPosition, zoom < 15 ? 16 : zoom));
+      final zoom = await controller.tryGetZoomLevel();
+      await controller.tryAnimateCamera(
+        CameraUpdate.newLatLngZoom(_currentPosition, zoom < 15 ? 16 : zoom),
+      );
     }
     if (mounted && _bikeBottomSheetController != null) await _fetchBikeData();
   }
@@ -126,9 +198,10 @@ class _HomeState extends State<_HomeContent>
 
   Future<void> _loadBikeMarkers() async {
     final provider = Provider.of<MarkerProvider>(context, listen: false);
-    final customIcon = _bikeMarkerIcon ??= await BitmapDescriptor.asset(
-      const ImageConfiguration(size: Size(8, 8)),
-      'assets/img/ubike_icon.png',
+    final customIcon = _bikeMarkerIcon ??= BitmapDescriptor.bytes(
+      (await rootBundle.load('assets/img/ubike_icon.png')).buffer.asUint8List(),
+      width: 22,
+      height: 22,
     );
 
     if (!mounted || _bikeBottomSheetController == null) return;
@@ -142,7 +215,6 @@ class _HomeState extends State<_HomeContent>
       if (lat == 0 || lon == 0 || lat.abs() > 90 || lon.abs() > 180) continue;
 
       markerCache.add(Marker(
-        clusterManagerId: _bikeCluster.clusterManagerId,
         markerId: MarkerId(station.stationUID),
         icon: customIcon,
         position: LatLng(lat, lon),
@@ -202,7 +274,9 @@ class _HomeState extends State<_HomeContent>
   void _updateSelectedStation(YouBikeStation? station) {
     final bike = context.read<BikeProvider>();
     if (station != null) {
-      _mapController?.animateCamera(
+      unawaited(AnalyticsService.instance.logYouBikeStationView(
+          city: context.read<CityProvider>().currentCity.cityCode));
+      _mapController?.tryAnimateCamera(
         CameraUpdate.newCameraPosition(
           CameraPosition(
             target: LatLng(
@@ -236,9 +310,8 @@ class _HomeState extends State<_HomeContent>
             Positioned.fill(
               child: HomeMap(
                 sheetExtent: _sheetExtent,
-                onMapCreated: (controller) => _mapController = controller,
+                onMapCreated: _onMapCreated,
                 initialPosition: _currentPosition,
-                clusterManagers: {_bikeCluster},
               ),
             ),
             // 定位按鈕跟著底部面板高度移動，不被面板蓋住。
@@ -246,10 +319,30 @@ class _HomeState extends State<_HomeContent>
               valueListenable: _sheetExtent,
               builder: (context, extent, child) {
                 final h = MediaQuery.sizeOf(context).height;
-                final bottom = (h * extent - kBottomNavigationBarHeight).clamp(0.0, h * 0.8) + 16;
+                final bottom = (h * extent - kBottomNavigationBarHeight).clamp(
+                      0.0,
+                      h * 0.8,
+                    ) +
+                    16;
                 return Positioned(right: 16, bottom: bottom, child: child!);
               },
-              child: MapLocateButton(heroTag: 'home_locate', onLocated: _onLocated),
+              child: MapLocateButton(
+                heroTag: 'home_locate',
+                onLocated: _onLocated,
+              ),
+            ),
+            // OSM 授權標示跟著面板高度移動，維持可見（ODbL 要求）。
+            ValueListenableBuilder<double>(
+              valueListenable: _sheetExtent,
+              builder: (context, extent, child) {
+                final h = MediaQuery.sizeOf(context).height;
+                final bottom = (h * extent - kBottomNavigationBarHeight).clamp(
+                  0.0,
+                  h * 0.8,
+                );
+                return Positioned(left: 0, bottom: bottom, child: child!);
+              },
+              child: const MapAttribution(),
             ),
             if (_showMainContent)
               Positioned.fill(
@@ -358,7 +451,10 @@ class _HomeState extends State<_HomeContent>
             const SizedBox(height: AppSpacing.lg),
             Text(
               text,
-              style: TextStyle(color: colors.textSecondary, fontSize: 15),
+              style: TextStyle(
+                color: colors.textSecondary,
+                fontSize: AppTypography.bodyMedium,
+              ),
             ),
             const SizedBox(height: AppSpacing.md),
             TextButton(
@@ -516,7 +612,7 @@ class _HomeState extends State<_HomeContent>
                     style: TextStyle(
                       fontWeight: FontWeight.w800,
                       color: colors.textPrimary,
-                      fontSize: 22,
+                      fontSize: AppTypography.titleLarge,
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -530,7 +626,7 @@ class _HomeState extends State<_HomeContent>
                           context.l10n.walkMinutes(walkMinutes),
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: AppTypography.bodySmall,
                             color: colors.textSecondary,
                           ),
                         ),
@@ -550,7 +646,7 @@ class _HomeState extends State<_HomeContent>
                           context.l10n.distanceLabel(distanceText),
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: AppTypography.bodySmall,
                             color: colors.textSecondary,
                           ),
                         ),
@@ -567,8 +663,8 @@ class _HomeState extends State<_HomeContent>
                 // 先前 canLaunchUrl 為 false 時沒有任何回饋；改為統一開啟並在失敗時提示。
                 final opened = await openExternalLink(context, Uri.parse(url));
                 if (opened) {
-                  unawaited(
-                      AppAnalytics.logNavigationStart(mode: 'google_maps'));
+                  unawaited(AnalyticsService.instance
+                      .logNavigationStart(mode: 'google_maps'));
                 }
               },
               icon: const Icon(Icons.navigation_rounded, size: 16),
@@ -628,7 +724,7 @@ class _HomeState extends State<_HomeContent>
                   Text(
                     context.l10n.youbikeTotalDocks(totalDocks),
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: AppTypography.labelMedium,
                       fontWeight: FontWeight.w600,
                       color: colors.textSecondary,
                     ),
@@ -641,7 +737,9 @@ class _HomeState extends State<_HomeContent>
                       Text(
                         '${data.generalBikes}',
                         style: TextStyle(
-                            fontSize: 13, color: colors.textSecondary),
+                          fontSize: AppTypography.bodySmall,
+                          color: colors.textSecondary,
+                        ),
                       ),
                       const SizedBox(width: AppSpacing.sm),
                       Icon(Icons.electric_bike, size: 14, color: colors.info),
@@ -649,7 +747,9 @@ class _HomeState extends State<_HomeContent>
                       Text(
                         '${data.electricBikes}',
                         style: TextStyle(
-                            fontSize: 13, color: colors.textSecondary),
+                          fontSize: AppTypography.bodySmall,
+                          color: colors.textSecondary,
+                        ),
                       ),
                     ],
                   ),
@@ -690,8 +790,10 @@ class _HomeState extends State<_HomeContent>
                       pickLocalized(context,
                           zh: station.stationAddress.zhTw,
                           en: station.stationAddress.en),
-                      style:
-                          TextStyle(fontSize: 13, color: colors.textSecondary),
+                      style: TextStyle(
+                        fontSize: AppTypography.bodySmall,
+                        color: colors.textSecondary,
+                      ),
                     ),
                   ),
                 ],
@@ -706,7 +808,10 @@ class _HomeState extends State<_HomeContent>
                   Expanded(
                     child: Text(
                       context.l10n.youbikeServiceNormal,
-                      style: TextStyle(fontSize: 13, color: colors.success),
+                      style: TextStyle(
+                        fontSize: AppTypography.bodySmall,
+                        color: colors.success,
+                      ),
                     ),
                   ),
                 ],
@@ -718,6 +823,26 @@ class _HomeState extends State<_HomeContent>
 
         // ─── 到站預測（新增）───
         BikePredictionCard(stationUID: station.stationUID),
+        const SizedBox(height: AppSpacing.md),
+
+        // 跨交通轉乘：站點頁列出附近公車站，可直接跳到公車站牌頁。
+        AppButton(
+          label: context.l10n.transferNearbyBusTitle,
+          icon: Icons.directions_bus_rounded,
+          variant: AppButtonVariant.tonal,
+          expand: true,
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => YouBikeStationPage(
+                bike: NearbyBike(
+                  station: station,
+                  availability: data,
+                  distanceMeters: 0,
+                ),
+              ),
+            ),
+          ),
+        ),
 
         const SizedBox(height: AppSpacing.xl),
 
@@ -737,7 +862,7 @@ class _HomeState extends State<_HomeContent>
               Text(
                 context.l10n.youbikeLiveStatus,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: AppTypography.bodySmall,
                   color: colors.textHint,
                 ),
               ),
@@ -862,7 +987,7 @@ class _HomeState extends State<_HomeContent>
                   child: Text(
                     title,
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: AppTypography.labelMedium,
                       fontWeight: FontWeight.w600,
                       color: colors.textSecondary,
                     ),
@@ -879,7 +1004,7 @@ class _HomeState extends State<_HomeContent>
                 Text(
                   value,
                   style: TextStyle(
-                    fontSize: 28,
+                    fontSize: AppTypography.headlineLarge,
                     fontWeight: FontWeight.w800,
                     color: color,
                     height: 1.0,
@@ -891,7 +1016,7 @@ class _HomeState extends State<_HomeContent>
                   child: Text(
                     unit,
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: AppTypography.labelMedium,
                       fontWeight: FontWeight.w600,
                       color: color,
                     ),

@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:com.rsmn574.app/core/config/app_config.dart';
 
 import 'package:com.rsmn574.app/models/weather_data.dart';
+import 'package:com.rsmn574.app/core/logging/dev_log.dart';
 
 Future<WeatherInfo?> fetchWeather(String cityName) async {
   const String apiKey = AppConfig.weatherApiKey;
@@ -36,7 +37,7 @@ Future<WeatherInfo?> fetchWeather(String cityName) async {
       );
     }
   } catch (e) {
-    print('Weather Error: $e');
+    devLog('Weather Error: $e');
   }
   return null;
 }

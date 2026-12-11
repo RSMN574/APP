@@ -1,70 +1,87 @@
 # 臺灣通（Taiwan Transit）
 
-![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
+![Version](https://img.shields.io/badge/version-1.3.0-1677FF)
+![Flutter](https://img.shields.io/badge/Flutter-3.38-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3.10-0175C2?logo=dart&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Android-green)
 
+**臺灣通** 是一款整合臺灣公共運輸資訊的 Android App：公車、捷運、臺鐵、高鐵、航空、YouBike、停車、路況、充電站與天氣，用一個 App 查詢。
 
-**臺灣通** 是一款整合臺灣公共運輸資訊的應用程式，提供公車、捷運、臺鐵、高鐵、航空、YouBike 等交通資訊，目標是讓使用者能透過單一 App 查詢不同交通工具的相關資訊。
+<p align="center">
+  <img src="docs/images/readme/onboarding_1.webp" width="200" alt="導覽頁：首頁交通入口與鐵路發車" />
+  <img src="docs/images/readme/onboarding_2.webp" width="200" alt="導覽頁：公車即時到站與 YouBike" />
+  <img src="docs/images/readme/onboarding_3.webp" width="200" alt="導覽頁：路線規劃結果" />
+  <img src="docs/images/readme/onboarding_4.webp" width="200" alt="導覽頁：收藏的路線" />
+</p>
 
-本專案目前分為兩種版本，以區分開發測試與正式使用需求。
+## 下載
+
+到 [GitHub Releases](https://github.com/RSMN574/APP/releases/latest) 下載最新的 APK（一般手機選 `app-arm64-v8a-release.apk`）。
+App 內「設定 → 檢查更新」會比對 GitHub 上的最新正式版。
+
+- 最新版本：**1.3.0**（更新內容見 [CHANGELOG](CHANGELOG.md)）
+- 系統需求：Android；介面支援繁體中文與英文、深色與淺色模式
+
+## 功能
+
+| 類別 | 內容 |
+|---|---|
+| 公車 | 22 縣市路線、站牌與即時到站；公路客運、台灣好行；上車／下車提醒 |
+| 捷運 | 路網圖、車站資訊、路線規劃與轉乘 |
+| 臺鐵／高鐵 | 車次、起訖站與車站時刻；票價；車站周邊轉乘建議 |
+| 航空、船運 | 機場航班；渡輪航線、港口與航運公告 |
+| YouBike | 站點即時車位、自行車道地圖 |
+| 附近 | 跨公車、捷運、鐵路的「最快能搭上」 |
+| 停車、充電 | 路外與路邊停車即時空位、充電站即時空槍 |
+| 路況、天氣 | 高速公路與市區道路事件、通阻資訊、天氣 |
+| 個人化 | 收藏路線與站牌、桌面小工具、城市打卡與成就、里程紀錄 |
+
+<p align="center">
+  <img src="docs/images/readme/metro_map.webp" width="240" alt="捷運路網圖" />
+  <img src="docs/images/readme/thsr_fare.webp" width="240" alt="高鐵台北到台中的時刻與票價" />
+</p>
+
+實際可用的功能依各縣市的公開資料而定。
+
+## 隱私
+
+- 第一次開啟時的導覽頁，以及「設定 → 隱私權政策」，可以閱讀完整的隱私權政策與服務條款。
+- 使用統計（Firebase Analytics）可以在設定中關閉；不傳送搜尋文字、座標或帳號資訊。
+- 定位用於地圖上的目前位置、附近站點、路線規劃與到站／下車提醒。
 
 ## 版本說明
 
-- **測試版（Beta）**：提供新功能測試與錯誤排查，功能仍可能變動，且可能存在尚未修正的問題。測試者可回報錯誤與提出建議，協助改善應用程式的穩定性與使用體驗。
-- **穩定版（Stable）**：經過測試與問題修正後發布的版本，適合一般使用者下載使用。但仍可能存在尚未發現的問題，並不代表完全沒有錯誤。
+- **穩定版（Stable）**：經過測試與問題修正後發布，適合一般使用者。GitHub Release 的名稱就是版本號（例如 `1.3.0`）。
+- **測試版（Beta）**：新功能測試用，標示為 Pre-release，功能可能變動或有尚未修正的問題。
 
-## 測試版注意事項
+## 問題回報
 
-測試版主要用於功能驗證與問題排查，請勿將其視為正式穩定版本。
+歡迎透過 [GitHub Issues](https://github.com/RSMN574/APP/issues) 回報問題或提出建議，請盡量提供：
 
-- 使用前請確認版本來源與發布說明。
-- 測試期間可能遇到功能異常、資料錯誤或服務中斷。
-- 回報問題時，請盡可能提供發生情境、操作步驟及錯誤訊息。
-- 請勿將 API 金鑰、存取權杖、個人資料或其他敏感資訊公開分享。
-
-## 功能介紹
-
-- **公車查詢**：查詢公車路線、站點與到站資訊。
-- **捷運查詢**：瀏覽捷運路線、車站及相關資訊。
-- **臺鐵與高鐵**：查詢鐵路路線、班次及相關資訊。
-- **航空資訊**：查詢機場與航班相關資訊。
-- **YouBike**：查詢公共自行車站點與車輛資訊。
-- **其他交通服務**：逐步整合停車、交通路況、天氣及電動車充電等資訊。
-
-實際功能依各版本的開發進度與發布內容為準。
-
-## 測試與問題回報
-
-如果使用過程中遇到問題，歡迎透過 GitHub Issues 提交錯誤回報與功能建議，協助改善台灣通。
-
-回報時建議提供：
-
-- 使用的 App 版本
+- App 版本（設定頁可查看）
 - 裝置型號與 Android 版本
-- 問題發生的操作步驟
-- 錯誤訊息或相關截圖（請先遮蔽個人及敏感資訊）
+- 操作步驟與錯誤訊息
+- 截圖（請先遮蔽個人資訊，例如定位、帳號）
 
-## 專案目標
+請勿在 Issues 公開 API 金鑰、存取權杖或其他敏感資訊。
 
-台灣通將持續改善程式架構、資料處理與使用者介面，逐步整合更多公共運輸資訊，並在確保安全性與可維護性的前提下，規劃後續版本發布及開源協作。
+## 開發
 
----
+```bash
+flutter pub get
+flutter run --dart-define-from-file=dart_defines.json
+flutter analyze
+flutter test
+```
 
-**注意事項：** 請依照各版本的發布說明使用應用程式。測試版可能存在尚未修正的問題；下載及分享前，請確認該版本的發布範圍與授權規範。
-## 參與開發與合作
+- 工具鏈：Flutter 3.38.5／Dart 3.10.4，Android targetSdk 36。
+- `dart_defines.json`（後端網址與金鑰）不在版本庫中；需要的話請聯繫專案作者。
+- 交通資料來自 [TDX 運輸資料流通服務](https://tdx.transportdata.tw/)，經台灣通後端代理與快取；App 不直接連資料庫。
+- 分支、Commit 與發布規範見 [GIT_CONVENTION.md](GIT_CONVENTION.md)。
 
-歡迎對台灣通有興趣的開發者參與專案，共同改善程式架構、開發新功能及整合交通資訊。
+## 參與開發與聯絡
 
-如果你希望參與開發、進行功能整合，或需要取得專案使用的 API 與相關設定，請先聯繫專案作者，經確認用途與使用權限後再進行整合。
+歡迎有興趣的開發者參與，一起改善架構、開發新功能或整合更多交通資訊。若需要 API 或相關設定，請先透過 [GitHub Issues](https://github.com/RSMN574/APP/issues) 聯繫專案作者，說明用途與使用需求。
 
-請勿在公開平台分享 API 金鑰、存取權杖或其他敏感資訊。
-
-## 聯絡方式
-
-如有參與開發、API 申請或其他合作需求，請透過 GitHub Issues 聯繫，或使用專案作者提供的聯絡方式。
-
-- **GitHub 專案：** [RSMN574](https://github.com/RSMN574)
-- **API 申請：** 請聯繫專案作者，說明用途與使用需求。
+- **GitHub：** [RSMN574](https://github.com/RSMN574)

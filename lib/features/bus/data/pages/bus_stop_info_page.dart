@@ -1,6 +1,7 @@
+import 'package:com.rsmn574.app/features/youbike/data/widgets/nearby_bike_transfers.dart';
 import 'package:com.rsmn574.app/core/transit/arrival_status.dart';
 import 'package:com.rsmn574.app/core/widgets/arrival_chip.dart';
-import 'package:com.rsmn574.app/firebase/analytics_service.dart';
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import 'package:com.rsmn574.app/const/regular_class.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -10,8 +11,8 @@ import 'package:animated_list_plus/animated_list_plus.dart';
 import 'package:animated_list_plus/transitions.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:quickalert/models/quickalert_type.dart';
-import 'package:quickalert/widgets/quickalert_dialog.dart';
+import 'package:com.rsmn574.app/core/widgets/favorite_feedback.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart';
 
 import 'package:com.rsmn574.app/const/app_colors.dart';
 import 'package:com.rsmn574.app/database/sql/favorite_feature.dart';
@@ -39,7 +40,8 @@ class BusStopInfo extends StatefulWidget {
 }
 
 class _BusStopInfoState extends State<BusStopInfo>
-    with TickerProviderStateMixin implements LifecycleAware {
+    with TickerProviderStateMixin
+    implements LifecycleAware {
   // ── 狀態 ──────────────────────────────────────────────────────────────
   final ValueNotifier<List<String>> _stationIDs =
       ValueNotifier<List<String>>([]);
@@ -58,6 +60,9 @@ class _BusStopInfoState extends State<BusStopInfo>
 
   // P0：保留原 _processData 的去重語義（同 RouteName+Direction 保留最近時間）。
   final Map<String, List<Map<String, dynamic>>> _dedupedByStation = {};
+
+  /// 各站位座標（附近轉乘：YouBike）。
+  Map<String, (double, double)> _stationPositions = const {};
 
   // 防競態：每次 _loadData 遞增；舊請求完成後若 requestId 不一致則丟棄
   int _requestId = 0;
@@ -79,7 +84,7 @@ class _BusStopInfoState extends State<BusStopInfo>
   void initState() {
     super.initState();
     _lifecycle = context.read<LifecycleCoordinator>()..register(this);
-    unawaited(AppAnalytics.logBusStopView(
+    unawaited(AnalyticsService.instance.logBusStopView(
       city: context.read<CityProvider>().tdxCode,
     ));
 
@@ -177,6 +182,7 @@ class _BusStopInfoState extends State<BusStopInfo>
           );
       if (!mounted || reqId != _requestId) return;
 
+      _stationPositions = result.stationPositions;
       _stationIDs.value = result.stationIds;
       isTimerOn.value = result.hasLiveData;
       if (result.hasLiveData) _startAutoReload();
@@ -188,10 +194,10 @@ class _BusStopInfoState extends State<BusStopInfo>
           final routeName = _routeNameOf(item);
           if (routeName == null || routeName.isEmpty) continue;
           final key = '${routeName}_${item["Direction"]}';
-          final cur = _parseTimeToMinutes(item["time"]);
+          final cur = _etaMinutesOf(item);
           final existing = routeMap[key];
           if (existing == null ||
-              (cur != -1 && cur < _parseTimeToMinutes(existing["time"]))) {
+              (cur != -1 && cur < _etaMinutesOf(existing))) {
             routeMap[key] = item;
           }
         }
@@ -217,8 +223,7 @@ class _BusStopInfoState extends State<BusStopInfo>
     if (b["time"] == AppLocalizations.of(context)!.text_316) return 1;
     if (a["time"] == AppLocalizations.of(context)!.text_317) return 1;
     if (b["time"] == AppLocalizations.of(context)!.text_317) return -1;
-    return _parseTimeToMinutes(a['time'])
-        .compareTo(_parseTimeToMinutes(b['time']));
+    return _etaMinutesOf(a).compareTo(_etaMinutesOf(b));
   }
 
   int _timeDescComparator(a, b) {
@@ -226,160 +231,39 @@ class _BusStopInfoState extends State<BusStopInfo>
     if (b["time"] == AppLocalizations.of(context)!.text_316) return -1;
     if (a["time"] == AppLocalizations.of(context)!.text_317) return -1;
     if (b["time"] == AppLocalizations.of(context)!.text_317) return 1;
-    return _parseTimeToMinutes(b['time'])
-        .compareTo(_parseTimeToMinutes(a['time']));
+    return _etaMinutesOf(b).compareTo(_etaMinutesOf(a));
   }
 
-  void _showSortDialog(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    showDialog(
-      context: context,
-      builder: (BuildContext dialogContext) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.xl),
-          ),
-          child: Container(
-            padding: const EdgeInsets.all(AppSpacing.xl),
-            decoration: BoxDecoration(
-              color: colorScheme.surfaceContainer,
-              borderRadius: BorderRadius.circular(AppRadius.xl),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(AppSpacing.sm),
-                      decoration: BoxDecoration(
-                        color: colorScheme.primary.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(AppRadius.md),
-                      ),
-                      child: Icon(
-                        Icons.sort_rounded,
-                        size: 24,
-                        color: colorScheme.primary,
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    Flexible(
-                      child: Text(
-                        AppLocalizations.of(context)!.text_318,
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                          color: colorScheme.primary,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.xl20),
-                _buildSortOption(context.l10n.busStopOrderAsc, SortType.nameAsc,
-                    Icons.numbers_rounded, colorScheme.primary),
-                _buildSortOption(
-                    context.l10n.busStopOrderDesc,
-                    SortType.nameDesc,
-                    Icons.numbers_rounded,
-                    colorScheme.primary),
-                _buildSortOption(
-                    AppLocalizations.of(context)!.text_319,
-                    SortType.timeAsc,
-                    Icons.access_time_rounded,
-                    context.appColors.success),
-                _buildSortOption(
-                    AppLocalizations.of(context)!.text_320,
-                    SortType.timeDesc,
-                    Icons.access_time_rounded,
-                    context.appColors.warning),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildSortOption(
-      String title, SortType type, IconData icon, Color color) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () {
-            _sortNotifier.value = type;
-            Navigator.pop(context);
-          },
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          splashColor: color.withOpacity(0.1),
-          highlightColor: color.withOpacity(0.05),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
-              color: _sortNotifier.value == type
-                  ? color.withOpacity(0.1)
-                  : Colors.transparent,
-              borderRadius: BorderRadius.circular(AppRadius.md),
-              border: _sortNotifier.value == type
-                  ? Border.all(color: color.withOpacity(0.3), width: 1.5)
-                  : Border.all(color: colorScheme.outlineVariant, width: 1),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: _sortNotifier.value == type
-                        ? color
-                        : color.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(AppRadius.sm),
-                  ),
-                  child: Icon(
-                    icon,
-                    size: 18,
-                    color: _sortNotifier.value == type
-                        ? colorScheme.onPrimary
-                        : color,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Text(
-                    title,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: _sortNotifier.value == type
-                          ? color
-                          : colorScheme.onSurface,
-                    ),
-                  ),
-                ),
-                if (_sortNotifier.value == type)
-                  Container(
-                    padding: const EdgeInsets.all(AppSpacing.xs),
-                    decoration: BoxDecoration(
-                      color: color,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.check_rounded,
-                      size: 14,
-                      color: colorScheme.onPrimary,
-                    ),
-                  ),
-              ],
-            ),
-          ),
+  Future<void> _showSortDialog(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final picked = await showAppChoiceDialog<SortType>(
+      context,
+      title: l10n.text_318,
+      value: _sortNotifier.value,
+      options: [
+        AppRadioOption(
+          value: SortType.nameAsc,
+          label: l10n.busStopOrderAsc,
+          icon: Icons.numbers_rounded,
         ),
-      ),
+        AppRadioOption(
+          value: SortType.nameDesc,
+          label: l10n.busStopOrderDesc,
+          icon: Icons.numbers_rounded,
+        ),
+        AppRadioOption(
+          value: SortType.timeAsc,
+          label: l10n.text_319,
+          icon: Icons.access_time_rounded,
+        ),
+        AppRadioOption(
+          value: SortType.timeDesc,
+          label: l10n.text_320,
+          icon: Icons.access_time_rounded,
+        ),
+      ],
     );
+    if (picked != null) _sortNotifier.value = picked;
   }
 
   bool _isEnglishLocale(BuildContext context) {
@@ -463,6 +347,18 @@ class _BusStopInfoState extends State<BusStopInfo>
     }
   }
 
+  /// 每個站位分頁頂端加上「附近轉乘」（YouBike），點擊可直接跳到站點頁。
+  Widget _withTransfers(String stationID, Widget content) {
+    final pos = _stationPositions[stationID];
+    if (pos == null) return content;
+    return Column(
+      children: [
+        NearbyBikeTransferBar(lat: pos.$1, lng: pos.$2),
+        Expanded(child: content),
+      ],
+    );
+  }
+
   Widget _buildTabContent(String stationID) {
     final finalList =
         _dedupedByStation[stationID] ?? const <Map<String, dynamic>>[];
@@ -538,8 +434,11 @@ class _BusStopInfoState extends State<BusStopInfo>
                         // 路線資料來自 MySQL：連線失敗時提示，不讓點擊變成未處理例外。
                         debugPrint('[BusStopInfo] fetchRouteById failed: $e');
                         if (!mounted) return;
-                        ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(context.l10n.text_108)));
+                        showAppSnackBar(
+                          context,
+                          message: context.l10n.text_108,
+                          tone: AppTone.danger,
+                        );
                         return;
                       }
                       final int? tappedDirection = stop["Direction"] is int
@@ -648,6 +547,14 @@ class _BusStopInfoState extends State<BusStopInfo>
     return null;
   }
 
+  /// 排序用分鐘數：優先用 formatter 算好的 `etaMinutes`（顯示文字可能是
+  /// 「1 小時 5 分」或英文，不能再拆字串），舊資料才退回解析 `time`。
+  int _etaMinutesOf(Map item) {
+    final eta = item['etaMinutes'];
+    if (eta is int) return eta;
+    return _parseTimeToMinutes(item['time']?.toString());
+  }
+
   int _parseTimeToMinutes(String? time) {
     if (time == null || time.isEmpty) return -1;
 
@@ -718,78 +625,25 @@ class _BusStopInfoState extends State<BusStopInfo>
   }
 
   void _showStopInfo(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    showDialog(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.xl),
-        ),
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(AppSpacing.sm),
-              decoration: BoxDecoration(
-                color: colorScheme.primary.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(AppRadius.md),
-              ),
-              child: Icon(
-                Icons.info_rounded,
-                color: colorScheme.primary,
-                size: 24,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Flexible(
-              child: Text(
-                AppLocalizations.of(context)!.text_333,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: colorScheme.primary,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.l10n.busStopNameLabel(widget.stop),
-              style: TextStyle(
-                fontSize: AppTypography.bodyMedium,
-                color: colorScheme.onSurface,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            // TODO(P2-i18n): 需新增 ARB key，暫以原字串顯示。
-            Text(
-              '所在城市：${localizedCityName(
-                widget.city.isNotEmpty ? widget.city : busCurrentCity,
-                isEnglish: _isEnglishLocale(context),
-              )}',
-              style: TextStyle(
-                fontSize: AppTypography.bodyMedium,
-                color: colorScheme.onSurface,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(
-              AppLocalizations.of(context)!.text_44,
-              style: TextStyle(
-                color: colorScheme.primary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
+    final l10n = AppLocalizations.of(context)!;
+    final city = localizedCityName(
+      widget.city.isNotEmpty ? widget.city : busCurrentCity,
+      isEnglish: _isEnglishLocale(context),
+    );
+    showAppDialog(
+      context,
+      icon: Icons.info_rounded,
+      title: l10n.text_333,
+      confirmLabel: l10n.text_44,
+      showCancel: false,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(context.l10n.busStopNameLabel(widget.stop)),
+          const SizedBox(height: AppSpacing.sm),
+          // 原本寫死「所在城市：」，英文介面也顯示中文。
+          Text(l10n.busStopCityLabel(city)),
         ],
       ),
     );
@@ -911,26 +765,13 @@ class _BusStopInfoState extends State<BusStopInfo>
 
                       if (!context.mounted) return;
 
-                      if (output == 100) {
-                        QuickAlert.show(
-                          context: context,
-                          type: QuickAlertType.success,
-                          text: context.l10n.busSavedItems(widget.stop),
-                        );
-                      } else if (output == -1) {
-                        QuickAlert.show(
-                          context: context,
-                          type: QuickAlertType.warning,
-                          text: context.l10n.busStopAlreadySaved(widget.stop),
-                        );
-                      } else if (output == 200) {
-                        QuickAlert.show(
-                          context: context,
-                          type: QuickAlertType.error,
-                          title: 'Oops...',
-                          text: AppLocalizations.of(context)!.text_336,
-                        );
-                      }
+                      showFavoriteResultSnackBar(
+                        context,
+                        result: output,
+                        saved: context.l10n.busSavedItems(widget.stop),
+                        already: context.l10n.busStopAlreadySaved(widget.stop),
+                        failed: AppLocalizations.of(context)!.text_336,
+                      );
                     } else if (action == 'sort') {
                       _showSortDialog(context);
                     } else if (action == 'info') {
@@ -950,8 +791,9 @@ class _BusStopInfoState extends State<BusStopInfo>
                     controller: _tabController,
                     children: List.generate(
                       _stationIDs.value.length,
-                      (index) => _buildTabContent(
+                      (index) => _withTransfers(
                         _stationIDs.value[index],
+                        _buildTabContent(_stationIDs.value[index]),
                       ),
                     ),
                   ),
@@ -1230,8 +1072,9 @@ class _BusStopInfoState extends State<BusStopInfo>
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     height: 1.0,
-                    color:
-                        isSelected ? colorScheme.primary : colorScheme.onSurface,
+                    color: isSelected
+                        ? colorScheme.primary
+                        : colorScheme.onSurface,
                   ),
                 ),
                 // 站牌 ID（縮小字體）

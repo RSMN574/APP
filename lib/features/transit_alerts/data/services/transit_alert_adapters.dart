@@ -1,3 +1,8 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:http/http.dart' as http;
+
 import '../../../../database/tdx_api_client.dart';
 import '../model/transit_alert.dart';
 
@@ -43,12 +48,16 @@ abstract class TdxTransitAlertAdapter implements TransitAlertAdapter {
       if (item is! Map<String, dynamic>) {
         throw const FormatException('TDX alert item must be a JSON object');
       }
+      if (!include(item)) continue;
       alerts.add(mapAlert(item));
     }
     return alerts;
   }
 
   TransitAlert mapAlert(Map<String, dynamic> json);
+
+  /// 是否列入通阻清單；預設全部列入。
+  bool include(Map<String, dynamic> json) => true;
 
   String? text(Object? value) {
     if (value is String) {
@@ -156,6 +165,8 @@ abstract class TdxTransitAlertAdapter implements TransitAlertAdapter {
     DateTime? endTime,
     DateTime? publishedAt,
     DateTime? updatedAt,
+    String? sourceUrl,
+    bool linkToTdx = true,
   }) {
     final now = DateTime.now();
     final status = endTime != null && endTime.isBefore(now)
@@ -178,7 +189,8 @@ abstract class TdxTransitAlertAdapter implements TransitAlertAdapter {
       publishedAt: publishedAt,
       updatedAt: updatedAt,
       source: sourceName,
-      sourceUrl: 'https://tdx.transportdata.tw$path',
+      sourceUrl:
+          sourceUrl ?? (linkToTdx ? 'https://tdx.transportdata.tw$path' : null),
       status: status,
       rawData: Map<String, dynamic>.from(json),
     );
@@ -348,11 +360,212 @@ class ThsrTransitAlertAdapter extends TdxTransitAlertAdapter {
   }
 }
 
-class TraTransitAlertAdapter extends UnconnectedTransitAlertAdapter {
-  const TraTransitAlertAdapter();
+/// 臺鐵營運通阻（TDX v3 `Rail/TRA/Alert`，回應為 `{ Alerts: [...] }`）。
+///
+/// 實測（2026-12-11）平時只有一筆「全線營運正常」、`Status: 1`；
+/// 因此 `Status == 1` 視為正常營運、不列入通阻清單（官方列舉定義待確認）。
+class TraTransitAlertAdapter extends TdxTransitAlertAdapter {
+  TraTransitAlertAdapter({super.client})
+      : super(
+          path: '/api/basic/v3/Rail/TRA/Alert',
+          transportType: TransportType.tra,
+          sourceName: '臺鐵',
+        );
 
   @override
-  String get sourceName => '台鐵公告（尚未串接）';
+  bool include(Map<String, dynamic> json) => json['Status'] != 1;
+
+  @override
+  TransitAlert mapAlert(Map<String, dynamic> json) {
+    final type = alertType(json);
+    final level = severity(json);
+    return buildAlert(
+      json,
+      id: 'TRA-${value(json, ['AlertID', 'ID', 'UpdateTime', 'Title'])}',
+      title: value(json, ['Title', 'Description']),
+      description: value(json, ['Description', 'Title']),
+      alertType:
+          type == AlertType.generalNotice ? AlertType.serviceDisruption : type,
+      // 非正常營運即屬重大：沒有嚴重度欄位時不可落到「未知」被排到最後。
+      severity: level == AlertSeverity.unknown ? AlertSeverity.major : level,
+      routes: affected(
+        json,
+        topLevelKeys: ['LineID', 'LineName'],
+        scopeKeys: ['Lines', 'Routes'],
+        itemKeys: ['LineName', 'LineID'],
+      ),
+      stops: affected(
+        json,
+        topLevelKeys: ['StationID', 'StationName'],
+        scopeKeys: ['Stations'],
+        itemKeys: ['StationName', 'StationID'],
+      ),
+      startTime: date(json['StartTime']),
+      endTime: date(json['EndTime']),
+      publishedAt: date(json['PublishTime'] ?? json['UpdateTime']),
+      updatedAt: date(json['UpdateTime']),
+    );
+  }
+}
+
+/// 縣市公車最新消息（改道、停靠異動、停駛；TDX `Bus/News/City/{City}`）。
+///
+/// 城市跟著首頁選取的城市（[cityName] 回傳 TDX 城市代碼）。
+class BusNewsTransitAlertAdapter extends TdxTransitAlertAdapter {
+  BusNewsTransitAlertAdapter({super.client, required this.cityName})
+      : super(
+          path: '/api/basic/v2/Bus/News/City',
+          transportType: TransportType.bus,
+          sourceName: '公車最新消息',
+        );
+
+  final String Function() cityName;
+
+  @override
+  Future<List<TransitAlert>> fetchAlerts() async {
+    final city = cityName();
+    final response = await client.get(
+      '$path/$city',
+      queryParams: const {'\$top': '30', '\$format': 'JSON'},
+    );
+    if (response is! List) {
+      throw const FormatException('TDX bus news response must be a list');
+    }
+    return [
+      for (final item in response)
+        if (item is Map<String, dynamic>)
+          mapAlert(item)
+        else
+          throw const FormatException('TDX bus news item must be an object'),
+    ];
+  }
+
+  @override
+  TransitAlert mapAlert(Map<String, dynamic> json) {
+    final title = value(json, ['Title']);
+    final description = plainText(value(json, ['Description']));
+    final keywords = {'AlertType': title};
+    return buildAlert(
+      json,
+      id: 'BUSNEWS-${value(json, ['NewsID'])}',
+      title: title,
+      description: description.isEmpty ? title : description,
+      alertType: alertType(keywords),
+      severity: AlertSeverity.info,
+      routes: const [],
+      stops: const [],
+      location: optional(json, ['Department']),
+      startTime: date(json['StartTime']),
+      endTime: date(json['EndTime']),
+      publishedAt: date(json['PublishTime']),
+      updatedAt: date(json['UpdateTime']),
+      // 只開官方公告頁；沒有合法網址時不連到 TDX 原始 JSON。
+      sourceUrl: _httpUrl(optional(json, ['NewsURL'])),
+      linkToTdx: false,
+    );
+  }
+
+  static String? _httpUrl(String? url) {
+    final uri = url == null ? null : Uri.tryParse(url);
+    if (uri == null || !(uri.scheme == 'https' || uri.scheme == 'http')) {
+      return null;
+    }
+    return uri.toString();
+  }
+}
+
+/// 縣市道路消息（施工、管制；TDX `Road/Traffic/Live/News/City/{City}`）。
+///
+/// 實測（2026-12-11）只有 10 縣市提供；其餘縣市 TDX 回 HTTP 400，視為「此縣市
+/// 沒有道路消息」（回傳空清單），其他非 200 一律拋出。
+class RoadNewsTransitAlertAdapter extends TdxTransitAlertAdapter {
+  RoadNewsTransitAlertAdapter({super.client, required this.cityName})
+      : super(
+          path: '/api/basic/v2/Road/Traffic/Live/News/City',
+          transportType: TransportType.other,
+          sourceName: '市區道路消息',
+        );
+
+  final String Function() cityName;
+
+  @override
+  Future<List<TransitAlert>> fetchAlerts() async {
+    final uri = Uri.https('tdx.transportdata.tw', '$path/${cityName()}', const {
+      '\$top': '30',
+      '\$format': 'JSON',
+    });
+    final http.Response response;
+    try {
+      response = await client.getResponse(uri);
+    } on TdxHttpException catch (e) {
+      if (e.statusCode == 400) return const [];
+      rethrow;
+    }
+    if (response.statusCode == 400) return const [];
+    if (response.statusCode != 200) {
+      throw HttpException('TDX road news error: ${response.statusCode}');
+    }
+    final body = jsonDecode(utf8.decode(response.bodyBytes));
+    final items = body is Map ? body['Newses'] : null;
+    if (items is! List) {
+      throw const FormatException('TDX road news: missing Newses');
+    }
+    return [
+      for (final item in items)
+        if (item is Map<String, dynamic>) mapAlert(item),
+    ];
+  }
+
+  @override
+  TransitAlert mapAlert(Map<String, dynamic> json) {
+    final description = plainText(value(json, ['Description']));
+    final title = value(json, ['Title']);
+    // 標題常是「市府公告」這類通用字，內容才是重點：以內容當標題。
+    final headline = description.isNotEmpty ? description : title;
+    return buildAlert(
+      json,
+      id: 'ROADNEWS-${value(json, ['NewsID'])}',
+      title: headline,
+      description: headline,
+      alertType: alertType({'AlertType': headline}),
+      severity: AlertSeverity.info,
+      routes: const [],
+      stops: const [],
+      location: optional(json, ['Department']),
+      startTime: date(json['StartTime']),
+      endTime: date(json['EndTime']),
+      publishedAt: date(json['PublishTime']),
+      updatedAt: date(json['UpdateTime']),
+      sourceUrl: BusNewsTransitAlertAdapter._httpUrl(
+        optional(json, ['NewsURL']),
+      ),
+      linkToTdx: false,
+    );
+  }
+}
+
+/// 把 TDX 公告的 HTML（常是跳脫過的 `&lt;p&gt;`）轉成純文字。
+String plainText(String html) {
+  var text = html;
+  // 先還原跳脫，再去標籤（來源常把整段 HTML 跳脫一次）。
+  for (var i = 0; i < 2; i++) {
+    text = text
+        .replaceAll('&lt;', '<')
+        .replaceAll('&gt;', '>')
+        .replaceAll('&quot;', '"')
+        .replaceAll('&#39;', "'")
+        .replaceAll('&nbsp;', ' ')
+        .replaceAll('&amp;', '&');
+  }
+  text = text
+      .replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n')
+      .replaceAll(RegExp(r'</p>', caseSensitive: false), '\n')
+      .replaceAll(RegExp(r'<[^>]*>'), '');
+  return text
+      .split('\n')
+      .map((line) => line.trim())
+      .where((line) => line.isNotEmpty)
+      .join('\n');
 }
 
 class AviationTransitAlertAdapter extends UnconnectedTransitAlertAdapter {

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart';
 import 'package:provider/provider.dart';
 
 import 'package:com.rsmn574.app/core/config/app_config.dart';
@@ -302,92 +303,19 @@ class _WeatherAlertCardState extends State<WeatherAlertCard> {
   // ==================== 詳情 Dialog ====================
 
   void _showAlertDetails(BuildContext context, AlertInfo alert) {
-    final colors = context.appColors;
-    showDialog(
-      context: context,
-      builder: (context) => Dialog(
-        backgroundColor: colors.cardBackground,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Container(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: alert.color.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Icon(alert.icon, color: alert.color, size: 24),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      alert.title,
-                      style: TextStyle(
-                        color: alert.color,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 18,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: colors.mutedBackground,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: SingleChildScrollView(
-                  child: Text(
-                    alert.description.isEmpty
-                        ? AppLocalizations.of(context)!.text_952
-                        : alert.description,
-                    style: TextStyle(
-                      height: 1.6,
-                      fontSize: 14,
-                      color: colors.textPrimary,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: Material(
-                  color: colors.info,
-                  borderRadius: BorderRadius.circular(12),
-                  child: InkWell(
-                    onTap: () => Navigator.pop(context),
-                    borderRadius: BorderRadius.circular(12),
-                    splashColor: colors.cardBackground.withOpacity(0.2),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      child: Center(
-                        child: Text(
-                          AppLocalizations.of(context)!.text_44,
-                          style: TextStyle(
-                            color: colors.cardBackground,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
+    final l10n = AppLocalizations.of(context)!;
+    showAppDialog(
+      context,
+      icon: alert.icon,
+      // 警特報等級色只用在圖示；標題與內文跟隨主題文字色（等級色當文字在深色底對比不足）。
+      iconColor: alert.color,
+      title: alert.title,
+      confirmLabel: l10n.text_44,
+      showCancel: false,
+      content: SingleChildScrollView(
+        child: Text(
+          alert.description.isEmpty ? l10n.text_952 : alert.description,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.6),
         ),
       ),
     );
@@ -479,31 +407,30 @@ class _WeatherAlertCardState extends State<WeatherAlertCard> {
 
   Widget _buildUnavailableCard(BuildContext context, String message) {
     final colors = context.appColors;
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      color: colors.cardBackground,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            Icon(Icons.cloud_off_outlined, color: colors.textHint),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                message,
-                style: TextStyle(color: colors.textSecondary),
-              ),
+    return AppCard(
+      margin: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.pageMargin,
+        vertical: AppSpacing.sm,
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.cloud_off_outlined, color: colors.textHint),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(color: colors.textSecondary),
             ),
-            TextButton(
-              onPressed: () {
-                setState(() {
-                  _weatherDataFuture = _loadWeatherData();
-                });
-              },
-              child: Text(context.l10n.commonRetry),
-            ),
-          ],
-        ),
+          ),
+          TextButton(
+            onPressed: () {
+              setState(() {
+                _weatherDataFuture = _loadWeatherData();
+              });
+            },
+            child: Text(context.l10n.commonRetry),
+          ),
+        ],
       ),
     );
   }

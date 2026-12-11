@@ -1,5 +1,6 @@
 import 'package:com.rsmn574.app/core/widgets/app_custom_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart';
 
 class AuthFormLayout extends StatelessWidget {
   const AuthFormLayout({
@@ -34,37 +35,35 @@ class AuthFormLayout extends StatelessWidget {
                 ),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 440),
-                  child: Card(
-                    child: Padding(
-                      padding: EdgeInsets.all(
-                        constraints.maxWidth < 360 ? 20 : 28,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Icon(
-                            Icons.directions_transit_rounded,
-                            size: 48,
-                            color: theme.colorScheme.primary,
-                          ),
-                          const SizedBox(height: 20),
-                          Text(
-                            title,
-                            style: theme.textTheme.headlineSmall,
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            description,
-                            style: theme.textTheme.bodyMedium,
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 24),
-                          form,
-                          const SizedBox(height: 16),
-                          footer,
-                        ],
-                      ),
+                  child: AppCard(
+                    padding: EdgeInsets.all(
+                      constraints.maxWidth < 360 ? 20 : 28,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Icon(
+                          Icons.directions_transit_rounded,
+                          size: 48,
+                          color: theme.colorScheme.primary,
+                        ),
+                        const SizedBox(height: 20),
+                        Text(
+                          title,
+                          style: theme.textTheme.headlineSmall,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          description,
+                          style: theme.textTheme.bodyMedium,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 24),
+                        form,
+                        const SizedBox(height: 16),
+                        footer,
+                      ],
                     ),
                   ),
                 ),

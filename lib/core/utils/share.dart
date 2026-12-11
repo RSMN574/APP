@@ -1,5 +1,7 @@
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:com.rsmn574.app/core/logging/dev_log.dart';
+
 class StationActions {
   // 1. 撥打電話
   static Future<void> makeCall(String phoneNumber) async {
@@ -7,14 +9,15 @@ class StationActions {
     if (await canLaunchUrl(url)) {
       await launchUrl(url);
     } else {
-      print('無法撥打電話: $phoneNumber');
+      devLog('無法撥打電話: $phoneNumber');
     }
   }
 
   // 2. 開啟導航 (Google Maps/Apple Maps)
   static Future<void> openNavigation(double lat, double lng, param2) async {
     // 使用通用格式，這會觸發手機的地圖選擇器
-    final String googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=$lat,$lng";
+    final String googleMapsUrl =
+        "https://www.google.com/maps/search/?api=1&query=$lat,$lng";
     final Uri url = Uri.parse(googleMapsUrl);
 
     if (await canLaunchUrl(url)) {
@@ -27,10 +30,9 @@ class StationActions {
 
   // 3. 分享資訊
   static void shareStation(Map station) {
-    final String content = '【${station['StationName']}】\n地址：${station['Address']}\n電話：${station['Telephone']}';
+    final String content =
+        '【${station['StationName']}】\n地址：${station['Address']}\n電話：${station['Telephone']}';
 
-    SharePlus.instance.share(
-        ShareParams(text: content)
-    );
+    SharePlus.instance.share(ShareParams(text: content));
   }
 }

@@ -87,7 +87,6 @@ class BikeProvider extends ChangeNotifier {
   }
 
   Future<void> _loadStations(String city) async {
-    print(city);
     if (_city == city) _stationError = null;
     try {
       final stations = await _repository.fetchStations(city);

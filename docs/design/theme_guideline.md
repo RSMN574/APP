@@ -1,7 +1,7 @@
 # 台灣通 Theme Guideline（Light / Dark / System）
 
 - 日期：2026-11-20
-- 程式：`lib/const/regular_const.dart`（`AppThemes`）、`app_colors.dart`、`arrival_status_colors.dart`、`transit_brand_colors.dart`、`map_styles.dart`
+- 程式：`lib/const/regular_const.dart`（`AppThemes`）、`app_colors.dart`、`arrival_status_colors.dart`、`transit_brand_colors.dart`
 - 狀態來源：`AppProvider.themeMode`（SharedPreferences `themeMode`：`light` / `dark` / `system`，新安裝預設 `system`）
 
 ## 1. 三種模式
@@ -69,7 +69,7 @@
 
 ## 5. 地圖
 
-- `GoogleMap(style: AppMapStyles.of(context))`：首頁地圖、共用 `widget/map.dart`（公車路線、附近站牌、停車、充電、台鐵班表）皆已套用。
+- 地圖一律經 `AppMapView`（台灣通地圖 SDK），依主題送出 `light`／`dark` 配色：首頁地圖、共用 `core/widgets/map.dart`（公車路線、附近站牌、停車、充電、台鐵班表）皆已套用。
 - 兩種主題都隱藏商家 POI、地段與小路標籤、大眾運輸圖層，讓 Marker 清楚。
 - 深色底 `#1D2330`、道路 `#2C3446`、文字 `#9AA4B5`（約 6:1）。
 - Polyline 使用 `colorScheme.primary`（淺 `#1A73E8`／深 `#64B5F6`），兩種底圖都清楚；Marker 使用系統 Hue 或品牌圖示。
@@ -91,6 +91,6 @@
 - [ ] 深色主題截圖：卡片、Dialog、BottomSheet、TabBar、NavigationBar、輸入框都有層級
 - [ ] 小字主色用 `primaryText`；警告文字用 `warningText`
 - [ ] 色塊上的文字用 `onPrimary` / `AppColors.onColor()`
-- [ ] 有地圖就用 `AppMapStyles.of(context)`
+- [ ] 有地圖就用 `AppMapView`（不要直接用 `TaiwantongMap`）
 - [ ] 動畫用 `AppMotion.of(context, …)`
 - [ ] `flutter test test/theme test/ui` 通過

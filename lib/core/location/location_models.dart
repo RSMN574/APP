@@ -93,9 +93,22 @@ class LocationResult {
 
 /// 由 GPS 座標反查的行政區。
 class DistrictInfo {
-  const DistrictInfo({required this.cityCode, required this.district});
+  const DistrictInfo({
+    required this.cityCode,
+    required this.district,
+    this.townCode = '',
+    this.cityName = '',
+  });
 
   /// TDX 城市代碼（例如 `Taichung`、`HsinchuCounty`）或中文名稱。
   final String cityCode;
+
+  /// 鄉鎮市區中文名稱（TDX `TownName`，例如「西屯區」）；查不到時為空字串。
   final String district;
+
+  /// 內政部鄉鎮市區代碼（TDX `TownCode`，例如 `66000060`）；查不到時為空字串。
+  final String townCode;
+
+  /// 縣市中文名稱（TDX `CityName`，例如「臺中市」）。
+  final String cityName;
 }

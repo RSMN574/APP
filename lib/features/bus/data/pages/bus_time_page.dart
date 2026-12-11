@@ -1,4 +1,5 @@
 import 'package:com.rsmn574.app/features/notification/data/state/alighting_reminder_controller.dart';
+import 'package:com.rsmn574.app/core/localization/transit_formatters.dart';
 import 'package:com.rsmn574.app/features/notification/data/services/alighting_tracker.dart';
 import 'package:com.rsmn574.app/core/utils/external_link.dart';
 import 'package:com.rsmn574.app/features/bus/data/pages/bus_history_page.dart';
@@ -13,9 +14,8 @@ import 'package:com.rsmn574.app/features/bus/data/widgets/bubble.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:taiwantong_maps/taiwantong_maps.dart';
 import 'package:provider/provider.dart';
-import 'package:quickalert/quickalert.dart';
 
 import 'package:com.rsmn574.app/const/regular_class.dart';
 import 'package:com.rsmn574.app/const/regular_const.dart';
@@ -32,11 +32,13 @@ import 'package:com.rsmn574.app/features/bus/data/pages/bus_stop_info_page.dart'
 
 import '../../../../const/app_colors.dart';
 import '../../../../const/surface_decoration.dart';
-import '../../../../firebase/analytics_service.dart';
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import 'package:com.rsmn574.app/core/widgets/app_loading.dart';
 import '../../../../core/widgets/app_custom_bar.dart';
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
 import 'package:com.rsmn574.app/const/app_design_tokens.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart';
+import 'package:com.rsmn574.app/core/widgets/favorite_feedback.dart';
 import 'package:com.rsmn574.app/core/lifecycle/lifecycle_coordinator.dart';
 
 class Mark {
@@ -153,7 +155,9 @@ class _BusTimeState extends State<BusTime>
   void initState() {
     super.initState();
     _lifecycle = context.read<LifecycleCoordinator>()..register(this);
-    unawaited(AppAnalytics.logFeatureOpened('bus_time'));
+    unawaited(AnalyticsService.instance.logFeatureUsage('bus_time'));
+    unawaited(
+        AnalyticsService.instance.logBusRouteView(city: "${widget.city}"));
 
     if (widget.hasSubRoutes == false) {
       _tabController = TabController(length: 1, vsync: this);
@@ -278,10 +282,10 @@ class _BusTimeState extends State<BusTime>
       debugPrintStack(stackTrace: stack);
 
       if (mounted && requestId == _shapeRequestId) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.text_338),
-          ),
+        showAppSnackBar(
+          context,
+          message: AppLocalizations.of(context)!.text_338,
+          tone: AppTone.danger,
         );
       }
 
@@ -338,7 +342,6 @@ class _BusTimeState extends State<BusTime>
     if (!mounted) return;
 
     final requestId = ++_busPositionRequestId;
-    print(widget.routeName);
     try {
       final response = await context.read<BusProvider>().fetchRealtimePositions(
             routeName: _tdxRouteName(widget.data, widget.routeName),
@@ -441,7 +444,7 @@ class _BusTimeState extends State<BusTime>
               snippet: l10n.busLiveRouteStatus(
                   _tdxRouteName(widget.data, widget.routeName), statusText),
             ),
-            zIndexInt: 2,
+            zIndex: 2,
           ),
         );
       }
@@ -512,9 +515,7 @@ class _BusTimeState extends State<BusTime>
     } catch (_) {
       // 已有資料時保留舊資料，只提示更新失敗（錯誤已由 ViewModel 上報）。
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.text_338)),
-        );
+        showAppSnackBar(context, message: l10n.text_338, tone: AppTone.danger);
       }
       return;
     }
@@ -685,249 +686,47 @@ class _BusTimeState extends State<BusTime>
     );
   }
 
-  void _showDevelopmentDialog(String featureName) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.xl),
-          ),
-          elevation: 0,
-          backgroundColor: AppThemes.getSurface(context),
-          child: Container(
-            padding: const EdgeInsets.all(AppSpacing.xl),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadius.xl),
-              boxShadow: [
-                BoxShadow(
-                  color: context.appColors.shadow,
-                  blurRadius: 20,
-                  offset: const Offset(0, 10),
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 60,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    color: context.appColors.warningContainer,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.build_rounded,
-                    size: 30,
-                    color: context.appColors.warning,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                Text(
-                  featureName,
-                  style: TextStyle(
-                    fontSize: AppTypography.titleLarge,
-                    fontWeight: FontWeight.w700,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  AppLocalizations.of(context)!.text_32,
-                  style: TextStyle(
-                    fontSize: AppTypography.bodyLarge,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xl20),
-                SizedBox(
-                  width: double.infinity,
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      onTap: () => Navigator.pop(context),
-                      borderRadius: BorderRadius.circular(AppRadius.md),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        decoration: BoxDecoration(
-                          color: context.appColors.mutedBackground,
-                          borderRadius: BorderRadius.circular(AppRadius.md),
-                          border: Border.all(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .primary
-                                .withOpacity(0.3),
-                          ),
-                        ),
-                        child: Text(
-                          AppLocalizations.of(context)!.text_44,
-                          style: TextStyle(
-                            fontSize: AppTypography.bodyLarge,
-                            fontWeight: FontWeight.w600,
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
   Future<void> _addRouteToFavorites(List routeInfo) async {
     favorite_feature dbHelper = favorite_feature();
 
     final result = await dbHelper.addFavoriteRoute(widget.data);
 
     if (!mounted) return;
+    _showFavoriteResult(result, routeInfo[0].toString());
+  }
 
-    if (result == 100) {
-      QuickAlert.show(
-        context: context,
-        type: QuickAlertType.success,
-        title: AppLocalizations.of(context)!.text_341,
-        text: context.l10n.commonSavedToFavorites(routeInfo[0]),
-        confirmBtnColor: Theme.of(context).colorScheme.primary,
-        animType: QuickAlertAnimType.slideInUp,
-      );
-    } else if (result == -1) {
-      QuickAlert.show(
-        context: context,
-        type: QuickAlertType.warning,
-        title: AppLocalizations.of(context)!.text_342,
-        text: context.l10n.commonAlreadyInFavorites(routeInfo[0]),
-        confirmBtnColor: context.appColors.warning,
-      );
-    } else if (result == 200) {
-      QuickAlert.show(
-        context: context,
-        type: QuickAlertType.error,
-        title: AppLocalizations.of(context)!.text_343,
-        text: AppLocalizations.of(context)!.text_299,
-        confirmBtnColor: Theme.of(context).colorScheme.error,
-      );
-    }
+  /// 收藏結果統一用提示列（原本是 QuickAlert 全螢幕動畫彈窗）。
+  void _showFavoriteResult(int result, String name) {
+    final l10n = context.l10n;
+    showFavoriteResultSnackBar(
+      context,
+      result: result,
+      saved: l10n.commonSavedToFavorites(name),
+      already: l10n.commonAlreadyInFavorites(name),
+      failed: l10n.text_343,
+    );
   }
 
   void _showRouteMapDialog() {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.xl),
-          ),
-          elevation: 0,
-          backgroundColor: Colors.transparent,
-          child: Container(
-            padding: const EdgeInsets.all(AppSpacing.xl),
-            decoration: BoxDecoration(
-              color: AppThemes.getSurface(context),
-              borderRadius: BorderRadius.circular(AppRadius.xl),
-              boxShadow: [
-                BoxShadow(
-                  color: context.appColors.shadow,
-                  blurRadius: 20,
-                  offset: const Offset(0, 10),
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 60,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    color:
-                        Theme.of(context).colorScheme.primary.withOpacity(0.1),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.map_rounded,
-                    size: 30,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                Text(
-                  AppLocalizations.of(context)!.text_227,
-                  style: TextStyle(
-                    fontSize: AppTypography.titleLarge,
-                    fontWeight: FontWeight.w700,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                Container(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  decoration: BoxDecoration(
-                    color: context.appColors.mutedBackground,
-                    borderRadius: BorderRadius.circular(AppRadius.md),
-                  ),
-                  child: Linkify(
-                    // 先前開啟失敗時直接 throw（未處理例外）；改為提示。
-                    onOpen: (link) =>
-                        openExternalLink(context, Uri.parse(link.url)),
-                    text: widget.routeMapImageUrl,
-                    style: TextStyle(
-                      fontSize: AppTypography.bodyMedium,
-                      color: Theme.of(context).colorScheme.primary,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    linkStyle: TextStyle(
-                      color: Theme.of(context).colorScheme.primary,
-                      fontWeight: FontWeight.w600,
-                      decoration: TextDecoration.underline,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xl20),
-                SizedBox(
-                  width: double.infinity,
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      onTap: () => Navigator.pop(context),
-                      borderRadius: BorderRadius.circular(AppRadius.md),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        decoration: BoxDecoration(
-                          color: context.appColors.mutedBackground,
-                          borderRadius: BorderRadius.circular(AppRadius.md),
-                          border: Border.all(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .primary
-                                .withOpacity(0.3),
-                          ),
-                        ),
-                        child: Text(
-                          AppLocalizations.of(context)!.text_44,
-                          style: TextStyle(
-                            fontSize: AppTypography.bodyLarge,
-                            fontWeight: FontWeight.w600,
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+    final l10n = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
+    showAppDialog(
+      context,
+      icon: Icons.map_rounded,
+      title: l10n.text_227,
+      confirmLabel: l10n.text_44,
+      showCancel: false,
+      content: Linkify(
+        // 先前開啟失敗時直接 throw（未處理例外）；改為提示。
+        onOpen: (link) => openExternalLink(context, Uri.parse(link.url)),
+        text: widget.routeMapImageUrl,
+        style: Theme.of(context).textTheme.bodyMedium,
+        linkStyle: TextStyle(
+          color: scheme.primary,
+          fontWeight: FontWeight.w600,
+          decoration: TextDecoration.underline,
+        ),
+      ),
     );
   }
 
@@ -1050,14 +849,7 @@ class _BusTimeState extends State<BusTime>
                                   elevation: 8,
                                   itemBuilder: (BuildContext context) =>
                                       <PopupMenuEntry<String>>[
-                                    _buildPopupMenuItem(
-                                      icon: Icons.info_outline_rounded,
-                                      title:
-                                          AppLocalizations.of(context)!.text_16,
-                                      subtitle: AppLocalizations.of(context)!
-                                          .text_344,
-                                      value: 'A',
-                                    ),
+                                    // 「公車資訊」尚未實作，上架前不顯示（AUD-02）。
                                     _buildPopupMenuItem(
                                       icon: Icons.favorite_outline_rounded,
                                       title: AppLocalizations.of(context)!
@@ -1093,11 +885,6 @@ class _BusTimeState extends State<BusTime>
                                   ],
                                   onSelected: (String action) async {
                                     switch (action) {
-                                      case 'A':
-                                        _showDevelopmentDialog(
-                                            AppLocalizations.of(context)!
-                                                .text_16);
-                                        break;
                                       case 'B':
                                         await _addRouteToFavorites(routeInfo);
                                         break;
@@ -1291,7 +1078,6 @@ class _BusTimeState extends State<BusTime>
                       ),
                     ),
                   );
-                  ;
                 },
               ),
             ],
@@ -1893,76 +1679,39 @@ class _BusTimeState extends State<BusTime>
             title: AppLocalizations.of(context)!.text_352,
           ),
           body: estimatesList.isNotEmpty
-              ? ListView.builder(
+              ? ListView.separated(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.pageMargin,
+                    vertical: AppSpacing.sm,
+                  ),
                   itemCount: estimatesList.length,
+                  separatorBuilder: (_, __) =>
+                      const SizedBox(height: AppSpacing.sm),
                   itemBuilder: (context, index) {
                     final bus = estimatesList[index];
-                    return Container(
-                      margin: const EdgeInsets.symmetric(
-                          vertical: 8, horizontal: 16),
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.surfaceContainer,
-                        borderRadius: BorderRadius.circular(AppRadius.md),
-                        boxShadow: [
-                          BoxShadow(
-                            color: context.appColors.shadow,
-                            blurRadius: 8,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: ListTile(
-                        contentPadding: const EdgeInsets.all(AppSpacing.lg),
-                        leading: Container(
-                          padding: const EdgeInsets.all(AppSpacing.sm),
-                          decoration: BoxDecoration(
-                            color:
-                                Theme.of(context).colorScheme.primaryContainer,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(Icons.directions_bus,
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .onPrimaryContainer),
-                        ),
-                        title: Text(
-                          context.l10n.busPlateTitle(
-                              '${bus["PlateNumb"] ?? AppLocalizations.of(context)!.text_321}'),
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18,
-                            color: Theme.of(context).colorScheme.onSurface,
-                          ),
-                        ),
-                        subtitle: Text(
-                          context.l10n.busEstimateMinutes(
-                              ((bus["EstimateTime"] ?? 0) / 60).round()),
-                          style: TextStyle(
-                            color:
-                                Theme.of(context).colorScheme.onSurfaceVariant,
-                            fontSize: AppTypography.bodyMedium,
-                          ),
-                        ),
-                        trailing: (bus["IsLastBus"] ?? false)
-                            ? Icon(Icons.warning,
-                                color: Theme.of(context).colorScheme.error)
-                            : Icon(Icons.arrow_forward_ios,
-                                size: 16,
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .onSurfaceVariant),
+                    final l10n = context.l10n;
+                    final isLastBus = bus["IsLastBus"] == true;
+                    return AppCard(
+                      padding: EdgeInsets.zero,
+                      radius: AppRadius.md,
+                      child: AppListTile(
+                        leadingIcon: Icons.directions_bus,
+                        title: l10n.busPlateTitle(
+                            '${bus["PlateNumb"] ?? l10n.text_321}'),
+                        subtitle: l10n.busEstimateText(TransitFormat.minutes(
+                            l10n, ((bus["EstimateTime"] ?? 0) / 60).round())),
+                        // 末班車：警示圖示（原本與「非末班」箭頭混用，點了也不會導頁）。
+                        trailing: isLastBus
+                            ? Icon(Icons.warning_rounded,
+                                color: context.appColors.danger)
+                            : null,
                       ),
                     );
                   },
                 )
-              : Center(
-                  child: Text(
-                    AppLocalizations.of(context)!.text_361,
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
+              : AppEmptyState(
+                  icon: Icons.directions_bus_outlined,
+                  message: AppLocalizations.of(context)!.text_361,
                 ),
         ),
       ),
@@ -1986,13 +1735,13 @@ class _BusTimeState extends State<BusTime>
   ) async {
     // 選單對話框關閉後它的 context 就失效：其餘一律使用頁面本身的 context。
     final controller = context.read<AlightingReminderController>();
-    final messenger = ScaffoldMessenger.of(context);
     final l10n = context.l10n;
     Navigator.of(sheetContext).pop();
 
     if (controller.isActive) {
       await controller.cancel();
-      messenger.showSnackBar(SnackBar(content: Text(l10n.alightingCancelled)));
+      if (!mounted) return;
+      showAppSnackBar(context, message: l10n.alightingCancelled);
       return;
     }
 
@@ -2002,7 +1751,11 @@ class _BusTimeState extends State<BusTime>
     final stopName =
         (stop['displayStopName'] ?? stop['stopName'] ?? '').toString();
     if (lat == null || lon == null || stopName.isEmpty) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.alightingNoPosition)));
+      showAppSnackBar(
+        context,
+        message: l10n.alightingNoPosition,
+        tone: AppTone.warning,
+      );
       return;
     }
 
@@ -2017,21 +1770,28 @@ class _BusTimeState extends State<BusTime>
       serviceText: l10n.alightingServiceText(stopName),
       channelName: l10n.alightingChannelName,
     );
+    if (!mounted) return;
     switch (result) {
       case AlightingStartResult.started:
-        messenger.showSnackBar(SnackBar(
-          content: Text(l10n.alightingStarted(stopName)),
-          duration: const Duration(seconds: 5),
-          action: SnackBarAction(
-            label: l10n.alightingCancel,
-            onPressed: () => unawaited(controller.cancel()),
-          ),
-        ));
+        showAppSnackBar(
+          context,
+          message: l10n.alightingStarted(stopName),
+          tone: AppTone.success,
+          actionLabel: l10n.alightingCancel,
+          onAction: () => unawaited(controller.cancel()),
+        );
       case AlightingStartResult.permissionDenied:
-        messenger.showSnackBar(
-            SnackBar(content: Text(l10n.alightingPermissionDenied)));
+        showAppSnackBar(
+          context,
+          message: l10n.alightingPermissionDenied,
+          tone: AppTone.warning,
+        );
       case AlightingStartResult.failed:
-        messenger.showSnackBar(SnackBar(content: Text(l10n.alightingFailed)));
+        showAppSnackBar(
+          context,
+          message: l10n.alightingFailed,
+          tone: AppTone.danger,
+        );
     }
   }
 
@@ -2039,8 +1799,6 @@ class _BusTimeState extends State<BusTime>
     BuildContext context,
     dynamic stop,
   ) async {
-    final messenger = ScaffoldMessenger.of(context);
-
     final stopId =
         (stop['StopID'] ?? stop['StopId'] ?? stop['stopID'])?.toString();
 
@@ -2051,10 +1809,9 @@ class _BusTimeState extends State<BusTime>
         stopId.isEmpty ||
         stopName == null ||
         stopName.isEmpty) {
+      final message = context.l10n.busReminderStopIncomplete;
       Navigator.of(context).pop();
-      messenger.showSnackBar(
-        SnackBar(content: Text(context.l10n.busReminderStopIncomplete)),
-      );
+      showAppSnackBar(this.context, message: message, tone: AppTone.warning);
       return;
     }
 
@@ -2064,21 +1821,16 @@ class _BusTimeState extends State<BusTime>
 
     // 選單對話框已關閉，它的 context 不能再用來開新對話框：改用頁面本身的 context。
     if (!mounted) return;
-    final leadMinutes = await showDialog<int>(
-      context: this.context,
-      builder: (dialogContext) => SimpleDialog(
-        title: Text(l10n.busReminderLeadTitle),
-        children: [
-          for (final minutes in BoardingReminder.leadChoices)
-            SimpleDialogOption(
-              onPressed: () => Navigator.of(dialogContext).pop(minutes),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-                child: Text(l10n.busReminderLeadOption(minutes)),
-              ),
-            ),
-        ],
-      ),
+    final leadMinutes = await showAppChoiceDialog<int>(
+      this.context,
+      title: l10n.busReminderLeadTitle,
+      options: [
+        for (final minutes in BoardingReminder.leadChoices)
+          AppRadioOption(
+            value: minutes,
+            label: l10n.busReminderLeadOption(minutes),
+          ),
+      ],
     );
     if (leadMinutes == null) return;
 
@@ -2097,69 +1849,44 @@ class _BusTimeState extends State<BusTime>
         leadMinutes: leadMinutes,
       );
 
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(l10n.busReminderSetLead(stopName, leadMinutes)),
-          duration: const Duration(seconds: 3),
-        ),
+      if (!mounted) return;
+      showAppSnackBar(
+        this.context,
+        message: l10n.busReminderSetLead(stopName, leadMinutes),
+        tone: AppTone.success,
       );
     } catch (e, stackTrace) {
       debugPrint('建立公車到站提醒失敗：$e');
       debugPrintStack(stackTrace: stackTrace);
 
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(l10n.busReminderFailed),
-        ),
+      if (!mounted) return;
+      showAppSnackBar(
+        this.context,
+        message: l10n.busReminderFailed,
+        tone: AppTone.danger,
       );
     }
   }
 
-  Future<void> _addToFavorites(BuildContext context, String stopName) async {
+  Future<void> _addToFavorites(
+    BuildContext sheetContext,
+    String stopName,
+  ) async {
+    // 先關閉站牌選單，提示列才不會被對話框的遮罩蓋住；之後一律用頁面本身的 context。
+    Navigator.of(sheetContext).pop();
     final dbHelper = favorite_feature();
+    int result;
     try {
-      final result = await dbHelper.addFavoriteStop(
+      result = await dbHelper.addFavoriteStop(
         stopName: stopName,
         city: widget.city,
       );
-
-      if (!context.mounted) return;
-
-      if (result == 100) {
-        QuickAlert.show(
-          context: context,
-          type: QuickAlertType.success,
-          title: AppLocalizations.of(context)!.text_341,
-          text: context.l10n.commonSavedToFavorites(stopName),
-          confirmBtnColor: Theme.of(context).colorScheme.primary,
-        );
-      } else if (result == -1) {
-        QuickAlert.show(
-          context: context,
-          type: QuickAlertType.warning,
-          title: AppLocalizations.of(context)!.text_342,
-          text: context.l10n.commonAlreadyInFavorites(stopName),
-          confirmBtnColor: context.appColors.warning,
-        );
-      } else if (result == 200) {
-        QuickAlert.show(
-          context: context,
-          type: QuickAlertType.error,
-          title: AppLocalizations.of(context)!.text_343,
-          text: AppLocalizations.of(context)!.text_299,
-          confirmBtnColor: Theme.of(context).colorScheme.error,
-        );
-      }
     } catch (e, st) {
       debugPrint('add favorite stop failed: $e\n$st');
-      if (context.mounted) {
-        QuickAlert.show(
-          context: context,
-          type: QuickAlertType.error,
-          text: AppLocalizations.of(context)!.text_299,
-        );
-      }
+      result = 200;
     }
+    if (!mounted) return;
+    _showFavoriteResult(result, stopName);
   }
 
   void _navigateToRoutePlanning(BuildContext context) {

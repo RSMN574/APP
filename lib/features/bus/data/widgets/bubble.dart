@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
 import 'package:com.rsmn574.app/const/app_design_tokens.dart';
+import 'package:com.rsmn574.app/design_system/components/app_components.dart'
+    show showAppDialog;
 
 class bubble extends StatelessWidget {
   final String plateNum;
@@ -19,18 +21,12 @@ class bubble extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(10),
       onTap: () {
-        showDialog<void>(
-          context: context,
-          builder: (dialogContext) => AlertDialog(
-            title: Text(context.l10n.busPlateDetailsTitle),
-            content: SelectableText(plateNum),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(dialogContext),
-                child: Text(context.l10n.commonClose),
-              ),
-            ],
-          ),
+        showAppDialog(
+          context,
+          title: context.l10n.busPlateDetailsTitle,
+          content: SelectableText(plateNum),
+          confirmLabel: context.l10n.commonClose,
+          showCancel: false,
         );
       },
       child: Container(

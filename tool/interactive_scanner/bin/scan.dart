@@ -109,7 +109,7 @@ const Map<String, String> kInherentInteraction = {
   'DropdownMenu': '開啟選單',
   'Tooltip': '長按提示',
   'InteractiveViewer': '縮放／拖曳',
-  'GoogleMap': '地圖縮放／拖曳',
+  'AppMapView': '地圖縮放／拖曳',
   'DraggableScrollableSheet': '拖曳面板',
   'Dismissible': '滑動刪除',
   'BackButton': '返回',
@@ -148,8 +148,27 @@ const Map<String, String> kPopupCalls = {
 
 /// 彈出元件的測試案例（第三階段 F）。
 const Map<String, List<String>> kPopupCases = {
-  'Dialog': ['開啟', '確認標題與內容', '點擊確認', '點擊取消', '點擊關閉', '點擊背景', '返回鍵關閉', '再次開啟', '驗證狀態'],
-  'BottomSheet': ['開啟', '確認標題與內容', '點擊選項', '下滑關閉', '點擊背景', '返回鍵關閉', '再次開啟', '驗證狀態'],
+  'Dialog': [
+    '開啟',
+    '確認標題與內容',
+    '點擊確認',
+    '點擊取消',
+    '點擊關閉',
+    '點擊背景',
+    '返回鍵關閉',
+    '再次開啟',
+    '驗證狀態',
+  ],
+  'BottomSheet': [
+    '開啟',
+    '確認標題與內容',
+    '點擊選項',
+    '下滑關閉',
+    '點擊背景',
+    '返回鍵關閉',
+    '再次開啟',
+    '驗證狀態',
+  ],
   'DatePicker': ['開啟', '選擇日期', '取消', '返回鍵關閉', '再次開啟', '確認選擇狀態'],
   'TimePicker': ['開啟', '選擇時間', '取消', '返回鍵關閉', '再次開啟', '確認選擇狀態'],
   'PopupMenu': ['開啟', '確認選項數量', '選擇第一個選項', '選擇其他選項', '點擊背景關閉', '再次開啟'],
@@ -164,11 +183,31 @@ const Map<String, List<String>> kInteractionCases = {
   '點擊': ['存在', '可見', '可操作', '點擊', '等待動畫與非同步完成', '驗證結果', '無崩潰', '操作前後截圖'],
   '長按': ['存在', '長按', '驗證結果', '無崩潰'],
   '雙擊': ['存在', '雙擊', '驗證結果', '無崩潰'],
-  '輸入': ['正常輸入', '空白輸入', '中文輸入', '英文輸入', '數字輸入', '特殊字元', '超長輸入', '清除輸入', '鍵盤送出', '錯誤格式輸入'],
+  '輸入': [
+    '正常輸入',
+    '空白輸入',
+    '中文輸入',
+    '英文輸入',
+    '數字輸入',
+    '特殊字元',
+    '超長輸入',
+    '清除輸入',
+    '鍵盤送出',
+    '錯誤格式輸入',
+  ],
   '鍵盤送出': ['輸入後送出', '空白送出', '無崩潰'],
   '切換': ['切換前狀態', '執行操作', '狀態改變', '再次操作', '恢復原狀', 'Provider 狀態', '持久化保存'],
   '滑桿': ['拖曳', '數值改變', '拖回', '無崩潰'],
-  '開啟選單': ['開啟', '確認選項數量', '選擇第一個選項', '選擇其他選項', '關閉', '再次開啟', '確認選擇狀態', '無資料情況'],
+  '開啟選單': [
+    '開啟',
+    '確認選項數量',
+    '選擇第一個選項',
+    '選擇其他選項',
+    '關閉',
+    '再次開啟',
+    '確認選擇狀態',
+    '無資料情況',
+  ],
   '選擇': ['開啟', '確認選項數量', '選擇第一個選項', '選擇其他選項', '再次開啟', '確認選擇狀態'],
   '捲動': ['上下滑動', '左右滑動（若可）', '捲到底', '捲回頂端', '無崩潰'],
   '左右滑動切頁': ['向左滑', '向右滑', '確認頁面切換', '無崩潰'],
@@ -185,11 +224,16 @@ const Map<String, List<String>> kInteractionCases = {
 /// 回呼內容含以下關鍵字時標記風險，爬蟲會把這類操作排到該頁最後執行。
 final Map<String, RegExp> kRiskPatterns = {
   'destructive': RegExp(
-      r'delete|remove|clear|signOut|logout|reset|wipe|deleteAccount|刪除|清除|登出',
-      caseSensitive: false),
-  'external': RegExp(r'launchUrl|launch\(|canLaunch|Share\.|SharePlus|openAppSettings|openLocationSettings|url_launcher'),
+    r'delete|remove|clear|signOut|logout|reset|wipe|deleteAccount|刪除|清除|登出',
+    caseSensitive: false,
+  ),
+  'external': RegExp(
+    r'launchUrl|launch\(|canLaunch|Share\.|SharePlus|openAppSettings|openLocationSettings|url_launcher',
+  ),
   'exit': RegExp(r'SystemNavigator\.pop|exit\('),
-  'permission': RegExp(r'requestPermission|Geolocator\.request|checkPermission'),
+  'permission': RegExp(
+    r'requestPermission|Geolocator\.request|checkPermission',
+  ),
   'camera': RegExp(r'MobileScanner|ImagePicker|pickImage'),
   // 會關閉目前頁面的動作（返回鍵、對話框按鈕）：排在最後，關閉後爬蟲會重新進入。
   'closes': RegExp(r'\.pop\(|maybePop\(|popUntil\('),
@@ -247,29 +291,29 @@ class Entry {
   List<String> appearsIn = const [];
 
   Map<String, Object?> toJson() => {
-        'id': id,
-        'feature': feature,
-        'page': page,
-        'enclosingClass': enclosingClass,
-        'enclosingMethod': method,
-        'appearsIn': appearsIn,
-        'file': file,
-        'line': line,
-        'column': column,
-        if (callbackLine != null) 'callbackLine': callbackLine,
-        'widgetType': widgetType,
-        'widgetName': widgetName,
-        'interaction': interaction,
-        'callback': callback,
-        'expectedBehavior': expected,
-        'kind': kind,
-        if (usageOf != null) 'usageOf': usageOf,
-        'testCases': cases,
-        'risks': risks.toList()..sort(),
-        'navTargets': navTargets,
-        'needsManualReview': needsReview,
-        'testStatus': '未測試',
-      };
+    'id': id,
+    'feature': feature,
+    'page': page,
+    'enclosingClass': enclosingClass,
+    'enclosingMethod': method,
+    'appearsIn': appearsIn,
+    'file': file,
+    'line': line,
+    'column': column,
+    if (callbackLine != null) 'callbackLine': callbackLine,
+    'widgetType': widgetType,
+    'widgetName': widgetName,
+    'interaction': interaction,
+    'callback': callback,
+    'expectedBehavior': expected,
+    'kind': kind,
+    if (usageOf != null) 'usageOf': usageOf,
+    'testCases': cases,
+    'risks': risks.toList()..sort(),
+    'navTargets': navTargets,
+    'needsManualReview': needsReview,
+    'testStatus': '未測試',
+  };
 }
 
 // ───────────────────────────── 掃描器 ─────────────────────────────
@@ -295,13 +339,14 @@ void main(List<String> args) {
   }
   l10nZh = _loadArb(p.join(projectRoot, 'lib', 'l10n', 'app_zh.arb'));
 
-  final files = libDir
-      .listSync(recursive: true)
-      .whereType<File>()
-      .where((f) => f.path.endsWith('.dart'))
-      .where((f) => !_isGenerated(f.path))
-      .toList()
-    ..sort((a, b) => a.path.compareTo(b.path));
+  final files =
+      libDir
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.dart'))
+          .where((f) => !_isGenerated(f.path))
+          .toList()
+        ..sort((a, b) => a.path.compareTo(b.path));
 
   final parsed = <String, (CompilationUnit, LineInfo, String)>{};
   for (final f in files) {
@@ -331,7 +376,8 @@ void main(List<String> args) {
         if (!f.isStatic) continue;
         for (final v in f.fields.variables) {
           final init = v.initializer;
-          if (init is SimpleStringLiteral) constStrings['$name.${v.name.lexeme}'] = init.value;
+          if (init is SimpleStringLiteral)
+            constStrings['$name.${v.name.lexeme}'] = init.value;
         }
       }
       final collector = _CtorCollector();
@@ -352,7 +398,8 @@ void main(List<String> args) {
   // 第二輪：產生清單。
   final entries = <Entry>[];
   final sitesWithCallbacks = <String>{}; // file:line:col
-  for (final MapEntry(key: rel, value: (unit, lineInfo, src)) in parsed.entries) {
+  for (final MapEntry(key: rel, value: (unit, lineInfo, src))
+      in parsed.entries) {
     final v = _InventoryVisitor(rel, unit, lineInfo, src);
     unit.accept(v);
     entries.addAll(v.entries);
@@ -361,9 +408,16 @@ void main(List<String> args) {
 
   // 第三輪：專案自訂互動元件在每個使用位置另記一筆「實例」。
   final interactiveClasses = _computeInteractiveClasses(entries);
-  for (final MapEntry(key: rel, value: (unit, lineInfo, src)) in parsed.entries) {
+  for (final MapEntry(key: rel, value: (unit, lineInfo, src))
+      in parsed.entries) {
     final v = _UsageVisitor(
-        rel, unit, lineInfo, src, interactiveClasses, sitesWithCallbacks);
+      rel,
+      unit,
+      lineInfo,
+      src,
+      interactiveClasses,
+      sitesWithCallbacks,
+    );
     unit.accept(v);
     entries.addAll(v.entries);
   }
@@ -419,11 +473,15 @@ String featureOf(String rel) {
       return (name, node.methodName.token);
     }
     // Foo.named(...)：target 為大寫識別字。
-    if (target is SimpleIdentifier && _isTypeName(target.name) && !_isTypeName(name)) {
+    if (target is SimpleIdentifier &&
+        _isTypeName(target.name) &&
+        !_isTypeName(name)) {
       return (target.name, target.token);
     }
     // prefix.Foo(...)
-    if (target is SimpleIdentifier && !_isTypeName(target.name) && _isTypeName(name)) {
+    if (target is SimpleIdentifier &&
+        !_isTypeName(target.name) &&
+        _isTypeName(name)) {
       return (name, node.methodName.token);
     }
   }
@@ -432,14 +490,16 @@ String featureOf(String rel) {
 
 bool _isTypeName(String s) {
   final n = s.startsWith('_') ? s.substring(1) : s;
-  return n.isNotEmpty && n[0].toUpperCase() == n[0] && n[0].toLowerCase() != n[0];
+  return n.isNotEmpty &&
+      n[0].toUpperCase() == n[0] &&
+      n[0].toLowerCase() != n[0];
 }
 
 ArgumentList? argsOf(AstNode node) => switch (node) {
-      InstanceCreationExpression n => n.argumentList,
-      MethodInvocation n => n.argumentList,
-      _ => null,
-    };
+  InstanceCreationExpression n => n.argumentList,
+  MethodInvocation n => n.argumentList,
+  _ => null,
+};
 
 Expression? namedArg(ArgumentList args, String name) {
   for (final a in args.arguments) {
@@ -468,7 +528,8 @@ class _CtorCollector extends RecursiveAstVisitor<void> {
 class _RouteCollector extends RecursiveAstVisitor<void> {
   @override
   void visitNamedExpression(NamedExpression node) {
-    if (node.name.label.name == 'routes' && node.expression is SetOrMapLiteral) {
+    if (node.name.label.name == 'routes' &&
+        node.expression is SetOrMapLiteral) {
       for (final el in (node.expression as SetOrMapLiteral).elements) {
         _collect(el);
       }
@@ -482,7 +543,13 @@ class _RouteCollector extends RecursiveAstVisitor<void> {
       final c = _CtorCollector();
       el.value.accept(c);
       final pages = c.names
-          .where((n) => !const {'ChangeNotifierProvider', 'Provider', 'MultiProvider'}.contains(n))
+          .where(
+            (n) => !const {
+              'ChangeNotifierProvider',
+              'Provider',
+              'MultiProvider',
+            }.contains(n),
+          )
           .toSet();
       routeTargets.putIfAbsent(key, () => {}).addAll(pages);
     } else if (el is IfElement) {
@@ -555,23 +622,48 @@ class Behavior {
 }
 
 final _pushBuilder = RegExp(
-    r'(?:MaterialPageRoute|CupertinoPageRoute|PageRouteBuilder|[A-Z]\w*Route)(?:<[^>]*>)?\(\s*'
-    r'(?:[^;]*?)(?:builder|pageBuilder)\s*:\s*\([^)]*\)\s*(?:=>|\{[^{}]*?return)\s*(?:const\s+)?([A-Z]\w*)');
+  r'(?:MaterialPageRoute|CupertinoPageRoute|PageRouteBuilder|[A-Z]\w*Route)(?:<[^>]*>)?\(\s*'
+  r'(?:[^;]*?)(?:builder|pageBuilder)\s*:\s*\([^)]*\)\s*(?:=>|\{[^{}]*?return)\s*(?:const\s+)?([A-Z]\w*)',
+);
 const _routeWrappers = {
-  'Scaffold', 'Container', 'Padding', 'ChangeNotifierProvider', 'MultiProvider', 'Provider',
-  'Builder', 'FutureBuilder', 'StreamBuilder', 'Consumer', 'SafeArea', 'ChangeNotifierProvider.value',
-  'BlocProvider', 'Material', 'Theme', 'MediaQuery', 'Directionality',
+  'Scaffold',
+  'Container',
+  'Padding',
+  'ChangeNotifierProvider',
+  'MultiProvider',
+  'Provider',
+  'Builder',
+  'FutureBuilder',
+  'StreamBuilder',
+  'Consumer',
+  'SafeArea',
+  'ChangeNotifierProvider.value',
+  'BlocProvider',
+  'Material',
+  'Theme',
+  'MediaQuery',
+  'Directionality',
 };
-final _pushNamed = RegExp(r'''pushNamed(?:<[^>]*>)?\(\s*(?:context\s*,\s*)?([\w.'"/]+)''');
-final _pushReplacementNamed =
-    RegExp(r'''push(?:Replacement|AndRemoveUntil)Named\(\s*(?:context\s*,\s*)?([\w.'"/]+)''');
+final _pushNamed = RegExp(
+  r'''pushNamed(?:<[^>]*>)?\(\s*(?:context\s*,\s*)?([\w.'"/]+)''',
+);
+final _pushReplacementNamed = RegExp(
+  r'''push(?:Replacement|AndRemoveUntil)Named\(\s*(?:context\s*,\s*)?([\w.'"/]+)''',
+);
 final _providerCall = RegExp(
-    r'(?:context\.read<(\w+)>\(\)|Provider\.of<(\w+)>\([^)]*\)|\b(\w*[Pp]rovider|\w*ViewModel|\w*[Vv]m))\s*\.\s*(\w+)\s*\(');
+  r'(?:context\.read<(\w+)>\(\)|Provider\.of<(\w+)>\([^)]*\)|\b(\w*[Pp]rovider|\w*ViewModel|\w*[Vv]m))\s*\.\s*(\w+)\s*\(',
+);
 final _l10nRef = RegExp(
-    r'(?:of\([^)]*\)!?|\blocalizations|\bl10n|\bloc|\bstrings|\bAppLocalizations\.of\(\w+\)!?)\s*\.\s*(\w+)\b');
+  r'(?:of\([^)]*\)!?|\blocalizations|\bl10n|\bloc|\bstrings|\bAppLocalizations\.of\(\w+\)!?)\s*\.\s*(\w+)\b',
+);
 
-Behavior describeCallback(Expression cb, ClassDeclaration? cls, CompilationUnit unit,
-    {required String callbackName, required String widgetType}) {
+Behavior describeCallback(
+  Expression cb,
+  ClassDeclaration? cls,
+  CompilationUnit unit, {
+  required String callbackName,
+  required String widgetType,
+}) {
   String? body;
   var delegated = false;
   var emptyBody = false;
@@ -589,7 +681,9 @@ Behavior describeCallback(Expression cb, ClassDeclaration? cls, CompilationUnit 
         (e.body as BlockFunctionBody).block.statements.isEmpty) {
       emptyBody = true;
     }
-  } else if (e is SimpleIdentifier || e is PrefixedIdentifier || e is PropertyAccess) {
+  } else if (e is SimpleIdentifier ||
+      e is PrefixedIdentifier ||
+      e is PropertyAccess) {
     final name = switch (e) {
       SimpleIdentifier s => s.name,
       PrefixedIdentifier pi => pi.identifier.name,
@@ -608,8 +702,12 @@ Behavior describeCallback(Expression cb, ClassDeclaration? cls, CompilationUnit 
   }
 
   if (delegated) {
-    return Behavior('委派：執行使用端傳入的 `$methodName`（行為見各使用位置的「實例」項目）',
-        {}, const [], false);
+    return Behavior(
+      '委派：執行使用端傳入的 `$methodName`（行為見各使用位置的「實例」項目）',
+      {},
+      const [],
+      false,
+    );
   }
   if (body == null) {
     return Behavior('待人工確認：無法取得回呼內容', {}, const [], true);
@@ -633,18 +731,24 @@ Behavior describeCallback(Expression cb, ClassDeclaration? cls, CompilationUnit 
     if (_routeWrappers.contains(t)) {
       // builder: (_) => ChangeNotifierProvider(create: ..., child: Metro())
       final tail = src.substring(m.end, (m.end + 600).clamp(0, src.length));
-      final child = RegExp(r'(?:child|home)\s*:\s*(?:const\s+)?([A-Z]\w*)').firstMatch(tail);
+      final child = RegExp(
+        r'(?:child|home)\s*:\s*(?:const\s+)?([A-Z]\w*)',
+      ).firstMatch(tail);
       t = child?.group(1) ?? t;
     }
     if (!_routeWrappers.contains(t)) nav.add(t);
   }
-  for (final m in [..._pushNamed.allMatches(src), ..._pushReplacementNamed.allMatches(src)]) {
+  for (final m in [
+    ..._pushNamed.allMatches(src),
+    ..._pushReplacementNamed.allMatches(src),
+  ]) {
     final key = m.group(1)!;
     final targets = _resolveRoute(key);
     nav.addAll(targets.isEmpty ? ['route:$key'] : targets);
   }
   if (nav.isNotEmpty) parts.add('導航至 ${nav.join('、')}');
-  if (RegExp(r'Navigator\.(?:of\([^)]*\)\.)?push|\.push\(').hasMatch(src) && nav.isEmpty) {
+  if (RegExp(r'Navigator\.(?:of\([^)]*\)\.)?push|\.push\(').hasMatch(src) &&
+      nav.isEmpty) {
     parts.add('導航至新頁面（目的地需人工確認）');
   }
   for (final MapEntry(key: call, value: kind) in kPopupCalls.entries) {
@@ -652,32 +756,51 @@ Behavior describeCallback(Expression cb, ClassDeclaration? cls, CompilationUnit 
   }
   if (src.contains('QuickAlert.show')) parts.add('開啟 QuickAlert 對話框');
   if (RegExp(r'\.pop\(|maybePop\(').hasMatch(src)) {
-    parts.add(src.contains('pop(true)') || src.contains('pop(option)') || RegExp(r'pop\(\w').hasMatch(src)
-        ? '關閉並回傳結果'
-        : '關閉目前頁面／對話框');
+    parts.add(
+      src.contains('pop(true)') ||
+              src.contains('pop(option)') ||
+              RegExp(r'pop\(\w').hasMatch(src)
+          ? '關閉並回傳結果'
+          : '關閉目前頁面／對話框',
+    );
   }
   for (final m in _providerCall.allMatches(src)) {
     final prov = m.group(1) ?? m.group(2) ?? m.group(3);
     parts.add('呼叫 $prov.${m.group(4)}()');
   }
   if (src.contains('setState(')) parts.add('更新頁面狀態（setState）');
-  if (RegExp(r'\w+(Notifier|Controller)\.value\s*=').hasMatch(src)) parts.add('更新選取值（ValueNotifier）');
-  if (RegExp(r'_?(toggle|select|switch|set)\w*\(', caseSensitive: false).hasMatch(src)) {
+  if (RegExp(r'\w+(Notifier|Controller)\.value\s*=').hasMatch(src))
+    parts.add('更新選取值（ValueNotifier）');
+  if (RegExp(
+    r'_?(toggle|select|switch|set)\w*\(',
+    caseSensitive: false,
+  ).hasMatch(src)) {
     parts.add('更新選取／切換狀態');
   }
-  if (RegExp(r'\.animateTo\(\d\)|tabController', caseSensitive: false).hasMatch(src)) parts.add('切換分頁');
+  if (RegExp(
+    r'\.animateTo\(\d\)|tabController',
+    caseSensitive: false,
+  ).hasMatch(src))
+    parts.add('切換分頁');
   if (RegExp(r'\.text\s*=|\.clear\(\)').hasMatch(src)) parts.add('變更輸入框內容');
-  if (RegExp(r'animateTo|jumpTo|animateToPage|jumpToPage|animateCamera|moveCamera').hasMatch(src)) {
+  if (RegExp(
+    r'animateTo|jumpTo|animateToPage|jumpToPage|animateCamera|moveCamera',
+  ).hasMatch(src)) {
     parts.add('捲動／移動畫面或地圖');
   }
   if (src.contains('launchUrl') || src.contains('launch(')) parts.add('開啟外部連結');
   if (src.contains('Share.') || src.contains('SharePlus')) parts.add('開啟分享面板');
   if (src.contains('Clipboard.setData')) parts.add('複製到剪貼簿');
   if (src.contains('unfocus')) parts.add('收起鍵盤');
-  if (RegExp(r'\b_?(fetch|load|refresh|reload|search|query|get)\w*\(', caseSensitive: false).hasMatch(src)) {
+  if (RegExp(
+    r'\b_?(fetch|load|refresh|reload|search|query|get)\w*\(',
+    caseSensitive: false,
+  ).hasMatch(src)) {
     parts.add('載入／查詢資料');
   }
-  if (RegExp(r'prefs|SharedPreferences|setString|setBool|setInt').hasMatch(src)) {
+  if (RegExp(
+    r'prefs|SharedPreferences|setString|setBool|setInt',
+  ).hasMatch(src)) {
     parts.add('寫入偏好設定');
   }
 
@@ -688,15 +811,30 @@ Behavior describeCallback(Expression cb, ClassDeclaration? cls, CompilationUnit 
   final dedup = parts.toSet().toList();
   if (dedup.isEmpty) {
     final call = RegExp(r'(_?[a-z]\w*)\s*\(').firstMatch(body);
-    if (call != null && !const {'if', 'for', 'while', 'switch', 'return', 'print', 'debugPrint'}.contains(call.group(1))) {
-      return Behavior('執行 `${call.group(1)}()`（實際效果待人工確認）', risks, const [], true);
+    if (call != null &&
+        !const {
+          'if',
+          'for',
+          'while',
+          'switch',
+          'return',
+          'print',
+          'debugPrint',
+        }.contains(call.group(1))) {
+      return Behavior(
+        '執行 `${call.group(1)}()`（實際效果待人工確認）',
+        risks,
+        const [],
+        true,
+      );
     }
     final short = body.replaceAll(RegExp(r'\s+'), ' ');
     return Behavior(
-        '待人工確認：${short.length > 80 ? '${short.substring(0, 80)}…' : short}',
-        risks,
-        const [],
-        true);
+      '待人工確認：${short.length > 80 ? '${short.substring(0, 80)}…' : short}',
+      risks,
+      const [],
+      true,
+    );
   }
   return Behavior(dedup.join('；'), risks, nav.toList(), false);
 }
@@ -707,6 +845,7 @@ List<String> _resolveRoute(String key) {
     if (c != null) return "'$c'";
     return x.replaceAll('"', "'");
   }
+
   final k = norm0(key);
   for (final MapEntry(key: rk, value: pages) in routeTargets.entries) {
     if (norm0(rk) == k) return pages.toList();
@@ -725,7 +864,8 @@ List<String> _resolveRoute(String key) {
 String? _findMethod(ClassDeclaration? cls, CompilationUnit unit, String name) {
   if (cls != null) {
     for (final m in cls.members) {
-      if (m is MethodDeclaration && m.name.lexeme == name) return m.body.toSource();
+      if (m is MethodDeclaration && m.name.lexeme == name)
+        return m.body.toSource();
     }
   }
   for (final d in unit.declarations) {
@@ -742,7 +882,8 @@ String widgetNameOf(AstNode ctor, ArgumentList args, String type) {
   String? fromExpr(Expression? e, [int depth = 0]) {
     if (e == null || depth > 4) return null;
     if (e is SimpleStringLiteral) return e.value;
-    if (e is StringInterpolation) return e.toSource().replaceAll(RegExp(r"^['\x22]|['\x22]$"), '');
+    if (e is StringInterpolation)
+      return e.toSource().replaceAll(RegExp(r"^['\x22]|['\x22]$"), '');
     final src = e.toSource();
     final l10n = _resolveL10n(src);
     if (l10n != null) return l10n;
@@ -752,10 +893,18 @@ String widgetNameOf(AstNode ctor, ArgumentList args, String type) {
     if (t != null && inner != null) {
       if (t.$1 == 'Text' || t.$1 == 'SelectableText') {
         final first = inner.arguments.firstOrNull;
-        if (first != null && first is! NamedExpression) return fromExpr(first, depth + 1);
+        if (first != null && first is! NamedExpression)
+          return fromExpr(first, depth + 1);
       }
       if (t.$1 == 'Icon' && icon != null) return 'Icon(${icon.group(1)})';
-      for (final key in ['title', 'label', 'text', 'child', 'icon', 'leading']) {
+      for (final key in [
+        'title',
+        'label',
+        'text',
+        'child',
+        'icon',
+        'leading',
+      ]) {
         final r = fromExpr(namedArg(inner, key), depth + 1);
         if (r != null) return r;
       }
@@ -766,28 +915,51 @@ String widgetNameOf(AstNode ctor, ArgumentList args, String type) {
       }
     }
     if (icon != null) return 'Icon(${icon.group(1)})';
-    if (e is SimpleIdentifier || e is PrefixedIdentifier || e is PropertyAccess) {
+    if (e is SimpleIdentifier ||
+        e is PrefixedIdentifier ||
+        e is PropertyAccess) {
       return '{${src.length > 40 ? src.substring(0, 40) : src}}';
     }
     return null;
   }
 
-  for (final key in ['key', 'tooltip', 'semanticLabel', 'semanticsLabel', 'heroTag']) {
+  for (final key in [
+    'key',
+    'tooltip',
+    'semanticLabel',
+    'semanticsLabel',
+    'heroTag',
+  ]) {
     final v = namedArg(args, key);
     if (v != null) {
-      final s = RegExp(r'''['"]([^'"]+)['"]''').firstMatch(v.toSource())?.group(1) ?? _resolveL10n(v.toSource());
+      final s =
+          RegExp(r'''['"]([^'"]+)['"]''').firstMatch(v.toSource())?.group(1) ??
+          _resolveL10n(v.toSource());
       if (s != null) return key == 'key' ? 'Key($s)' : s;
     }
   }
   for (final key in [
-    'title', 'label', 'text', 'child', 'icon', 'labelText', 'hintText', 'decoration', 'hint',
-    'subtitle', 'leading', 'selectedIcon', 'content',
+    'title',
+    'label',
+    'text',
+    'child',
+    'icon',
+    'labelText',
+    'hintText',
+    'decoration',
+    'hint',
+    'subtitle',
+    'leading',
+    'selectedIcon',
+    'content',
   ]) {
     final r = fromExpr(namedArg(args, key));
     if (r != null) return r;
   }
   // decoration: InputDecoration(hintText: ...)
-  final positional = args.arguments.where((a) => a is! NamedExpression).firstOrNull;
+  final positional = args.arguments
+      .where((a) => a is! NamedExpression)
+      .firstOrNull;
   final r = fromExpr(positional);
   if (r != null) return r;
   return '(未命名 $type)';
@@ -864,10 +1036,12 @@ class _InventoryVisitor extends _ScopeTracker {
       _handlePopupCall(node);
       // 自訂 builder 函式（`_buildCard(onTap: ...)`、`appBarActionButton(...)`）
       // 本身不是 widget 建構子，但呼叫端傳入的回呼才是真正的使用者行為。
-      if (node.argumentList.arguments.any((a) =>
-          a is NamedExpression &&
-          kCallbackInteraction.containsKey(a.name.label.name) &&
-          a.expression is! NullLiteral)) {
+      if (node.argumentList.arguments.any(
+        (a) =>
+            a is NamedExpression &&
+            kCallbackInteraction.containsKey(a.name.label.name) &&
+            a.expression is! NullLiteral,
+      )) {
         _handle(node, builder: true);
       }
     }
@@ -876,7 +1050,10 @@ class _InventoryVisitor extends _ScopeTracker {
 
   void _handle(AstNode node, {bool builder = false}) {
     final t = builder
-        ? ('ƒ${(node as MethodInvocation).methodName.name}', node.methodName.token)
+        ? (
+            'ƒ${(node as MethodInvocation).methodName.name}',
+            node.methodName.token,
+          )
         : ctorTypeOf(node)!;
     final type = t.$1;
     final args = argsOf(node)!;
@@ -894,42 +1071,15 @@ class _InventoryVisitor extends _ScopeTracker {
       final interaction = _mapElements.contains(type)
           ? '點擊地圖 $type'
           : _interactionFor(cbName, type);
-      final b = describeCallback(a.expression, currentClass, unit,
-          callbackName: cbName, widgetType: type);
-      entries.add(Entry(
-        feature: featureOf(rel),
-        file: rel,
-        line: line,
-        column: col,
-        page: page,
-        enclosingClass: enclosingClass,
+      final b = describeCallback(
+        a.expression,
+        currentClass,
+        unit,
+        callbackName: cbName,
         widgetType: type,
-        widgetName: name,
-        interaction: interaction,
-        callback: cbName,
-        expected: b.text,
-        kind: builder
-            ? 'builder'
-            : (_mapElements.contains(type) ? 'map' : 'callback'),
-        cases: kInteractionCases[interaction] ??
-            kInteractionCases[_baseInteraction(interaction)] ??
-            const ['執行操作', '驗證結果', '無崩潰'],
-        risks: b.risks,
-        navTargets: b.navTargets,
-        needsReview: b.needsReview,
-        method: currentMethod,
-        callbackLine: lineInfo.getLocation(a.offset).lineNumber,
-      ));
-    }
-    if (hadCallback) callbackSites.add('$rel:$line:$col');
-
-    final inherent = kInherentInteraction[type];
-    if (inherent != null) {
-      // 已由 onChanged 記錄為「輸入」的輸入框仍需獨立的輸入測試案例集。
-      final already = entries.any((e) =>
-          e.file == rel && e.line == line && e.column == col && e.interaction == inherent);
-      if (!already && !_skipInherent(type, args)) {
-        entries.add(Entry(
+      );
+      entries.add(
+        Entry(
           feature: featureOf(rel),
           file: rel,
           line: line,
@@ -938,16 +1088,58 @@ class _InventoryVisitor extends _ScopeTracker {
           enclosingClass: enclosingClass,
           widgetType: type,
           widgetName: name,
-          interaction: inherent,
-          callback: '(內建)',
-          expected: _inherentExpected(type),
-          kind: 'inherent',
-          cases: kInteractionCases[inherent] ?? const ['執行操作', '無崩潰'],
-          risks: type == 'MobileScanner' ? {'camera'} : {},
-          navTargets: const [],
-          needsReview: false,
+          interaction: interaction,
+          callback: cbName,
+          expected: b.text,
+          kind: builder
+              ? 'builder'
+              : (_mapElements.contains(type) ? 'map' : 'callback'),
+          cases:
+              kInteractionCases[interaction] ??
+              kInteractionCases[_baseInteraction(interaction)] ??
+              const ['執行操作', '驗證結果', '無崩潰'],
+          risks: b.risks,
+          navTargets: b.navTargets,
+          needsReview: b.needsReview,
           method: currentMethod,
-        ));
+          callbackLine: lineInfo.getLocation(a.offset).lineNumber,
+        ),
+      );
+    }
+    if (hadCallback) callbackSites.add('$rel:$line:$col');
+
+    final inherent = kInherentInteraction[type];
+    if (inherent != null) {
+      // 已由 onChanged 記錄為「輸入」的輸入框仍需獨立的輸入測試案例集。
+      final already = entries.any(
+        (e) =>
+            e.file == rel &&
+            e.line == line &&
+            e.column == col &&
+            e.interaction == inherent,
+      );
+      if (!already && !_skipInherent(type, args)) {
+        entries.add(
+          Entry(
+            feature: featureOf(rel),
+            file: rel,
+            line: line,
+            column: col,
+            page: page,
+            enclosingClass: enclosingClass,
+            widgetType: type,
+            widgetName: name,
+            interaction: inherent,
+            callback: '(內建)',
+            expected: _inherentExpected(type),
+            kind: 'inherent',
+            cases: kInteractionCases[inherent] ?? const ['執行操作', '無崩潰'],
+            risks: type == 'MobileScanner' ? {'camera'} : {},
+            navTargets: const [],
+            needsReview: false,
+            method: currentMethod,
+          ),
+        );
         callbackSites.add('$rel:$line:$col');
       }
     }
@@ -956,7 +1148,9 @@ class _InventoryVisitor extends _ScopeTracker {
   bool _skipInherent(String type, ArgumentList args) {
     // 明確停用捲動的容器不列入。
     final physics = namedArg(args, 'physics')?.toSource() ?? '';
-    if ((type == 'ListView' || type == 'GridView' || type == 'SingleChildScrollView') &&
+    if ((type == 'ListView' ||
+            type == 'GridView' ||
+            type == 'SingleChildScrollView') &&
         physics.contains('NeverScrollableScrollPhysics')) {
       return true;
     }
@@ -970,32 +1164,41 @@ class _InventoryVisitor extends _ScopeTracker {
   void _handlePopupCall(MethodInvocation node) {
     final name = node.methodName.name;
     String? kind = kPopupCalls[name];
-    if (node.target?.toSource() == 'QuickAlert' && name == 'show') kind = 'Dialog';
+    if (node.target?.toSource() == 'QuickAlert' && name == 'show')
+      kind = 'Dialog';
     if (kind == null) return;
     final (line, col) = loc(node.methodName.token);
     final title = _popupTitle(node);
-    final b = describeCallback(node, currentClass, unit, callbackName: name, widgetType: kind);
-    entries.add(Entry(
-      feature: featureOf(rel),
-      file: rel,
-      line: line,
-      column: col,
-      page: page,
-      enclosingClass: enclosingClass,
+    final b = describeCallback(
+      node,
+      currentClass,
+      unit,
+      callbackName: name,
       widgetType: kind,
-      widgetName: title ?? '(${node.target?.toSource() ?? ''}$name)',
-      interaction: kind == 'SnackBar' || kind == 'Toast' ? '顯示提示' : '彈出視窗',
-      callback: name,
-      expected: kind == 'SnackBar' || kind == 'Toast'
-          ? '顯示 $kind 提示訊息${title != null ? '「$title」' : ''}'
-          : '開啟 $kind${title != null ? '「$title」' : ''}；${b.needsReview ? '內容按鈕見同頁各項目' : b.text}',
-      kind: 'popup',
-      cases: kPopupCases[kind] ?? const ['開啟', '關閉'],
-      risks: b.risks,
-      navTargets: b.navTargets,
-      needsReview: false,
-      method: currentMethod,
-    ));
+    );
+    entries.add(
+      Entry(
+        feature: featureOf(rel),
+        file: rel,
+        line: line,
+        column: col,
+        page: page,
+        enclosingClass: enclosingClass,
+        widgetType: kind,
+        widgetName: title ?? '(${node.target?.toSource() ?? ''}$name)',
+        interaction: kind == 'SnackBar' || kind == 'Toast' ? '顯示提示' : '彈出視窗',
+        callback: name,
+        expected: kind == 'SnackBar' || kind == 'Toast'
+            ? '顯示 $kind 提示訊息${title != null ? '「$title」' : ''}'
+            : '開啟 $kind${title != null ? '「$title」' : ''}；${b.needsReview ? '內容按鈕見同頁各項目' : b.text}',
+        kind: 'popup',
+        cases: kPopupCases[kind] ?? const ['開啟', '關閉'],
+        risks: b.risks,
+        navTargets: b.navTargets,
+        needsReview: false,
+        method: currentMethod,
+      ),
+    );
   }
 
   String? _popupTitle(MethodInvocation node) {
@@ -1013,7 +1216,9 @@ class _FirstTitleFinder extends RecursiveAstVisitor<void> {
     final n = node.name.label.name;
     if (n == 'title' || n == 'content' || n == 'text') {
       final src = node.expression.toSource();
-      final s = RegExp(r'''['"]([^'"$]{1,40})['"]''').firstMatch(src)?.group(1) ?? _resolveL10n(src);
+      final s =
+          RegExp(r'''['"]([^'"$]{1,40})['"]''').firstMatch(src)?.group(1) ??
+          _resolveL10n(src);
       if (s != null) {
         onFound(s);
         return;
@@ -1023,67 +1228,119 @@ class _FirstTitleFinder extends RecursiveAstVisitor<void> {
   }
 }
 
-const _mapElements = {'Marker', 'Polyline', 'Circle', 'Polygon', 'InfoWindow', 'GroundOverlay'};
+const _mapElements = {
+  'Marker',
+  'Polyline',
+  'Circle',
+  'Polygon',
+  'InfoWindow',
+  'GroundOverlay',
+};
 
 const _nonWidgetTypes = {
-  'Timer', 'Future', 'Stream',
-  'StreamController', 'TextEditingController', 'ScrollController', 'PageController',
-  'AnimationController', 'TabController', 'FocusNode', 'ValueNotifier', 'Completer',
-  'MaterialPageRoute', 'PageRouteBuilder', 'DialogRoute',
+  'Timer',
+  'Future',
+  'Stream',
+  'StreamController',
+  'TextEditingController',
+  'ScrollController',
+  'PageController',
+  'AnimationController',
+  'TabController',
+  'FocusNode',
+  'ValueNotifier',
+  'Completer',
+  'MaterialPageRoute',
+  'PageRouteBuilder',
+  'DialogRoute',
 };
 
 String _interactionFor(String cb, String type) {
   if (cb == 'onChanged') {
-    if (const {'TextField', 'TextFormField', 'CupertinoTextField', 'SearchBar'}.contains(type) ||
-        type.contains('Search') || type.contains('Input') || type.contains('TextField')) {
+    if (const {
+          'TextField',
+          'TextFormField',
+          'CupertinoTextField',
+          'SearchBar',
+        }.contains(type) ||
+        type.contains('Search') ||
+        type.contains('Input') ||
+        type.contains('TextField')) {
       return '輸入';
     }
-    if (const {'Switch', 'SwitchListTile', 'Checkbox', 'CheckboxListTile', 'Radio', 'RadioListTile',
-            'CupertinoSwitch', 'RadioGroup'}
-        .contains(type)) {
+    if (const {
+      'Switch',
+      'SwitchListTile',
+      'Checkbox',
+      'CheckboxListTile',
+      'Radio',
+      'RadioListTile',
+      'CupertinoSwitch',
+      'RadioGroup',
+    }.contains(type)) {
       return '切換';
     }
     if (type == 'Slider' || type == 'RangeSlider') return '滑桿';
-    if (type.contains('Dropdown') || type.contains('Picker') || type.contains('Segmented')) {
+    if (type.contains('Dropdown') ||
+        type.contains('Picker') ||
+        type.contains('Segmented')) {
       return '選擇';
     }
   }
   if (cb == 'onSelected' && (type.contains('Chip'))) return '切換';
-  if ((cb == 'onChangeEnd' || cb == 'onChangeStart') && type.contains('Slider')) return '滑桿';
+  if ((cb == 'onChangeEnd' || cb == 'onChangeStart') && type.contains('Slider'))
+    return '滑桿';
   return kCallbackInteraction[cb]!;
 }
 
 String _baseInteraction(String i) => i.startsWith('返回') ? '返回' : i;
 
 String _inherentExpected(String type) => switch (type) {
-      'TextField' || 'TextFormField' || 'CupertinoTextField' || 'SearchBar' || 'SearchAnchor' || 'Autocomplete' =>
-        '可輸入文字並顯示；各類輸入不崩潰',
-      'ListView' || 'GridView' || 'SingleChildScrollView' || 'CustomScrollView' || 'NestedScrollView' ||
-      'ScrollablePositionedList' || 'Scrollbar' =>
-        '可上下（或左右）捲動，捲動中不崩潰',
-      'PageView' || 'TabBarView' || 'CarouselView' => '左右滑動切換頁面',
-      'TabBar' => '點擊分頁切換內容',
-      'ExpansionTile' || 'ExpansionPanelList' => '點擊展開／收合內容',
-      'PopupMenuButton' || 'DropdownButton' || 'DropdownButtonFormField' || 'DropdownMenu' =>
-        '點擊開啟選單並可選擇項目',
-      'Tooltip' => '長按顯示提示文字',
-      'InteractiveViewer' => '雙指縮放與拖曳',
-      'GoogleMap' => '地圖可縮放、拖曳，Marker 可點擊',
-      'DraggableScrollableSheet' => '上下拖曳展開／收合面板',
-      'Dismissible' => '左右滑動移除項目',
-      'BackButton' || 'CloseButton' => '返回上一頁',
-      'AppBar' || 'SliverAppBar' => '可返回時顯示返回鍵並返回上一頁',
-      'RefreshIndicator' => '下拉觸發重新整理',
-      'ReorderableListView' => '長按拖曳排序',
-      'Draggable' || 'LongPressDraggable' => '可拖曳',
-      'DragTarget' => '接受拖放',
-      'MobileScanner' => '開啟相機掃描條碼（需實機）',
-      _ => '可互動',
-    };
+  'TextField' ||
+  'TextFormField' ||
+  'CupertinoTextField' ||
+  'SearchBar' ||
+  'SearchAnchor' ||
+  'Autocomplete' => '可輸入文字並顯示；各類輸入不崩潰',
+  'ListView' ||
+  'GridView' ||
+  'SingleChildScrollView' ||
+  'CustomScrollView' ||
+  'NestedScrollView' ||
+  'ScrollablePositionedList' ||
+  'Scrollbar' => '可上下（或左右）捲動，捲動中不崩潰',
+  'PageView' || 'TabBarView' || 'CarouselView' => '左右滑動切換頁面',
+  'TabBar' => '點擊分頁切換內容',
+  'ExpansionTile' || 'ExpansionPanelList' => '點擊展開／收合內容',
+  'PopupMenuButton' ||
+  'DropdownButton' ||
+  'DropdownButtonFormField' ||
+  'DropdownMenu' => '點擊開啟選單並可選擇項目',
+  'Tooltip' => '長按顯示提示文字',
+  'InteractiveViewer' => '雙指縮放與拖曳',
+  'AppMapView' => '地圖可縮放、拖曳，Marker 可點擊',
+  'DraggableScrollableSheet' => '上下拖曳展開／收合面板',
+  'Dismissible' => '左右滑動移除項目',
+  'BackButton' || 'CloseButton' => '返回上一頁',
+  'AppBar' || 'SliverAppBar' => '可返回時顯示返回鍵並返回上一頁',
+  'RefreshIndicator' => '下拉觸發重新整理',
+  'ReorderableListView' => '長按拖曳排序',
+  'Draggable' || 'LongPressDraggable' => '可拖曳',
+  'DragTarget' => '接受拖放',
+  'MobileScanner' => '開啟相機掃描條碼（需實機）',
+  _ => '可互動',
+};
 
 /// 專案自訂互動元件的使用位置（實例）。
 class _UsageVisitor extends _ScopeTracker {
-  _UsageVisitor(super.rel, super.unit, super.lineInfo, super.src, this.interactive, this.callbackSites);
+  _UsageVisitor(
+    super.rel,
+    super.unit,
+    super.lineInfo,
+    super.src,
+    this.interactive,
+    this.callbackSites,
+  );
   final Set<String> interactive;
   final Set<String> callbackSites;
   final List<Entry> entries = [];
@@ -1108,35 +1365,38 @@ class _UsageVisitor extends _ScopeTracker {
     if (stateToWidget.containsKey(type)) return;
     // 只記錄在 widget 類別的 build 情境中建立的實例；
     // 頁面本身（Scaffold 類別）在路由表中的建立屬於導航，不在此列。
-    if (pageClasses.contains(type) && (enclosingClass == '(top-level)' || _inRoutesMap(node))) {
+    if (pageClasses.contains(type) &&
+        (enclosingClass == '(top-level)' || _inRoutesMap(node))) {
       return;
     }
     final (line, col) = loc(t.$2);
     if (callbackSites.contains('$rel:$line:$col')) return;
     final args = argsOf(node)!;
     final isPage = pageClasses.contains(type);
-    entries.add(Entry(
-      feature: featureOf(rel),
-      file: rel,
-      line: line,
-      column: col,
-      page: page,
-      enclosingClass: enclosingClass,
-      widgetType: type,
-      widgetName: widgetNameOf(node, args, type),
-      interaction: isPage ? '頁面內嵌（實例）' : '共用元件實例',
-      callback: '(實例)',
-      expected: isPage
-          ? '於 $page 內嵌 $type，其互動元件在此情境下皆可操作'
-          : '在 $page 中使用 $type；其內部互動元件（見 ${classFile[type]}）在此頁面情境可正常運作',
-      kind: 'usage',
-      cases: const ['存在', '可見', '內部互動元件逐一操作', '無崩潰'],
-      risks: {},
-      navTargets: const [],
-      needsReview: false,
-      usageOf: type,
-      method: currentMethod,
-    ));
+    entries.add(
+      Entry(
+        feature: featureOf(rel),
+        file: rel,
+        line: line,
+        column: col,
+        page: page,
+        enclosingClass: enclosingClass,
+        widgetType: type,
+        widgetName: widgetNameOf(node, args, type),
+        interaction: isPage ? '頁面內嵌（實例）' : '共用元件實例',
+        callback: '(實例)',
+        expected: isPage
+            ? '於 $page 內嵌 $type，其互動元件在此情境下皆可操作'
+            : '在 $page 中使用 $type；其內部互動元件（見 ${classFile[type]}）在此頁面情境可正常運作',
+        kind: 'usage',
+        cases: const ['存在', '可見', '內部互動元件逐一操作', '無崩潰'],
+        risks: {},
+        navTargets: const [],
+        needsReview: false,
+        usageOf: type,
+        method: currentMethod,
+      ),
+    );
   }
 
   bool _inRoutesMap(AstNode node) {
@@ -1166,7 +1426,10 @@ void _assignIds(List<Entry> entries) {
   for (final e in entries) {
     final stem = p.basenameWithoutExtension(e.file);
     final feature = e.feature.replaceAll('shared:', '');
-    final cb = e.callback.replaceAll(RegExp(r'[()\s]'), '').replaceAll('內建', 'inherent').replaceAll('實例', 'usage');
+    final cb = e.callback
+        .replaceAll(RegExp(r'[()\s]'), '')
+        .replaceAll('內建', 'inherent')
+        .replaceAll('實例', 'usage');
     var id = '$feature.$stem.L${e.line}C${e.column}.${e.widgetType}.$cb';
     final n = seen.update(id, (v) => v + 1, ifAbsent: () => 0);
     if (n > 0) id = '$id.$n';
@@ -1177,7 +1440,8 @@ void _assignIds(List<Entry> entries) {
 String _mdCell(String s) => s.replaceAll('|', '\\|').replaceAll('\n', ' ');
 
 void _writeOutputs(List<Entry> entries, int fileCount) {
-  final reportsDir = Directory(p.join(projectRoot, 'test', 'reports'))..createSync(recursive: true);
+  final reportsDir = Directory(p.join(projectRoot, 'test', 'reports'))
+    ..createSync(recursive: true);
   final now = DateTime.now().toIso8601String();
 
   final byKind = <String, int>{};
@@ -1203,15 +1467,20 @@ void _writeOutputs(List<Entry> entries, int fileCount) {
     'routes': {for (final e in routeTargets.entries) e.key: e.value.toList()},
     'entries': [for (final e in entries) e.toJson()],
   };
-  File(p.join(reportsDir.path, 'interactive_inventory.json'))
-      .writeAsStringSync(const JsonEncoder.withIndent('  ').convert(json));
+  File(
+    p.join(reportsDir.path, 'interactive_inventory.json'),
+  ).writeAsStringSync(const JsonEncoder.withIndent('  ').convert(json));
 
   // Markdown
   final md = StringBuffer()
     ..writeln('# 台灣通互動元件盤點報告')
     ..writeln()
-    ..writeln('> 由 `dart run tool/interactive_scanner/bin/scan.dart` 自動產生（$now）。')
-    ..writeln('> 測試狀態由 `dart run tool/interactive_scanner/bin/merge_results.dart` 依自動化測試結果回填。')
+    ..writeln(
+      '> 由 `dart run tool/interactive_scanner/bin/scan.dart` 自動產生（$now）。',
+    )
+    ..writeln(
+      '> 測試狀態由 `dart run tool/interactive_scanner/bin/merge_results.dart` 依自動化測試結果回填。',
+    )
     ..writeln()
     ..writeln('## 摘要')
     ..writeln()
@@ -1229,7 +1498,9 @@ void _writeOutputs(List<Entry> entries, int fileCount) {
     ..writeln()
     ..writeln('| 操作 | 數量 |')
     ..writeln('|---|---|');
-  for (final e in (byInteraction.entries.toList()..sort((a, b) => b.value.compareTo(a.value)))) {
+  for (final e
+      in (byInteraction.entries.toList()
+        ..sort((a, b) => b.value.compareTo(a.value)))) {
     md.writeln('| ${e.key} | ${e.value} |');
   }
   md
@@ -1242,14 +1513,18 @@ void _writeOutputs(List<Entry> entries, int fileCount) {
     md
       ..writeln('### $f（${list.length}）')
       ..writeln()
-      ..writeln('| Widget ID | Feature | Page | Widget Type | Widget Name | Interaction | Callback | Expected Behavior | Test Status |')
+      ..writeln(
+        '| Widget ID | Feature | Page | Widget Type | Widget Name | Interaction | Callback | Expected Behavior | Test Status |',
+      )
       ..writeln('|---|---|---|---|---|---|---|---|---|');
     for (final e in list) {
       final flag = e.needsReview ? ' ⚠️' : '';
       final risk = e.risks.isEmpty ? '' : ' `${e.risks.join(',')}`';
-      md.writeln('| `${e.id}` | ${e.feature} | ${_mdCell(e.page)} | ${e.widgetType} | '
-          '${_mdCell(e.widgetName)} | ${e.interaction} | `${e.callback}` | '
-          '${_mdCell(e.expected)}$risk$flag | 未測試 |');
+      md.writeln(
+        '| `${e.id}` | ${e.feature} | ${_mdCell(e.page)} | ${e.widgetType} | '
+        '${_mdCell(e.widgetName)} | ${e.interaction} | `${e.callback}` | '
+        '${_mdCell(e.expected)}$risk$flag | 未測試 |',
+      );
     }
     md.writeln();
   }
@@ -1257,32 +1532,49 @@ void _writeOutputs(List<Entry> entries, int fileCount) {
     ..writeln('## 圖例')
     ..writeln()
     ..writeln('- ⚠️：無法從原始碼確認行為，需人工確認。')
-    ..writeln('- `destructive`／`external`／`exit`／`permission`／`camera`：風險標記；'
-        '爬蟲把這類操作排在同頁最後，外部動作（網址、分享、相機）以 mock 攔截。')
-    ..writeln('- 「共用元件實例」：專案自訂元件在某頁面中的使用位置；'
-        '其內部互動元件被操作時，所有外層實例會一併記為已測試。');
-  File(p.join(reportsDir.path, 'interactive_inventory.md')).writeAsStringSync(md.toString());
+    ..writeln(
+      '- `destructive`／`external`／`exit`／`permission`／`camera`：風險標記；'
+      '爬蟲把這類操作排在同頁最後，外部動作（網址、分享、相機）以 mock 攔截。',
+    )
+    ..writeln(
+      '- 「共用元件實例」：專案自訂元件在某頁面中的使用位置；'
+      '其內部互動元件被操作時，所有外層實例會一併記為已測試。',
+    );
+  File(
+    p.join(reportsDir.path, 'interactive_inventory.md'),
+  ).writeAsStringSync(md.toString());
 
   // 執行期索引
-  final genDir = Directory(p.join(projectRoot, 'test', 'interaction', 'generated'))..createSync(recursive: true);
+  final genDir = Directory(
+    p.join(projectRoot, 'test', 'interaction', 'generated'),
+  )..createSync(recursive: true);
   final g = StringBuffer()
-    ..writeln('// GENERATED by tool/interactive_scanner/bin/scan.dart — 請勿手動修改。')
+    ..writeln(
+      '// GENERATED by tool/interactive_scanner/bin/scan.dart — 請勿手動修改。',
+    )
     ..writeln('// ignore_for_file: lines_longer_than_80_chars')
     ..writeln()
     ..writeln("import '../support/inventory_ref.dart';")
     ..writeln()
     ..writeln('const List<InventoryRef> kInventory = <InventoryRef>[');
-  String q(String s) => "'${s.replaceAll(r'\', r'\\').replaceAll("'", r"\'").replaceAll(r'$', r'\$').replaceAll('\n', ' ')}'";
+  String q(String s) =>
+      "'${s.replaceAll(r'\', r'\\').replaceAll("'", r"\'").replaceAll(r'$', r'\$').replaceAll('\n', ' ')}'";
   for (final e in entries) {
-    g.writeln('  InventoryRef(${q(e.id)}, ${q(e.file)}, ${e.line}, ${e.column}, '
-        '${q(e.widgetType)}, ${q(e.callback)}, ${q(e.kind)}, ${q(e.interaction)}, '
-        '${q(e.page)}, ${e.risks.isEmpty ? 'false' : 'true'}, ${q(e.method)}, '
-        '<String>[${e.navTargets.map(q).join(', ')}], ${q(e.usageOf ?? '')}),');
+    g.writeln(
+      '  InventoryRef(${q(e.id)}, ${q(e.file)}, ${e.line}, ${e.column}, '
+      '${q(e.widgetType)}, ${q(e.callback)}, ${q(e.kind)}, ${q(e.interaction)}, '
+      '${q(e.page)}, ${e.risks.isEmpty ? 'false' : 'true'}, ${q(e.method)}, '
+      '<String>[${e.navTargets.map(q).join(', ')}], ${q(e.usageOf ?? '')}),',
+    );
   }
   g.writeln('];');
-  File(p.join(genDir.path, 'inventory_index.g.dart')).writeAsStringSync(g.toString());
+  File(
+    p.join(genDir.path, 'inventory_index.g.dart'),
+  ).writeAsStringSync(g.toString());
 
-  stdout.writeln('掃描 $fileCount 個檔案，產生 ${entries.length} 筆互動元件項目'
-      '（callback ${byKind['callback'] ?? 0}、inherent ${byKind['inherent'] ?? 0}、'
-      'popup ${byKind['popup'] ?? 0}、usage ${byKind['usage'] ?? 0}、builder ${byKind['builder'] ?? 0}、map ${byKind['map'] ?? 0}；待人工確認 $review）。');
+  stdout.writeln(
+    '掃描 $fileCount 個檔案，產生 ${entries.length} 筆互動元件項目'
+    '（callback ${byKind['callback'] ?? 0}、inherent ${byKind['inherent'] ?? 0}、'
+    'popup ${byKind['popup'] ?? 0}、usage ${byKind['usage'] ?? 0}、builder ${byKind['builder'] ?? 0}、map ${byKind['map'] ?? 0}；待人工確認 $review）。',
+  );
 }

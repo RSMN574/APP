@@ -8,7 +8,7 @@ class BusSearchService {
   const BusSearchService._();
 
   /// 公車模組支援的城市 id 白名單（用於表名防護）。
-  static const Set<String> allowedCityIds = BusRouteService.allowedCityIds;
+  static Set<String> get allowedCityIds => BusRouteService.allowedCityIds;
 
   /// 合併本地（SQLite）與記憶體路線，去重並讓精確符合優先。
   static List<BusRoute> mergeRoutes({

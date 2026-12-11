@@ -1,8 +1,15 @@
+import 'dart:async';
+
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import 'package:com.rsmn574.app/models/bike.dart';
 import 'package:flutter/material.dart';
 import 'package:com.rsmn574.app/const/app_colors.dart';
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
 import 'package:com.rsmn574.app/const/transit_brand_colors.dart';
+import 'package:com.rsmn574.app/core/city/city_provider.dart';
+import 'package:com.rsmn574.app/features/youbike/data/pages/cycling_routes_page.dart';
+import 'package:provider/provider.dart';
+import 'package:com.rsmn574.app/design_system/foundations/app_design_tokens.dart';
 
 class BikeDefaultContent extends StatefulWidget {
   const BikeDefaultContent({
@@ -29,8 +36,26 @@ class _BikeState extends State<BikeDefaultContent> {
     });
   }
 
+  Timer? _analyticsDebounce;
+
+  /// 停止輸入 1.5 秒後記錄一次搜尋（只送結果區間與城市代碼，不送搜尋文字）。
+  void _scheduleSearchAnalytics(String text) {
+    _analyticsDebounce?.cancel();
+    if (text.trim().isEmpty) return;
+    _analyticsDebounce = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      final count = fuzzySearchStations(_searchController.text).length;
+      final city = context.read<CityProvider>().currentCity.cityCode;
+      final analytics = AnalyticsService.instance;
+      unawaited(analytics.logYouBikeSearch(city: city, resultCount: count));
+      unawaited(analytics.logSearch(
+          searchType: 'youbike_station', resultCount: count, city: city));
+    });
+  }
+
   @override
   void dispose() {
+    _analyticsDebounce?.cancel();
     _searchController.dispose();
     super.dispose();
   }
@@ -98,6 +123,21 @@ class _BikeState extends State<BikeDefaultContent> {
                     color: Theme.of(context).colorScheme.primary,
                   ),
                   textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                ActionChip(
+                  avatar: const Icon(
+                    Icons.directions_bike_rounded,
+                    size: AppSizes.iconSm,
+                  ),
+                  label: Text(context.l10n.cyclingEntry),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => CyclingRoutesPage(
+                        tdxCity: context.read<CityProvider>().tdxCode,
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -241,6 +281,7 @@ class _BikeState extends State<BikeDefaultContent> {
                     controller: _searchController,
                     onChanged: (searchText) {
                       setState(() {});
+                      _scheduleSearchAnalytics(searchText);
                     },
                     decoration: InputDecoration(
                       hintText: AppLocalizations.of(context)!.text_143,
@@ -298,10 +339,20 @@ class _BikeState extends State<BikeDefaultContent> {
             ),
           ),
           Expanded(
-            child: _searchController.text.isEmpty
-                ? _buildDefaultContent(Icons.location_off_outlined,
-                    context.l10n.youbikePickStation)
-                : _buildSearchResults(),
+            child: widget.stations.isEmpty
+                // 載入中與失敗由首頁處理；到這裡的空清單就是此縣市沒有站點（AUD-05）。
+                ? _buildDefaultContent(
+                    Icons.pedal_bike_outlined,
+                    context.l10n.youbikeNoStationsInCity(
+                      context.read<CityProvider>().currentCity.displayName(
+                            Localizations.localeOf(context).languageCode,
+                          ),
+                    ),
+                  )
+                : _searchController.text.isEmpty
+                    ? _buildDefaultContent(Icons.location_off_outlined,
+                        context.l10n.youbikePickStation)
+                    : _buildSearchResults(),
           ),
         ],
       ),
@@ -313,34 +364,42 @@ class _BikeState extends State<BikeDefaultContent> {
         fuzzySearchStations(_searchController.text);
 
     if (results.isEmpty) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 64,
-              height: 64,
-              decoration: BoxDecoration(
-                color: context.appColors.mutedBackground,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.search_off_rounded,
-                size: 32,
-                color: Theme.of(context).colorScheme.primary,
+      // 鍵盤彈出時面板只剩幾十像素：可捲動，避免溢位（AUD-06）。
+      return LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 64,
+                    height: 64,
+                    decoration: BoxDecoration(
+                      color: context.appColors.mutedBackground,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.search_off_rounded,
+                      size: 32,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    context.l10n.youbikeNoMatch(_searchController.text),
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: context.appColors.textSecondary,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 16),
-            Text(
-              context.l10n.youbikeNoMatch(_searchController.text),
-              style: TextStyle(
-                fontSize: 15,
-                color: context.appColors.textSecondary,
-                fontWeight: FontWeight.w500,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
+          ),
         ),
       );
     }

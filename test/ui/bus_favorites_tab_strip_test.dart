@@ -1,24 +1,27 @@
-import 'package:com.rsmn574.app/features/bus/data/widgets/bus_favorites_tab_strip.dart';
+import 'package:com.rsmn574.app/design_system/components/app_segmented_control.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/test_app.dart';
 
 void main() {
-  // 與公車頁相同結構：Column 內放切換列 + Expanded 內容。
+  // 公車頁收藏分類列（第三十二批起改用設計系統 AppSegmentedControl，
+  // 取代 BusFavoritesTabStrip）。與公車頁相同結構：Column 內放切換列 + Expanded 內容。
   // 回歸：stretch 未限制高度時會丟出版面例外、整個收藏區空白（實機發現）。
   Widget page(Locale locale, List<String> labels) => Scaffold(
         body: Column(
           children: [
-            BusFavoritesTabStrip(
-              labels: labels,
-              icons: const [
-                Icons.favorite,
-                Icons.favorite,
-                Icons.airport_shuttle,
+            AppSegmentedControl<int>(
+              segments: [
+                for (final (i, icon) in const [
+                  Icons.favorite,
+                  Icons.favorite,
+                  Icons.airport_shuttle,
+                ].indexed)
+                  AppSegment(value: i, label: labels[i], icon: icon),
               ],
-              selectedIndex: 0,
-              onSelected: (_) {},
+              selected: 0,
+              onChanged: (_) {},
             ),
             const Expanded(child: Placeholder()),
           ],

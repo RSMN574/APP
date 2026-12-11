@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 桌面小工具配色（淺色）；對應 Flutter 設計系統 brandBlue 與 surface。 -->
+<resources>
+    <color name="widget_surface">#F2FFFFFF</color>
+    <color name="widget_text">#FF1A1C1E</color>
+    <color name="widget_text_secondary">#FF5B6169</color>
+    <color name="widget_accent">#FF1677FF</color>
+</resources>

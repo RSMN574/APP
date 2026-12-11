@@ -3490,7 +3490,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get transitAlertEmptyTitle => '暫無公告';
 
   @override
-  String get transitAlertEmptyMessage => '目前尚無可顯示的交通公告；公告來源尚未串接';
+  String get transitAlertEmptyMessage => '目前沒有交通公告';
 
   @override
   String get transitAlertPartialSourceError => '部分公告來源暫時無法取得，將保留可用資料';
@@ -4003,27 +4003,28 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get legalPrivacyDataBody =>
-      '台灣通可能處理帳號資訊、裝置與應用程式診斷資訊、定位資料、交通查詢與收藏內容。定位僅在提供附近站點、路線規劃或導航功能時使用；通知僅用於交通提醒與服務通知。';
+      '• 帳號資料（只在你選擇註冊或登入時）：電子郵件、暱稱、大頭照。\n• 你建立的內容：收藏的路線與站牌、通勤行程、航班與臺鐵里程紀錄。未登入時只存在裝置上；登入後同步到雲端。\n• 位置資料：精確與概略位置，詳見「位置資料」。\n• 相機：只在你掃描 QR Code 時開啟，影像在裝置上即時辨識，不會上傳或保存。\n• 相片：只在你更換大頭照時讀取你選取的那一張，上傳後作為大頭照。\n• 診斷與使用資料：當機紀錄、效能數據、功能使用事件（例如開啟的功能、查詢的縣市），以及 Firebase 產生的裝置識別碼。功能使用事件只含功能與縣市代碼，不含搜尋文字、站名、座標或帳號；可在「設定 › 傳送使用統計」關閉，關閉後不再傳送。\n• 推播識別碼：用來傳送交通提醒與服務通知。';
 
   @override
-  String get legalPrivacyUseTitle => '資料用途與第三方服務';
+  String get legalPrivacyUseTitle => '資料用途';
 
   @override
   String get legalPrivacyUseBody =>
-      '資料用於提供交通查詢、同步收藏、推播通知、錯誤診斷與改善服務。部分功能使用 Firebase、Google Maps、交通資料服務及天氣服務；各服務依其隱私政策處理資料。';
+      '我們使用資料來：提供交通查詢與提醒、同步你的收藏與紀錄、修正錯誤與改善效能、了解功能使用情形以改進服務，以及維護服務安全（例如防止濫用）。我們不販售你的個人資料、不投放廣告，也不會把資料用於跨 App 追蹤。';
 
   @override
   String get legalPrivacyRetentionTitle => '保存與刪除';
 
   @override
   String get legalPrivacyRetentionBody =>
-      '本機偏好與快取保存在裝置上。登入者可在個人資料頁申請刪除帳號；刪除後，與帳號相關的資料將依服務保存政策處理。你也可以在系統設定中撤銷定位、相機與通知權限。';
+      '• 裝置上的設定、收藏與快取：在你清除 App 資料或解除安裝時刪除。\n• 雲端資料：在「個人資料」頁刪除帳號時，會一併刪除帳號、個人檔案、大頭照、通勤行程、里程紀錄與足跡等雲端資料。\n• 診斷與分析資料：依 Firebase 的保存設定到期後自動刪除，不包含你的帳號資料。\n• 你可以隨時在系統設定撤銷定位、相機、相片與通知權限，或在 Android 設定中重設或刪除廣告 ID。';
 
   @override
   String get legalPrivacyContactTitle => '聯絡方式';
 
   @override
-  String get legalPrivacyContactBody => '若對資料處理有疑問，請透過應用程式內的問題回報管道聯絡服務維護者。';
+  String get legalPrivacyContactBody =>
+      '對本政策或你的資料有任何問題或請求，請在「設定 › 問題回報」開啟 GitHub Issues 與服務維護者聯絡（https://github.com/RSMN574/APP/issues）。';
 
   @override
   String get legalTermsServiceTitle => '服務內容';
@@ -5588,4 +5589,1032 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get evAvailabilityUnavailable => '即時空槍資訊暫時無法取得，先顯示充電站資料';
+
+  @override
+  String get dsFavoriteAdd => '加入收藏';
+
+  @override
+  String get dsFavoriteRemove => '取消收藏';
+
+  @override
+  String get dsStepperIncrease => '增加';
+
+  @override
+  String get dsStepperDecrease => '減少';
+
+  @override
+  String dsStepProgress(int current, int total) {
+    return '第 $current 步，共 $total 步';
+  }
+
+  @override
+  String get dsStepDone => '已完成';
+
+  @override
+  String dsDurationMinutes(int minutes) {
+    return '$minutes 分鐘';
+  }
+
+  @override
+  String dsDurationHoursMinutes(int hours, int minutes) {
+    return '$hours 小時 $minutes 分';
+  }
+
+  @override
+  String dsTransferCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '轉乘 $count 次',
+      zero: '直達',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dsOnTime => '準點';
+
+  @override
+  String dsDelayMinutes(int minutes) {
+    return '晚 $minutes 分';
+  }
+
+  @override
+  String get dsCancelled => '停駛';
+
+  @override
+  String dsPlatform(String platform) {
+    return '$platform 月台';
+  }
+
+  @override
+  String dsTicketCar(String car) {
+    return '$car 車';
+  }
+
+  @override
+  String dsTicketSeat(String seat) {
+    return '$seat 座位';
+  }
+
+  @override
+  String get dsDepartAt => '出發';
+
+  @override
+  String get dsArriveBy => '抵達';
+
+  @override
+  String get dsNow => '現在';
+
+  @override
+  String get dsPreviousDay => '前一天';
+
+  @override
+  String get dsNextDay => '後一天';
+
+  @override
+  String get dsShowPassword => '顯示密碼';
+
+  @override
+  String get dsHidePassword => '隱藏密碼';
+
+  @override
+  String dsYouBikeRentReturn(int bikes, int docks) {
+    return '可借 $bikes，可還 $docks';
+  }
+
+  @override
+  String dsElectricBikes(int count) {
+    return '電輔車 $count';
+  }
+
+  @override
+  String get settingsDataSourceMap => '• 地圖：台灣通地圖（© OpenStreetMap 貢獻者）';
+
+  @override
+  String dsLabeledStatus(String label, String status) {
+    return '$label：$status';
+  }
+
+  @override
+  String busEstimateText(String time) {
+    return '預估時間：$time';
+  }
+
+  @override
+  String get busFareSelectCity => '請先選擇縣市，即可查看該縣市的公車計費方式。';
+
+  @override
+  String get busFarePricingTitle => '計費方式';
+
+  @override
+  String get busFarePricingSection => '段次計費：依路線分段收費，跨越分段點需再付一段票。上車或下車收費請依車上標示。';
+
+  @override
+  String get busFarePricingMileage =>
+      '里程計費：上車先扣基本里程票價，下車再依實際搭乘距離補扣。使用電子票證時上下車都要刷卡。';
+
+  @override
+  String get busFarePricingStage => '區間計費：依上、下車站所在的票價區間收費。使用電子票證時上下車都要刷卡。';
+
+  @override
+  String get busFarePricingOther => '本縣市路線的計費方式不一，請以各路線公告為準。';
+
+  @override
+  String get busFarePricingNameSection => '段次';
+
+  @override
+  String get busFarePricingNameMileage => '里程';
+
+  @override
+  String get busFarePricingNameStage => '區間';
+
+  @override
+  String busFarePricingCount(String name, int count) {
+    return '$name $count 條';
+  }
+
+  @override
+  String busFarePricingMixed(String list) {
+    return '各計費方式路線數：$list';
+  }
+
+  @override
+  String get busFareListSeparator => '、';
+
+  @override
+  String get busFareSectionTitle => '一段票票價';
+
+  @override
+  String get busFareCashAdult => '全票（現金）';
+
+  @override
+  String get busFareETicketAdult => '全票（電子票證）';
+
+  @override
+  String get busFareETicketStudent => '學生（電子票證）';
+
+  @override
+  String get busFareETicketSenior => '敬老（電子票證）';
+
+  @override
+  String busFareYuan(int price) {
+    return '$price 元';
+  }
+
+  @override
+  String get busFareFreeTitle => '免費路線';
+
+  @override
+  String busFareFreeRoutes(int count) {
+    return '本縣市有 $count 條免費公車路線。';
+  }
+
+  @override
+  String busFareLocalTitle(String city) {
+    return '$city市民優惠';
+  }
+
+  @override
+  String get busFareETicketTitle => '電子票證';
+
+  @override
+  String get busFareETicketBody =>
+      '可使用悠遊卡（EasyCard）、一卡通（iPASS）、愛金卡（icash 2.0）等電子票證；部分縣市刷卡有轉乘或票價優惠，實際以各縣市公告為準。';
+
+  @override
+  String busFareNoData(String city) {
+    return '交通部 TDX 目前沒有提供$city的公車票價資料，請以業者或站牌公告為準。';
+  }
+
+  @override
+  String get busFareInterCityBody =>
+      '公路客運多依搭乘里程或起訖站計價，不同業者與路線票價不同。請在路線頁查看該路線的票價說明，或以業者公告為準。';
+
+  @override
+  String busFareSource(int count) {
+    return '資料來源：交通部 TDX 運輸資料流通服務（$count 條路線彙整）。';
+  }
+
+  @override
+  String get busFareDisclaimer => '票價可能調整，實際票價以業者與站牌公告為準。';
+
+  @override
+  String get transferNearbyTitle => '附近轉乘';
+
+  @override
+  String transferNoBikeNearby(int meters) {
+    return '$meters 公尺內沒有 YouBike 站。';
+  }
+
+  @override
+  String get transferBikeNoLiveData => '暫無即時車位';
+
+  @override
+  String get transferRefresh => '重新整理';
+
+  @override
+  String get transferWalkHere => '步行導航到這裡';
+
+  @override
+  String get transferNearbyBusTitle => '附近公車站';
+
+  @override
+  String get transferNoBusNearby => '附近 400 公尺內沒有公車站。';
+
+  @override
+  String transferBusRoutes(String routes) {
+    return '路線 $routes';
+  }
+
+  @override
+  String transferBikesAvailable(int count) {
+    return '可借 $count';
+  }
+
+  @override
+  String get transferTapToRetry => '點此查看';
+
+  @override
+  String get transferLoading => '查詢中…';
+
+  @override
+  String get taiwanTripTitle => '台灣好行';
+
+  @override
+  String get taiwanTripSearchHint => '搜尋路線、景點或業者';
+
+  @override
+  String get taiwanTripHighwayGroup => '跨縣市（公路局）';
+
+  @override
+  String taiwanTripGroupCount(String group, int count) {
+    return '$group（$count 條）';
+  }
+
+  @override
+  String get taiwanTripEmpty => '目前沒有台灣好行路線資料。';
+
+  @override
+  String taiwanTripNoMatch(String query) {
+    return '找不到符合「$query」的路線。';
+  }
+
+  @override
+  String get taiwanTripSource => '資料來源：交通部 TDX 觀光公車（台灣好行）。班次與票價以台灣好行官網及業者公告為準。';
+
+  @override
+  String get taiwanTripNoStops => '這條路線目前沒有站序資料。';
+
+  @override
+  String get taiwanTripRouteMap => '官方路線圖';
+
+  @override
+  String taiwanTripToward(String stop) {
+    return '往 $stop';
+  }
+
+  @override
+  String taiwanTripUpdatedAt(String time) {
+    return '$time 更新';
+  }
+
+  @override
+  String get intercitySearchHint => '搜尋路線編號或起訖站';
+
+  @override
+  String get footprintTitle => '我的足跡';
+
+  @override
+  String get footprintEntry => '我的足跡';
+
+  @override
+  String get footprintTabCities => '縣市';
+
+  @override
+  String get footprintTabCheckIns => '打卡';
+
+  @override
+  String get footprintTabAchievements => '成就';
+
+  @override
+  String get footprintStatDistricts => '行政區';
+
+  @override
+  String get footprintStatCities => '縣市';
+
+  @override
+  String get footprintStatAchievements => '成就';
+
+  @override
+  String footprintCityProgress(int visited, int total, int percent) {
+    return '$visited/$total 區・$percent%';
+  }
+
+  @override
+  String get footprintEmptyTitle => '還沒有足跡';
+
+  @override
+  String get footprintEmptyMessage => '允許定位並開啟 App 時，每到一個新的鄉鎮市區就會自動打卡。';
+
+  @override
+  String footprintCheckInSubtitle(String city, String date, int count) {
+    return '$city・首次 $date・$count 次';
+  }
+
+  @override
+  String get footprintVisitedTowns => '已打卡';
+
+  @override
+  String get footprintUnvisitedTowns => '尚未到訪';
+
+  @override
+  String get footprintCityComplete => '已走遍';
+
+  @override
+  String get footprintSettings => '足跡設定';
+
+  @override
+  String get footprintAutoCheckIn => '自動打卡';
+
+  @override
+  String get footprintAutoCheckInHint => '只在 App 開啟且允許定位時記錄行政區，不使用背景定位、不保存座標';
+
+  @override
+  String get footprintCloudSync => '同步到雲端';
+
+  @override
+  String get footprintCloudSyncHint => '把足跡備份到你的帳號，換手機也看得到';
+
+  @override
+  String get footprintCloudSyncLoginHint => '登入後才能同步';
+
+  @override
+  String get footprintSyncNow => '立即同步';
+
+  @override
+  String get footprintSyncing => '同步中…';
+
+  @override
+  String get footprintSyncFailed => '足跡同步失敗';
+
+  @override
+  String footprintLastSynced(String time) {
+    return '上次同步：$time';
+  }
+
+  @override
+  String get footprintClear => '清除足跡';
+
+  @override
+  String get footprintClearConfirmTitle => '清除所有足跡？';
+
+  @override
+  String get footprintClearConfirmMessage =>
+      '會刪除這台裝置上的打卡紀錄與成就；已開啟雲端同步時，雲端副本也會一併刪除。刪除後無法復原。';
+
+  @override
+  String get footprintCleared => '已清除足跡';
+
+  @override
+  String get footprintClearFailed => '本機足跡已清除，但雲端副本刪除失敗，請稍後再試';
+
+  @override
+  String footprintNewDistrict(String city, String town) {
+    return '打卡成功：$city$town';
+  }
+
+  @override
+  String footprintAchievementUnlocked(String title) {
+    return '解鎖成就：$title';
+  }
+
+  @override
+  String get footprintView => '查看';
+
+  @override
+  String footprintAchievementUnlockedOn(String date) {
+    return '$date 解鎖';
+  }
+
+  @override
+  String get footprintAchievementsUnlocked => '已解鎖';
+
+  @override
+  String get footprintAchievementsInProgress => '進行中';
+
+  @override
+  String footprintAchievementClosestCity(String city) {
+    return '最接近：$city';
+  }
+
+  @override
+  String get footprintAchievementProgressLabel => '進度';
+
+  @override
+  String get achievementFirstCheckInTitle => '初來乍到';
+
+  @override
+  String get achievementFirstCheckInDesc => '完成第一次打卡';
+
+  @override
+  String get achievementDistricts10Title => '小小旅人';
+
+  @override
+  String get achievementDistricts10Desc => '累計打卡 10 個鄉鎮市區';
+
+  @override
+  String get achievementDistricts50Title => '走透透';
+
+  @override
+  String get achievementDistricts50Desc => '累計打卡 50 個鄉鎮市區';
+
+  @override
+  String get achievementDistricts100Title => '百區達人';
+
+  @override
+  String get achievementDistricts100Desc => '累計打卡 100 個鄉鎮市區';
+
+  @override
+  String get achievementCityDistricts5Title => '在地深耕';
+
+  @override
+  String get achievementCityDistricts5Desc => '在同一個縣市打卡 5 個鄉鎮市區';
+
+  @override
+  String get achievementCityCompleteTitle => '縣市制霸';
+
+  @override
+  String get achievementCityCompleteDesc => '走遍任一縣市的所有鄉鎮市區';
+
+  @override
+  String get achievementCities5Title => '跨縣市旅人';
+
+  @override
+  String get achievementCities5Desc => '到訪 5 個縣市';
+
+  @override
+  String get achievementCities11Title => '半個臺灣';
+
+  @override
+  String get achievementCities11Desc => '到訪 11 個縣市';
+
+  @override
+  String get achievementAllCitiesTitle => '全臺制霸';
+
+  @override
+  String get achievementAllCitiesDesc => '到訪全部 22 個縣市';
+
+  @override
+  String get achievementIslandFirstTitle => '跳島啟程';
+
+  @override
+  String get achievementIslandFirstDesc => '到訪澎湖、金門或連江任一離島縣';
+
+  @override
+  String get achievementIslandAllTitle => '離島三冠';
+
+  @override
+  String get achievementIslandAllDesc => '到訪澎湖、金門、連江三個離島縣';
+
+  @override
+  String get achievementStreak3Title => '三天打卡';
+
+  @override
+  String get achievementStreak3Desc => '連續 3 天打卡';
+
+  @override
+  String get achievementStreak7Title => '一週不間斷';
+
+  @override
+  String get achievementStreak7Desc => '連續 7 天打卡';
+
+  @override
+  String get achievementStreak30Title => '月月在路上';
+
+  @override
+  String get achievementStreak30Desc => '連續 30 天打卡';
+
+  @override
+  String get legalPrivacyFootprintTitle => '我的足跡（城市打卡）';
+
+  @override
+  String get legalPrivacyFootprintBody =>
+      '開啟「自動打卡」（預設開啟，可在「我的足跡」設定關閉）時，App 只在前景且你已允許「使用 App 時」定位的情況下，把目前座標送到台灣通伺服器查詢所在鄉鎮市區；結果只保存行政區名稱、首次與最近到達時間、到達次數、有打卡的日期與成就，不保存座標或移動軌跡，也不使用背景定位。未登入時，這些資料只存在你的裝置上；登入後，「同步到雲端」預設開啟，足跡會備份到你帳號下的 Firebase Cloud Firestore（新的打卡會即時上傳），只有你本人可以讀取。你可以在「我的足跡」設定關閉同步，關閉後只保存在裝置上。你可以隨時在「我的足跡」清除全部足跡（含雲端副本）；刪除帳號時，雲端足跡也會一併刪除。';
+
+  @override
+  String get mapOsmAttribution => '© OpenStreetMap contributors';
+
+  @override
+  String get legalPrivacyIntroTitle => '適用範圍';
+
+  @override
+  String get legalPrivacyIntroBody =>
+      '本政策說明「台灣通」App（以下稱本 App）如何蒐集、使用、分享與保存你的資料。本 App 由個人開發者維護，提供公車、捷運、鐵路、航空、YouBike、停車、路況與天氣等交通資訊。使用本 App 即表示你已閱讀並了解本政策。';
+
+  @override
+  String get legalPrivacyLocationTitle => '位置資料';
+
+  @override
+  String get legalPrivacyLocationBody =>
+      '• 用途：顯示附近站點與 YouBike、地圖上的目前位置、路線規劃與下車提醒。\n• 只在你授予「使用 App 時」的定位權限後使用；本 App 不要求背景定位權限。\n• 開啟下車提醒時，會以前景服務持續定位並在通知列顯示，提醒結束或你關閉後立即停止。\n• 查詢附近站點時，座標會送到台灣通伺服器，再轉送交通部 TDX 取得資料。這些請求不帶有你的帳號資訊；伺服器日誌可能短暫記錄請求內容以供維運與除錯。';
+
+  @override
+  String get legalPrivacyThirdPartyTitle => '第三方服務';
+
+  @override
+  String get legalPrivacyThirdPartyBody =>
+      '本 App 使用下列服務，各服務依其隱私政策處理資料：\n• Google Firebase（Authentication、Cloud Firestore、Cloud Storage、Analytics、Crashlytics、Performance Monitoring、Cloud Messaging、Remote Config、App Check）：帳號、雲端同步、診斷、推播與服務安全。\n• 台灣通伺服器：代理交通部 TDX 運輸資料流通服務，並提供站點資料與地圖服務。\n• OpenStreetMap：地圖圖資（© OpenStreetMap contributors，經台灣通地圖服務提供）。\n• 交通部中央氣象署開放資料：天氣資訊。\n• Shorebird：檢查與下載 App 更新修補。\n• 你點選導航或外部連結時，會開啟 Google 地圖或瀏覽器，之後由該服務處理。\nFirebase 套件可能取得 Android 廣告 ID 以統計使用情形；本 App 不使用它投放廣告。';
+
+  @override
+  String get legalPrivacyRightsTitle => '你的權利';
+
+  @override
+  String get legalPrivacyRightsBody =>
+      '依個人資料保護法，你可以查詢、閱覽、更正或刪除你的個人資料，或要求停止蒐集、處理及利用。大多數操作可以直接在 App 內完成（編輯個人檔案、刪除紀錄、刪除帳號）；其他請求請透過下方聯絡方式提出。';
+
+  @override
+  String get legalPrivacyChildrenTitle => '兒童隱私';
+
+  @override
+  String get legalPrivacyChildrenBody =>
+      '本 App 並非專為 13 歲以下兒童設計，也不會在知情的情況下蒐集兒童的個人資料。若你發現兒童提供了個人資料，請與我們聯絡以便刪除。';
+
+  @override
+  String get legalPrivacySecurityTitle => '資料安全';
+
+  @override
+  String get legalPrivacySecurityBody =>
+      'App 與伺服器、Firebase 之間的連線一律以 HTTPS 加密；雲端資料以 Firebase 安全規則限制只有你本人能讀寫。即使如此，任何系統都無法保證絕對安全。';
+
+  @override
+  String get legalPrivacyChangesTitle => '政策更新';
+
+  @override
+  String get legalPrivacyChangesBody =>
+      '本政策更新時，會在 App 內與政策網頁公布新版本並更新「最後更新」日期；重大變更會另以 App 內通知說明。';
+
+  @override
+  String get mileageHistoryTitle => '歷史查詢';
+
+  @override
+  String get mileageHistoryOpen => '查詢歷史紀錄';
+
+  @override
+  String get mileageHistoryRecent => '最近紀錄';
+
+  @override
+  String mileageHistoryViewAll(int count) {
+    return '查看全部 $count 筆';
+  }
+
+  @override
+  String get mileageHistoryRangeLast30Days => '近 30 天';
+
+  @override
+  String get mileageHistoryRangeThisYear => '今年';
+
+  @override
+  String get mileageHistoryRangeAll => '全部';
+
+  @override
+  String get mileageHistoryRangeCustom => '自訂日期';
+
+  @override
+  String get mileageHistoryKindAll => '全部類型';
+
+  @override
+  String mileageHistoryDateRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String mileageHistorySummary(int count, String distance) {
+    return '共 $count 筆・$distance';
+  }
+
+  @override
+  String get mileageHistoryEmptyTitle => '這段期間沒有紀錄';
+
+  @override
+  String get mileageHistoryEmptyMessage => '換個日期範圍或交通類型再查詢看看。';
+
+  @override
+  String get mileageHistoryClear => '清除查詢結果';
+
+  @override
+  String mileageHistoryClearTitle(int count) {
+    return '清除 $count 筆紀錄？';
+  }
+
+  @override
+  String get mileageHistoryClearMessage => '會刪除目前查詢條件下的所有紀錄，刪除後無法復原。';
+
+  @override
+  String get mileageHistoryClearCloudNote => '你已登入，雲端上的這些紀錄也會一併刪除。';
+
+  @override
+  String mileageHistoryCleared(int count) {
+    return '已清除 $count 筆紀錄';
+  }
+
+  @override
+  String get mileageHistoryDelete => '刪除這筆紀錄';
+
+  @override
+  String get mileageHistoryDeleteTitle => '刪除這筆紀錄？';
+
+  @override
+  String get mileageHistoryDeleteMessage => '刪除後無法復原。';
+
+  @override
+  String get mileageHistoryDeleted => '已刪除紀錄';
+
+  @override
+  String get mileageHistoryDeleteFailed => '刪除失敗，請稍後再試';
+
+  @override
+  String get mileageHistoryCloudDeleteFailed => '已從裝置刪除，但雲端同步失敗';
+
+  @override
+  String get mileageHistoryCloudPullFailed => '無法取得雲端紀錄，先顯示裝置上的紀錄';
+
+  @override
+  String get mileageHistoryKind => '類型';
+
+  @override
+  String get mileageHistoryRoute => '路線';
+
+  @override
+  String get mileageHistoryDistance => '里程';
+
+  @override
+  String get mileageHistoryNote => '備註';
+
+  @override
+  String get mileageSaveFailed => '紀錄儲存失敗，請稍後再試';
+
+  @override
+  String busStopCityLabel(String city) {
+    return '所在城市：$city';
+  }
+
+  @override
+  String get commuteAddTripSheetTitle => '從哪裡加入行程';
+
+  @override
+  String get commuteAddTripSheetHint => '查詢班次後，在車次上按「加入行程」即可加到這裡。';
+
+  @override
+  String get commuteAddTripFromTra => '臺鐵時刻查詢';
+
+  @override
+  String get commuteAddTripFromThsr => '高鐵時刻查詢';
+
+  @override
+  String get taxiIntro => '設定上車地點與目的地後，會開啟 Uber App，車資與叫車都在 Uber 中確認。';
+
+  @override
+  String get trafficTabOverview => '總覽';
+
+  @override
+  String get trafficTabSpeed => '路段車速';
+
+  @override
+  String get trafficTabEventMap => '事件地圖';
+
+  @override
+  String get trafficTabCms => '資訊看板';
+
+  @override
+  String get trafficDirectionNorth => '北向';
+
+  @override
+  String get trafficDirectionSouth => '南向';
+
+  @override
+  String get trafficDirectionEast => '東向';
+
+  @override
+  String get trafficDirectionWest => '西向';
+
+  @override
+  String get trafficSelectRoad => '道路';
+
+  @override
+  String trafficSectionRange(String start, String end) {
+    return '$start → $end';
+  }
+
+  @override
+  String trafficSpeedKmh(int speed) {
+    return '$speed km/h';
+  }
+
+  @override
+  String trafficTravelTime(String duration) {
+    return '行駛約 $duration';
+  }
+
+  @override
+  String trafficSpeedLimit(int limit) {
+    return '速限 $limit';
+  }
+
+  @override
+  String get trafficCongestionSmooth => '順暢';
+
+  @override
+  String get trafficCongestionHeavy => '車多';
+
+  @override
+  String get trafficCongestionCongested => '壅塞';
+
+  @override
+  String get trafficCongestionUnknown => '無資料';
+
+  @override
+  String get trafficCongestionLegend => '依車速分級：70 以上順暢、40–69 車多、未滿 40 壅塞';
+
+  @override
+  String trafficDataTime(String time) {
+    return '資料時間 $time';
+  }
+
+  @override
+  String get trafficNoSections => '這個方向沒有路段資料';
+
+  @override
+  String get trafficNearbyEvents => '離我最近的事件';
+
+  @override
+  String trafficEventDistance(String distance) {
+    return '距離 $distance';
+  }
+
+  @override
+  String get trafficNearbyNeedsLocation => '開啟定位後可依距離排序事件';
+
+  @override
+  String get trafficNoEventsWithLocation => '目前沒有可在地圖上顯示的事件';
+
+  @override
+  String trafficEventsWithoutLocation(int count) {
+    return '另有 $count 則事件沒有座標，未顯示在地圖上';
+  }
+
+  @override
+  String get trafficCmsEmpty => '這個方向目前沒有看板訊息';
+
+  @override
+  String trafficCmsMile(String mile) {
+    return '$mile 公里處';
+  }
+
+  @override
+  String get trafficCmsNearestFirst => '離我最近';
+
+  @override
+  String get trafficPageTitle => '高速公路行車資訊';
+
+  @override
+  String get railFareTitle => '單程票價';
+
+  @override
+  String get railFareStandard => '標準車廂';
+
+  @override
+  String get railFareBusiness => '商務車廂';
+
+  @override
+  String get railFareNonReserved => '自由座';
+
+  @override
+  String get railFareTzeChiang => '自強';
+
+  @override
+  String get railFareChuKuang => '莒光';
+
+  @override
+  String get railFareLocal => '區間／復興';
+
+  @override
+  String railFarePrice(int price) {
+    return '$price 元';
+  }
+
+  @override
+  String railFareConcession(int price) {
+    return '（優待 $price 元）';
+  }
+
+  @override
+  String get railFareConcessionNote => '優待票：孩童、敬老、愛心';
+
+  @override
+  String get railFareEmpty => '查無這段行程的票價';
+
+  @override
+  String get parkingOnStreetTitle => '路邊停車';
+
+  @override
+  String get parkingOnStreetEntry => '路邊停車格與即時空位';
+
+  @override
+  String get parkingOnStreetVacancyOnly => '只看有空位';
+
+  @override
+  String parkingOnStreetVacancy(int available, int total) {
+    return '空位 $available／$total';
+  }
+
+  @override
+  String get parkingOnStreetFull => '已滿';
+
+  @override
+  String get parkingOnStreetNoLive => '無即時空位資料';
+
+  @override
+  String parkingOnStreetUnsupported(String city) {
+    return '$city沒有提供路邊停車資料';
+  }
+
+  @override
+  String get parkingOnStreetNoLiveCity => '這個縣市只有路段與費率，沒有即時空位';
+
+  @override
+  String get parkingOnStreetNoVacancy => '目前沒有顯示空位的路段';
+
+  @override
+  String parkingOnStreetUpdated(String time) {
+    return '空位資料時間 $time';
+  }
+
+  @override
+  String get parkingOnStreetNearest => '依距離排序';
+
+  @override
+  String get ferryTitle => '船運';
+
+  @override
+  String get ferryTabRoutes => '航線';
+
+  @override
+  String get ferryTabPorts => '港口地圖';
+
+  @override
+  String get ferryTabNews => '航運公告';
+
+  @override
+  String get ferrySuspended => '暫停營運';
+
+  @override
+  String get ferryNoTimetable => '開放資料沒有船班時刻，出發前請向業者確認班次';
+
+  @override
+  String get ferryOperators => '營運業者';
+
+  @override
+  String ferryPhone(String phone) {
+    return '電話 $phone';
+  }
+
+  @override
+  String get ferryReservation => '訂位';
+
+  @override
+  String get ferryWebsite => '官網';
+
+  @override
+  String get ferryFare => '票價';
+
+  @override
+  String get ferryRouteMap => '航線與海象';
+
+  @override
+  String get ferryVessels => '船舶';
+
+  @override
+  String ferryDistance(String km) {
+    return '航程 $km 公里';
+  }
+
+  @override
+  String get ferryNoNews => '目前沒有航運公告';
+
+  @override
+  String get ferrySearchHint => '搜尋航線或港口';
+
+  @override
+  String get ferryNoMatch => '找不到符合的航線';
+
+  @override
+  String ferryPortRoutes(int count) {
+    return '$count 條航線';
+  }
+
+  @override
+  String get ferryOpenNews => '查看公告';
+
+  @override
+  String get cyclingTitle => '自行車道';
+
+  @override
+  String get cyclingEntry => '自行車道地圖';
+
+  @override
+  String cyclingUnsupported(String city) {
+    return '$city沒有提供自行車道資料';
+  }
+
+  @override
+  String cyclingLength(String km) {
+    return '$km 公里';
+  }
+
+  @override
+  String cyclingRouteCount(int count) {
+    return '共 $count 條';
+  }
+
+  @override
+  String get cyclingShowAll => '顯示全部';
+
+  @override
+  String get transferTitle => '轉乘建議';
+
+  @override
+  String get transferMetro => '捷運';
+
+  @override
+  String get transferBus => '公車';
+
+  @override
+  String transferNoMetro(int meters) {
+    return '$meters 公尺內沒有捷運站';
+  }
+
+  @override
+  String transferNoBus(int meters) {
+    return '$meters 公尺內沒有公車站牌';
+  }
+
+  @override
+  String get transferNoPosition => '找不到這個車站的位置';
+
+  @override
+  String get transferSorted => '依直線距離排序';
+
+  @override
+  String transferMoreRoutes(int count) {
+    return '等 $count 條路線';
+  }
+
+  @override
+  String youbikeNoStationsInCity(String city) {
+    return '$city沒有 YouBike 站點';
+  }
+
+  @override
+  String get settingsAnalyticsTitle => '傳送使用統計';
+
+  @override
+  String get settingsAnalyticsSubtitle =>
+      '以匿名功能代碼協助改善 App（Firebase Analytics）；關閉後不再傳送';
+
+  @override
+  String get onboardingLegalPrefix => '繼續使用即表示你同意台灣通的';
+
+  @override
+  String get onboardingLegalAnd => '與';
+
+  @override
+  String get onboardingDemoStopCityHall => '市政府';
+
+  @override
+  String get onboardingDemoToBanqiao => '往 板橋';
+
+  @override
+  String get onboardingDemoToSongshanAirport => '往 松山機場';
+
+  @override
+  String get onboardingDemoYoubikeStation => '捷運市政府站（3 號出口）';
+
+  @override
+  String get onboardingDemoTaipeiMain => '台北車站';
+
+  @override
+  String get onboardingDemoThsrTaichung => '高鐵台中站';
+
+  @override
+  String get onboardingDemoFengChia => '逢甲大學';
+
+  @override
+  String get onboardingDemoKaohsiung => '高雄';
+
+  @override
+  String get onboardingDemoZuoying => '左營';
+
+  @override
+  String get onboardingDemoTzeChiang => '自強';
 }

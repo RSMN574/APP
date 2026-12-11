@@ -31,8 +31,8 @@ tool/interactive_scanner/bin/merge_results.dart
 | 類別 `kind` | 內容 |
 |---|---|
 | `callback` | 元件 × 回呼，同一元件有多種操作時拆成多筆 |
-| `inherent` | 不需回呼即可互動：輸入框、捲動容器、TabBar、Tooltip、ExpansionTile、PopupMenu、Dropdown、AppBar 返回鍵、GoogleMap、DraggableScrollableSheet… |
-| `popup` | `showDialog`、`showModalBottomSheet`、日期／時間選擇器、`QuickAlert`、SnackBar、Toast 呼叫點 |
+| `inherent` | 不需回呼即可互動：輸入框、捲動容器、TabBar、Tooltip、ExpansionTile、PopupMenu、Dropdown、AppBar 返回鍵、AppMapView（台灣通地圖 SDK）、DraggableScrollableSheet… |
+| `popup` | `showDialog`、`showModalBottomSheet`、日期／時間選擇器、SnackBar、Toast 呼叫點 |
 | `usage` | 專案自訂互動元件在每個頁面中的使用位置（同一共用元件在不同頁面分別記錄） |
 | `builder` | 自訂 builder 函式（`_buildCard(onTap: …)`）的呼叫端 |
 | `map` | 地圖 Marker 等地圖物件的點擊回呼 |
@@ -57,7 +57,7 @@ tool/interactive_scanner/bin/merge_results.dart
 | 選單 | 開啟 → 選項數量 → 選第一項 → 再開選其他項 → 再開以返回鍵關閉；空選單記錄為「無資料」 |
 | 滑桿／捲動／PageView／下拉刷新／Dismissible／DraggableSheet | 對應方向的拖曳、fling |
 | TabBar／NavigationBar | 逐一切換、切回；底部導航另做快速連續切換 |
-| GoogleMap | 經假平台送出相機移動、Marker 點擊、地圖點擊事件（與真實外掛同一路徑） |
+| AppMapView | 經假平台送出相機移動、Marker 點擊、地圖點擊事件（與真實外掛同一路徑） |
 
 3. 觀察結果：路由推入／關閉、SnackBar、畫面文字指紋、API 請求、外部動作（網址、分享、Toast、通知、剪貼簿）、
    偏好設定寫入。與靜態推得的導航目的地比對，不符者記為警告。點擊後什麼都沒變的元件列為「無可觀察變化」。
@@ -72,8 +72,8 @@ tool/interactive_scanner/bin/merge_results.dart
 - `package:http`：`http.runWithClient` 注入 `MockClient`，依 `fixtures.dart` 規則回應；
   無規則者回 404 並列入報告「未提供 fixture 的端點」。
 - `dart:io HttpClient`：`HttpOverrides.global` 換成假 HttpClient（`support/fixture_http_client.dart`），同樣由 fixtures 回應；圖片請求回 1×1 透明 PNG。實機上引擎驅動的程式碼不在測試 zone 內，`package:http` 會走這條路，所以主機與實機得到相同資料。
-- 原始 `Socket`（MySQL）：`IOOverrides` 一律拒絕。
-- TDX Token：預先寫入假 Token 到假安全儲存，不呼叫 Token 服務。
+- 原始 `Socket`：`IOOverrides` 一律拒絕（App 已不直連 MySQL，此規則防止回歸）。
+- TDX：App 不持有 Token（由後端代理處理），fixtures 直接回應 `{SERVICE_URL}/api/tdx/...` 代理網址。
 - Firebase：不初始化；Auth 使用 `UnavailableAuthRepository`。
 - 外掛：`TestDefaultBinaryMessenger.allMessagesHandler` 總攔截；定位固定在台中市政府。
 - 錯誤情境：`offline_*`（所有 HTTP 丟 `SocketException`）、`server_error_*`（所有 HTTP 回 500）。
@@ -102,7 +102,7 @@ tool/interactive_scanner/bin/merge_results.dart
 ## 已知限制
 
 - 主機端字型為測試字型，截圖中文字顯示為方塊；版面與狀態仍可判讀。實機截圖需用 `flutter drive`。
-- 公車路線列表來自 MySQL，在隔離環境中為空；路線／站牌等深層頁面改由 `deep_*` 起點以 fixtures 參數直接進入。
+- 公車路線列表來自後端 `/api/bus/*`，fixtures 只提供少量路線；路線／站牌等深層頁面改由 `deep_*` 起點以 fixtures 參數直接進入。
 - sqflite：主機端為記憶體 SQLite（`support/memory_sqflite.dart`，fake async 中檔案 I/O 不會完成），並種入台中 300／301／紅 1 路線；實機為保護手機上的資料維持空結果假通道。收藏、歷史等需另加種子資料。
 - 相機（`MobileScanner`）、原生地圖手勢、系統權限對話框需實機手動驗證。
 - 「間接」覆蓋（共用元件實例、builder 呼叫端、Marker、同檔 SnackBar／Toast）代表內部元件被操作，

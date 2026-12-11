@@ -1,6 +1,7 @@
 import 'package:com.rsmn574.app/database/tdx_api_client.dart';
 import 'dart:convert';
 import 'dart:io';
+import 'package:com.rsmn574.app/core/logging/dev_log.dart';
 
 Future<List<dynamic>> fetchFreewayRoadEvent() async {
   String url =
@@ -21,15 +22,11 @@ Future<List<dynamic>> fetchFreewayRoadEvent() async {
     }
 
     // 解析 JSON 数据
-    List<dynamic> jsonData = await jsonDecode(response.body)["LiveEvents"];
-
-    // TODO: 将解析后的 JSON 数据转换为 SQL 插入语句
-    // 这里你可以根据你的需求来构建 SQL 语句，例如：
-    // String sql = 'INSERT INTO $tableName (...) VALUES (...)';
+    final jsonData = jsonDecode(response.body)["LiveEvents"] as List<dynamic>;
 
     return jsonData;
   } catch (e) {
-    print('Error occurred: $e');
+    devLog('Error occurred: $e');
     // 失敗必須讓 UI 顯示錯誤與重試，不可回傳空清單（會被誤判成「沒有事件」）。
     rethrow;
   }

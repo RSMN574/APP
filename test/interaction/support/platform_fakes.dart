@@ -11,9 +11,10 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
+import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
+
+import 'fake_map_platform.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:io' show Platform;
@@ -110,6 +111,11 @@ class PlatformFakes {
   static bool usingRealSqlite = false;
   static int _sqfliteDbId = 0;
 
+  /// 模擬首次安裝：定位權限在 App 呼叫 `requestPermission` 之前都是「未決定」，
+  /// 只檢查不請求的呼叫端拿不到定位（AUD-14）。每次 [install] 重設為 false。
+  static bool locationNotYetGranted = false;
+  static bool _locationGranted = true;
+
   /// 安裝所有平台假實作。每個 testWidgets 開始時呼叫。
   static Future<void> install({
     Map<String, Object> prefs = const {},
@@ -117,6 +123,8 @@ class PlatformFakes {
   }) async {
     final binding = TestWidgetsFlutterBinding.instance;
     final messenger = binding.defaultBinaryMessenger;
+    _locationGranted = !locationNotYetGranted;
+    locationNotYetGranted = false;
 
     SharedPreferences.setMockInitialValues({
       'onboarding_completed': onboardingCompleted,
@@ -133,7 +141,8 @@ class PlatformFakes {
     // TDX 改由後端代理，App 不再保存 TDX Token。
     secureStorage.clear();
 
-    GoogleMapsFlutterPlatform.instance = FakeGoogleMapsPlatform.instance;
+    // 地圖：台灣通地圖 SDK 以 WebView 載入地圖頁；改由假的地圖頁回應。
+    WebViewPlatform.instance = FakeMapWebViewPlatform.instance..reset();
     // sqflite：主機端使用真正的 SQLite（FFI 記憶體資料庫，整次執行共用），
     // 讓收藏、歷史、公車路線快取等依本地資料庫的畫面能被測到；
     // 實機為避免讀寫手機上真實 App 的資料庫，改用下方的空結果假通道。
@@ -275,7 +284,10 @@ class PlatformFakes {
       case 'flutter.baseflow.com/geolocator_android':
         switch (call.method) {
           case 'checkPermission':
+            // whileInUse／denied（未決定）
+            return PlatformFakes._locationGranted ? 2 : 0;
           case 'requestPermission':
+            PlatformFakes._locationGranted = true;
             return 2; // LocationPermission.whileInUse
           case 'isLocationServiceEnabled':
             return true;
@@ -414,205 +426,6 @@ class PlatformFakes {
 
 class _Unmocked {
   const _Unmocked();
-}
-
-/// 假的 Google Maps 平台：以一般 widget 取代原生地圖，並可由測試觸發
-/// Marker 點擊、地圖點擊與相機移動事件，走與真實外掛相同的事件路徑。
-class FakeGoogleMapsPlatform extends GoogleMapsFlutterPlatform {
-  FakeGoogleMapsPlatform._();
-  static final FakeGoogleMapsPlatform instance = FakeGoogleMapsPlatform._();
-
-  final StreamController<MapEvent<Object?>> _events =
-      StreamController.broadcast();
-  final Map<int, Set<Marker>> markersByMap = {};
-  final Set<int> liveMaps = {};
-
-  Stream<T> _of<T extends MapEvent<Object?>>(int mapId) => _events.stream
-      .where((e) => e.mapId == mapId)
-      .cast<MapEvent<Object?>>()
-      .where((e) => e is T)
-      .cast<T>();
-
-  void tapMarker(int mapId, MarkerId id) =>
-      _events.add(MarkerTapEvent(mapId, id));
-  void tapMap(int mapId, LatLng p) => _events.add(MapTapEvent(mapId, p));
-  void simulateCameraMove(int mapId, CameraPosition pos) {
-    _events
-      ..add(CameraMoveStartedEvent(mapId))
-      ..add(CameraMoveEvent(mapId, pos))
-      ..add(CameraIdleEvent(mapId));
-  }
-
-  @override
-  Future<void> init(int mapId) async => liveMaps.add(mapId);
-  @override
-  Future<void> updateMapConfiguration(MapConfiguration configuration,
-      {required int mapId}) async {}
-  @override
-  Future<void> updateMapOptions(Map<String, dynamic> optionsUpdate,
-      {required int mapId}) async {}
-  @override
-  Future<void> updateMarkers(MarkerUpdates markerUpdates,
-      {required int mapId}) async {
-    final set = markersByMap.putIfAbsent(mapId, () => {});
-    set.removeWhere(
-        (m) => markerUpdates.markerIdsToRemove.contains(m.markerId));
-    for (final m in [
-      ...markerUpdates.markersToAdd,
-      ...markerUpdates.markersToChange
-    ]) {
-      set.removeWhere((x) => x.markerId == m.markerId);
-      set.add(m);
-    }
-  }
-
-  @override
-  Future<void> updatePolygons(PolygonUpdates polygonUpdates,
-      {required int mapId}) async {}
-  @override
-  Future<void> updatePolylines(PolylineUpdates polylineUpdates,
-      {required int mapId}) async {}
-  @override
-  Future<void> updateCircles(CircleUpdates circleUpdates,
-      {required int mapId}) async {}
-  @override
-  Future<void> updateHeatmaps(HeatmapUpdates heatmapUpdates,
-      {required int mapId}) async {}
-  @override
-  Future<void> updateTileOverlays(
-      {required Set<TileOverlay> newTileOverlays, required int mapId}) async {}
-  @override
-  Future<void> updateClusterManagers(
-      ClusterManagerUpdates clusterManagerUpdates,
-      {required int mapId}) async {}
-  @override
-  Future<void> updateGroundOverlays(GroundOverlayUpdates groundOverlayUpdates,
-      {required int mapId}) async {}
-  @override
-  Future<void> clearTileCache(TileOverlayId tileOverlayId,
-      {required int mapId}) async {}
-  @override
-  Future<void> animateCamera(CameraUpdate cameraUpdate,
-      {required int mapId}) async {}
-  @override
-  Future<void> animateCameraWithConfiguration(CameraUpdate cameraUpdate,
-      CameraUpdateAnimationConfiguration configuration,
-      {required int mapId}) async {}
-  @override
-  Future<void> moveCamera(CameraUpdate cameraUpdate,
-      {required int mapId}) async {}
-  @override
-  Future<void> setMapStyle(String? mapStyle, {required int mapId}) async {}
-  @override
-  Future<LatLngBounds> getVisibleRegion({required int mapId}) async =>
-      LatLngBounds(
-        southwest: const LatLng(kFakeLat - 0.02, kFakeLng - 0.02),
-        northeast: const LatLng(kFakeLat + 0.02, kFakeLng + 0.02),
-      );
-  @override
-  Future<ScreenCoordinate> getScreenCoordinate(LatLng latLng,
-          {required int mapId}) async =>
-      const ScreenCoordinate(x: 100, y: 100);
-  @override
-  Future<LatLng> getLatLng(ScreenCoordinate screenCoordinate,
-          {required int mapId}) async =>
-      const LatLng(kFakeLat, kFakeLng);
-  @override
-  Future<void> showMarkerInfoWindow(MarkerId markerId,
-      {required int mapId}) async {}
-  @override
-  Future<void> hideMarkerInfoWindow(MarkerId markerId,
-      {required int mapId}) async {}
-  @override
-  Future<bool> isMarkerInfoWindowShown(MarkerId markerId,
-          {required int mapId}) async =>
-      false;
-  @override
-  Future<double> getZoomLevel({required int mapId}) async => 15;
-  @override
-  Future<Uint8List?> takeSnapshot({required int mapId}) async => null;
-  @override
-  Stream<CameraMoveStartedEvent> onCameraMoveStarted({required int mapId}) =>
-      _of(mapId);
-  @override
-  Stream<CameraMoveEvent> onCameraMove({required int mapId}) => _of(mapId);
-  @override
-  Stream<CameraIdleEvent> onCameraIdle({required int mapId}) => _of(mapId);
-  @override
-  Stream<MarkerTapEvent> onMarkerTap({required int mapId}) => _of(mapId);
-  @override
-  Stream<InfoWindowTapEvent> onInfoWindowTap({required int mapId}) =>
-      _of(mapId);
-  @override
-  Stream<MarkerDragStartEvent> onMarkerDragStart({required int mapId}) =>
-      _of(mapId);
-  @override
-  Stream<MarkerDragEvent> onMarkerDrag({required int mapId}) => _of(mapId);
-  @override
-  Stream<MarkerDragEndEvent> onMarkerDragEnd({required int mapId}) =>
-      _of(mapId);
-  @override
-  Stream<PolylineTapEvent> onPolylineTap({required int mapId}) => _of(mapId);
-  @override
-  Stream<PolygonTapEvent> onPolygonTap({required int mapId}) => _of(mapId);
-  @override
-  Stream<CircleTapEvent> onCircleTap({required int mapId}) => _of(mapId);
-  @override
-  Stream<MapTapEvent> onTap({required int mapId}) => _of(mapId);
-  @override
-  Stream<MapLongPressEvent> onLongPress({required int mapId}) => _of(mapId);
-  @override
-  Stream<ClusterTapEvent> onClusterTap({required int mapId}) => _of(mapId);
-  @override
-  Stream<GroundOverlayTapEvent> onGroundOverlayTap({required int mapId}) =>
-      _of(mapId);
-  @override
-  Stream<PointOfInterestTapEvent> onPointOfInterestTap({required int mapId}) =>
-      _of(mapId);
-  @override
-  void dispose({required int mapId}) {
-    liveMaps.remove(mapId);
-    markersByMap.remove(mapId);
-  }
-
-  @override
-  Widget buildViewWithConfiguration(
-    int creationId,
-    PlatformViewCreatedCallback onPlatformViewCreated, {
-    required MapWidgetConfiguration widgetConfiguration,
-    MapConfiguration mapConfiguration = const MapConfiguration(),
-    MapObjects mapObjects = const MapObjects(),
-  }) {
-    markersByMap[creationId] = {...mapObjects.markers};
-    return _FakeMapView(id: creationId, onCreated: onPlatformViewCreated);
-  }
-}
-
-/// 代表原生地圖的佔位 widget（可被手勢拖曳／縮放，但不轉送到原生端）。
-class _FakeMapView extends StatefulWidget {
-  const _FakeMapView({required this.id, required this.onCreated});
-  final int id;
-  final PlatformViewCreatedCallback onCreated;
-
-  @override
-  State<_FakeMapView> createState() => _FakeMapViewState();
-}
-
-class _FakeMapViewState extends State<_FakeMapView> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) widget.onCreated(widget.id);
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-        label: 'fake-google-map-${widget.id}',
-        child: const ColoredBox(
-            color: Color(0xFFE0E8D8), child: SizedBox.expand()),
-      );
 }
 
 /// 讓 JSON 編碼在 log 中可讀。

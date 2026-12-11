@@ -339,7 +339,7 @@ class StationDialog {
                                                       BorderRadius.circular(12),
                                                 ),
                                                 child: Text(
-                                                  // TODO: i18n（{count}個 / {count}）
+                                                  // 純數字徽章，不需翻譯。
                                                   '${stationsList[selectedCity]!.length}',
                                                   style: TextStyle(
                                                     fontSize: 12,

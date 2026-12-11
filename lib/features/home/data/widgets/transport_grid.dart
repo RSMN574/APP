@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:com.rsmn574.app/features/bus/data/pages/bus_page.dart';
+import 'package:com.rsmn574.app/features/taxi/data/services/uber_ride_link_service.dart';
 
 // 保持原有的 import
 import '../../../../const/app_colors.dart';
 import '../../../../const/surface_decoration.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'package:com.rsmn574.app/const/app_design_tokens.dart';
+import 'package:com.rsmn574.app/design_system/components/app_navigation.dart';
 
 class TransportGrid extends StatefulWidget {
   final Function(String) onClick;
@@ -16,7 +18,12 @@ class TransportGrid extends StatefulWidget {
     super.key,
     required this.onClick,
     this.isCollapsed = false, // 預設為 false，保持向後相容
+    this.taxiAvailable,
   });
+
+  /// 是否顯示「計程車」入口。null＝依建置是否提供 `UBER_CLIENT_ID`：
+  /// 未設定時叫車連結無法建立，整頁不能用，上架版不顯示入口（AUD-15）。
+  final bool? taxiAvailable;
 
   @override
   State<TransportGrid> createState() => _TransportGridState();
@@ -28,6 +35,14 @@ class _TransportGridState extends State<TransportGrid> {
 
   // 每次 build 依目前語言產生（late final 會把第一次的語言快取住）。
   List<Map<String, String>> get transportOptions => [
+        for (final option in _allTransportOptions)
+          if (option['route'] != 'taxi' || _taxiAvailable) option,
+      ];
+
+  bool get _taxiAvailable =>
+      widget.taxiAvailable ?? UberRideLinkService().isConfigured;
+
+  List<Map<String, String>> get _allTransportOptions => [
         {
           'icon': 'assets/icons/airplane-outline.svg',
           'text': AppLocalizations.of(context)!.text_589,
@@ -77,6 +92,16 @@ class _TransportGridState extends State<TransportGrid> {
           'icon': 'assets/icons/ev-station.svg',
           'text': AppLocalizations.of(context)!.text_523,
           'route': 'EVStation'
+        },
+        {
+          'icon': 'assets/icons/road.svg',
+          'text': AppLocalizations.of(context)!.text_579,
+          'route': 'traffic'
+        },
+        {
+          'icon': 'assets/icons/ferry-outline.svg',
+          'text': AppLocalizations.of(context)!.ferryTitle,
+          'route': 'ferry'
         },
       ];
 
@@ -298,29 +323,21 @@ class _TransportGridState extends State<TransportGrid> {
   }
 
   Widget _buildPageIndicator(int totalPages) {
-    final colors = context.appColors;
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
-    return ExcludeSemantics(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: List.generate(
-          totalPages,
-          (index) => AnimatedContainer(
-            duration: reduceMotion
-                ? Duration.zero
-                : const Duration(milliseconds: 300),
-            width: _currentPage == index ? 18 : 6,
-            height: 6,
-            margin: const EdgeInsets.symmetric(horizontal: 3),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              color: _currentPage == index
-                  ? colors.info
-                  : colors.info.withOpacity(0.15),
-            ),
-          ),
-        ),
-      ),
+    // 設計系統 AppPageIndicator：目前頁加長膠囊＋朗讀「第 N 頁，共 M 頁」，
+    // 點圓點可直接換頁；減少動態時不播動畫。
+    return AppPageIndicator(
+      count: totalPages,
+      index: _currentPage,
+      onSelected: (page) {
+        final duration = AppMotion.of(context, AppMotion.normal);
+        // 減少動態時直接跳頁（animateToPage 不接受 0 長度動畫）。
+        if (duration == Duration.zero) {
+          _pageController.jumpToPage(page);
+        } else {
+          _pageController.animateToPage(page,
+              duration: duration, curve: AppMotion.standard);
+        }
+      },
     );
   }
 

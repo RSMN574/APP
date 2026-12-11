@@ -1,0 +1,23 @@
+00:00 +0: loading C:/untitled/test/design_system/adoption_batch33_test.dart
+00:00 +0: showAppDialog icon is shown; destructive tints icon and confirm with error
+00:00 +1: showAppDialog showCancel: false gives a single button that returns true
+00:01 +2: bus plate bubble opens an info dialog with only "close"
+00:01 +3: speedometer reset: destructive confirm, then success snackbar
+[replace] city=Taichung in=3
+[replace] after insert db_count=3
+[LIFECYCLE] route changed timestamp=2026-12-09T00:53:38.376990 event=0 lifecycle=resumed splash=false route=/ provider=unknown api=idle gps=unknown route=/
+[LIFECYCLE] startup load started timestamp=2026-12-09T00:53:38.384991 event=0 lifecycle=resumed splash=false route=/ provider=startup_loading api=idle gps=unknown
+[LIFECYCLE] splash waiting timestamp=2026-12-09T00:53:38.386984 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown
+[LIFECYCLE] startup onboarding resolved timestamp=2026-12-09T00:53:38.477306 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown showOnboarding=false
+[LIFECYCLE] startup load completed timestamp=2026-12-09T00:53:38.478303 event=0 lifecycle=resumed splash=true route=/ provider=startup_ready api=idle gps=unknown
+[LIFECYCLE] splash hidden timestamp=2026-12-09T00:53:38.478303 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown
+[LIFECYCLE] route changed timestamp=2026-12-09T00:53:39.198179 event=0 lifecycle=resumed splash=false route=MaterialPageRoute<void> provider=startup_ready api=idle gps=unknown route=MaterialPageRoute<void>
+[LIFECYCLE] route changed timestamp=2026-12-09T00:53:39.349610 event=0 lifecycle=resumed splash=false route=DialogRoute<bool> provider=startup_ready api=idle gps=unknown route=DialogRoute<bool>
+[LIFECYCLE] route changed timestamp=2026-12-09T00:53:39.385578 event=0 lifecycle=resumed splash=false route=MaterialPageRoute<void> provider=startup_ready api=idle gps=unknown route=MaterialPageRoute<void>
+[LIFECYCLE] route changed timestamp=2026-12-09T00:53:39.399577 event=0 lifecycle=resumed splash=false route=DialogRoute<bool> provider=startup_ready api=idle gps=unknown route=DialogRoute<bool>
+[LIFECYCLE] route changed timestamp=2026-12-09T00:53:39.435150 event=0 lifecycle=resumed splash=false route=MaterialPageRoute<void> provider=startup_ready api=idle gps=unknown route=MaterialPageRoute<void>
+00:02 +4: Metro plan: intermediate stops use AppExpansionTile 320dp zh_Hant_TW ×1.3 expands to stops
+00:02 +5: Metro plan: intermediate stops use AppExpansionTile 320dp en ×1.3 expands to stops
+00:03 +6: Metro plan: intermediate stops use AppExpansionTile 360dp zh_Hant_TW ×1.3 expands to stops
+00:03 +7: Metro plan: intermediate stops use AppExpansionTile 360dp en ×1.3 expands to stops
+00:03 +8: All tests passed!

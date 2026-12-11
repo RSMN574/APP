@@ -95,10 +95,10 @@ void main() {
         () {
       List<String> zh(CityTransportType t) =>
           [for (final c in TaiwanCity.supporting(t)) c.cityNameZh];
-      expect(zh(CityTransportType.bus),
-          ['基隆市', '臺北市', '新北市', '桃園市', '新竹市', '臺中市', '臺南市', '高雄市']);
       expect(zh(CityTransportType.metro), ['臺北市', '新北市', '桃園市', '臺中市', '高雄市']);
       final all = [for (final c in TaiwanCity.all) c.cityNameZh];
+      // 2026-12-08 實測：TDX 與後端 /api/bus 22 縣市皆有市區公車路線。
+      expect(zh(CityTransportType.bus), all);
       // TDX 實測：新北沒有路外停車場資料、連江沒有充電站資料。
       expect(zh(CityTransportType.parking), [...all]..remove('新北市'));
       expect(zh(CityTransportType.evCharging), [...all]..remove('連江縣'));

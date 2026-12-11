@@ -1,0 +1,36 @@
+00:00 +0: loading C:/untitled/test/design_system/adoption_batch31_test.dart
+00:00 +0: C:/untitled/test/design_system/adoption_batch31_test.dart: (setUpAll)
+00:00 +0: C:/untitled/test/design_system/adoption_batch31_test.dart: OnboardingPage page indicator follows Next (reduceMotion: false)
+00:01 +1: C:/untitled/test/features/settings/settings_page_design_system_test.dart: settings: theme radio dialog, map data source, destructive clear confirm
+00:01 +2: C:/untitled/test/features/settings/settings_page_design_system_test.dart: settings: theme radio dialog, map data source, destructive clear confirm
+00:01 +3: C:/untitled/test/features/settings/settings_page_design_system_test.dart: settings: theme radio dialog, map data source, destructive clear confirm
+00:01 +3: C:/untitled/test/design_system/adoption_batch31_test.dart: FavoriteStationButton uses AppFavoriteButton with station copy
+Creating FavoritesRoute table
+Creating FavoritesStop table
+00:02 +4: C:/untitled/test/features/settings/settings_page_design_system_test.dart: settings: theme radio dialog, map data source, destructive clear confirm
+[replace] city=Taichung in=3
+[replace] after insert db_count=3
+[LIFECYCLE] route changed timestamp=2026-12-08T18:02:56.033572 event=0 lifecycle=resumed splash=false route=/ provider=unknown api=idle gps=unknown route=/
+[LIFECYCLE] startup load started timestamp=2026-12-08T18:02:56.077573 event=0 lifecycle=resumed splash=false route=/ provider=startup_loading api=idle gps=unknown
+[LIFECYCLE] splash waiting timestamp=2026-12-08T18:02:56.080579 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown
+[LIFECYCLE] startup onboarding resolved timestamp=2026-12-08T18:02:56.270237 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown showOnboarding=false
+[LIFECYCLE] startup load completed timestamp=2026-12-08T18:02:56.270237 event=0 lifecycle=resumed splash=true route=/ provider=startup_ready api=idle gps=unknown
+[LIFECYCLE] splash hidden timestamp=2026-12-08T18:02:56.271232 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown
+[LIFECYCLE] route changed timestamp=2026-12-08T18:02:57.040541 event=0 lifecycle=resumed splash=false route=MaterialPageRoute<void> provider=startup_ready api=idle gps=unknown route=MaterialPageRoute<void>
+[LIFECYCLE] route changed timestamp=2026-12-08T18:02:57.399894 event=0 lifecycle=resumed splash=false route=DialogRoute<ThemeMode> provider=startup_ready api=idle gps=unknown route=DialogRoute<ThemeMode>
+[LIFECYCLE] route changed timestamp=2026-12-08T18:02:57.495969 event=0 lifecycle=resumed splash=false route=MaterialPageRoute<void> provider=startup_ready api=idle gps=unknown route=MaterialPageRoute<void>
+[LIFECYCLE] route changed timestamp=2026-12-08T18:02:57.552626 event=0 lifecycle=resumed splash=false route=DialogRoute<void> provider=startup_ready api=idle gps=unknown route=DialogRoute<void>
+[LIFECYCLE] route changed timestamp=2026-12-08T18:02:57.599254 event=0 lifecycle=resumed splash=false route=MaterialPageRoute<void> provider=startup_ready api=idle gps=unknown route=MaterialPageRoute<void>
+[LIFECYCLE] route changed timestamp=2026-12-08T18:02:57.636624 event=0 lifecycle=resumed splash=false route=DialogRoute<bool> provider=startup_ready api=idle gps=unknown route=DialogRoute<bool>
+[LIFECYCLE] route changed timestamp=2026-12-08T18:02:57.667769 event=0 lifecycle=resumed splash=false route=MaterialPageRoute<void> provider=startup_ready api=idle gps=unknown route=MaterialPageRoute<void>
+00:02 +5: C:/untitled/test/design_system/adoption_batch31_test.dart: Commute: AppTabBar and PageView stay in sync
+[replace] city=Taichung in=3
+[replace] after insert db_count=3
+[LIFECYCLE] route changed timestamp=2026-12-08T18:02:57.772090 event=0 lifecycle=resumed splash=false route=/ provider=unknown api=idle gps=unknown route=/
+[LIFECYCLE] startup load started timestamp=2026-12-08T18:02:57.778089 event=0 lifecycle=resumed splash=false route=/ provider=startup_loading api=idle gps=unknown
+[LIFECYCLE] splash waiting timestamp=2026-12-08T18:02:57.781090 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown
+[LIFECYCLE] startup onboarding resolved timestamp=2026-12-08T18:02:57.843946 event=0 lifecycle=resumed splash=true route=/ provider=startup_loading api=idle gps=unknown showOnboarding=false
+[LIFECYCLE] startup load completed timestamp=2026-12-08T18:02:57.844473 event=0 lifecycle=resumed splash=true route=/ provider=startup_ready api=idle gps=unknown
+[LIFECYCLE] splash hidden timestamp=2026-12-08T18:02:57.845003 event=0 lifecycle=resumed splash=false route=/ provider=startup_ready api=idle gps=unknown
+00:03 +6: C:/untitled/test/design_system/adoption_batch31_test.dart: (tearDownAll)
+00:03 +6: All tests passed!

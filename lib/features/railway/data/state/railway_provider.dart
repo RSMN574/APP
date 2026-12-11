@@ -1,8 +1,10 @@
 import 'package:com.rsmn574.app/database/sql/schedule.dart';
 import 'package:com.rsmn574.app/core/network/request_cache.dart';
+import 'package:com.rsmn574.app/features/railway/data/model/rail_fare.dart';
+import 'package:com.rsmn574.app/features/railway/data/model/tra_station_facility.dart';
 import 'package:com.rsmn574.app/features/railway/data/repositories/railway_repository.dart';
 import 'package:flutter/foundation.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:taiwantong_maps/taiwantong_maps.dart';
 
 /// Caches rail requests that pages previously refetched on every rebuild.
 ///
@@ -31,23 +33,23 @@ class RailwayProvider extends ChangeNotifier {
 
   Future<List<Map<String, dynamic>>> trainLiveBoard(String stationId,
           {bool force = false}) =>
-      _cache.get('board:$stationId', () => _repository.trainLiveBoard(stationId),
+      _cache.get(
+          'board:$stationId', () => _repository.trainLiveBoard(stationId),
           force: force);
 
   Future<List<dynamic>> liveTrainDelay(String trainNo, {bool force = false}) =>
       _cache.get('delay:$trainNo', () => _repository.liveTrainDelay(trainNo),
           force: force);
 
-  Future<Set<Polyline>> trainNetworkLine({bool force = false}) =>
-      _staticCache.get('network-line', _repository.trainNetworkLine,
-          force: force);
+  Future<Set<Polyline>> trainNetworkLine({bool force = false}) => _staticCache
+      .get('network-line', _repository.trainNetworkLine, force: force);
 
   /// 全部臺鐵車站（靜態資料，快取 1 小時）。
   Future<List<Map<String, dynamic>>> traStations({bool force = false}) =>
       _staticCache.get('tra-stations', _repository.traStations, force: force);
 
-  /// 臺鐵車站設施（靜態資料，快取 1 小時）。
-  Future<List<dynamic>> traStationFacility(String stationId,
+  /// 臺鐵車站資訊（靜態資料，快取 1 小時）；查無此站為 null，失敗拋出且不快取。
+  Future<TraStationFacility?> traStationFacility(String stationId,
           {bool force = false}) =>
       _staticCache.get('tra-facility:$stationId',
           () => _repository.traStationFacility(stationId),
@@ -84,10 +86,33 @@ class RailwayProvider extends ChangeNotifier {
           () => _repository.hsrRoute(departureId, destinationId, time),
           force: force);
 
+  /// 高鐵站間票價（靜態資料，快取 1 小時）。
+  Future<List<RailFare>> thsrFares(
+    String fromId,
+    String toId, {
+    bool force = false,
+  }) =>
+      _staticCache.get(
+        'thsr-fare:$fromId:$toId',
+        () => _repository.thsrFares(fromId, toId),
+        force: force,
+      );
+
+  /// 臺鐵站間票價（靜態資料，快取 1 小時）。
+  Future<List<RailFare>> traFares(
+    String fromId,
+    String toId, {
+    bool force = false,
+  }) =>
+      _staticCache.get(
+        'tra-fare:$fromId:$toId',
+        () => _repository.traFares(fromId, toId),
+        force: force,
+      );
+
   /// 全部高鐵車站（靜態資料，快取 1 小時）。
   Future<List<Map<String, dynamic>>> thsrStations({bool force = false}) =>
-      _staticCache.get('thsr-stations', _repository.thsrStations,
-          force: force);
+      _staticCache.get('thsr-stations', _repository.thsrStations, force: force);
 
   /// 指定車次時刻資料。失敗時為 null，因此不做快取以便立即重試。
   Future<dynamic> thsrTrain(String trainNo, DateTime date) =>

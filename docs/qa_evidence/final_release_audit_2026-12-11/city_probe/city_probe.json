@@ -1,0 +1,2482 @@
+[
+ {
+  "city": "基隆市",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 116,
+  "ms": 575,
+  "result": "PASS"
+ },
+ {
+  "city": "基隆市",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/Keelung",
+  "http": 200,
+  "count": 116,
+  "ms": 455,
+  "result": "PASS"
+ },
+ {
+  "city": "基隆市",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/Keelung",
+  "http": 200,
+  "count": 1,
+  "ms": 464,
+  "result": "PASS"
+ },
+ {
+  "city": "基隆市",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/Keelung",
+  "http": 200,
+  "count": 20,
+  "ms": 505,
+  "result": "PASS"
+ },
+ {
+  "city": "基隆市",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/Keelung",
+  "http": 200,
+  "count": 20,
+  "ms": 505,
+  "result": "PASS"
+ },
+ {
+  "city": "基隆市",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/Keelung",
+  "http": 400,
+  "count": null,
+  "ms": 608,
+  "result": "FAIL"
+ },
+ {
+  "city": "基隆市",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 0,
+  "ms": 421,
+  "result": "PASS"
+ },
+ {
+  "city": "基隆市",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/Keelung",
+  "http": 400,
+  "count": null,
+  "ms": 567,
+  "result": "FAIL"
+ },
+ {
+  "city": "基隆市",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/Keelung",
+  "http": 200,
+  "count": 40,
+  "ms": 628,
+  "result": "PASS"
+ },
+ {
+  "city": "基隆市",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/Keelung",
+  "http": 200,
+  "count": 57,
+  "ms": 1235,
+  "result": "PASS"
+ },
+ {
+  "city": "基隆市",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/Keelung",
+  "http": 200,
+  "count": 131,
+  "ms": 497,
+  "result": "PASS"
+ },
+ {
+  "city": "臺北市",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 416,
+  "ms": 515,
+  "result": "PASS"
+ },
+ {
+  "city": "臺北市",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/Taipei",
+  "http": 200,
+  "count": 416,
+  "ms": 487,
+  "result": "PASS"
+ },
+ {
+  "city": "臺北市",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/Taipei",
+  "http": 200,
+  "count": 1,
+  "ms": 484,
+  "result": "PASS"
+ },
+ {
+  "city": "臺北市",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/Taipei",
+  "http": 200,
+  "count": 20,
+  "ms": 496,
+  "result": "PASS"
+ },
+ {
+  "city": "臺北市",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/Taipei",
+  "http": 200,
+  "count": 20,
+  "ms": 415,
+  "result": "PASS"
+ },
+ {
+  "city": "臺北市",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/Taipei",
+  "http": 200,
+  "count": 1,
+  "ms": 561,
+  "result": "PASS"
+ },
+ {
+  "city": "臺北市",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 1826,
+  "ms": 939,
+  "result": "PASS"
+ },
+ {
+  "city": "臺北市",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/Taipei",
+  "http": 200,
+  "count": 5,
+  "ms": 435,
+  "result": "PASS"
+ },
+ {
+  "city": "臺北市",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/Taipei",
+  "http": 200,
+  "count": 1780,
+  "ms": 1273,
+  "result": "PASS"
+ },
+ {
+  "city": "臺北市",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/Taipei",
+  "http": 200,
+  "count": 436,
+  "ms": 742,
+  "result": "PASS"
+ },
+ {
+  "city": "臺北市",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/Taipei",
+  "http": 200,
+  "count": 1620,
+  "ms": 633,
+  "result": "PASS"
+ },
+ {
+  "city": "新北市",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 640,
+  "ms": 501,
+  "result": "PASS"
+ },
+ {
+  "city": "新北市",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/NewTaipei",
+  "http": 200,
+  "count": 640,
+  "ms": 528,
+  "result": "PASS"
+ },
+ {
+  "city": "新北市",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/NewTaipei",
+  "http": 200,
+  "count": 1,
+  "ms": 587,
+  "result": "PASS"
+ },
+ {
+  "city": "新北市",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/NewTaipei",
+  "http": 200,
+  "count": 20,
+  "ms": 361,
+  "result": "PASS"
+ },
+ {
+  "city": "新北市",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/NewTaipei",
+  "http": 200,
+  "count": 20,
+  "ms": 412,
+  "result": "PASS"
+ },
+ {
+  "city": "新北市",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/NewTaipei",
+  "http": 200,
+  "count": 1,
+  "ms": 486,
+  "result": "PASS"
+ },
+ {
+  "city": "新北市",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 1633,
+  "ms": 686,
+  "result": "PASS"
+ },
+ {
+  "city": "新北市",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/NewTaipei",
+  "http": 200,
+  "count": 5,
+  "ms": 400,
+  "result": "PASS"
+ },
+ {
+  "city": "新北市",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/NewTaipei",
+  "http": 200,
+  "count": 308,
+  "ms": 740,
+  "result": "PASS"
+ },
+ {
+  "city": "新北市",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/NewTaipei",
+  "http": 200,
+  "count": 1417,
+  "ms": 598,
+  "result": "PASS"
+ },
+ {
+  "city": "桃園市",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 456,
+  "ms": 353,
+  "result": "PASS"
+ },
+ {
+  "city": "桃園市",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/Taoyuan",
+  "http": 200,
+  "count": 456,
+  "ms": 399,
+  "result": "PASS"
+ },
+ {
+  "city": "桃園市",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/Taoyuan",
+  "http": 200,
+  "count": 1,
+  "ms": 555,
+  "result": "PASS"
+ },
+ {
+  "city": "桃園市",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/Taoyuan",
+  "http": 200,
+  "count": 20,
+  "ms": 408,
+  "result": "PASS"
+ },
+ {
+  "city": "桃園市",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/Taoyuan",
+  "http": 200,
+  "count": 20,
+  "ms": 329,
+  "result": "PASS"
+ },
+ {
+  "city": "桃園市",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/Taoyuan",
+  "http": 200,
+  "count": 1,
+  "ms": 666,
+  "result": "PASS"
+ },
+ {
+  "city": "桃園市",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 747,
+  "ms": 605,
+  "result": "PASS"
+ },
+ {
+  "city": "桃園市",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/Taoyuan",
+  "http": 200,
+  "count": 5,
+  "ms": 448,
+  "result": "PASS"
+ },
+ {
+  "city": "桃園市",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/Taoyuan",
+  "http": 200,
+  "count": 154,
+  "ms": 668,
+  "result": "PASS"
+ },
+ {
+  "city": "桃園市",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/Taoyuan",
+  "http": 200,
+  "count": 400,
+  "ms": 696,
+  "result": "PASS"
+ },
+ {
+  "city": "桃園市",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/Taoyuan",
+  "http": 200,
+  "count": 1685,
+  "ms": 736,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹市",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 29,
+  "ms": 344,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹市",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/Hsinchu",
+  "http": 200,
+  "count": 29,
+  "ms": 971,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹市",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/Hsinchu",
+  "http": 200,
+  "count": 1,
+  "ms": 676,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹市",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/Hsinchu",
+  "http": 200,
+  "count": 20,
+  "ms": 668,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹市",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/Hsinchu",
+  "http": 200,
+  "count": 20,
+  "ms": 515,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹市",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/Hsinchu",
+  "http": 200,
+  "count": 1,
+  "ms": 558,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹市",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 217,
+  "ms": 498,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹市",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/Hsinchu",
+  "http": 200,
+  "count": 5,
+  "ms": 422,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹市",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/Hsinchu",
+  "http": 200,
+  "count": 24,
+  "ms": 609,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹市",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/Hsinchu",
+  "http": 200,
+  "count": 73,
+  "ms": 593,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹市",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/Hsinchu",
+  "http": 200,
+  "count": 505,
+  "ms": 515,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹縣",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 57,
+  "ms": 429,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹縣",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/HsinchuCounty",
+  "http": 200,
+  "count": 57,
+  "ms": 585,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹縣",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/HsinchuCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 420,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹縣",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/HsinchuCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 449,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹縣",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/HsinchuCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 442,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹縣",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/HsinchuCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 410,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹縣",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 230,
+  "ms": 653,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹縣",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/HsinchuCounty",
+  "http": 200,
+  "count": 5,
+  "ms": 504,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹縣",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/HsinchuCounty",
+  "http": 200,
+  "count": 39,
+  "ms": 474,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹縣",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/HsinchuCounty",
+  "http": 200,
+  "count": 65,
+  "ms": 565,
+  "result": "PASS"
+ },
+ {
+  "city": "新竹縣",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/HsinchuCounty",
+  "http": 200,
+  "count": 634,
+  "ms": 519,
+  "result": "PASS"
+ },
+ {
+  "city": "苗栗縣",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 1,
+  "ms": 368,
+  "result": "PASS"
+ },
+ {
+  "city": "苗栗縣",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/MiaoliCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 439,
+  "result": "PASS"
+ },
+ {
+  "city": "苗栗縣",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/MiaoliCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 549,
+  "result": "PASS"
+ },
+ {
+  "city": "苗栗縣",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/MiaoliCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 452,
+  "result": "PASS"
+ },
+ {
+  "city": "苗栗縣",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/MiaoliCounty",
+  "http": 200,
+  "count": 9,
+  "ms": 424,
+  "result": "PASS"
+ },
+ {
+  "city": "苗栗縣",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/MiaoliCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 2917,
+  "result": "PASS"
+ },
+ {
+  "city": "苗栗縣",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 236,
+  "ms": 427,
+  "result": "PASS"
+ },
+ {
+  "city": "苗栗縣",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/MiaoliCounty",
+  "http": 200,
+  "count": 5,
+  "ms": 436,
+  "result": "PASS"
+ },
+ {
+  "city": "苗栗縣",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/MiaoliCounty",
+  "http": 200,
+  "count": 104,
+  "ms": 548,
+  "result": "PASS"
+ },
+ {
+  "city": "苗栗縣",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/MiaoliCounty",
+  "http": 200,
+  "count": 47,
+  "ms": 554,
+  "result": "PASS"
+ },
+ {
+  "city": "苗栗縣",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/MiaoliCounty",
+  "http": 200,
+  "count": 219,
+  "ms": 459,
+  "result": "PASS"
+ },
+ {
+  "city": "臺中市",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 395,
+  "ms": 487,
+  "result": "PASS"
+ },
+ {
+  "city": "臺中市",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/Taichung",
+  "http": 200,
+  "count": 395,
+  "ms": 349,
+  "result": "PASS"
+ },
+ {
+  "city": "臺中市",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/Taichung",
+  "http": 200,
+  "count": 1,
+  "ms": 385,
+  "result": "PASS"
+ },
+ {
+  "city": "臺中市",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/Taichung",
+  "http": 200,
+  "count": 20,
+  "ms": 571,
+  "result": "PASS"
+ },
+ {
+  "city": "臺中市",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/Taichung",
+  "http": 200,
+  "count": 20,
+  "ms": 466,
+  "result": "PASS"
+ },
+ {
+  "city": "臺中市",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/Taichung",
+  "http": 200,
+  "count": 1,
+  "ms": 617,
+  "result": "PASS"
+ },
+ {
+  "city": "臺中市",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 1857,
+  "ms": 742,
+  "result": "PASS"
+ },
+ {
+  "city": "臺中市",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/Taichung",
+  "http": 200,
+  "count": 5,
+  "ms": 435,
+  "result": "PASS"
+ },
+ {
+  "city": "臺中市",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/Taichung",
+  "http": 200,
+  "count": 1201,
+  "ms": 835,
+  "result": "PASS"
+ },
+ {
+  "city": "臺中市",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/Taichung",
+  "http": 200,
+  "count": 462,
+  "ms": 881,
+  "result": "PASS"
+ },
+ {
+  "city": "臺中市",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/Taichung",
+  "http": 200,
+  "count": 1597,
+  "ms": 816,
+  "result": "PASS"
+ },
+ {
+  "city": "彰化縣",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 17,
+  "ms": 377,
+  "result": "PASS"
+ },
+ {
+  "city": "彰化縣",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/ChanghuaCounty",
+  "http": 200,
+  "count": 17,
+  "ms": 583,
+  "result": "PASS"
+ },
+ {
+  "city": "彰化縣",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/ChanghuaCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 556,
+  "result": "PASS"
+ },
+ {
+  "city": "彰化縣",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/ChanghuaCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 509,
+  "result": "PASS"
+ },
+ {
+  "city": "彰化縣",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/ChanghuaCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 411,
+  "result": "PASS"
+ },
+ {
+  "city": "彰化縣",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/ChanghuaCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 625,
+  "result": "PASS"
+ },
+ {
+  "city": "彰化縣",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 222,
+  "ms": 469,
+  "result": "PASS"
+ },
+ {
+  "city": "彰化縣",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/ChanghuaCounty",
+  "http": 200,
+  "count": 5,
+  "ms": 426,
+  "result": "PASS"
+ },
+ {
+  "city": "彰化縣",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/ChanghuaCounty",
+  "http": 200,
+  "count": 166,
+  "ms": 754,
+  "result": "PASS"
+ },
+ {
+  "city": "彰化縣",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/ChanghuaCounty",
+  "http": 200,
+  "count": 50,
+  "ms": 470,
+  "result": "PASS"
+ },
+ {
+  "city": "彰化縣",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/ChanghuaCounty",
+  "http": 200,
+  "count": 168,
+  "ms": 513,
+  "result": "PASS"
+ },
+ {
+  "city": "南投縣",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 15,
+  "ms": 406,
+  "result": "PASS"
+ },
+ {
+  "city": "南投縣",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/NantouCounty",
+  "http": 200,
+  "count": 15,
+  "ms": 538,
+  "result": "PASS"
+ },
+ {
+  "city": "南投縣",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/NantouCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 536,
+  "result": "PASS"
+ },
+ {
+  "city": "南投縣",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/NantouCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 969,
+  "result": "PASS"
+ },
+ {
+  "city": "南投縣",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/NantouCounty",
+  "http": 200,
+  "count": 11,
+  "ms": 458,
+  "result": "PASS"
+ },
+ {
+  "city": "南投縣",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/NantouCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 525,
+  "result": "PASS"
+ },
+ {
+  "city": "南投縣",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 0,
+  "ms": 394,
+  "result": "PASS"
+ },
+ {
+  "city": "南投縣",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/NantouCounty",
+  "http": 400,
+  "count": null,
+  "ms": 540,
+  "result": "FAIL"
+ },
+ {
+  "city": "南投縣",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/NantouCounty",
+  "http": 200,
+  "count": 80,
+  "ms": 826,
+  "result": "PASS"
+ },
+ {
+  "city": "南投縣",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/NantouCounty",
+  "http": 200,
+  "count": 31,
+  "ms": 888,
+  "result": "PASS"
+ },
+ {
+  "city": "南投縣",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/NantouCounty",
+  "http": 200,
+  "count": 80,
+  "ms": 623,
+  "result": "PASS"
+ },
+ {
+  "city": "雲林縣",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 16,
+  "ms": 309,
+  "result": "PASS"
+ },
+ {
+  "city": "雲林縣",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/YunlinCounty",
+  "http": 200,
+  "count": 16,
+  "ms": 572,
+  "result": "PASS"
+ },
+ {
+  "city": "雲林縣",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/YunlinCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 593,
+  "result": "PASS"
+ },
+ {
+  "city": "雲林縣",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/YunlinCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 516,
+  "result": "PASS"
+ },
+ {
+  "city": "雲林縣",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/YunlinCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 343,
+  "result": "PASS"
+ },
+ {
+  "city": "雲林縣",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/YunlinCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 4340,
+  "result": "PASS"
+ },
+ {
+  "city": "雲林縣",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 312,
+  "ms": 546,
+  "result": "PASS"
+ },
+ {
+  "city": "雲林縣",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/YunlinCounty",
+  "http": 200,
+  "count": 5,
+  "ms": 436,
+  "result": "PASS"
+ },
+ {
+  "city": "雲林縣",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/YunlinCounty",
+  "http": 200,
+  "count": 4,
+  "ms": 558,
+  "result": "PASS"
+ },
+ {
+  "city": "雲林縣",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/YunlinCounty",
+  "http": 200,
+  "count": 18,
+  "ms": 683,
+  "result": "PASS"
+ },
+ {
+  "city": "雲林縣",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/YunlinCounty",
+  "http": 200,
+  "count": 69,
+  "ms": 454,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義市",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 11,
+  "ms": 524,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義市",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/Chiayi",
+  "http": 200,
+  "count": 11,
+  "ms": 513,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義市",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/Chiayi",
+  "http": 200,
+  "count": 1,
+  "ms": 442,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義市",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/Chiayi",
+  "http": 200,
+  "count": 20,
+  "ms": 441,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義市",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/Chiayi",
+  "http": 200,
+  "count": 20,
+  "ms": 463,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義市",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/Chiayi",
+  "http": 200,
+  "count": 1,
+  "ms": 396,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義市",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 233,
+  "ms": 397,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義市",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/Chiayi",
+  "http": 200,
+  "count": 5,
+  "ms": 379,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義市",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/Chiayi",
+  "http": 200,
+  "count": 30,
+  "ms": 623,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義市",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/Chiayi",
+  "http": 200,
+  "count": 44,
+  "ms": 558,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義市",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/Chiayi",
+  "http": 200,
+  "count": 93,
+  "ms": 550,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義縣",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 41,
+  "ms": 467,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義縣",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/ChiayiCounty",
+  "http": 200,
+  "count": 41,
+  "ms": 483,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義縣",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/ChiayiCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 662,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義縣",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/ChiayiCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 449,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義縣",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/ChiayiCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 451,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義縣",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/ChiayiCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 449,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義縣",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 206,
+  "ms": 464,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義縣",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/ChiayiCounty",
+  "http": 200,
+  "count": 5,
+  "ms": 441,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義縣",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/ChiayiCounty",
+  "http": 200,
+  "count": 51,
+  "ms": 632,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義縣",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/ChiayiCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 462,
+  "result": "PASS"
+ },
+ {
+  "city": "嘉義縣",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/ChiayiCounty",
+  "http": 200,
+  "count": 2,
+  "ms": 509,
+  "result": "PASS"
+ },
+ {
+  "city": "臺南市",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 166,
+  "ms": 429,
+  "result": "PASS"
+ },
+ {
+  "city": "臺南市",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/Tainan",
+  "http": 200,
+  "count": 165,
+  "ms": 469,
+  "result": "PASS"
+ },
+ {
+  "city": "臺南市",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/Tainan",
+  "http": 200,
+  "count": 1,
+  "ms": 574,
+  "result": "PASS"
+ },
+ {
+  "city": "臺南市",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/Tainan",
+  "http": 200,
+  "count": 20,
+  "ms": 991,
+  "result": "PASS"
+ },
+ {
+  "city": "臺南市",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/Tainan",
+  "http": 200,
+  "count": 20,
+  "ms": 441,
+  "result": "PASS"
+ },
+ {
+  "city": "臺南市",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/Tainan",
+  "http": 400,
+  "count": null,
+  "ms": 655,
+  "result": "FAIL"
+ },
+ {
+  "city": "臺南市",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 804,
+  "ms": 602,
+  "result": "PASS"
+ },
+ {
+  "city": "臺南市",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/Tainan",
+  "http": 200,
+  "count": 5,
+  "ms": 455,
+  "result": "PASS"
+ },
+ {
+  "city": "臺南市",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/Tainan",
+  "http": 200,
+  "count": 109,
+  "ms": 663,
+  "result": "PASS"
+ },
+ {
+  "city": "臺南市",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/Tainan",
+  "http": 200,
+  "count": 453,
+  "ms": 604,
+  "result": "PASS"
+ },
+ {
+  "city": "臺南市",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/Tainan",
+  "http": 200,
+  "count": 1204,
+  "ms": 1280,
+  "result": "PASS"
+ },
+ {
+  "city": "高雄市",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 315,
+  "ms": 537,
+  "result": "PASS"
+ },
+ {
+  "city": "高雄市",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/Kaohsiung",
+  "http": 200,
+  "count": 315,
+  "ms": 518,
+  "result": "PASS"
+ },
+ {
+  "city": "高雄市",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/Kaohsiung",
+  "http": 200,
+  "count": 1,
+  "ms": 353,
+  "result": "PASS"
+ },
+ {
+  "city": "高雄市",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/Kaohsiung",
+  "http": 200,
+  "count": 20,
+  "ms": 360,
+  "result": "PASS"
+ },
+ {
+  "city": "高雄市",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/Kaohsiung",
+  "http": 200,
+  "count": 20,
+  "ms": 476,
+  "result": "PASS"
+ },
+ {
+  "city": "高雄市",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/Kaohsiung",
+  "http": 200,
+  "count": 1,
+  "ms": 467,
+  "result": "PASS"
+ },
+ {
+  "city": "高雄市",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 1528,
+  "ms": 602,
+  "result": "PASS"
+ },
+ {
+  "city": "高雄市",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/Kaohsiung",
+  "http": 200,
+  "count": 5,
+  "ms": 437,
+  "result": "PASS"
+ },
+ {
+  "city": "高雄市",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/Kaohsiung",
+  "http": 200,
+  "count": 753,
+  "ms": 1095,
+  "result": "PASS"
+ },
+ {
+  "city": "高雄市",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/Kaohsiung",
+  "http": 200,
+  "count": 535,
+  "ms": 703,
+  "result": "PASS"
+ },
+ {
+  "city": "高雄市",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/Kaohsiung",
+  "http": 200,
+  "count": 1585,
+  "ms": 561,
+  "result": "PASS"
+ },
+ {
+  "city": "屏東縣",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 124,
+  "ms": 410,
+  "result": "PASS"
+ },
+ {
+  "city": "屏東縣",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/PingtungCounty",
+  "http": 200,
+  "count": 124,
+  "ms": 374,
+  "result": "PASS"
+ },
+ {
+  "city": "屏東縣",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/PingtungCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 419,
+  "result": "PASS"
+ },
+ {
+  "city": "屏東縣",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/PingtungCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 372,
+  "result": "PASS"
+ },
+ {
+  "city": "屏東縣",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/PingtungCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 469,
+  "result": "PASS"
+ },
+ {
+  "city": "屏東縣",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/PingtungCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 711,
+  "result": "PASS"
+ },
+ {
+  "city": "屏東縣",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 234,
+  "ms": 453,
+  "result": "PASS"
+ },
+ {
+  "city": "屏東縣",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/PingtungCounty",
+  "http": 200,
+  "count": 5,
+  "ms": 471,
+  "result": "PASS"
+ },
+ {
+  "city": "屏東縣",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/PingtungCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 436,
+  "result": "PASS"
+ },
+ {
+  "city": "屏東縣",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/PingtungCounty",
+  "http": 200,
+  "count": 70,
+  "ms": 532,
+  "result": "PASS"
+ },
+ {
+  "city": "屏東縣",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/PingtungCounty",
+  "http": 200,
+  "count": 349,
+  "ms": 484,
+  "result": "PASS"
+ },
+ {
+  "city": "宜蘭縣",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 75,
+  "ms": 398,
+  "result": "PASS"
+ },
+ {
+  "city": "宜蘭縣",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/YilanCounty",
+  "http": 200,
+  "count": 75,
+  "ms": 421,
+  "result": "PASS"
+ },
+ {
+  "city": "宜蘭縣",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/YilanCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 436,
+  "result": "PASS"
+ },
+ {
+  "city": "宜蘭縣",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/YilanCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 363,
+  "result": "PASS"
+ },
+ {
+  "city": "宜蘭縣",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/YilanCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 400,
+  "result": "PASS"
+ },
+ {
+  "city": "宜蘭縣",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/YilanCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 415,
+  "result": "PASS"
+ },
+ {
+  "city": "宜蘭縣",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 0,
+  "ms": 391,
+  "result": "PASS"
+ },
+ {
+  "city": "宜蘭縣",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/YilanCounty",
+  "http": 400,
+  "count": null,
+  "ms": 567,
+  "result": "FAIL"
+ },
+ {
+  "city": "宜蘭縣",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/YilanCounty",
+  "http": 200,
+  "count": 79,
+  "ms": 401,
+  "result": "PASS"
+ },
+ {
+  "city": "宜蘭縣",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/YilanCounty",
+  "http": 200,
+  "count": 110,
+  "ms": 543,
+  "result": "PASS"
+ },
+ {
+  "city": "宜蘭縣",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/YilanCounty",
+  "http": 200,
+  "count": 330,
+  "ms": 464,
+  "result": "PASS"
+ },
+ {
+  "city": "花蓮縣",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 9,
+  "ms": 340,
+  "result": "PASS"
+ },
+ {
+  "city": "花蓮縣",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/HualienCounty",
+  "http": 200,
+  "count": 9,
+  "ms": 476,
+  "result": "PASS"
+ },
+ {
+  "city": "花蓮縣",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/HualienCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 574,
+  "result": "PASS"
+ },
+ {
+  "city": "花蓮縣",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/HualienCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 434,
+  "result": "PASS"
+ },
+ {
+  "city": "花蓮縣",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/HualienCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 494,
+  "result": "PASS"
+ },
+ {
+  "city": "花蓮縣",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/HualienCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 3512,
+  "result": "PASS"
+ },
+ {
+  "city": "花蓮縣",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 30,
+  "ms": 365,
+  "result": "PASS"
+ },
+ {
+  "city": "花蓮縣",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/HualienCounty",
+  "http": 200,
+  "count": 5,
+  "ms": 456,
+  "result": "PASS"
+ },
+ {
+  "city": "花蓮縣",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/HualienCounty",
+  "http": 200,
+  "count": 83,
+  "ms": 833,
+  "result": "PASS"
+ },
+ {
+  "city": "花蓮縣",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/HualienCounty",
+  "http": 200,
+  "count": 52,
+  "ms": 499,
+  "result": "PASS"
+ },
+ {
+  "city": "花蓮縣",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/HualienCounty",
+  "http": 200,
+  "count": 160,
+  "ms": 905,
+  "result": "PASS"
+ },
+ {
+  "city": "臺東縣",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 4,
+  "ms": 441,
+  "result": "PASS"
+ },
+ {
+  "city": "臺東縣",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/TaitungCounty",
+  "http": 200,
+  "count": 4,
+  "ms": 562,
+  "result": "PASS"
+ },
+ {
+  "city": "臺東縣",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/TaitungCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 473,
+  "result": "PASS"
+ },
+ {
+  "city": "臺東縣",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/TaitungCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 507,
+  "result": "PASS"
+ },
+ {
+  "city": "臺東縣",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/TaitungCounty",
+  "http": 200,
+  "count": 6,
+  "ms": 595,
+  "result": "PASS"
+ },
+ {
+  "city": "臺東縣",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/TaitungCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 749,
+  "result": "PASS"
+ },
+ {
+  "city": "臺東縣",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 128,
+  "ms": 419,
+  "result": "PASS"
+ },
+ {
+  "city": "臺東縣",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/TaitungCounty",
+  "http": 200,
+  "count": 5,
+  "ms": 452,
+  "result": "PASS"
+ },
+ {
+  "city": "臺東縣",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/TaitungCounty",
+  "http": 200,
+  "count": 4,
+  "ms": 697,
+  "result": "PASS"
+ },
+ {
+  "city": "臺東縣",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/TaitungCounty",
+  "http": 200,
+  "count": 43,
+  "ms": 513,
+  "result": "PASS"
+ },
+ {
+  "city": "臺東縣",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/TaitungCounty",
+  "http": 200,
+  "count": 131,
+  "ms": 464,
+  "result": "PASS"
+ },
+ {
+  "city": "澎湖縣",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 21,
+  "ms": 404,
+  "result": "PASS"
+ },
+ {
+  "city": "澎湖縣",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/PenghuCounty",
+  "http": 200,
+  "count": 21,
+  "ms": 554,
+  "result": "PASS"
+ },
+ {
+  "city": "澎湖縣",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/PenghuCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 454,
+  "result": "PASS"
+ },
+ {
+  "city": "澎湖縣",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/PenghuCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 785,
+  "result": "PASS"
+ },
+ {
+  "city": "澎湖縣",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/PenghuCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 452,
+  "result": "PASS"
+ },
+ {
+  "city": "澎湖縣",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/PenghuCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 628,
+  "result": "PASS"
+ },
+ {
+  "city": "澎湖縣",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 0,
+  "ms": 346,
+  "result": "PASS"
+ },
+ {
+  "city": "澎湖縣",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/PenghuCounty",
+  "http": 400,
+  "count": null,
+  "ms": 674,
+  "result": "FAIL"
+ },
+ {
+  "city": "澎湖縣",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/PenghuCounty",
+  "http": 200,
+  "count": 3,
+  "ms": 629,
+  "result": "PASS"
+ },
+ {
+  "city": "澎湖縣",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/PenghuCounty",
+  "http": 200,
+  "count": 10,
+  "ms": 559,
+  "result": "PASS"
+ },
+ {
+  "city": "澎湖縣",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/PenghuCounty",
+  "http": 200,
+  "count": 45,
+  "ms": 531,
+  "result": "PASS"
+ },
+ {
+  "city": "金門縣",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 126,
+  "ms": 605,
+  "result": "PASS"
+ },
+ {
+  "city": "金門縣",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/KinmenCounty",
+  "http": 200,
+  "count": 126,
+  "ms": 723,
+  "result": "PASS"
+ },
+ {
+  "city": "金門縣",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/KinmenCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 475,
+  "result": "PASS"
+ },
+ {
+  "city": "金門縣",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/KinmenCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 431,
+  "result": "PASS"
+ },
+ {
+  "city": "金門縣",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/KinmenCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 567,
+  "result": "PASS"
+ },
+ {
+  "city": "金門縣",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/KinmenCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 662,
+  "result": "PASS"
+ },
+ {
+  "city": "金門縣",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 0,
+  "ms": 430,
+  "result": "PASS"
+ },
+ {
+  "city": "金門縣",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/KinmenCounty",
+  "http": 400,
+  "count": null,
+  "ms": 576,
+  "result": "FAIL"
+ },
+ {
+  "city": "金門縣",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/KinmenCounty",
+  "http": 200,
+  "count": 5,
+  "ms": 1066,
+  "result": "PASS"
+ },
+ {
+  "city": "金門縣",
+  "service": "充電",
+  "check": "充電站",
+  "path": "/api/tdx/basic/v1/EV/Station/City/KinmenCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 630,
+  "result": "PASS"
+ },
+ {
+  "city": "金門縣",
+  "service": "充電",
+  "check": "即時狀態",
+  "path": "/api/tdx/basic/v1/EV/ConnectorLiveStatus/City/KinmenCounty",
+  "http": 200,
+  "count": 8,
+  "ms": 454,
+  "result": "PASS"
+ },
+ {
+  "city": "連江縣",
+  "service": "公車",
+  "check": "路線名稱(後端)",
+  "path": "/api/bus/names",
+  "http": 200,
+  "count": 68,
+  "ms": 524,
+  "result": "PASS"
+ },
+ {
+  "city": "連江縣",
+  "service": "公車",
+  "check": "路線(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/Route/City/LienchiangCounty",
+  "http": 200,
+  "count": 68,
+  "ms": 552,
+  "result": "PASS"
+ },
+ {
+  "city": "連江縣",
+  "service": "公車",
+  "check": "站序(TDX)",
+  "path": "/api/tdx/basic/v2/Bus/StopOfRoute/City/LienchiangCounty",
+  "http": 200,
+  "count": 1,
+  "ms": 554,
+  "result": "PASS"
+ },
+ {
+  "city": "連江縣",
+  "service": "公車",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/City/LienchiangCounty",
+  "http": 200,
+  "count": 20,
+  "ms": 892,
+  "result": "PASS"
+ },
+ {
+  "city": "連江縣",
+  "service": "公車",
+  "check": "車輛位置",
+  "path": "/api/tdx/basic/v2/Bus/RealTimeByFrequency/City/LienchiangCounty",
+  "http": 200,
+  "count": 11,
+  "ms": 432,
+  "result": "PASS"
+ },
+ {
+  "city": "連江縣",
+  "service": "公車",
+  "check": "票價",
+  "path": "/api/tdx/basic/v2/Bus/RouteFare/City/LienchiangCounty",
+  "http": 400,
+  "count": null,
+  "ms": 525,
+  "result": "FAIL"
+ },
+ {
+  "city": "連江縣",
+  "service": "YouBike",
+  "check": "站點(後端)",
+  "path": "/api/bike/stations",
+  "http": 200,
+  "count": 0,
+  "ms": 450,
+  "result": "PASS"
+ },
+ {
+  "city": "連江縣",
+  "service": "YouBike",
+  "check": "即時車位(TDX)",
+  "path": "/api/tdx/basic/v2/Bike/Availability/City/LienchiangCounty",
+  "http": 400,
+  "count": null,
+  "ms": 638,
+  "result": "FAIL"
+ },
+ {
+  "city": "連江縣",
+  "service": "停車",
+  "check": "停車場",
+  "path": "/api/tdx/basic/v1/Parking/OffStreet/CarPark/City/LienchiangCounty",
+  "http": 200,
+  "count": 2,
+  "ms": 637,
+  "result": "PASS"
+ },
+ {
+  "city": "全國",
+  "service": "公路客運",
+  "check": "路線",
+  "path": "/api/tdx/basic/v2/Bus/Route/InterCity",
+  "http": 200,
+  "count": 485,
+  "ms": 427,
+  "result": "PASS"
+ },
+ {
+  "city": "全國",
+  "service": "公路客運",
+  "check": "即時到站",
+  "path": "/api/tdx/basic/v2/Bus/EstimatedTimeOfArrival/InterCity",
+  "http": 200,
+  "count": 20,
+  "ms": 375,
+  "result": "PASS"
+ },
+ {
+  "city": "全國",
+  "service": "台灣好行",
+  "check": "路線",
+  "path": "/api/tdx/basic/v2/Tourism/Bus/Route/TaiwanTrip",
+  "http": 200,
+  "count": 92,
+  "ms": 568,
+  "result": "PASS"
+ },
+ {
+  "city": "全國",
+  "service": "台灣好行",
+  "check": "路線(後端)",
+  "path": "/api/bus/taiwantrip/routes",
+  "http": 400,
+  "count": null,
+  "ms": 310,
+  "result": "FAIL"
+ },
+ {
+  "city": "全國",
+  "service": "捷運",
+  "check": "目錄",
+  "path": "/api/metro/v2/catalog",
+  "http": 200,
+  "count": 9,
+  "ms": 606,
+  "result": "PASS"
+ },
+ {
+  "city": "全國",
+  "service": "臺鐵",
+  "check": "車站",
+  "path": "/api/rail/tra/stations",
+  "http": 200,
+  "count": 245,
+  "ms": 466,
+  "result": "PASS"
+ },
+ {
+  "city": "全國",
+  "service": "高鐵",
+  "check": "車站",
+  "path": "/api/rail/hsr/stations",
+  "http": 200,
+  "count": 12,
+  "ms": 536,
+  "result": "PASS"
+ },
+ {
+  "city": "全國",
+  "service": "航空",
+  "check": "機場",
+  "path": "/api/airports",
+  "http": 200,
+  "count": 1,
+  "ms": 451,
+  "result": "PASS"
+ },
+ {
+  "city": "全國",
+  "service": "後端",
+  "check": "bootstrap",
+  "path": "/bootstrap",
+  "http": 200,
+  "count": 3,
+  "ms": 1559,
+  "result": "PASS"
+ }
+]

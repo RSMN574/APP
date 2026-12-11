@@ -6,6 +6,10 @@ import 'package:provider/provider.dart';
 
 import '../../../../const/app_colors.dart';
 import '../../../../const/app_design_tokens.dart';
+import '../../../../design_system/components/app_components.dart'
+    show showAppDialog;
+import '../../../../design_system/components/app_feedback.dart';
+import '../../../../design_system/foundations/app_tone.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../sync/data/state/cloud_sync_provider.dart';
 import '../model/auth_user_model.dart';
@@ -34,9 +38,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Future<void> _pickAvatar() async {
     final auth = context.read<AuthProvider>();
-    final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final colors = context.appColors;
 
     final file = await _picker.pickImage(
       source: ImageSource.gallery,
@@ -55,9 +57,8 @@ class _ProfilePageState extends State<ProfilePage> {
     if (!mounted) return;
 
     _showSnackBar(
-      messenger,
       ok ? l10n.profileSaved : l10n.profileVerificationRefreshFailed,
-      ok ? colors.success : colors.danger,
+      ok ? AppTone.success : AppTone.danger,
     );
   }
 
@@ -67,9 +68,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
     FocusScope.of(context).unfocus();
 
-    final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final colors = context.appColors;
 
     final ok = await context.read<AuthProvider>().updateProfile(
           displayName: name,
@@ -78,36 +77,30 @@ class _ProfilePageState extends State<ProfilePage> {
     if (!mounted) return;
 
     _showSnackBar(
-      messenger,
       ok ? l10n.profileSaved : l10n.profileVerificationRefreshFailed,
-      ok ? colors.success : colors.danger,
+      ok ? AppTone.success : AppTone.danger,
     );
   }
 
   Future<void> _sendVerificationEmail() async {
     final auth = context.read<AuthProvider>();
     final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-    final colors = context.appColors;
 
     final succeeded = await auth.sendEmailVerification();
 
     if (!mounted) return;
 
     _showSnackBar(
-      messenger,
       succeeded
           ? l10n.profileVerificationSent
           : l10n.profileVerificationSendFailed,
-      succeeded ? colors.success : colors.danger,
+      succeeded ? AppTone.success : AppTone.danger,
     );
   }
 
   Future<void> _refreshVerificationStatus() async {
     final auth = context.read<AuthProvider>();
     final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-    final colors = context.appColors;
 
     final succeeded = await auth.refreshEmailVerification();
 
@@ -116,17 +109,16 @@ class _ProfilePageState extends State<ProfilePage> {
     final verified = auth.currentUser?.emailVerified ?? false;
 
     _showSnackBar(
-      messenger,
       !succeeded
           ? l10n.profileVerificationRefreshFailed
           : verified
               ? l10n.profileEmailVerified
               : l10n.profileEmailNotVerified,
       !succeeded
-          ? colors.danger
+          ? AppTone.danger
           : verified
-              ? colors.success
-              : colors.warning,
+              ? AppTone.success
+              : AppTone.warning,
     );
   }
 
@@ -134,44 +126,31 @@ class _ProfilePageState extends State<ProfilePage> {
     final l10n = AppLocalizations.of(context)!;
     final auth = context.read<AuthProvider>();
     final navigator = Navigator.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     final passwordController = TextEditingController();
-    final theme = Theme.of(context);
-    final colors = context.appColors;
 
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.profileDeleteTitle),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.profileDeleteBody),
-            if (user.hasPasswordProvider) ...[
-              const SizedBox(height: AppSpacing.lg),
-              TextField(
-                controller: passwordController,
-                obscureText: true,
-                decoration: InputDecoration(
-                  labelText: l10n.profileDeletePassword,
-                ),
+    // 設計系統破壞性確認：紅色實心確認鈕＋紅色警示圖示（原本只有紅字文字鈕）。
+    final confirmed = await showAppDialog(
+      context,
+      icon: Icons.warning_amber_rounded,
+      destructive: true,
+      title: l10n.profileDeleteTitle,
+      cancelLabel: l10n.profileCancel,
+      confirmLabel: l10n.profileDeleteConfirm,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.profileDeleteBody),
+          if (user.hasPasswordProvider) ...[
+            const SizedBox(height: AppSpacing.lg),
+            TextField(
+              controller: passwordController,
+              obscureText: true,
+              decoration: InputDecoration(
+                labelText: l10n.profileDeletePassword,
               ),
-            ],
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.profileCancel),
-          ),
-          TextButton(
-            style: TextButton.styleFrom(
-              foregroundColor: theme.colorScheme.error,
             ),
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l10n.profileDeleteConfirm),
-          ),
+          ],
         ],
       ),
     );
@@ -185,26 +164,15 @@ class _ProfilePageState extends State<ProfilePage> {
 
     if (!mounted || !ok) return;
 
-    _showSnackBar(messenger, l10n.profileDeleted, colors.success);
+    _showSnackBar(l10n.profileDeleted, AppTone.success);
 
     navigator.pop();
   }
 
-  void _showSnackBar(
-    ScaffoldMessengerState messenger,
-    String message,
-    Color color,
-  ) {
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: color,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: AppRadius.roundedMd,
-        ),
-      ),
-    );
+  /// 設計系統 Snackbar（色調淡底＋圖示）。原本以 success／danger 實色當底、
+  /// 文字沿用預設色，成功綠底上的淺色字對比不足。呼叫前都已檢查 `mounted`。
+  void _showSnackBar(String message, AppTone tone) {
+    showAppSnackBar(context, message: message, tone: tone);
   }
 
   String _providerLabel(String id, AppLocalizations l10n) => switch (id) {
@@ -223,7 +191,6 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     final colors = context.appColors;
     final auth = context.watch<AuthProvider>();
     final sync = context.watch<CloudSyncProvider>();

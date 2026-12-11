@@ -4,42 +4,35 @@ import 'package:com.rsmn574.app/core/widgets/favorite_station_button.dart';
 import 'dart:async';
 
 import 'package:provider/provider.dart';
+import 'package:com.rsmn574.app/features/railway/data/model/tra_station_facility.dart';
 import 'package:com.rsmn574.app/features/railway/data/state/railway_provider.dart';
 import 'package:com.rsmn574.app/features/railway/data/pages/train_schedule_page.dart';
 import 'package:com.rsmn574.app/core/utils/convert.dart';
 import 'package:com.rsmn574.app/features/railway/data/widgets/train_station_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:com.rsmn574.app/design_system/components/app_feedback.dart';
+import 'package:com.rsmn574.app/design_system/foundations/app_tone.dart';
 import 'package:intl/intl.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../../../../const/app_colors.dart';
 import '../../../../const/app_design_tokens.dart';
 import '../../../../const/surface_decoration.dart';
-import '../../../../firebase/analytics_service.dart';
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import '../../../../core/widgets/app_custom_bar.dart';
 import 'package:com.rsmn574.app/core/localization/l10n.dart';
 import 'package:com.rsmn574.app/core/localization/transit_formatters.dart';
 import 'package:com.rsmn574.app/core/widgets/app_loading.dart';
+import 'package:com.rsmn574.app/features/railway/data/widgets/rail_fare_strip.dart';
+import 'package:com.rsmn574.app/database/get_data.dart'
+    show fetchTraStationRows;
+import 'package:com.rsmn574.app/features/nearby_stations/data/widgets/station_transfers.dart';
 
 String _localizedRailName(dynamic names, {required bool isEnglish}) {
   if (names is! Map) return names?.toString() ?? '';
   final preferred = names[isEnglish ? 'En' : 'Zh_tw']?.toString() ?? '';
   if (preferred.isNotEmpty) return preferred;
   return names[isEnglish ? 'Zh_tw' : 'En']?.toString() ?? '';
-}
-
-String _localizedRailField(dynamic record,
-    {required String englishKey,
-    required String chineseKey,
-    required bool isEnglish,
-    String fallback = ''}) {
-  if (record is! Map) return '';
-  final preferred =
-      record[isEnglish ? englishKey : chineseKey]?.toString() ?? '';
-  if (preferred.isNotEmpty) return preferred;
-  final alternate =
-      record[isEnglish ? chineseKey : englishKey]?.toString() ?? '';
-  return alternate.isNotEmpty ? alternate : fallback;
 }
 
 int _mod1440(int n) => ((n % 1440) + 1440) % 1440;
@@ -366,31 +359,20 @@ class _TripNumberSearchPageState extends State<TripNumberSearchPage> {
                           child: InkWell(
                             onTap: () async {
                               if (widget.controller.text.isEmpty) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(l10n.text_833),
-                                    backgroundColor: colors.danger,
-                                    behavior: SnackBarBehavior.floating,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                  ),
+                                showAppSnackBar(
+                                  context,
+                                  message: l10n.text_833,
+                                  tone: AppTone.danger,
                                 );
                                 return;
                               }
                               final trainNo =
                                   _parseTrainNoDigits(widget.controller.text);
                               if (trainNo == null) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                        context.l10n.railEnterValidTrainNo),
-                                    backgroundColor: colors.danger,
-                                    behavior: SnackBarBehavior.floating,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                  ),
+                                showAppSnackBar(
+                                  context,
+                                  message: context.l10n.railEnterValidTrainNo,
+                                  tone: AppTone.danger,
                                 );
                                 return;
                               }
@@ -400,15 +382,10 @@ class _TripNumberSearchPageState extends State<TripNumberSearchPage> {
                                     .traTrain(trainNo, selectedDate);
                                 if (trainData == null || trainData.isEmpty) {
                                   if (!context.mounted) return;
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(l10n.text_834),
-                                      backgroundColor: colors.warning,
-                                      behavior: SnackBarBehavior.floating,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                    ),
+                                  showAppSnackBar(
+                                    context,
+                                    message: l10n.text_834,
+                                    tone: AppTone.warning,
                                   );
                                 } else {
                                   if (!context.mounted) return;
@@ -425,16 +402,11 @@ class _TripNumberSearchPageState extends State<TripNumberSearchPage> {
                                 }
                               } catch (e) {
                                 if (!context.mounted) return;
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(ErrorMapper.message(
-                                        l10n, e)), // 連線失敗不是「查無車次」
-                                    backgroundColor: colors.warning,
-                                    behavior: SnackBarBehavior.floating,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                  ),
+                                // 連線失敗不是「查無車次」。
+                                showAppSnackBar(
+                                  context,
+                                  message: ErrorMapper.message(l10n, e),
+                                  tone: AppTone.warning,
                                 );
                               }
                             },
@@ -643,11 +615,10 @@ class _RouteSearchPageState extends State<RouteSearchPage> {
         pickedTime.hour, pickedTime.minute);
 
     if (result.isBefore(DateTime.now())) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.railPastTimeNotAllowed),
-          backgroundColor: colors.danger,
-        ),
+      showAppSnackBar(
+        context,
+        message: context.l10n.railPastTimeNotAllowed,
+        tone: AppTone.danger,
       );
       return;
     }
@@ -673,14 +644,10 @@ class _RouteSearchPageState extends State<RouteSearchPage> {
       if (widget.departureController.text ==
               widget.destinationController.text &&
           widget.departureController.text.isNotEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.text_157),
-            backgroundColor: context.appColors.danger,
-            behavior: SnackBarBehavior.floating,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          ),
+        showAppSnackBar(
+          context,
+          message: AppLocalizations.of(context)!.text_157,
+          tone: AppTone.danger,
         );
       }
     });
@@ -896,14 +863,10 @@ class _RouteSearchPageState extends State<RouteSearchPage> {
                             });
                             if (widget.departureController.text ==
                                 widget.destinationController.text) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(l10n.text_157),
-                                  backgroundColor: colors.danger,
-                                  behavior: SnackBarBehavior.floating,
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12)),
-                                ),
+                              showAppSnackBar(
+                                context,
+                                message: l10n.text_157,
+                                tone: AppTone.danger,
                               );
                             }
                           }
@@ -941,27 +904,19 @@ class _RouteSearchPageState extends State<RouteSearchPage> {
                             child: InkWell(
                               onTap: () {
                                 if (!_isDepartureSelected) {
-                                  ScaffoldMessenger.of(context)
-                                      .showSnackBar(SnackBar(
-                                    content: Text(l10n.text_848),
-                                    backgroundColor: colors.danger,
-                                    behavior: SnackBarBehavior.floating,
-                                    shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(12)),
-                                  ));
+                                  showAppSnackBar(
+                                    context,
+                                    message: l10n.text_848,
+                                    tone: AppTone.danger,
+                                  );
                                   return;
                                 }
                                 if (!_isDestinationSelected) {
-                                  ScaffoldMessenger.of(context)
-                                      .showSnackBar(SnackBar(
-                                    content: Text(l10n.text_849),
-                                    backgroundColor: colors.danger,
-                                    behavior: SnackBarBehavior.floating,
-                                    shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(12)),
-                                  ));
+                                  showAppSnackBar(
+                                    context,
+                                    message: l10n.text_849,
+                                    tone: AppTone.danger,
+                                  );
                                   return;
                                 }
                                 Navigator.push(
@@ -1190,11 +1145,10 @@ class _StationSearchPageState extends State<StationSearchPage> {
         pickedTime.hour, pickedTime.minute);
 
     if (result.isBefore(DateTime.now())) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.railPastTimeNotAllowed),
-          backgroundColor: colors.danger,
-        ),
+      showAppSnackBar(
+        context,
+        message: context.l10n.railPastTimeNotAllowed,
+        tone: AppTone.danger,
       );
       return;
     }
@@ -1386,15 +1340,11 @@ class _StationSearchPageState extends State<StationSearchPage> {
                             child: InkWell(
                               onTap: () {
                                 if (selectedStation == null) {
-                                  ScaffoldMessenger.of(context)
-                                      .showSnackBar(SnackBar(
-                                    content: Text(l10n.text_200),
-                                    backgroundColor: colors.danger,
-                                    behavior: SnackBarBehavior.floating,
-                                    shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(12)),
-                                  ));
+                                  showAppSnackBar(
+                                    context,
+                                    message: l10n.text_200,
+                                    tone: AppTone.danger,
+                                  );
                                   return;
                                 }
                                 Navigator.push(
@@ -1595,7 +1545,7 @@ class _StationPageState extends State<StationPage>
   @override
   void initState() {
     super.initState();
-    unawaited(AppAnalytics.logFeatureOpened('railway'));
+    unawaited(AnalyticsService.instance.logFeatureUsage('railway'));
     displayedStationName = widget.stationName;
     _tabController = TabController(length: 2, vsync: this);
 
@@ -1667,6 +1617,13 @@ class _StationPageState extends State<StationPage>
                 : widget.stationName),
         actions: [
           if (widget.stationID.isNotEmpty)
+            StationTransfersButton(
+              locate: () async => railStationPosition(
+                await fetchTraStationRows(),
+                widget.stationID,
+              ),
+            ),
+          if (widget.stationID.isNotEmpty)
             FavoriteStationButton(
               mode: FavoriteStationMode.tra,
               stationId: widget.stationID,
@@ -1718,7 +1675,7 @@ class _StationPageState extends State<StationPage>
       return map[stationClass] ?? l10n.text_863;
     }
 
-    return FutureBuilder<List<dynamic>>(
+    return FutureBuilder<TraStationFacility?>(
       future:
           context.read<RailwayProvider>().traStationFacility(widget.stationID),
       builder: (context, snapshot) {
@@ -1766,7 +1723,8 @@ class _StationPageState extends State<StationPage>
               ),
             ),
           );
-        } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+        } else if (snapshot.data == null) {
+          // 查無此站（後端 station 為空）；載入失敗走上方的 hasError。
           return Center(
             child: Container(
               padding: const EdgeInsets.all(40),
@@ -1801,6 +1759,9 @@ class _StationPageState extends State<StationPage>
           );
         } else {
           final data = snapshot.data!;
+          final stationName = data.name(
+            isEnglish: Localizations.localeOf(context).languageCode == 'en',
+          );
           return SingleChildScrollView(
             child: Column(
               children: [
@@ -1837,14 +1798,10 @@ class _StationPageState extends State<StationPage>
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: Text(
-                                    _localizedRailField(data[0],
-                                        englishKey: 'StationNameEn',
-                                        chineseKey: 'StationNameZh_tw',
-                                        isEnglish:
-                                            Localizations.localeOf(context)
-                                                    .languageCode ==
-                                                'en',
-                                        fallback: l10n.text_160),
+                                    // 資料已成功載入但兩種語言都沒有站名時才用「未知車站」。
+                                    stationName.isNotEmpty
+                                        ? stationName
+                                        : l10n.text_160,
                                     style: TextStyle(
                                         fontSize: 22,
                                         fontWeight: FontWeight.w700,
@@ -1857,22 +1814,24 @@ class _StationPageState extends State<StationPage>
                             _buildInfoItem(
                               icon: Icons.location_on_rounded,
                               label: l10n.text_866,
-                              value: data[1]['StationAddress'] ?? l10n.text_867,
+                              value: data.address ?? l10n.text_867,
                             ),
                             _buildInfoItem(
                               icon: Icons.grade_rounded,
                               label: l10n.text_868,
-                              value: _getStationClass(data[1]['StationClass']),
+                              value: _getStationClass(data.stationClass),
                             ),
                             _buildInfoItem(
                               icon: Icons.phone_rounded,
                               label: l10n.text_869,
-                              value: data[1]['StationPhone'] ?? l10n.text_870,
+                              value: data.phone ?? l10n.text_870,
                             ),
                             _buildInfoItem(
                               icon: Icons.qr_code_rounded,
                               label: l10n.text_871,
-                              value: data[1]['StationID'] ?? l10n.text_872,
+                              value: data.stationId.isNotEmpty
+                                  ? data.stationId
+                                  : l10n.text_872,
                             ),
                           ],
                         ),
@@ -1880,23 +1839,18 @@ class _StationPageState extends State<StationPage>
                     ],
                   ),
                 ),
-                ...data.map((station) {
-                  final facilityMaps = <Map<String, String>>[];
-                  for (int i = 0; i < 5; i++) {
-                    final isEnglish =
-                        Localizations.localeOf(context).languageCode == 'en';
-                    final mapName = _localizedRailField(station,
-                        englishKey: 'FacilityMapURLs${i}MapNameEn',
-                        chineseKey: 'FacilityMapURLs${i}MapNameZh_tw',
-                        isEnglish: isEnglish);
-                    final mapURL =
-                        station['FacilityMapURLs${i}MapURL'] as String?;
-                    if (mapURL != null) {
-                      facilityMaps.add({'mapName': mapName, 'mapURL': mapURL});
-                    }
-                  }
+                Builder(builder: (context) {
+                  final isEnglish =
+                      Localizations.localeOf(context).languageCode == 'en';
+                  final facilityMaps = [
+                    for (final map in data.maps)
+                      {
+                        'mapName': map.name(isEnglish: isEnglish),
+                        'mapURL': map.url,
+                      },
+                  ];
                   final elevatorInfo =
-                      station['Elevators0Description'] as String?;
+                      data.elevators.isEmpty ? null : data.elevators.join('\n');
                   return Container(
                     margin: const EdgeInsets.symmetric(horizontal: 20),
                     child: Column(
@@ -1994,7 +1948,7 @@ class _StationPageState extends State<StationPage>
                       ],
                     ),
                   );
-                }).toList(),
+                }),
               ],
             ),
           );
@@ -2472,13 +2426,11 @@ class _StationPageState extends State<StationPage>
           onTap: () async {
             final trainNoInt = _parseTrainNoDigits(trainNo);
             if (trainNoInt == null) {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                content: Text(l10n.invalidTrainNo(trainNo)),
-                backgroundColor: colors.danger,
-                behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
-              ));
+              showAppSnackBar(
+                context,
+                message: l10n.invalidTrainNo(trainNo),
+                tone: AppTone.danger,
+              );
               return;
             }
             if (!context.mounted) return;
@@ -2757,13 +2709,11 @@ class _RoutePageState extends State<RoutePage> {
         final trainNoInt = _parseTrainNoDigits(trainNo?.toString());
         if (trainNoInt == null) {
           if (!context.mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(context.l10n.invalidTrainNo(trainNo)),
-            backgroundColor: colors.danger,
-            behavior: SnackBarBehavior.floating,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          ));
+          showAppSnackBar(
+            context,
+            message: context.l10n.invalidTrainNo(trainNo),
+            tone: AppTone.danger,
+          );
           return;
         }
         try {
@@ -2781,13 +2731,11 @@ class _RoutePageState extends State<RoutePage> {
           }
         } catch (e) {
           if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: Text(context.l10n.railQueryTrainFailed(trainNo)),
-              backgroundColor: colors.danger,
-              behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
-            ));
+            showAppSnackBar(
+              context,
+              message: context.l10n.railQueryTrainFailed(trainNo),
+              tone: AppTone.danger,
+            );
           }
         }
       },
@@ -3026,16 +2974,14 @@ class _RoutePageState extends State<RoutePage> {
   }
 
   Future<void> _navigateToTrainDetail(String trainNo) async {
-    final colors = context.appColors;
     final trainNoInt = _parseTrainNoDigits(trainNo);
     if (trainNoInt == null) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(context.l10n.invalidTrainNo(trainNo)),
-        backgroundColor: colors.danger,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ));
+      showAppSnackBar(
+        context,
+        message: context.l10n.invalidTrainNo(trainNo),
+        tone: AppTone.danger,
+      );
       return;
     }
     try {
@@ -3053,13 +2999,11 @@ class _RoutePageState extends State<RoutePage> {
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(context.l10n.railQueryTrainFailed(trainNo)),
-          backgroundColor: colors.danger,
-          behavior: SnackBarBehavior.floating,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        ));
+        showAppSnackBar(
+          context,
+          message: context.l10n.railQueryTrainFailed(trainNo),
+          tone: AppTone.danger,
+        );
       }
     }
   }
@@ -3398,6 +3342,14 @@ class _RoutePageState extends State<RoutePage> {
                     ),
                   ],
                 ),
+              ),
+              RailFareStrip(
+                load: ({bool force = false}) =>
+                    context.read<RailwayProvider>().traFares(
+                          '${widget.departure["StationID"]}',
+                          '${widget.destination["StationID"]}',
+                          force: force,
+                        ),
               ),
               Expanded(
                 child: ScrollablePositionedList.builder(

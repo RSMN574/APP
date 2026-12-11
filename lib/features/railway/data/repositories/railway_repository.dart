@@ -1,8 +1,9 @@
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:taiwantong_maps/taiwantong_maps.dart';
 
 import 'package:com.rsmn574.app/database/sql/schedule.dart';
 
 import '../model/hsr_seat_status_model.dart';
+import '../model/tra_station_facility.dart';
 import '../services/hsr_seat_status_service.dart';
 import '../services/thsr/thsr_schedule_service.dart';
 import '../services/thsr/thsr_station_service.dart';
@@ -11,6 +12,8 @@ import '../services/tra/tra_liveboard_service.dart';
 import '../services/tra/tra_schedule_service.dart';
 import '../services/tra/tra_station_service.dart';
 import '../services/tra/tra_train_service.dart';
+import '../model/rail_fare.dart';
+import '../services/common/rail_fare_service.dart';
 
 /// Single access point for TRA / THSR data.
 ///
@@ -30,7 +33,9 @@ class RailwayRepository {
     ThsrScheduleService thsrScheduleService = const ThsrScheduleService(),
     ThsrTrainService thsrTrainService = const ThsrTrainService(),
     HsrSeatStatusService? hsrSeatStatusService,
-  })  : _traStation = traStationService,
+    RailFareService? railFareService,
+  })  : _railFare = railFareService,
+        _traStation = traStationService,
         _traSchedule = traScheduleService,
         _traTrain = traTrainService,
         _traLiveboard = traLiveboardService,
@@ -47,6 +52,17 @@ class RailwayRepository {
   final ThsrScheduleService _thsrSchedule;
   final ThsrTrainService _thsrTrain;
   final HsrSeatStatusService? _hsrSeatStatus;
+  final RailFareService? _railFare;
+
+  RailFareService get _fares => _railFare ?? RailFareService();
+
+  /// 臺鐵站間票價（依車種級距）。
+  Future<List<RailFare>> traFares(String fromId, String toId) =>
+      _fares.tra(fromId, toId);
+
+  /// 高鐵站間票價（依車廂）。
+  Future<List<RailFare>> thsrFares(String fromId, String toId) =>
+      _fares.thsr(fromId, toId);
 
   HsrSeatStatusService get _seatStatus =>
       _hsrSeatStatus ?? HsrSeatStatusService.instance;
@@ -60,7 +76,7 @@ class RailwayRepository {
       _traStation.fetchStations();
 
   /// 臺鐵車站設施資料。
-  Future<List<dynamic>> traStationFacility(String stationId) =>
+  Future<TraStationFacility?> traStationFacility(String stationId) =>
       _traStation.fetchStationFacility(stationId);
 
   /// 臺鐵路網 Polyline。

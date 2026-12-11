@@ -2,12 +2,13 @@ import 'package:com.rsmn574.app/core/widgets/app_custom_bar.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:com.rsmn574.app/design_system/design_system.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../const/app_colors.dart';
 import '../../../../core/city/taiwan_city.dart';
-import '../../../../firebase/analytics_service.dart';
+import 'package:com.rsmn574.app/core/analytics/analytics_service.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'package:com.rsmn574.app/core/widgets/app_loading.dart';
 import '../services/bus_schedule_remote_data_source.dart';
@@ -64,8 +65,9 @@ class _BusScheduleViewState extends State<_BusScheduleView> {
   void initState() {
     super.initState();
     final provider = context.read<BusScheduleProvider>();
-    unawaited(AppAnalytics.logBusScheduleView(
-      city: BusScheduleRemoteDataSource.resolveCity(provider.city) ?? 'unknown',
+    unawaited(AnalyticsService.instance.logTimetableView(
+      transportType: 'bus',
+      city: BusScheduleRemoteDataSource.resolveCity(provider.city),
       supported: provider.isCitySupported,
     ));
   }
@@ -350,34 +352,32 @@ class _SummaryCard extends StatelessWidget {
     final theme = Theme.of(context);
     final first = stop.firstDeparture;
     final last = stop.lastDeparture;
-    return Card(
+    return AppCard(
       margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (!outdated)
-              Text(
-                next == null
-                    ? l10n.busScheduleNoMore
-                    : l10n.busScheduleNext(next!.departure.format()),
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: theme.colorScheme.primary,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            const SizedBox(height: 4),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (!outdated)
             Text(
-              [
-                if (first != null && last != null)
-                  l10n.busScheduleFirstLast(first.format(), last.format()),
-                l10n.busScheduleTrips(stop.entries.length),
-              ].join('・'),
-              style: theme.textTheme.bodyMedium,
+              next == null
+                  ? l10n.busScheduleNoMore
+                  : l10n.busScheduleNext(next!.departure.format()),
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: theme.colorScheme.primary,
+                fontWeight: FontWeight.w700,
+              ),
             ),
-          ],
-        ),
+          const SizedBox(height: 4),
+          Text(
+            [
+              if (first != null && last != null)
+                l10n.busScheduleFirstLast(first.format(), last.format()),
+              l10n.busScheduleTrips(stop.entries.length),
+            ].join('・'),
+            style: theme.textTheme.bodyMedium,
+          ),
+        ],
       ),
     );
   }

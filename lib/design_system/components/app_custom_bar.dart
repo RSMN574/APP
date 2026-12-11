@@ -208,20 +208,34 @@ class AppBarBackButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final fg = color ?? cs.primary;
     return Container(
-      margin: const EdgeInsets.all(4),
+      margin: const EdgeInsets.all(AppSpacing.xs),
       decoration: BoxDecoration(
-        color: cs.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12),
+        color: appBarButtonFill(context, fg),
+        borderRadius: AppRadius.roundedMd,
       ),
       child: IconButton(
         tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-        icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
-        color: color ?? cs.primary,
+        icon:
+            const Icon(Icons.arrow_back_ios_new_rounded, size: AppSizes.iconMd),
+        color: fg,
         onPressed: onPressed ?? () => Navigator.of(context).maybePop(),
       ),
     );
   }
+}
+
+/// 頂部列按鈕的底色。
+///
+/// 一般頂部列（前景＝主色）用 `surfaceContainerHighest`；自訂品牌底色（例如台鐵 `tra`、
+/// 夜間儀表板）時前景是白字，若仍用淺色底，淺色主題下會是「#EEF3FB 底配白色圖示」幾乎看不見
+/// （Design System v2.1「已知問題」）。此時改用前景色的半透明層，底色跟著頂部列走。
+Color appBarButtonFill(BuildContext context, Color foreground) {
+  final cs = Theme.of(context).colorScheme;
+  return foreground == cs.primary
+      ? cs.surfaceContainerHighest
+      : foreground.withValues(alpha: 0.18);
 }
 
 /// AppBar actions 通用按鈕：與返回按鈕同一外觀。
@@ -230,19 +244,22 @@ Widget appBarActionButton({
   required IconData icon,
   required VoidCallback onPressed,
   String? tooltip,
-  double size = 20,
+  double size = AppSizes.iconMd,
+
+  /// 自訂頂部列前景（品牌底色時傳入 [AppBarStyle.foreground]）。
+  Color? color,
 }) {
-  final colorScheme = Theme.of(context).colorScheme;
+  final fg = color ?? Theme.of(context).colorScheme.primary;
   return Container(
-    margin: const EdgeInsets.all(4),
+    margin: const EdgeInsets.all(AppSpacing.xs),
     decoration: BoxDecoration(
-      color: colorScheme.surfaceContainerHighest,
-      borderRadius: BorderRadius.circular(12),
+      color: appBarButtonFill(context, fg),
+      borderRadius: AppRadius.roundedMd,
     ),
     child: IconButton(
       tooltip: tooltip,
       icon: Icon(icon, size: size),
-      color: colorScheme.primary,
+      color: fg,
       onPressed: onPressed,
     ),
   );
