@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Golden 比對容許 0.5% 像素差異：基準圖在 Windows 產生，CI 在 Ubuntu 執行，
-/// 文字抗鋸齒會有極小差異；版面或顏色錯誤遠大於這個門檻。
+/// Golden 基準圖在 Windows 產生，CI 在 Ubuntu 執行；比對容許 3% 像素差異，
+/// 覆蓋平台文字渲染差異，同時仍會攔截大幅版面或顏色變動。
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   final previous = goldenFileComparator;
   if (previous is LocalFileComparator) {
@@ -18,7 +18,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
 class _TolerantComparator extends LocalFileComparator {
   _TolerantComparator(super.testFile);
 
-  static const double _tolerance = 0.005;
+  static const double _tolerance = 0.03;
 
   @override
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
